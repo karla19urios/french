@@ -29,8 +29,10 @@ main p, main li, .wrap p, .wrap li, .art p, .art li, .page p, .page li { line-he
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 img, video, canvas { max-width: 100%; }
 
-/* the page keeps the width it had: the letters got bigger, not the margins */
-.wrap, main, .hero-inner, .scorebar .inner, .navpills, footer, .app {
+/* the page keeps the width it had: the letters got bigger, not the margins.
+   .fu is the shell of the B2.2 lessons: it was capped at 900px, so its tables
+   had 820px to live in and the third column was cut off by the box's overflow. */
+.wrap, main, .hero-inner, .scorebar .inner, .navpills, footer, .app, .fu {
   max-width: min(1440px, 100%) !important;
   padding-left: clamp(10px, 2.2vw, 22px) !important;
   padding-right: clamp(10px, 2.2vw, 22px) !important;
