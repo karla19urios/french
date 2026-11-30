@@ -210,6 +210,7 @@
     // ---------- bucle ----------
     var audio = null, geste = null, minuteur = 0, raf = 0, faux = false;
     var lettres = null, lettreI = 0;        // visemas en curso, y por dónde va
+    var pasoT = 0, PASO_MS = 22;            // un escalón de boca cada tantos ms
     var lisse = 0, pic = 0, courant = -1, alterne = 0, faux0 = 0;
     var prochainClin = performance.now() + 1200 + Math.random() * 3000, clinJusqua = 0, clinPhase = 0;
 
@@ -271,10 +272,15 @@
         while (lettreI > 0 && lettres[lettreI].t0 > ahora) lettreI--;
         while (lettreI < lettres.length - 1 && lettres[lettreI].t1 <= ahora) lettreI++;
         var quiere = lettres[lettreI].m;
-        // un paso por cuadro: los labios pasan POR las posiciones, no saltan sobre ellas
+        // Los labios pasan POR las posiciones en vez de saltar por encima: un escalón
+        // cada PASO_MS. Medido en tiempo y no en cuadros, porque el navegador frena los
+        // cuadros en una pestaña de fondo o en un teléfono lento, y entonces la boca se
+        // quedaba arrastrándose un escalón por segundo detrás de la voz.
+        var pasos = Math.max(1, ((t - pasoT) / PASO_MS) | 0);
         if (courant < 0) courant = quiere;
-        else if (quiere > courant) courant++;
-        else if (quiere < courant) courant--;
+        else if (quiere > courant) courant = Math.min(quiere, courant + pasos);
+        else if (quiere < courant) courant = Math.max(quiere, courant - pasos);
+        pasoT = t;
         montreBouche(courant);
         return;
       }
