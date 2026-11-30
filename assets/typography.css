@@ -71,13 +71,15 @@ footer, .hero-inner, .navpills, main:has(.grid) { max-width: min(1760px, 100%) !
    everything. The lessons' sticky bar ends with its own buttons in that same
    corner, so the globe sat on top of them: the language select and the
    light/dark toggle lived under the pill. The switcher now carries six
-   languages (ES EN FR DE KO ZH) and measures 223px plus 12px of margin, so
-   240px keeps the bar's buttons clear of it. The bar's progress track is flex:1 and gives up the space,
+   languages (ES EN FR DE KO ZH). Measured on the deployed page it is 265px
+   wide at desktop sizes — the 223px it shows below 561px is the phone rule's
+   smaller buttons — so with its 12px of margin, 285px keeps the bar's buttons
+   clear of it. The bar's progress track is flex:1 and gives up the space,
    so nothing opens a hole. Below 561px the switcher moves to the bottom right and
    the phone rule above hands the padding back — this block comes after it so that
    between 561 and 600px, where the switcher is still up there, the room is kept. */
 @media (min-width: 561px) {
-  html body .bar { padding-right: 240px !important; }
+  html body .bar { padding-right: 285px !important; }
 }
 /* Same corner, other pages: the row of tabs at the top of a lesson or a section is
    centred, so it only reaches the switcher on middle-sized screens — from 561px,
