@@ -300,7 +300,12 @@
 
 <script>
 function enc(path){
-  return path.split('/').map(encodeURIComponent).join('/');
+  /* l'ancre (#lire, #exB…) ne s'encode pas : encodeURIComponent en ferait %23
+     et le lien irait chercher un fichier dont le nom contient un dièse. */
+  const i = path.indexOf('#');
+  const ancre = i < 0 ? '' : path.slice(i);
+  const f = i < 0 ? path : path.slice(0, i);
+  return f.split('/').map(encodeURIComponent).join('/') + ancre;
 }
 
 const grammaire = [
