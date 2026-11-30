@@ -155,11 +155,7 @@
     try { var v = parseInt(localStorage.getItem(TAM_KEY), 10); return (v === 0 || v === 2) ? v : 1; }
     catch (e) { return 1; }
   })();
-  var av = null, audio = null, speaking = null, noVoice = false;
-
-  function dropSpeakButtons() {
-    [].forEach.call(root.querySelectorAll(".iat-speak"), function (b) { b.remove(); });
-  }
+  var av = null, audio = null, speaking = null, sinWorker = false;
 
   // El personaje vive en assets/persona.js y se carga una sola vez por página.
   // Si la red falla se vuelve a intentar: sin esto el hueco se quedaba vacío para siempre.
@@ -174,7 +170,7 @@
     var intentos = 0;
     (function carga() {
       var sc = document.createElement("script");
-      sc.id = id; sc.src = ASSETS + "persona.js?v=10";
+      sc.id = id; sc.src = ASSETS + "persona.js?v=11";
       sc.addEventListener("load", function () { if (window.Persona) cb(); });
       sc.addEventListener("error", function () {
         sc.remove();
@@ -216,19 +212,68 @@
 
   function hush() {
     if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
-    try { if (av) av.attach(null); } catch (e) {}
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (av) { av.attach(null); if (av.parler) av.parler(false); } } catch (e) {}
     if (speaking) { speaking.classList.remove("on"); speaking.textContent = t().listen; speaking = null; }
     mood(null);
   }
 
+  // El modelo escribe en markdown ligero; nada de eso se lee en voz alta. El Worker hace
+  // esta misma limpieza del suyo; aquí hace falta para la voz del aparato.
+  function decible(text) {
+    return String(text)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/`([^`]*)`/g, "$1")
+      .replace(/\*\*([^*]*)\*\*/g, "$1")
+      .replace(/\*([^*]*)\*/g, "$1")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/https?:\/\/\S+/g, " ")
+      .replace(/^\s*[-*\u2022]\s+/gm, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // La voz del aparato: lo que suena cuando el Worker no tiene clave de Azure. No es la
+  // voz del sitio, pero una respuesta que se oye vale más que un botón que no hace nada.
+  var LOCALE_VOZ = { fr: "fr-CA", es: "es-MX", en: "en-US", de: "de-DE", zh: "zh-CN", ko: "ko-KR" };
+  function vozDelAparato(code) {
+    var vs = [];
+    try { vs = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || []; } catch (e) {}
+    var quiero = LOCALE_VOZ[code] || code, base = String(quiero).slice(0, 2).toLowerCase();
+    var norm = function (v) { return String(v.lang || "").replace("_", "-"); };
+    return vs.filter(function (v) { return norm(v) === quiero; })[0] ||
+           vs.filter(function (v) { return norm(v).slice(0, 2).toLowerCase() === base; })[0] || null;
+  }
+
+  function hablaElAparato(text, button) {
+    var S = window.speechSynthesis;
+    if (!S) { suelta(button); return; }
+    var code = lang(), u = new SpeechSynthesisUtterance(decible(text));
+    var v = vozDelAparato(code);
+    if (v) u.voice = v;
+    u.lang = (v && v.lang) || LOCALE_VOZ[code] || "es-MX";
+    u.rate = 0.96; u.pitch = 1;
+    u.onend = hush;
+    u.onerror = hush;
+    try { if (av && av.parler) av.parler(true); } catch (e) {}
+    try { S.cancel(); S.speak(u); } catch (e) { suelta(button); }
+  }
+
+  function suelta(button) {
+    if (speaking === button) { button.classList.remove("on"); button.textContent = t().listen; speaking = null; }
+    try { if (av && av.parler) av.parler(false); } catch (e) {}
+  }
+
   // Habla una respuesta con la voz del sitio (Worker -> Azure). Mientras suena, el retrato
-  // mueve los labios con el nivel real del audio.
+  // mueve los labios con el nivel real del audio. Si el Worker no puede, habla el aparato:
+  // el botón no desaparece nunca, porque entonces no habría forma de oír la respuesta.
   function speak(text, button) {
     if (speaking === button) { hush(); return; }
     hush();
     speaking = button;
     button.classList.add("on");
     button.textContent = t().stop;
+    if (sinWorker) { hablaElAparato(text, button); return; }
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -236,7 +281,7 @@
     }).then(function (r) {
       if (r.status === 503) {
         return r.json().catch(function () { return {}; }).then(function (d) {
-          if (d.code === "no_voice") { noVoice = true; dropSpeakButtons(); }
+          if (d.code === "no_voice") sinWorker = true;   // no vuelvas a preguntar en esta página
           throw new Error("voice");
         });
       }
@@ -253,12 +298,12 @@
       var p = audio.play();
       if (p && p.catch) p.catch(hush);
     }).catch(function () {
-      if (speaking === button) { button.classList.remove("on"); button.textContent = t().listen; speaking = null; }
+      if (speaking !== button) return;
+      hablaElAparato(text, button);
     });
   }
 
   function addSpeak(bubbleEl, text) {
-    if (noVoice) return null;
     var b = document.createElement("button");
     b.type = "button";
     b.className = "iat-speak";

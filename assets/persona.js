@@ -11,7 +11,7 @@
    Los archivos van en dos resoluciones: las "_s" para el personaje pequeño, que son las
    únicas que se cargan al entrar, y las grandes sólo cuando el estudiante lo agranda.
 
-   window.Persona.mount(caja, opts) -> { el, state(nombre, ms), attach(audio), big(bool), destroy() }
+   window.Persona.mount(caja, opts) -> { el, state(nombre, ms), attach(audio), parler(bool), big(bool), destroy() }
 */
 (function () {
   "use strict";
@@ -160,7 +160,7 @@
     }
 
     // ---------- bucle ----------
-    var audio = null, geste = null, minuteur = 0, raf = 0;
+    var audio = null, geste = null, minuteur = 0, raf = 0, faux = false;
     var lisse = 0, pic = 0, courant = -1, alterne = 0, faux0 = 0;
     var prochainClin = performance.now() + 1200 + Math.random() * 3000, clinJusqua = 0, clinPhase = 0;
 
@@ -180,7 +180,9 @@
       if (!son && window.__ttsAudio) {
         try { var x = window.__ttsAudio(); if (x && !x.paused && !x.ended) son = x; } catch (e) {}
       }
-      var parle = !!son;
+      // parler(true): la voz del aparato (speechSynthesis) no da un <audio> que analizar,
+      // así que mueve la boca al ritmo fingido de abajo, igual que cuando no hay AudioContext.
+      var parle = !!son || faux;
 
       // --- respiración y balanceo: siempre, aunque esté callada ---
       var resp = Math.sin(t / 2000) * .9 + Math.sin(t / 3100) * .4;      // %
@@ -213,7 +215,7 @@
         return;
       }
       precharge();
-      var n = level(son);
+      var n = son ? level(son) : -1;
       if (n < 0) {                             // sin AudioContext: dos ritmos que no cuadran
         n = Math.max(0, Math.sin(t / 118) * .5 + Math.sin(t / 193) * .5) * .09;
         pic = .09;
@@ -243,6 +245,8 @@
       el: box,
       state: state,
       attach: function (a) { audio = a || null; if (a) precharge(); return inst; },
+      // habla sin un <audio> que analizar: la voz del aparato, que no se puede medir
+      parler: function (on) { faux = !!on; if (faux) precharge(); return inst; },
       // cambia a los archivos de resolución completa (sólo cuando el personaje se agranda)
       big: function (on) {
         on = !!on;
