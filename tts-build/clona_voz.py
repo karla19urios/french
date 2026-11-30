@@ -62,7 +62,8 @@ def clave():
     return c
 
 
-def pide(c, metodo, ruta, cuerpo=None, tipo=None, crudo=False):
+def pide(c, metodo, ruta, cuerpo=None, tipo=None, crudo=False, opcional=False):
+    """opcional: una comprobación que no vale la pena abortar si la clave no la permite."""
     cab = {"xi-api-key": c["ELEVENLABS_KEY"], "User-Agent": "course-site-tts"}
     if tipo:
         cab["Content-Type"] = tipo
@@ -71,7 +72,19 @@ def pide(c, metodo, ruta, cuerpo=None, tipo=None, crudo=False):
         r = urllib.request.urlopen(req, timeout=300)
     except urllib.error.HTTPError as e:
         detalle = e.read().decode("utf-8", "ignore")[:600]
-        sys.exit(f"ElevenLabs HTTP {e.code} en {metodo} {ruta}\n{detalle}")
+        if opcional:
+            return None
+        # el error más probable, y el que más cuesta de adivinar: un permiso que falta
+        falta = ""
+        try:
+            d = json.loads(detalle).get("detail", {})
+            if d.get("status") == "missing_permissions":
+                falta = ("\nA la clave le falta un permiso. En elevenlabs.io -> tu icono ->\n"
+                         "API Keys -> la clave -> edítala y dale acceso. Dice cuál:\n  "
+                         + str(d.get("message", "")))
+        except Exception:
+            pass
+        sys.exit(f"ElevenLabs HTTP {e.code} en {metodo} {ruta}\n{detalle}{falta}")
     return r.read() if crudo else json.load(r)
 
 
@@ -113,9 +126,12 @@ def revisa(c):
     usados, tope = s.get("character_count", 0), s.get("character_limit", 0)
     print(f"plan: {s.get('tier', '?')}")
     print(f"créditos: {usados:,} usados de {tope:,}  ({max(0, tope - usados):,} libres)")
-    ms = pide(c, "GET", "/models")
-    hay = [m["model_id"] for m in ms if m.get("can_do_text_to_speech")]
-    print(f"modelo {MODELO}: {'disponible' if MODELO in hay else 'NO disponible'}")
+    ms = pide(c, "GET", "/models", opcional=True)   # necesita models_read; no es imprescindible
+    if ms is None:
+        print(f"modelo {MODELO}: sin comprobar (la clave no tiene models_read)")
+    else:
+        hay = [m["model_id"] for m in ms if m.get("can_do_text_to_speech")]
+        print(f"modelo {MODELO}: {'disponible' if MODELO in hay else 'NO disponible'}")
     v = os.path.join(VOZ, BASE[0])
     print(f"muestra: {BASE[0]}  {duracion(v):.0f}s" if os.path.exists(v) else f"FALTA {v}")
     if os.path.exists(ESTADO):
