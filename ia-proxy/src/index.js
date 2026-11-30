@@ -292,6 +292,14 @@ const VOICE_BASE_MODEL = "DragonLatestNeural";   // el modelo base que lleva el 
 const VOICE_FORMAT = "audio-24khz-48kbitrate-mono-mp3";
 const VOICE_RATE = "-4%";
 
+// ElevenLabs: la voz de Karla, clonada de sus propias grabaciones (tts-build/clona_voz.py).
+// Dos variables en el Worker y esta ruta habla con su voz: ELEVENLABS_KEY y ELEVENLABS_VOICE.
+// language_code no vale con multilingual_v2 — el modelo reconoce la lengua del texto solo.
+const ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/";
+const ELEVEN_MODEL = "eleven_multilingual_v2";
+const ELEVEN_FORMAT = "mp3_44100_64";
+const ELEVEN_SETTINGS = { stability: 0.5, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 0.97 };
+
 // El modelo escribe en markdown ligero; nada de eso debe leerse en voz alta.
 function speakable(text) {
   return String(text)
@@ -318,12 +326,44 @@ function voiceSsml(text, lang, profile) {
     `xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="${pick.locale}">${inner}</speak>`;
 }
 
+// Devuelve el audio, o null si no se pudo: entonces le toca a la voz de abajo.
+async function voiceEleven(origin, env, text) {
+  let res;
+  try {
+    res = await fetch(
+      ELEVEN_URL + encodeURIComponent(env.ELEVENLABS_VOICE) + "?output_format=" + ELEVEN_FORMAT,
+      { method: "POST",
+        headers: { "xi-api-key": env.ELEVENLABS_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ text,
+                               model_id: env.ELEVENLABS_MODEL || ELEVEN_MODEL,
+                               voice_settings: ELEVEN_SETTINGS }) });
+  } catch (e) {
+    console.log("elevenlabs no responde:", String(e));
+    return null;
+  }
+  if (!res.ok) {
+    // 401 clave mala · 402/429 sin créditos o demasiadas a la vez · 422 texto rechazado
+    console.log("elevenlabs HTTP", res.status);
+    return null;
+  }
+  return new Response(res.body, {
+    headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", ...cors(origin) },
+  });
+}
+
 async function voice(origin, env, body) {
+  const text = speakable(body.text || "").slice(0, VOICE_MAX_CHARS);
+  if (!text) return reply(origin, 400, { code: "bad_request" });
+
+  // Primero su propia voz. Si ElevenLabs falla —clave, créditos, red— no se pierde la
+  // respuesta: cae a la voz neuronal de Azure, y si tampoco la hay, a la del aparato.
+  if (env.ELEVENLABS_KEY && env.ELEVENLABS_VOICE) {
+    const suya = await voiceEleven(origin, env, text);
+    if (suya) return suya;
+  }
   if (!env.AZURE_TTS_KEY || !env.AZURE_TTS_REGION) {
     return reply(origin, 503, { code: "no_voice" });
   }
-  const text = speakable(body.text || "").slice(0, VOICE_MAX_CHARS);
-  if (!text) return reply(origin, 400, { code: "bad_request" });
   const lang = VOICE_BY_LANG[body.lang] ? body.lang : "es";
   const ssml = voiceSsml(text, lang, env.AZURE_VOICE_PROFILE || "");
 
