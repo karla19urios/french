@@ -356,7 +356,8 @@ mark{background:rgba(255,205,0,.4);padding:0 3px;border-radius:4px}
 .fact h4{margin:0 0 7px;font-size:.95rem;color:var(--bleu)}
 .fact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem}
 .fact dt{color:var(--muted)}.fact dd{margin:0}
-.lead-art{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.lead-art{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.lead-art>button{align-self:flex-start}
 </style><h2 class="sec" id="plan"><span class="n">&#127919;</span> Une seule leçon, un seul sujet</h2>
 <p class="lead">Aujourd'hui, tout tourne autour d'une île&nbsp;: <strong>La Réunion</strong>. On y apprend le pronom «&nbsp;y&nbsp;», le vocabulaire de la <strong>météo</strong> et celui de l'<strong>environnement</strong>&nbsp;— dans le même texte, en même temps.</p>
 <div class="card">
@@ -407,7 +408,7 @@ explique une habitante de Saint-Paul. «&nbsp;Quand on vit dans un endroit aussi
       <p style="margin:0;font-size:.86rem;line-height:1.6">Les mots <span class="w" data-en="click to see the English">soulignés en pointillé</span>
       donnent leur traduction quand tu cliques. Les <span class="y" data-say="exemple">y</span> en rouge montrent ce qu'ils remplacent.</p></div>
   </div>
-</div><div class="lead-art"><button class="audio txt" type="button" data-say="La Réunion est une petite île française dans l'océan Indien, à l'est de Madagascar. On y trouve un mélange de cultures. C'est une île volcanique et montagneuse. Au bord de la mer, il y fait chaud toute l'année. De novembre à avril, c'est la saison des pluies : il pleut souvent l'après-midi et il y a parfois un cyclone. Un parc national protège plus de quarante pour cent de l'île ; on y trouve des espèces menacées. La pollution, nous y pensons tous les jours.">&#128264; Écouter le résumé du texte</button></div></div>
+</div><div class="lead-art"><button class="audio txt" type="button" data-nom="Texte 1" data-rate="0.92" data-say="La Réunion, l&#x27;île intense. La Réunion est une petite île française dans l&#x27;océan Indien, à l&#x27;est de Madagascar. On y trouve un mélange de cultures: des influences de l&#x27;Europe, de l&#x27;Afrique, de l&#x27;Inde et de la Chine. On y parle français, mais aussi le créole réunionnais. C&#x27;est une île volcanique et montagneuse. Le piton de la Fournaise est un volcan encore actif: les touristes y montent pour voir la lave! Au centre de l&#x27;île, il y a trois cirques: Mafate, Cilaos et Salazie. Dans le cirque de Mafate, il n&#x27;y a pas de routes: on n&#x27;y va pas en voiture, on y arrive à pied ou en hélicoptère. La Réunion est le paradis des sportifs: beaucoup de personnes y vont pour faire de la randonnée, du parapente ou du canyoning. La côte ouest est idéale pour la plongée: on y voit des poissons de toutes les couleurs. Et la cuisine? Le samedi, tout le monde va au marché de Saint-Paul: on y achète des fruits tropicaux, de la vanille et des épices pour le cari, le plat traditionnel. Moi, je pense souvent à cette île… et j&#x27;y pense encore plus en hiver!">&#128264; &Eacute;couter le texte 1</button><button class="audio txt" type="button" data-nom="Texte 2" data-rate="0.92" data-say="Le temps qu&#x27;il y fait, la nature qu&#x27;on y protège. Au bord de la mer, il ne fait jamais froid: il y fait chaud toute l&#x27;année, entre 25 et 31 degrés. Mais l&#x27;île a deux saisons. De novembre à avril, c&#x27;est la saison des pluies: il pleut souvent l&#x27;après-midi, le ciel est couvert et il y a parfois un cyclone. De mai à octobre, c&#x27;est l&#x27;hiver austral: il fait doux, le ciel est dégagé et les alizés rafraîchissent la côte. En altitude, tout change: à 2000 mètres, il fait frais le matin, on y met un pull, même en été! Et au sommet du piton des Neiges, il gèle certaines nuits: la gelée blanche surprend les touristes. Cette nature a un prix: elle est fragile. Un parc national protège plus de 40 pour cent de l&#x27;île; on y trouve des espèces menacées, comme le pétrel noir, et une forêt qui n&#x27;existe nulle part ailleurs. Le réchauffement de l&#x27;océan abîme les récifs de corail, et le plastique arrive sur les plages avec les courants: chaque samedi, des bénévoles y ramassent des déchets. Les habitants trient leurs ordures, et l&#x27;île produit déjà une partie de son électricité avec le soleil et l&#x27;eau. La pollution, nous y pensons tous les jours, explique une habitante de Saint-Paul. Quand on vit dans un endroit aussi beau, on y fait attention">&#128264; &Eacute;couter le texte 2</button></div></div>
 <h2 class="sec" id="comp"><span class="n">1</span> As-tu bien lu&nbsp;?</h2>
 <p class="lead">8 points &middot; les réponses sont toutes dans le texte.</p>
 <div class="card" id="bCOMP" data-bloc>
@@ -1516,7 +1517,7 @@ if(tgl) tgl.addEventListener("click", function(){
       if(b.dataset.lecteur) return;
       var txt = b.getAttribute("data-say") || "";
       if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
-      var nom = /dialogue|sc[èe]ne|bulletin|flash|annonce/i.test(b.textContent || "") ? "" : "";
+      var nom = b.getAttribute("data-nom") || "";
       var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
       var p = construire(txt, rate, nom);
       b.dataset.lecteur = "1";
@@ -1525,6 +1526,12 @@ if(tgl) tgl.addEventListener("click", function(){
       aide.className = "pl-aide";
       aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'un endroit précis.";
       p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+    /* one reading, two texts, two players: a single help line, under both */
+    Array.prototype.forEach.call(document.querySelectorAll(".lead-art"), function(h){
+      var a = h.querySelectorAll(".pl-aide");
+      for(var i = 0; i < a.length - 1; i++) a[i].parentNode.removeChild(a[i]);
+      if(a.length) h.appendChild(a[a.length - 1]);
     });
   }
   if(synth.getVoices && !synth.getVoices().length && synth.addEventListener){

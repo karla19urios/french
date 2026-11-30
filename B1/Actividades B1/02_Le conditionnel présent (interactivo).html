@@ -357,7 +357,8 @@ mark{background:rgba(255,205,0,.4);padding:0 3px;border-radius:4px}
 .fact h4{margin:0 0 7px;font-size:.95rem;color:var(--bleu)}
 .fact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem}
 .fact dt{color:var(--muted)}.fact dd{margin:0}
-.lead-art{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.lead-art{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.lead-art>button{align-self:flex-start}
 .encadre{border-left:4px solid var(--bleu);background:var(--card-2);border-radius:0 12px 12px 0;padding:12px 15px;margin:12px 0;font-size:1rem;line-height:1.8}
 p.consigne{font-size:.96rem;line-height:1.7;margin:10px 0}
 .paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px;margin:12px 0}
@@ -552,7 +553,7 @@ pr&eacute;voir une <span class="w" data-en="a deposit">caution</span> de deux mo
       <p style="margin:0;font-size:.86rem;line-height:1.6">Les mots <span class="w" data-en="click to see the English">soulignés en pointillé</span>
       donnent leur traduction quand tu cliques. Les <span class="y" data-say="je voudrais, vous devriez, j'aimerais">verbes en rouge</span> sont au conditionnel pr&eacute;sent&nbsp;: ils adoucissent la demande.</p></div>
   </div>
-</div><div class="lead-art"><button class="audio txt" type="button" data-say="Vous feriez quoi pour un monde meilleur ? Les pays riches pourraient aider davantage. Chacun devrait consommer de façon plus responsable. On devrait réapprendre à faire la cuisine. Les propriétaires devraient faire les travaux d'isolation. Bonsoir, je voudrais réserver une table pour quatre. Pourriez-vous me laisser un numéro ? J'aimerais visiter le deux-pièces de la rue Carnot. Il faudrait prévoir une caution de deux mois.">&#128264; &Eacute;couter le r&eacute;sum&eacute; du texte</button></div></div>
+</div><div class="lead-art"><button class="audio txt" type="button" data-nom="Texte 1" data-rate="0.92" data-say="Et si on changeait le monde? Léa. Cette semaine, on a découvert la chanson d&#x27;un jeune artiste: Je peindrais des couleurs, sur les murs les plus gris, j&#x27;ajouterais de la joie… Et vous? Vous feriez quoi pour un monde meilleur? Vous voudriez quoi pour l&#x27;avenir? noor. Je souhaite qu&#x27;il y ait moins d&#x27;inégalités. Les pays riches pourraient aider davantage les pays pauvres. Chacun devrait consommer de façon plus responsable. tomas. J&#x27;aimerais que les gens soient plus tolérants et plus solidaires. À l&#x27;école, on pourrait organiser plus d&#x27;ateliers sur le respect; on devrait les généraliser. amel. Le plastique est un vrai danger pour les océans. Il faudrait que les commerces proposent plus d&#x27;alternatives durables. hugo. Trop de gens n&#x27;ont pas accès aux soins. Je voudrais qu&#x27;on investisse plus dans la prévention">&#128264; &Eacute;couter le texte 1</button><button class="audio txt" type="button" data-nom="Texte 2" data-rate="0.92" data-say="À table, et à la maison. sarah. Moi, je commencerais par l&#x27;assiette. On jette trop: les plats maison coûtent moins cher qu&#x27;un plat industriel, et on devrait réapprendre à faire la cuisine. Il faudrait remettre le goûter maison dans les écoles. Et puis, franchement: partager un repas, c&#x27;est de la convivialité, pas du temps perdu. Je mangerais bien moins souvent sur le pouce! karim. Et le logement? Dans mon immeuble, la charges augmentent chaque année et l&#x27;assemblée générale ne décide rien. Les propriétaires devraient faire les travaux d&#x27;isolation; certains appartements sont presque insalubres. J&#x27;aimerais qu&#x27;un locataire puisse exiger un devis avant de signer son bail. Scène 1, au restaurant. Bonsoir, je voudrais réserver une table pour quatre. Auriez-vous quelque chose vers 20 h? Oui. Pourriez-vous me laisser un numéro? Bien sûr. Une dernière chose: ma fille est allergique aux fruits de mer, vous auriez un plat accompagné de légumes? Scène 2, à l&#x27;agence immobilière. Bonjour, j&#x27;aimerais visiter le deux-pièces de la rue Carnot. Le loyer est-il charges comprises? Oui, et il est meublé. Il faudrait prévoir une caution de deux mois et des frais d&#x27;agence. Je vois. Et l&#x27;état des lieux, on le ferait quand?">&#128264; &Eacute;couter le texte 2</button></div></div>
 <h2 class="sec" id="comp"><span class="n">1</span> As-tu bien lu&nbsp;?</h2>
 <p class="lead">8 points &middot; tout est dans les deux textes.</p>
 <div class="card" id="bCOMP" data-bloc>
@@ -1776,7 +1777,7 @@ if(tgl) tgl.addEventListener("click", function(){
       if(b.dataset.lecteur) return;
       var txt = b.getAttribute("data-say") || "";
       if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
-      var nom = /dialogue|sc[èe]ne|bulletin|flash|annonce/i.test(b.textContent || "") ? "" : "";
+      var nom = b.getAttribute("data-nom") || "";
       var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
       var p = construire(txt, rate, nom);
       b.dataset.lecteur = "1";
@@ -1785,6 +1786,12 @@ if(tgl) tgl.addEventListener("click", function(){
       aide.className = "pl-aide";
       aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'un endroit précis.";
       p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+    /* one reading, two texts, two players: a single help line, under both */
+    Array.prototype.forEach.call(document.querySelectorAll(".lead-art"), function(h){
+      var a = h.querySelectorAll(".pl-aide");
+      for(var i = 0; i < a.length - 1; i++) a[i].parentNode.removeChild(a[i]);
+      if(a.length) h.appendChild(a[a.length - 1]);
     });
   }
   if(synth.getVoices && !synth.getVoices().length && synth.addEventListener){

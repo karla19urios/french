@@ -357,7 +357,8 @@ mark{background:rgba(255,205,0,.4);padding:0 3px;border-radius:4px}
 .fact h4{margin:0 0 7px;font-size:.95rem;color:var(--bleu)}
 .fact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem}
 .fact dt{color:var(--muted)}.fact dd{margin:0}
-.lead-art{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.lead-art{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.lead-art>button{align-self:flex-start}
 .encadre{border-left:4px solid var(--bleu);background:var(--card-2);border-radius:0 12px 12px 0;padding:12px 15px;margin:12px 0;font-size:1rem;line-height:1.8}
 p.consigne{font-size:.96rem;line-height:1.7;margin:10px 0}
 .paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px;margin:12px 0}
@@ -546,7 +547,7 @@ un bon <span class="w" data-en="linen">lin</span> qu'une mati&egrave;re &agrave;
       <p style="margin:0;font-size:.86rem;line-height:1.6">Les mots <span class="w" data-en="click to see the English">soulignés en pointillé</span>
       donnent leur traduction quand tu cliques. Les <span class="y" data-say="plus grande que, autant de modèles que, le mieux">formes en rouge</span> comparent&nbsp;: adjectif, adverbe, verbe ou nom&nbsp;&mdash; ce n'est jamais le m&ecirc;me mot.</p></div>
   </div>
-</div><div class="lead-art"><button class="audio txt" type="button" data-say="C'est moins original que la concurrence, mais la laine y est meilleure. J'ai trouvé moins de choix qu'en face, mais j'ai hésité moins longtemps. Ils ont autant de modèles que les grandes enseignes. La boutique la plus sobre des deux n'est pas la moins chère, mais c'est elle qui habille le mieux. Salomé est plus grande que sa sœur. Je passe autant de temps qu'elle devant la glace, j'ai seulement moins de vêtements.">&#128264; &Eacute;couter le r&eacute;sum&eacute; du texte</button></div></div>
+</div><div class="lead-art"><button class="audio txt" type="button" data-nom="Texte 1" data-rate="0.92" data-say="Deux boutiques, un même budget. Nous avons donné 150 euros à deux testeuses et envoyé chacune dans une boutique différente. Verdict. Chez Marcelle, tout est uni: du lin, du coton, de la laine. Les coupes sont amples, les couleurs sobres. C&#x27;est moins original que la concurrence, reconnaît la gérante, mais la laine y est meilleure, et une veste doublée y tient dix ans. Notre testeuse confirme: J&#x27;ai trouvé moins de choix qu&#x27;en face, mais j&#x27;ai hésité moins longtemps. Chez Oblique, c&#x27;est l&#x27;inverse: des rayures, des pois, du velours, du simili-cuir. Ils ont autant de modèles que les grandes enseignes, note la seconde testeuse, et c&#x27;est aussi agréable qu&#x27;une boutique de centre-ville. Mais le synthétique s&#x27;use plus vite. Notre verdict. La boutique la plus sobre des deux n&#x27;est pas la moins chère, mais c&#x27;est elle qui habille le mieux sur la durée. Le plus de pièces en matières naturelles, c&#x27;est aussi chez elle">&#128264; &Eacute;couter le texte 1</button><button class="audio txt" type="button" data-nom="Texte 2" data-rate="0.92" data-say="Nora et Salomé. Elles ont deux ans d&#x27;écart et ne se ressemblent guère. Nora a des traits fins, un teint mat et des cheveux ondulés coupés au carré. Salomé est plus grande que sa sœur, le visage carré, des taches de rousseur et une queue de cheval permanente. On me dit toujours que Nora est plus coquette que moi, s&#x27;amuse Salomé. C&#x27;est faux: je passe autant de temps qu&#x27;elle devant la glace, j&#x27;ai seulement moins de vêtements. Elle, elle a le plus de paires de chaussures de la famille! Nora renchérit: Salomé s&#x27;habille mieux que moi, en réalité. Ses vêtements sont moins moulants et plus confortables. Moi, je suis plus classique qu&#x27;elle: col roulé, écharpe assortie, rien d&#x27;excentrique. Mais c&#x27;est elle qui a le plus d&#x27;allure. Leur mère tranche: La meilleure robe de la maison, c&#x27;est celle que j&#x27;ai achetée il y a vingt ans. Et croyez-moi: il vaut mieux un bon lin qu&#x27;une matière à la mode. Vous ne faites pas votre âge, toutes les deux, profitez-en">&#128264; &Eacute;couter le texte 2</button></div></div>
 <h2 class="sec" id="comp"><span class="n">1</span> As-tu bien lu&nbsp;?</h2>
 <p class="lead">9 points &middot; tout est dans les deux textes.</p>
 <div class="card" id="bCOMP" data-bloc>
@@ -1763,7 +1764,7 @@ if(tgl) tgl.addEventListener("click", function(){
       if(b.dataset.lecteur) return;
       var txt = b.getAttribute("data-say") || "";
       if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
-      var nom = /dialogue|sc[èe]ne|bulletin|flash|annonce/i.test(b.textContent || "") ? "" : "";
+      var nom = b.getAttribute("data-nom") || "";
       var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
       var p = construire(txt, rate, nom);
       b.dataset.lecteur = "1";
@@ -1772,6 +1773,12 @@ if(tgl) tgl.addEventListener("click", function(){
       aide.className = "pl-aide";
       aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'un endroit précis.";
       p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+    /* one reading, two texts, two players: a single help line, under both */
+    Array.prototype.forEach.call(document.querySelectorAll(".lead-art"), function(h){
+      var a = h.querySelectorAll(".pl-aide");
+      for(var i = 0; i < a.length - 1; i++) a[i].parentNode.removeChild(a[i]);
+      if(a.length) h.appendChild(a[a.length - 1]);
     });
   }
   if(synth.getVoices && !synth.getVoices().length && synth.addEventListener){

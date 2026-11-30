@@ -357,7 +357,8 @@ mark{background:rgba(255,205,0,.4);padding:0 3px;border-radius:4px}
 .fact h4{margin:0 0 7px;font-size:.95rem;color:var(--bleu)}
 .fact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem}
 .fact dt{color:var(--muted)}.fact dd{margin:0}
-.lead-art{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.lead-art{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.lead-art>button{align-self:flex-start}
 .encadre{border-left:4px solid var(--bleu);background:var(--card-2);border-radius:0 12px 12px 0;padding:12px 15px;margin:12px 0;font-size:1rem;line-height:1.8}
 p.consigne{font-size:.96rem;line-height:1.7;margin:10px 0}
 .paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px;margin:12px 0}
@@ -550,7 +551,7 @@ m&ecirc;me pas <span class="y" data-say="hypothèse sur le passé : été possib
       <p style="margin:0;font-size:.86rem;line-height:1.6">Les mots <span class="w" data-en="click to see the English">soulignés en pointillé</span>
       donnent leur traduction quand tu cliques. Les <span class="y" data-say="si je gagnais, j'accepterais ; si j'avais mis, j'aurais fait">verbes en rouge</span> forment les hypoth&egrave;ses&nbsp;: deux verbes &agrave; chaque fois.</p></div>
   </div>
-</div><div class="lead-art"><button class="audio txt" type="button" data-say="Si je gagnais une grosse somme, j'accepterais sans difficulté d'en donner le cinquième. Si ce type de loto existait, je ne participerais pas. Si j'avais mis cet argent de côté chaque semaine, j'aurais fait un joli placement. Si un loto solidaire avait existé, j'aurais joué de bon cœur. Si on nuançait un peu plus les propos, on lutterait mieux contre les discriminations.">&#128264; &Eacute;couter le r&eacute;sum&eacute; du texte</button></div></div>
+</div><div class="lead-art"><button class="audio txt" type="button" data-nom="Texte 1" data-rate="0.92" data-say="La parole est à vous! Un projet de loterie reverserait automatiquement le cinquième des gains à des associations. Qu&#x27;en pensez-vous? Quatre lecteurs répondent. 1. Aïcha, 26 ans, chargée de projets. C&#x27;est une excellente idée. Ça peut ressembler à une goutte d&#x27;eau dans l&#x27;océan, mais c&#x27;est mieux que rien. Moi, si je gagnais une grosse somme, j&#x27;accepterais sans difficulté d&#x27;en donner le cinquième. Je suis convaincue que c&#x27;est par des actions concrètes qu&#x27;on pourrait changer les choses. 2. Bruno, 38 ans, agent de maintenance. Si ce type de loto existait, je ne participerais pas. Je me méfierais trop de l&#x27;utilisation qui pourrait être faite de mon argent. De toute façon, si je gagnais le gros lot, je préférerais faire un don à une petite association. Comme ça, je saurais où irait mon argent. Note. Les deux témoignages du manuel ont été réécrits ici avec des lecteurs fictifs: même question, mêmes structures, mais pas les mots ni les visages d&#x27;origine">&#128264; &Eacute;couter le texte 1</button><button class="audio txt" type="button" data-nom="Texte 2" data-rate="0.92" data-say="cet argent de côté chaque semaine, j&#x27;aurais fait un joli placement et je toucherais aujourd&#x27;hui des intérêts. Au lieu de ça, j&#x27;ai souvent été à découvert! Cela dit, si un loto solidaire avait existé, j&#x27;aurais joué de bon cœur. 4. Fatou, 44 ans, enseignante. Attention aux idées reçues. On entend souvent que les gens qui jouent sont pauvres et naïfs: c&#x27;est un stéréotype. Il faudrait se garder de généraliser et éviter de mettre tout le monde dans le même panier. Dans mon quartier, la mixité sociale est réelle: on y trouve des revenus modestes et des familles très aisées. Si on nuançait un peu plus les propos, on lutterait mieux contre les discriminations. Et si l&#x27;État n&#x27;avait pas été laïque, ce débat n&#x27;aurait même pas été possible">&#128264; &Eacute;couter le texte 2</button></div></div>
 <h2 class="sec" id="comp"><span class="n">1</span> As-tu bien lu&nbsp;?</h2>
 <p class="lead">9 points &middot; tout est dans les deux textes.</p>
 <div class="card" id="bCOMP" data-bloc>
@@ -1765,7 +1766,7 @@ if(tgl) tgl.addEventListener("click", function(){
       if(b.dataset.lecteur) return;
       var txt = b.getAttribute("data-say") || "";
       if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
-      var nom = /dialogue|sc[èe]ne|bulletin|flash|annonce/i.test(b.textContent || "") ? "" : "";
+      var nom = b.getAttribute("data-nom") || "";
       var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
       var p = construire(txt, rate, nom);
       b.dataset.lecteur = "1";
@@ -1774,6 +1775,12 @@ if(tgl) tgl.addEventListener("click", function(){
       aide.className = "pl-aide";
       aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'un endroit précis.";
       p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+    /* one reading, two texts, two players: a single help line, under both */
+    Array.prototype.forEach.call(document.querySelectorAll(".lead-art"), function(h){
+      var a = h.querySelectorAll(".pl-aide");
+      for(var i = 0; i < a.length - 1; i++) a[i].parentNode.removeChild(a[i]);
+      if(a.length) h.appendChild(a[a.length - 1]);
     });
   }
   if(synth.getVoices && !synth.getVoices().length && synth.addEventListener){

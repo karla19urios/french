@@ -357,7 +357,8 @@ mark{background:rgba(255,205,0,.4);padding:0 3px;border-radius:4px}
 .fact h4{margin:0 0 7px;font-size:.95rem;color:var(--bleu)}
 .fact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem}
 .fact dt{color:var(--muted)}.fact dd{margin:0}
-.lead-art{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.lead-art{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.lead-art>button{align-self:flex-start}
 .encadre{border-left:4px solid var(--bleu);background:var(--card-2);border-radius:0 12px 12px 0;padding:12px 15px;margin:12px 0;font-size:1rem;line-height:1.8}
 p.consigne{font-size:.96rem;line-height:1.7;margin:10px 0}
 .paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px;margin:12px 0}
@@ -538,7 +539,7 @@ le d&icirc;ner. Camille doit <span class="w" data-en="to cancel, to cry off">se 
       <p style="margin:0;font-size:.86rem;line-height:1.6">Les mots <span class="w" data-en="click to see the English">soulignés en pointillé</span>
       donnent leur traduction quand tu cliques. Les <span class="y" data-say="venir de, être en train de, être sur le point de">expressions en rouge</span> placent l'action avant, pendant ou juste apr&egrave;s le moment o&ugrave; l'on parle.</p></div>
   </div>
-</div><div class="lead-art"><button class="audio txt" type="button" data-say="Il est huit heures quinze. Camille vient de se réveiller. Dans la cuisine, son colocataire Hugo est en train de préparer le café. Le bus est sur le point de passer. À la station République, il faut prendre une correspondance : la rame est bondée et le trafic est perturbé à cause d'une grève. À midi, la voiture de service est en panne. Le soir, Camille est sur le point de partir quand le téléphone sonne : elle doit se décommander. J'ai eu un empêchement, je me rattraperai !">&#128264; &Eacute;couter le r&eacute;sum&eacute; du texte</button></div></div>
+</div><div class="lead-art"><button class="audio txt" type="button" data-nom="Texte 1" data-rate="0.92" data-say="Une matinée chargée. Il est 8 h 15. Camille vient de se réveiller, elle a entendu son réveil il y a deux minutes à peine. Dans la cuisine, son colocataire Hugo est en train de préparer le café: la machine fait déjà ce bruit familier. Dépêche-toi! lui dit Hugo. Le bus est sur le point de passer, il arrive dans une minute! Camille attrape son sac. Elle vient de le préparer hier soir, heureusement. Dehors, les voisins sont en train de sortir leurs poubelles, et le boulanger est en train d&#x27;ouvrir son magasin. Au moment où Camille arrive à l&#x27;arrêt, le bus est sur le point de démarrer. Elle court, elle monte juste à temps. Ouf! On vient de l&#x27;avoir de justesse! dit-elle, essoufflée">&#128264; &Eacute;couter le texte 1</button><button class="audio txt" type="button" data-nom="Texte 2" data-rate="0.92" data-say="Le trafic, la panne et les trois appels. À la station République, il faut prendre une correspondance. On est en pleine heure de pointe: la rame est bondée, et une annonce prévient que le trafic est perturbé à cause d&#x27;une grève. Camille vient de valider son titre de transport; deux minutes plus tard, un contrôleur monte. Le voyageur d&#x27;à côté, lui, est sur le point de recevoir une amende: il a oublié son abonnement. À midi, nouvelle tuile: la voiture de service est en panne. Le mécanicien est en train de faire la révision; il faudra la faire réparer avant jeudi. Camille vient juste d&#x27;apprendre qu&#x27;il y a un bouchon de six kilomètres sur le périphérique. Elle est sur le point de renoncer. Alors elle téléphone. Pourrais-je parler à M. Baudoin? Il est en ligne, vous patientez? Elle laisse ses coordonnées sur la boîte vocale, puis rappelle une collègue: Je viens de te laisser un message, le réseau passe mal. Le soir, elle est sur le point de partir quand le téléphone sonne: c&#x27;est Hugo, qui est en train de préparer le dîner. Camille doit se décommander: J&#x27;ai eu un empêchement… Je suis vraiment déçue. On reporte à la semaine prochaine? Je me rattraperai!">&#128264; &Eacute;couter le texte 2</button></div></div>
 <h2 class="sec" id="comp"><span class="n">1</span> As-tu bien lu&nbsp;?</h2>
 <p class="lead">8 points &middot; tout est dans les deux textes.</p>
 <div class="card" id="bCOMP" data-bloc>
@@ -1748,7 +1749,7 @@ if(tgl) tgl.addEventListener("click", function(){
       if(b.dataset.lecteur) return;
       var txt = b.getAttribute("data-say") || "";
       if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
-      var nom = /dialogue|sc[èe]ne|bulletin|flash|annonce/i.test(b.textContent || "") ? "" : "";
+      var nom = b.getAttribute("data-nom") || "";
       var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
       var p = construire(txt, rate, nom);
       b.dataset.lecteur = "1";
@@ -1757,6 +1758,12 @@ if(tgl) tgl.addEventListener("click", function(){
       aide.className = "pl-aide";
       aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'un endroit précis.";
       p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+    /* one reading, two texts, two players: a single help line, under both */
+    Array.prototype.forEach.call(document.querySelectorAll(".lead-art"), function(h){
+      var a = h.querySelectorAll(".pl-aide");
+      for(var i = 0; i < a.length - 1; i++) a[i].parentNode.removeChild(a[i]);
+      if(a.length) h.appendChild(a[a.length - 1]);
     });
   }
   if(synth.getVoices && !synth.getVoices().length && synth.addEventListener){
