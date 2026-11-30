@@ -170,7 +170,7 @@
     var intentos = 0;
     (function carga() {
       var sc = document.createElement("script");
-      sc.id = id; sc.src = ASSETS + "persona.js?v=11";
+      sc.id = id; sc.src = ASSETS + "persona.js?v=12";
       sc.addEventListener("load", function () { if (window.Persona) cb(); });
       sc.addEventListener("error", function () {
         sc.remove();
@@ -277,7 +277,8 @@
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "voice", text: text, lang: lang() })
+      // visemes: pide también el momento de cada letra, para que la boca diga lo que dice
+      body: JSON.stringify({ mode: "voice", text: text, lang: lang(), visemes: true })
     }).then(function (r) {
       if (r.status === 503) {
         return r.json().catch(function () { return {}; }).then(function (d) {
@@ -286,15 +287,22 @@
         });
       }
       if (!r.ok) throw new Error("voice");
-      return r.blob();
-    }).then(function (b) {
+      // con las letras llega en JSON; la voz de Azure, y las páginas viejas, en MP3 a secas
+      var tipo = r.headers.get("Content-Type") || "";
+      if (tipo.indexOf("json") < 0) return r.blob().then(function (b) { return { b: b }; });
+      return r.json().then(function (d) {
+        var cru = atob(d.audio), oct = new Uint8Array(cru.length);
+        for (var i = 0; i < cru.length; i++) oct[i] = cru.charCodeAt(i);
+        return { b: new Blob([oct], { type: "audio/mpeg" }), al: d.alignment };
+      });
+    }).then(function (res) {
       if (speaking !== button) return;
-      var url = URL.createObjectURL(b);
+      var url = URL.createObjectURL(res.b);
       audio = new Audio(url);
       audio.addEventListener("ended", hush);
       audio.addEventListener("error", hush);
       audio.addEventListener("ended", function () { URL.revokeObjectURL(url); });
-      try { if (av) av.attach(audio); } catch (e) {}
+      try { if (av) { av.attach(audio); if (av.lire) av.lire(res.al); } } catch (e) {}
       var p = audio.play();
       if (p && p.catch) p.catch(hush);
     }).catch(function () {

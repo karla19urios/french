@@ -11,7 +11,8 @@
    Los archivos van en dos resoluciones: las "_s" para el personaje pequeño, que son las
    únicas que se cargan al entrar, y las grandes sólo cuando el estudiante lo agranda.
 
-   window.Persona.mount(caja, opts) -> { el, state(nombre, ms), attach(audio), parler(bool), big(bool), destroy() }
+   window.Persona.mount(caja, opts) -> { el, state(nombre, ms), attach(audio), lire(alineacion),
+                                         parler(bool), big(bool), destroy() }
 */
 (function () {
   "use strict";
@@ -23,6 +24,53 @@
   var MOUTH = { l: 142 / W, t: 123 / H, w: 170 / W, h: 107 / H };
   var EYES  = { l: 127 / W, t:  56 / H, w: 200 / W, h: 104 / H };
   var BOUCHES = ["m_repos", "m_mmm", "m_ou", "m_sourire", "m_ah"];   // de cerrada a abierta
+
+  // ---------- de las letras a la boca ----------
+  // El volumen no sabe pronunciar: la m de "comme" suena fuerte y pide boca abierta,
+  // cuando los labios tienen que estar pegados. Las marcas de tiempo de la voz dicen
+  // qué letra suena en cada instante, y de ahí sale la forma.
+  var VOYELLES = { "a": 4, "\u00e2": 4, "\u00e0": 4,
+                   "o": 2, "\u00f4": 2, "u": 2, "\u00fb": 2, "\u00f9": 2, "\u0153": 2,
+                   "e": 3, "\u00e9": 3, "\u00e8": 3, "\u00ea": 3, "\u00eb": 3,
+                   "i": 3, "\u00ee": 3, "\u00ef": 3, "y": 3 };
+  var LABIALES = "mbpfv";          // labios juntos o dientes sobre el labio
+  var MUDAS = " \t\n\r.,;:!?\u2026\u00ab\u00bb\"'()[]-\u2013\u2014/";
+  var SILENCIO_MIN = 0.11;         // una pausa más corta que esto no cierra la boca
+
+  // Devuelve [{t0, t1, m}] a partir de la alineación que manda la voz.
+  function visemes(car, ini, fin) {
+    var n = Math.min(car.length, ini.length, fin.length), v = new Array(n), i, c;
+    for (i = 0; i < n; i++) {
+      c = String(car[i]).toLowerCase();
+      if (MUDAS.indexOf(c) >= 0) { v[i] = -1; continue; }                  // silencio
+      if (LABIALES.indexOf(c) >= 0) { v[i] = 1; continue; }                // m, b, p, f, v
+      if (VOYELLES[c] != null) {
+        // "ou" y "eu" son una sola vocal redonda, no dos
+        var sig = (car[i + 1] || "").toLowerCase();
+        v[i] = ((c === "o" || c === "e") && sig === "u") ? 2 : VOYELLES[c];
+        continue;
+      }
+      v[i] = -2;                                                           // consonante
+    }
+    // Una consonante ya va colocando la boca de la vocal que viene detrás — es lo que
+    // hace que una cara hablando no parezca una marioneta. Un punto menos de apertura.
+    for (i = 0; i < n; i++) {
+      if (v[i] !== -2) continue;
+      var j = i + 1, prox = 3;
+      while (j < n && j <= i + 3) { if (v[j] >= 0) { prox = v[j]; break; } j++; }
+      v[i] = Math.max(1, prox - 1);
+    }
+    for (i = 0; i < n; i++) {
+      if (v[i] !== -1) continue;
+      v[i] = (fin[i] - ini[i] >= SILENCIO_MIN) ? 0 : (i ? v[i - 1] : 0);   // pausa corta: sigue
+    }
+    var out = [];
+    for (i = 0; i < n; i++) {
+      if (out.length && out[out.length - 1].m === v[i]) out[out.length - 1].t1 = fin[i];
+      else out.push({ t0: ini[i], t1: fin[i], m: v[i] });
+    }
+    return out;
+  }
   // en reposo sonríe: es la cara con la que la ve el estudiante casi todo el tiempo
   var CORPS = { repos: "sourire", neutre: "neutre", pense: "reflexion", rire: "rire",
                 surprise: "surprise", salut: "salut", bravo: "bravo",
@@ -41,7 +89,7 @@
       ".pna img{position:absolute;display:block;image-rendering:auto}" +
       ".pna .pna-c{inset:0;width:100%;height:100%;opacity:0;transition:opacity .16s ease}" +
       ".pna .pna-c.on{opacity:1}" +
-      ".pna .pna-m," + ".pna .pna-y{opacity:0;transition:opacity .07s linear}" +
+      ".pna .pna-m," + ".pna .pna-y{opacity:0;transition:opacity .09s linear}" +
       ".pna .pna-m.on,.pna .pna-y.on{opacity:1}" +
       ".pna .pna-m{left:" + (MOUTH.l * 100) + "%;top:" + (MOUTH.t * 100) + "%;" +
         "width:" + (MOUTH.w * 100) + "%;height:" + (MOUTH.h * 100) + "%;" +
@@ -161,6 +209,7 @@
 
     // ---------- bucle ----------
     var audio = null, geste = null, minuteur = 0, raf = 0, faux = false;
+    var lettres = null, lettreI = 0;        // visemas en curso, y por dónde va
     var lisse = 0, pic = 0, courant = -1, alterne = 0, faux0 = 0;
     var prochainClin = performance.now() + 1200 + Math.random() * 3000, clinJusqua = 0, clinPhase = 0;
 
@@ -215,6 +264,21 @@
         return;
       }
       precharge();
+
+      // Si la voz mandó las letras, mandan ellas: la boca dice lo que se está diciendo.
+      if (lettres && son) {
+        var ahora = son.currentTime;
+        while (lettreI > 0 && lettres[lettreI].t0 > ahora) lettreI--;
+        while (lettreI < lettres.length - 1 && lettres[lettreI].t1 <= ahora) lettreI++;
+        var quiere = lettres[lettreI].m;
+        // un paso por cuadro: los labios pasan POR las posiciones, no saltan sobre ellas
+        if (courant < 0) courant = quiere;
+        else if (quiere > courant) courant++;
+        else if (quiere < courant) courant--;
+        montreBouche(courant);
+        return;
+      }
+
       var n = son ? level(son) : -1;
       if (n < 0) {                             // sin AudioContext: dos ritmos que no cuadran
         n = Math.max(0, Math.sin(t / 118) * .5 + Math.sin(t / 193) * .5) * .09;
@@ -244,9 +308,26 @@
     var inst = {
       el: box,
       state: state,
-      attach: function (a) { audio = a || null; if (a) precharge(); return inst; },
+      attach: function (a) {
+        audio = a || null;
+        if (!a) { lettres = null; lettreI = 0; }
+        else precharge();
+        return inst;
+      },
       // habla sin un <audio> que analizar: la voz del aparato, que no se puede medir
       parler: function (on) { faux = !!on; if (faux) precharge(); return inst; },
+      // la alineación que manda la voz: {characters, character_start_times_seconds, …}
+      lire: function (al) {
+        lettres = null; lettreI = 0;
+        try {
+          if (al && al.characters && al.characters.length) {
+            lettres = visemes(al.characters, al.character_start_times_seconds,
+                              al.character_end_times_seconds);
+            precharge();
+          }
+        } catch (e) { lettres = null; }
+        return inst;
+      },
       // cambia a los archivos de resolución completa (sólo cuando el personaje se agranda)
       big: function (on) {
         on = !!on;

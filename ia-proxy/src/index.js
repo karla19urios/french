@@ -296,6 +296,10 @@ const VOICE_RATE = "-4%";
 // Dos variables en el Worker y esta ruta habla con su voz: ELEVENLABS_KEY y ELEVENLABS_VOICE.
 // language_code no vale con multilingual_v2 — el modelo reconoce la lengua del texto solo.
 const ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/";
+// /with-timestamps devuelve, además del audio, el momento de cada letra. Con eso la
+// boca del retrato sigue lo que se dice y no el volumen: la m de "comme" la cierra.
+// Sólo se pide si la página dice que sabe leerlas — las viejas siguen recibiendo MP3.
+const ELEVEN_MARCAS = "/with-timestamps";
 const ELEVEN_MODEL = "eleven_multilingual_v2";
 const ELEVEN_FORMAT = "mp3_44100_64";
 const ELEVEN_SETTINGS = { stability: 0.5, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 0.97 };
@@ -327,11 +331,12 @@ function voiceSsml(text, lang, profile) {
 }
 
 // Devuelve el audio, o null si no se pudo: entonces le toca a la voz de abajo.
-async function voiceEleven(origin, env, text) {
+async function voiceEleven(origin, env, text, marcas) {
   let res;
   try {
     res = await fetch(
-      ELEVEN_URL + encodeURIComponent(env.ELEVENLABS_VOICE) + "?output_format=" + ELEVEN_FORMAT,
+      ELEVEN_URL + encodeURIComponent(env.ELEVENLABS_VOICE) + (marcas ? ELEVEN_MARCAS : "") +
+        "?output_format=" + ELEVEN_FORMAT,
       { method: "POST",
         headers: { "xi-api-key": env.ELEVENLABS_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({ text,
@@ -346,9 +351,17 @@ async function voiceEleven(origin, env, text) {
     console.log("elevenlabs HTTP", res.status);
     return null;
   }
-  return new Response(res.body, {
-    headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", ...cors(origin) },
-  });
+  if (!marcas) {
+    return new Response(res.body, {
+      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", ...cors(origin) },
+    });
+  }
+  // {audio_base64, alignment:{characters, character_start_times_seconds, …}} tal cual:
+  // la página decodifica el audio y pasa las letras al retrato.
+  let d;
+  try { d = await res.json(); } catch (e) { return null; }
+  if (!d || !d.audio_base64) return null;
+  return reply(origin, 200, { audio: d.audio_base64, alignment: d.alignment || null });
 }
 
 async function voice(origin, env, body) {
@@ -358,7 +371,7 @@ async function voice(origin, env, body) {
   // Primero su propia voz. Si ElevenLabs falla —clave, créditos, red— no se pierde la
   // respuesta: cae a la voz neuronal de Azure, y si tampoco la hay, a la del aparato.
   if (env.ELEVENLABS_KEY && env.ELEVENLABS_VOICE) {
-    const suya = await voiceEleven(origin, env, text);
+    const suya = await voiceEleven(origin, env, text, body.visemes === true);
     if (suya) return suya;
   }
   if (!env.AZURE_TTS_KEY || !env.AZURE_TTS_REGION) {
