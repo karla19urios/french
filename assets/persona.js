@@ -33,7 +33,9 @@
                    "o": 2, "\u00f4": 2, "u": 2, "\u00fb": 2, "\u00f9": 2, "\u0153": 2,
                    "e": 3, "\u00e9": 3, "\u00e8": 3, "\u00ea": 3, "\u00eb": 3,
                    "i": 3, "\u00ee": 3, "\u00ef": 3, "y": 3 };
-  var LABIALES = "mbpfv";          // labios juntos o dientes sobre el labio
+  // m_mmm enseña los dientes: no sirve para una m. La boca cerrada es m_repos.
+  var BILABIALES = "mbp";          // los labios se tocan: entre ellos no se ve nada
+  var LABIODENTALES = "fv";        // los dientes de arriba sobre el labio de abajo
   var MUDAS = " \t\n\r.,;:!?\u2026\u00ab\u00bb\"'()[]-\u2013\u2014/";
   var SILENCIO_MIN = 0.11;         // una pausa más corta que esto no cierra la boca
 
@@ -43,7 +45,8 @@
     for (i = 0; i < n; i++) {
       c = String(car[i]).toLowerCase();
       if (MUDAS.indexOf(c) >= 0) { v[i] = -1; continue; }                  // silencio
-      if (LABIALES.indexOf(c) >= 0) { v[i] = 1; continue; }                // m, b, p, f, v
+      if (BILABIALES.indexOf(c) >= 0) { v[i] = 0; continue; }              // m, b, p: cerrada
+      if (LABIODENTALES.indexOf(c) >= 0) { v[i] = 1; continue; }           // f, v
       if (VOYELLES[c] != null) {
         // "ou" y "eu" son una sola vocal redonda, no dos
         var sig = (car[i + 1] || "").toLowerCase();
@@ -87,14 +90,18 @@
       ".pna{position:relative;display:block;pointer-events:none;" +
         "aspect-ratio:" + W + "/" + H + ";transform-origin:50% 92%;will-change:transform}" +
       ".pna img{position:absolute;display:block;image-rendering:auto}" +
-      ".pna .pna-c{inset:0;width:100%;height:100%;opacity:0;transition:opacity .16s ease}" +
+      ".pna .pna-c{inset:0;width:100%;height:100%;opacity:0;transition:opacity .16s ease;z-index:1}" +
       ".pna .pna-c.on{opacity:1}" +
       ".pna .pna-m," + ".pna .pna-y{opacity:0;transition:opacity .09s linear}" +
       ".pna .pna-m.on,.pna .pna-y.on{opacity:1}" +
-      ".pna .pna-m{left:" + (MOUTH.l * 100) + "%;top:" + (MOUTH.t * 100) + "%;" +
+      // El recorte se queda quieto sobre la cara y la boca se mueve DENTRO de él: así
+      // la quijada puede bajar entre una foto y la siguiente sin despegar el borde.
+      ".pna .pna-mw{position:absolute;z-index:2;left:" + (MOUTH.l * 100) + "%;top:" + (MOUTH.t * 100) + "%;" +
         "width:" + (MOUTH.w * 100) + "%;height:" + (MOUTH.h * 100) + "%;" +
         "-webkit-mask-image:" + MASQUE_BOUCHE + ";mask-image:" + MASQUE_BOUCHE + "}" +
-      ".pna .pna-y{left:" + (EYES.l * 100) + "%;top:" + (EYES.t * 100) + "%;" +
+      ".pna .pna-mi{position:absolute;inset:0;transform-origin:50% 14%;will-change:transform}" +
+      ".pna .pna-m{inset:0;width:100%;height:100%}" +
+      ".pna .pna-y{z-index:3;left:" + (EYES.l * 100) + "%;top:" + (EYES.t * 100) + "%;" +
         "width:" + (EYES.w * 100) + "%;height:" + (EYES.h * 100) + "%;" +
         "-webkit-mask-image:" + MASQUE_YEUX + ";mask-image:" + MASQUE_YEUX + "}" +
       "@media (prefers-reduced-motion:reduce){.pna{transform:none!important}}";
@@ -144,13 +151,17 @@
     var grand = false, chargees = {}, epoca = 0;
     function src(nom) { return BASE + nom + (grand ? "" : "_s") + ".png"; }
 
-    function img(cls, nom) {
+    function img(cls, nom, pere) {
       var i = new Image();
       i.className = cls; i.alt = ""; i.decoding = "async";
       if (nom) i.src = src(nom);
-      box.appendChild(i);
+      (pere || box).appendChild(i);
       return i;
     }
+
+    var mw = document.createElement("div"); mw.className = "pna-mw";
+    var mi = document.createElement("div"); mi.className = "pna-mi";
+    mw.appendChild(mi); box.appendChild(mw);
 
     // cuerpo: el de reposo siempre cargado, los demás la primera vez que hacen falta
     var corps = {}, corpsActif = null;
@@ -189,7 +200,7 @@
     // ojos y boca: se montan cuando se usan
     var yeux = {}, bouches = {}, yeuxActif = null, boucheActive = null;
     function yeuxImg(nom) { return yeux[nom] || (yeux[nom] = img("pna-y", nom)); }
-    function boucheImg(nom) { return bouches[nom] || (bouches[nom] = img("pna-m", nom)); }
+    function boucheImg(nom) { return bouches[nom] || (bouches[nom] = img("pna-m", nom, mi)); }
     function montreYeux(nom) {
       if (yeuxActif && yeuxActif !== (nom && yeux[nom])) yeuxActif.classList.remove("on");
       yeuxActif = nom ? yeuxImg(nom) : null;
@@ -201,6 +212,15 @@
       boucheActive = nom ? boucheImg(nom) : null;
       if (boucheActive) boucheActive.classList.add("on");
     }
+    // La apertura es un número con decimales; la foto es la más cercana y la diferencia
+    // la pone la quijada estirándose. Cinco fotos dan un movimiento seguido, no cinco saltos.
+    var pose = "";
+    function poseBouche(v) {
+      var i = Math.round(v), f = v - i;
+      montreBouche(i);
+      var p = "translateY(" + (f * 3.2).toFixed(2) + "%) scaleY(" + (1 + f * .18).toFixed(3) + ")";
+      if (p !== pose) { pose = p; mi.style.transform = p; }
+    }
     function precharge() {                     // bocas: al primer intento de hablar
       if (chargees.bouches) return;
       chargees.bouches = 1;
@@ -209,8 +229,9 @@
 
     // ---------- bucle ----------
     var audio = null, geste = null, minuteur = 0, raf = 0, faux = false;
-    var lettres = null, lettreI = 0;        // visemas en curso, y por dónde va
-    var pasoT = 0, PASO_MS = 22;            // un escalón de boca cada tantos ms
+    var lettres = null, lettreI = 0, segPrev = -1;   // visemas en curso, y por dónde va
+    var hocheJusqua = 0, HOCHE_MS = 420;    // el asentimiento de cabeza al empezar una frase
+    var pasoT = 0, TAU_MS = 70;             // lo que tarda la quijada en llegar (95%)
     var lisse = 0, pic = 0, courant = -1, alterne = 0, faux0 = 0;
     var prochainClin = performance.now() + 1200 + Math.random() * 3000, clinJusqua = 0, clinPhase = 0;
 
@@ -238,9 +259,15 @@
       var resp = Math.sin(t / 2000) * .9 + Math.sin(t / 3100) * .4;      // %
       var bal = Math.sin(t / 3600) * .45 + Math.sin(t / 5300) * .25;     // grados
       var souffle = 1 + Math.sin(t / 2000) * .004;
-      var saut = parle ? Math.sin(t / 150) * .25 * Math.min(1, lisse * 14) : 0;
-      box.style.transform = "translateY(" + (resp + saut).toFixed(2) + "%) " +
-                            "rotate(" + bal.toFixed(2) + "deg) scale(" + souffle.toFixed(4) + ")";
+      // El cabeceo va con lo abierta que está la boca, no con el volumen: cuando la voz
+      // manda las letras no hay volumen que medir, y la cabeza se quedaba quieta justo
+      // mientras hablaba con su propia voz.
+      var saut = parle ? Math.sin(t / 150) * .22 * Math.min(1, Math.max(0, courant) / 2.2) : 0;
+      var hoche = 0;
+      if (hocheJusqua > t) hoche = Math.sin((1 - (hocheJusqua - t) / HOCHE_MS) * Math.PI) * 1.6;
+      box.style.transform = "translateY(" + (resp + saut + hoche).toFixed(2) + "%) " +
+                            "rotate(" + (bal + hoche * .25).toFixed(2) + "deg) " +
+                            "scale(" + souffle.toFixed(4) + ")";
 
       // --- parpadeo: sólo cuando no hay un gesto de cuerpo entero puesto ---
       if (!geste) {
@@ -258,43 +285,55 @@
       }
 
       // --- boca ---
-      if (geste) { montreBouche(-1); return; }
+      if (geste) { poseBouche(-1); pasoT = t; return; }
       if (!parle) {
-        if (courant !== -1) { courant = -1; montreBouche(-1); }
-        lisse = pic = 0;
+        if (courant !== -1) { courant = -1; poseBouche(-1); }
+        lisse = pic = 0; segPrev = -1; pasoT = t;
         return;
       }
       precharge();
 
       // Si la voz mandó las letras, mandan ellas: la boca dice lo que se está diciendo.
+      var quiere;
       if (lettres && son) {
         var ahora = son.currentTime;
         while (lettreI > 0 && lettres[lettreI].t0 > ahora) lettreI--;
         while (lettreI < lettres.length - 1 && lettres[lettreI].t1 <= ahora) lettreI++;
-        var quiere = lettres[lettreI].m;
-        // Los labios pasan POR las posiciones en vez de saltar por encima: un escalón
-        // cada PASO_MS. Medido en tiempo y no en cuadros, porque el navegador frena los
-        // cuadros en una pestaña de fondo o en un teléfono lento, y entonces la boca se
-        // quedaba arrastrándose un escalón por segundo detrás de la voz.
-        var pasos = Math.max(1, ((t - pasoT) / PASO_MS) | 0);
-        if (courant < 0) courant = quiere;
-        else if (quiere > courant) courant = Math.min(quiere, courant + pasos);
-        else if (quiere < courant) courant = Math.max(quiere, courant - pasos);
-        pasoT = t;
-        montreBouche(courant);
-        return;
-      }
-
-      var n = son ? level(son) : -1;
-      if (n < 0) {                             // sin AudioContext: dos ritmos que no cuadran
-        n = Math.max(0, Math.sin(t / 118) * .5 + Math.sin(t / 193) * .5) * .09;
-        pic = .09;
+        quiere = lettres[lettreI].m;
+        // Al arrancar una frase después de un silencio la cabeza asiente, y casi la mitad
+        // de las veces parpadea: de lejos eso da más vida que cualquier forma de boca.
+        if (lettreI !== segPrev) {
+          if (segPrev >= 0 && lettres[segPrev].m === 0 &&
+              lettres[segPrev].t1 - lettres[segPrev].t0 >= SILENCIO_MIN) {
+            hocheJusqua = t + HOCHE_MS;
+            if (!clinJusqua && Math.random() < .45) prochainClin = t + 80;
+          }
+          segPrev = lettreI;
+        }
       } else {
-        pic = Math.max(n, pic * .985);
+        var n = son ? level(son) : -1;
+        if (n < 0) {                           // sin AudioContext: dos ritmos que no cuadran
+          n = Math.max(0, Math.sin(t / 118) * .5 + Math.sin(t / 193) * .5) * .09;
+          pic = .09;
+        } else {
+          pic = Math.max(n, pic * .985);
+        }
+        lisse = n > lisse ? n * .65 + lisse * .35 : n * .22 + lisse * .78;
+        quiere = choisir(lisse);
       }
-      lisse = n > lisse ? n * .65 + lisse * .35 : n * .22 + lisse * .78;
-      var veutB = choisir(lisse);
-      if (veutB !== courant) { courant = veutB; montreBouche(veutB); }
+      // La quijada no va a velocidad fija: arranca rápido y frena al llegar, como una de
+      // verdad. Y si la letra siguiente llega antes de que termine, se queda a medio camino
+      // — eso que parece un defecto es justo lo que hace una boca hablando deprisa.
+      // Medido en tiempo y no en cuadros: el navegador los frena en una pestaña de fondo
+      // o en un teléfono lento, y entonces la boca se quedaba arrastrándose detrás.
+      var dt = Math.min(400, t - pasoT);
+      pasoT = t;
+      if (courant < 0) courant = quiere;
+      else {
+        courant += (quiere - courant) * (1 - Math.pow(.05, dt / TAU_MS));
+        if (Math.abs(quiere - courant) < .02) courant = quiere;
+      }
+      poseBouche(courant);
     }
 
     function state(nom, ms) {
@@ -305,7 +344,7 @@
         return inst;
       }
       geste = nom;
-      montreYeux(null); montreBouche(-1);
+      montreYeux(null); poseBouche(-1);
       montreCorps(nom);
       if (ms) minuteur = setTimeout(function () { if (geste === nom) state(null); }, ms);
       return inst;
@@ -324,7 +363,7 @@
       parler: function (on) { faux = !!on; if (faux) precharge(); return inst; },
       // la alineación que manda la voz: {characters, character_start_times_seconds, …}
       lire: function (al) {
-        lettres = null; lettreI = 0;
+        lettres = null; lettreI = 0; segPrev = -1;
         try {
           if (al && al.characters && al.characters.length) {
             lettres = visemes(al.characters, al.character_start_times_seconds,
