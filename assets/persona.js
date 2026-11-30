@@ -24,6 +24,9 @@
   var MOUTH = { l: 142 / W, t: 123 / H, w: 170 / W, h: 107 / H };
   var EYES  = { l: 127 / W, t:  56 / H, w: 200 / W, h: 104 / H };
   var BOUCHES = ["m_repos", "m_mmm", "m_ou", "m_sourire", "m_ah"];   // de cerrada a abierta
+  var PLEIN = { l: 0, t: 0, w: 1, h: 1 };                            // el cuerpo entero
+  // Los mismos óvalos que las máscaras de CSS, en números: radio x, radio y, y del foco.
+  var MASC_BOUCHE = [.58, .54, .52], MASC_YEUX = [.64, .50, .50];
 
   // ---------- de las letras a la boca ----------
   // El volumen no sabe pronunciar: la m de "comme" suena fuerte y pide boca abierta,
@@ -82,6 +85,171 @@
   var MASQUE_YEUX = "radial-gradient(ellipse 64% 50% at 50% 50%, #000 48%, rgba(0,0,0,.6) 76%, transparent 100%)";
 
   var css = false;
+  // ---------- la mandíbula ----------
+  // En coordenadas del retrato: 0..1 de izquierda a derecha, 0..1 de arriba abajo.
+  // Por encima de la bisagra —el labio de arriba— no se mueve nada. El máximo cae en la
+  // barbilla. El cuello se queda quieto. De lado a lado, el centro de la cara baja entero
+  // y las orejas ni se enteran: por eso el pelo no se arrastra.
+  var MACHOIRE = { bisagra: .305, barbilla: .435, cuello: .520,
+                   centro: .565, media: .170, amp: .040 };
+  var REJILLA = [40, 54];                 // columnas y filas de la malla
+
+  var VERT = [
+    "attribute vec2 aPos;",
+    "uniform vec4 uRect;",                // l, t, ancho, alto de la capa, en el retrato
+    "uniform float uJaw;",
+    "uniform vec3 uCorte;",               // bisagra, barbilla, cuello
+    "uniform vec3 uLado;",                // centro, media anchura, amplitud
+    "varying vec2 vUv;",
+    "void main() {",
+    "  vUv = aPos;",
+    "  vec2 p = uRect.xy + aPos * uRect.zw;",
+    "  float v = smoothstep(uCorte.x, uCorte.y, p.y) - smoothstep(uCorte.y, uCorte.z, p.y);",
+    "  float h = 1.0 - smoothstep(0.0, 1.0, min(abs(p.x - uLado.x) / uLado.y, 1.0));",
+    "  p.y += uJaw * uLado.z * v * h;",
+    "  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  // Dos fotos y una mezcla: así la boca pasa de una a la siguiente derritiéndose en vez
+  // de saltar, y el cuerpo cambia de gesto con un fundido en lugar de un corte.
+  var FRAG = [
+    "precision mediump float;",
+    "varying vec2 vUv;",
+    "uniform sampler2D uA, uB;",
+    "uniform float uMezcla, uAlfa;",
+    "uniform vec4 uMascara;",             // radio x, radio y, foco y, 1 = recortar
+    "void main() {",
+    "  vec4 c = mix(texture2D(uA, vUv), texture2D(uB, vUv), uMezcla);",
+    "  if (uMascara.w > .5) {",
+    "    float d = length((vUv - vec2(.5, uMascara.z)) / uMascara.xy);",
+    "    c *= 1.0 - smoothstep(.52, 1.0, d);",
+    "  }",
+    "  gl_FragColor = c * uAlfa;",
+    "}"
+  ].join("\n");
+
+  // Pinta las mismas tres fotos de siempre, pero sobre una rejilla que se deforma. Un
+  // recorte de boca sobre una cara quieta se delata por bien que esté recortado: lo que
+  // falta no es la boca, es la mandíbula. Sin WebGL devuelve null y todo sigue como antes.
+  function pintorMalla(box) {
+    var cv = document.createElement("canvas");
+    cv.className = "pna-l";
+    var gl = null, opciones = { alpha: true, premultipliedAlpha: true,
+                                antialias: true, depth: false };
+    try {
+      gl = cv.getContext("webgl", opciones) || cv.getContext("experimental-webgl", opciones);
+    } catch (e) { gl = null; }
+    if (!gl) return null;
+
+    function compila(tipo, src) {
+      var sh = gl.createShader(tipo);
+      gl.shaderSource(sh, src); gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    }
+    var vs = compila(gl.VERTEX_SHADER, VERT), fs = compila(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return null;
+    var pr = gl.createProgram();
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+
+    // Una sola rejilla en 0..1 que cada capa estira a su rectángulo: no hace falta una
+    // malla por capa, y así las tres se deforman exactamente con el mismo campo.
+    var nx = REJILLA[0], ny = REJILLA[1], pos = [], idx = [], i, j;
+    for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) pos.push(i / nx, j / ny);
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      var a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(pr, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+
+    var u = {};
+    ["uRect", "uJaw", "uCorte", "uLado", "uA", "uB", "uMezcla", "uAlfa", "uMascara"]
+      .forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform3f(u.uCorte, MACHOIRE.bisagra, MACHOIRE.barbilla, MACHOIRE.cuello);
+    gl.uniform3f(u.uLado, MACHOIRE.centro, MACHOIRE.media, MACHOIRE.amp);
+    gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);   // las fotos van premultiplicadas
+
+    // Una textura por <img>. big() cambia el src del mismo objeto, así que se recarga
+    // cuando el src ya no es el que se subió.
+    var cache = [];
+    function sube(t, im) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    function textura(im) {
+      if (!im || !im.complete || !im.naturalWidth) return null;
+      for (var k = 0; k < cache.length; k++) {
+        if (cache[k][0] !== im) continue;
+        if (cache[k][2] !== im.currentSrc && cache[k][2] !== im.src) {
+          sube(cache[k][1], im); cache[k][2] = im.src;
+        }
+        return cache[k][1];
+      }
+      var t = gl.createTexture();
+      sube(t, im);
+      cache.push([im, t, im.src]);
+      return t;
+    }
+
+    var anchoP = 0, altoP = 0;
+    function mide() {
+      var r = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.round((box.clientWidth || 0) * r), h = Math.round((box.clientHeight || 0) * r);
+      if (!w || !h) return false;
+      if (w !== anchoP || h !== altoP) { anchoP = w; altoP = h; cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h);
+      return true;
+    }
+
+    function capa(rect, a, b, mezcla, alfa, mascara) {
+      var ta = textura(a), tb = textura(b);
+      if (!ta) { ta = tb; mezcla = 1; }
+      if (!tb) { tb = ta; mezcla = 0; }
+      if (!ta) return;
+      gl.uniform4f(u.uRect, rect.l, rect.t, rect.w, rect.h);
+      gl.uniform1f(u.uMezcla, mezcla);
+      gl.uniform1f(u.uAlfa, alfa);
+      if (mascara) gl.uniform4f(u.uMascara, mascara[0], mascara[1], mascara[2], 1);
+      else gl.uniform4f(u.uMascara, 1, 1, .5, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ta);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tb);
+      gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    return {
+      el: cv,
+      pinta: function (e) {
+        if (!mide()) return;
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform1f(u.uJaw, e.jaw);
+        capa(PLEIN, e.corpsA, e.corpsB, e.corpsK, 1, null);
+        if (e.boucheA) capa(MOUTH, e.boucheA, e.boucheB, e.boucheK, 1, MASC_BOUCHE);
+        if (e.yeuxA && e.yeuxAlfa > .01) capa(EYES, e.yeuxA, e.yeuxA, 0, e.yeuxAlfa, MASC_YEUX);
+      },
+      destroy: function () {
+        var p = gl.getExtension("WEBGL_lose_context");
+        if (p) try { p.loseContext(); } catch (e) {}
+        cv.remove();
+      }
+    };
+  }
+
   function style() {
     if (css) return; css = true;
     var s = document.createElement("style");
@@ -90,6 +258,7 @@
       ".pna{position:relative;display:block;pointer-events:none;" +
         "aspect-ratio:" + W + "/" + H + ";transform-origin:50% 92%;will-change:transform}" +
       ".pna img{position:absolute;display:block;image-rendering:auto}" +
+      ".pna .pna-l{position:absolute;inset:0;width:100%;height:100%;display:block}" +
       ".pna .pna-c{inset:0;width:100%;height:100%;opacity:0;transition:opacity .16s ease;z-index:1}" +
       ".pna .pna-c.on{opacity:1}" +
       ".pna .pna-m," + ".pna .pna-y{opacity:0;transition:opacity .09s linear}" +
@@ -149,19 +318,24 @@
     box.setAttribute("aria-label", opts.alt || "");
 
     var grand = false, chargees = {}, epoca = 0;
+    // Con malla las fotos no se pegan en la página: se suben a la tarjeta gráfica y se
+    // pintan sobre la rejilla. Los <img> siguen existiendo —son la descarga y la caché—
+    // pero se quedan fuera del documento.
+    var malla = opts.plano ? null : pintorMalla(box);
+    if (malla) box.appendChild(malla.el);
     function src(nom) { return BASE + nom + (grand ? "" : "_s") + ".png"; }
 
     function img(cls, nom, pere) {
       var i = new Image();
       i.className = cls; i.alt = ""; i.decoding = "async";
       if (nom) i.src = src(nom);
-      (pere || box).appendChild(i);
+      if (!malla) (pere || box).appendChild(i);
       return i;
     }
 
     var mw = document.createElement("div"); mw.className = "pna-mw";
     var mi = document.createElement("div"); mi.className = "pna-mi";
-    mw.appendChild(mi); box.appendChild(mw);
+    mw.appendChild(mi); if (!malla) box.appendChild(mw);
 
     // cuerpo: el de reposo siempre cargado, los demás la primera vez que hacen falta
     var corps = {}, corpsActif = null;
@@ -184,6 +358,10 @@
       var muestra = function () {
         requestAnimationFrame(function () {
           if (corpsActif !== i) return;
+          // El fundido arranca cuando la foto nueva ya se puede pintar, no cuando se pide:
+          // la primera vez que sale un gesto su archivo aún está bajando, y el reloj se
+          // habría gastado entero antes de tener nada que fundir.
+          if (malla && antes && antes !== i) { corpsAntes = antes; corpsT = performance.now(); }
           if (antes) antes.classList.remove("on");
           i.classList.add("on");
         });
@@ -196,15 +374,20 @@
     }
     corpsImg("repos").classList.add("on");
     corpsActif = corps.repos;
+    // Con malla los fundidos los lleva el reloj y no CSS: hay que saber de qué foto se
+    // viene y cuándo empezó el cambio.
+    var corpsAntes = null, corpsT = 0, FOND_CORPS = 160, coutMalla = 0;
+    var yeuxDerniers = null, yeuxT = 0, FOND_YEUX = 90, boucheV = -1;
 
     // ojos y boca: se montan cuando se usan
     var yeux = {}, bouches = {}, yeuxActif = null, boucheActive = null;
     function yeuxImg(nom) { return yeux[nom] || (yeux[nom] = img("pna-y", nom)); }
     function boucheImg(nom) { return bouches[nom] || (bouches[nom] = img("pna-m", nom, mi)); }
     function montreYeux(nom) {
+      if (malla && (!!nom) !== (!!yeuxActif)) yeuxT = performance.now();
       if (yeuxActif && yeuxActif !== (nom && yeux[nom])) yeuxActif.classList.remove("on");
       yeuxActif = nom ? yeuxImg(nom) : null;
-      if (yeuxActif) yeuxActif.classList.add("on");
+      if (yeuxActif) { yeuxDerniers = yeuxActif; yeuxActif.classList.add("on"); }
     }
     function montreBouche(n) {
       var nom = n < 0 ? null : BOUCHES[n];
@@ -216,6 +399,8 @@
     // la pone la quijada estirándose. Cinco fotos dan un movimiento seguido, no cinco saltos.
     var pose = "";
     function poseBouche(v) {
+      boucheV = v;
+      if (malla) return;
       var i = Math.round(v), f = v - i;
       montreBouche(i);
       var p = "translateY(" + (f * 3.2).toFixed(2) + "%) scaleY(" + (1 + f * .18).toFixed(3) + ")";
@@ -245,6 +430,37 @@
 
     function boucle(t) {
       raf = requestAnimationFrame(boucle);
+      paso(t);
+      if (malla) pinta(t);
+    }
+
+    // Lo que la malla dibuja este cuadro: de qué foto a cuál, por dónde va el fundido, y
+    // cuánto ha bajado la mandíbula. La apertura de la boca y la mandíbula son el mismo
+    // número: una boca abierta sin quijada bajada es justo lo que se notaba.
+    function pinta(t) {
+      var kc = corpsAntes ? Math.min(1, (t - corpsT) / FOND_CORPS) : 1;
+      if (kc >= 1) corpsAntes = null;
+      var ky = Math.min(1, (t - yeuxT) / FOND_YEUX);
+      var v = boucheV, i = -1, f = 0;
+      if (v >= 0) {
+        v = Math.min(BOUCHES.length - 1, Math.max(0, v));
+        i = Math.floor(v); f = v - i;
+        if (i > BOUCHES.length - 2) { i = BOUCHES.length - 2; f = 1; }
+      }
+      var t0 = performance.now();
+      malla.pinta({
+        jaw: v >= 0 ? v / (BOUCHES.length - 1) : 0,
+        corpsA: corpsAntes || corpsActif, corpsB: corpsActif, corpsK: kc,
+        boucheA: i < 0 ? null : boucheImg(BOUCHES[i]),
+        boucheB: i < 0 ? null : boucheImg(BOUCHES[i + 1]),
+        boucheK: f,
+        yeuxA: yeuxActif || yeuxDerniers,
+        yeuxAlfa: yeuxActif ? ky : 1 - ky
+      });
+      coutMalla = coutMalla * .95 + (performance.now() - t0) * .05;
+    }
+
+    function paso(t) {
       // lo que le hayan dado por attach() manda; si no, lo que esté diciendo la página
       // (assets/tts.js publica su <audio> ahí), para que mueva los labios en cualquier parte
       var son = (audio && !audio.paused && !audio.ended) ? audio : null;
@@ -394,7 +610,19 @@
         Object.keys(bouches).forEach(function (k) { cambia(bouches[k], k); });
         return inst;
       },
-      destroy: function () { cancelAnimationFrame(raf); clearTimeout(minuteur); box.remove(); }
+      // para las pruebas: qué está pintando ahora mismo
+      _etat: function () {
+        return { malla: !!malla, ms: +coutMalla.toFixed(3), bouche: +boucheV.toFixed(3),
+                 jaw: boucheV >= 0 ? +(Math.min(BOUCHES.length - 1, Math.max(0, boucheV)) /
+                                        (BOUCHES.length - 1)).toFixed(3) : 0,
+                 corps: corpsActif && corpsActif.getAttribute("src"),
+                 yeux: yeuxActif && yeuxActif.getAttribute("src") };
+      },
+      destroy: function () {
+        cancelAnimationFrame(raf); clearTimeout(minuteur);
+        if (malla) malla.destroy();
+        box.remove();
+      }
     };
 
     (caja || document.body).appendChild(box);
