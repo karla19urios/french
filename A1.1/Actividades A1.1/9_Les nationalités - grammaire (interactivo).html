@@ -1,449 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les Nationalités</title>
-<style>
-  
-  :root{
-    --paper:#ffffff;
-    --paper-2:#F5F9FF;
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --navy:#22406b;
-    --navy-soft:rgba(34,64,107,.1);
-    --gold:#b6872c;
-    --gold-soft:rgba(182,135,44,.14);
-    --stamp:#c1443c;
-    --stamp-soft:rgba(193,68,60,.12);
-    --teal:#2f8f83;
-    --teal-soft:#E6F0FE;
-    --card-line:rgba(31,42,61,.14);
-    --shadow:0 10px 26px rgba(31,26,10,.12);
-    --radius:16px;
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Nunito Sans', system-ui, sans-serif;
-    line-height:1.55;
-    margin:0;
-  }
-  img,svg{max-width:100%;}
-  ::selection{background:var(--gold); color:#fff;}
-  a{color:var(--navy);}
-
-  h1,h2,h3,.display{
-    font-family:'Baloo 2','Nunito Sans',sans-serif;
-    text-wrap:balance;
-  }
-  .mono{font-family:'IBM Plex Mono', ui-monospace, monospace;}
-  .hand{font-family:'Caveat',cursive;}
-
-  .page{
-    position:relative;
-    background:
-      repeating-linear-gradient(45deg, rgba(34,64,107,.035) 0 2px, transparent 2px 14px),
-      var(--paper);
-  }
-
-  .wrap{
-    max-width:960px;
-    margin:0 auto;
-    padding:0 24px 100px;
-    position:relative;
-    z-index:1;
-  }
-  @media (max-width:640px){ .wrap{padding:0 18px 90px;} }
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding:64px 0 28px;
-    text-align:center;
-    position:relative;
-  }
-  .hero .kicker{
-    font-family:'Caveat',cursive;
-    font-size:1.35rem;
-    color:var(--teal);
-    margin-bottom:2px;
-  }
-  .hero h1{
-    font-size:clamp(2.5rem,6.6vw,4.2rem);
-    font-weight:800;
-    color:var(--navy);
-    margin:0 0 8px;
-  }
-  .hero p.sub{
-    max-width:560px;
-    margin:0 auto;
-    color:var(--ink-soft);
-    font-size:1.05rem;
-  }
-  .stamp-badge{
-    width:96px; height:96px;
-    border:3px dashed var(--stamp);
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    margin:22px auto 0;
-    transform:rotate(-8deg);
-    color:var(--stamp);
-    font-family:'Baloo 2'; font-weight:800; font-size:.72rem;
-    text-transform:uppercase; letter-spacing:1px;
-    text-align:center;
-    line-height:1.3;
-    opacity:.85;
-  }
-
-  /* ---------- section heads ---------- */
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:12px;
-    margin:56px 0 18px;
-  }
-  .section-head .num{
-    font-family:'Baloo 2';
-    font-size:1.1rem;
-    color:#fff;
-    background:var(--navy);
-    width:30px;height:30px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    flex:none;
-  }
-  .section-head h2{
-    font-size:clamp(1.4rem,3.4vw,1.9rem);
-    margin:0;
-    color:var(--ink);
-  }
-  .hint{
-    margin:4px 0 18px 42px;
-    color:var(--ink-soft);
-    font-size:.92rem;
-  }
-
-  .note-card{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-left:5px solid var(--navy);
-    border-radius:10px;
-    padding:20px 22px;
-    box-shadow:var(--shadow);
-  }
-  .note-card p{margin:0 0 10px; color:var(--ink-soft);}
-  .note-card p:last-child{margin-bottom:0;}
-  .note-card strong{color:var(--ink);}
-
-  .formula-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:8px;
-    margin-top:14px;
-  }
-  @media (max-width:520px){ .formula-grid{grid-template-columns:1fr;} }
-  .formula-row{
-    display:flex; align-items:center; gap:8px;
-    background:var(--paper);
-    border:1px solid var(--card-line);
-    border-radius:8px;
-    padding:8px 12px;
-    font-size:.92rem;
-  }
-  .formula-row .prep{
-    font-family:'Baloo 2'; font-weight:700; color:var(--stamp);
-    min-width:52px;
-  }
-  .formula-row .arrow{color:var(--ink-soft);}
-  .formula-row .ex{color:var(--ink-soft); font-size:.84rem;}
-
-  /* ---------- country postcards ---------- */
-  .country-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:14px;
-  }
-  @media (max-width:640px){ .country-grid{grid-template-columns:1fr;} }
-
-  .postcard{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    box-shadow:var(--shadow);
-  }
-  .postcard .top-row{
-    display:flex; align-items:center; gap:12px;
-    margin-bottom:10px;
-  }
-  .postcard .flag{font-size:2rem; line-height:1;}
-  .postcard .country-name{font-family:'Baloo 2'; font-size:1.15rem; color:var(--ink);}
-  .postcard .venir{
-    font-size:.98rem; color:var(--ink); margin-bottom:8px;
-  }
-  .postcard .venir b{color:var(--navy);}
-
-  .gender-pill{
-    display:inline-flex;
-    background:var(--paper);
-    border:1px solid var(--card-line);
-    border-radius:999px;
-    padding:3px;
-    gap:2px;
-    margin-bottom:8px;
-  }
-  .gender-pill button{
-    appearance:none; border:none; cursor:pointer;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.78rem;
-    padding:5px 12px; border-radius:999px;
-    background:transparent; color:var(--ink-soft);
-  }
-  .gender-pill button.active{background:var(--teal); color:#fff;}
-  .gender-pill button:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
-
-  .postcard .je-suis{
-    font-family:'Baloo 2'; font-size:1.05rem; color:var(--ink);
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-  }
-  .postcard .phon{
-    font-size:.76rem; color:var(--ink-soft); margin-top:2px;
-  }
-
-  .listen-btn{
-    appearance:none;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    color:var(--ink);
-    width:36px;height:36px;
-    border-radius:50%;
-    cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    font-size:.95rem;
-    flex:none;
-    transition:transform .15s ease, background .15s ease;
-  }
-  .listen-btn:hover{background:var(--gold); color:#fff; transform:scale(1.06);}
-  .listen-btn:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
-
-  /* ---------- personal builder ---------- */
-  .builder-shell{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:22px 24px;
-    box-shadow:var(--shadow);
-  }
-  .chip-row{
-    display:flex; flex-wrap:wrap; gap:8px;
-    margin-bottom:16px;
-    max-height:230px;
-    overflow-y:auto;
-    padding:2px 4px 2px 2px;
-  }
-  .flag-chip{
-    appearance:none; cursor:pointer;
-    border:2px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:8px 12px;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.9rem;
-    display:flex; align-items:center; gap:6px;
-    color:var(--ink);
-    flex:none;
-  }
-  .flag-chip:hover{border-color:var(--navy);}
-  .flag-chip.sel{border-color:var(--navy); background:var(--navy-soft);}
-  .flag-chip:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
-  .flag-chip.autre{border-style:dashed; color:var(--stamp); border-color:var(--stamp);}
-  .flag-chip.autre.sel{background:var(--stamp-soft); border-style:solid;}
-
-  .custom-panel{
-    background:var(--paper);
-    border:1px dashed var(--card-line);
-    border-radius:10px;
-    padding:14px 16px;
-    margin-bottom:16px;
-    display:grid;
-    gap:10px;
-  }
-  .custom-panel label{
-    font-family:'Nunito Sans'; font-weight:700; font-size:.8rem; color:var(--ink-soft);
-    display:block; margin-bottom:4px;
-  }
-  .custom-panel input[type="text"]{
-    width:100%;
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:8px;
-    padding:9px 10px;
-    font-family:'Nunito Sans'; font-size:.92rem;
-    color:var(--ink);
-  }
-  .custom-panel input[type="text"]:focus-visible{outline:2px solid var(--navy); outline-offset:1px;}
-  .custom-two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  @media (max-width:480px){ .custom-two{grid-template-columns:1fr;} }
-  .prep-pick{display:flex; flex-wrap:wrap; gap:6px;}
-  .prep-pick button{
-    appearance:none; cursor:pointer;
-    border:1px solid var(--card-line);
-    background:var(--paper-2);
-    border-radius:8px;
-    padding:6px 12px;
-    font-family:'Baloo 2'; font-size:.9rem; color:var(--ink);
-  }
-  .prep-pick button.sel{border-color:var(--navy); background:var(--navy-soft); color:var(--navy);}
-  .prep-pick button:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
-  .custom-hint{font-family:'Caveat',cursive; color:var(--teal); font-size:1.05rem;}
-
-  .gender-choice{display:flex; gap:10px; margin-bottom:16px;}
-  .gender-btn{
-    flex:1; cursor:pointer;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:10px;
-    text-align:center;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.9rem;
-    color:var(--ink);
-  }
-  .gender-btn.selected{border-color:var(--navy); background:var(--navy-soft); color:var(--navy);}
-
-  .builder-result{
-    display:flex; align-items:center; gap:12px;
-    background:var(--paper);
-    border:1px dashed var(--card-line);
-    border-radius:10px;
-    padding:14px 16px;
-  }
-  .builder-result .txt{font-family:'Baloo 2'; font-size:1.2rem; flex:1;}
-  .builder-result .placeholder{color:var(--ink-soft); font-style:italic; font-family:'Nunito Sans'; font-weight:400; font-size:1rem;}
-
-  /* ---------- quiz (shared) ---------- */
-  .quiz-shell{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:22px 24px;
-    box-shadow:var(--shadow);
-  }
-  .quiz-top{
-    display:flex; justify-content:space-between; align-items:center;
-    margin-bottom:14px;
-  }
-  .quiz-score{
-    font-family:'IBM Plex Mono'; font-size:.85rem; color:var(--ink-soft);
-    font-variant-numeric:tabular-nums;
-  }
-  .btn{
-    appearance:none; border:none; cursor:pointer;
-    font-family:'Baloo 2'; font-size:.92rem;
-    padding:11px 20px; border-radius:10px;
-    transition:transform .12s ease, filter .12s ease;
-  }
-  .btn:hover{filter:brightness(1.08);}
-  .btn:active{transform:scale(.97);}
-  .btn:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
-  .btn.primary{background:var(--navy); color:#fff;}
-  .btn.ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--card-line);}
-  .btn.ghost:hover{color:var(--ink); border-color:var(--ink-soft);}
-
-  .quiz-prompt{
-    font-family:'Baloo 2'; font-size:1.6rem; color:var(--ink); margin-bottom:14px;
-  }
-  .quiz-prompt .flag-big{font-size:2.4rem; margin-right:8px; vertical-align:middle;}
-
-  .quiz-options{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-  }
-  @media (max-width:480px){ .quiz-options{grid-template-columns:1fr;} }
-  .quiz-opt{
-    appearance:none; cursor:pointer;
-    border:2px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:12px 14px;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.96rem;
-    display:flex; align-items:center; gap:8px;
-    color:var(--ink);
-  }
-  .quiz-opt:hover{border-color:var(--navy);}
-  .quiz-opt.correct{border-color:var(--teal); background:var(--teal-soft);}
-  .quiz-opt.wrong{border-color:var(--stamp); background:var(--stamp-soft);}
-  .quiz-opt:disabled{cursor:default;}
-  .quiz-feedback{margin-top:12px; font-size:.92rem; min-height:1.4em; color:var(--ink-soft);}
-
-  .sent-opt-row{
-    display:flex; align-items:stretch; gap:8px;
-    margin-bottom:10px;
-  }
-  .sent-opt-select{
-    appearance:none; cursor:pointer; text-align:left; flex:1;
-    border:2px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:11px 14px;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.92rem;
-    color:var(--ink);
-  }
-  .sent-opt-select:hover{border-color:var(--navy);}
-  .sent-opt-select.correct{border-color:var(--teal); background:var(--teal-soft);}
-  .sent-opt-select.wrong{border-color:var(--stamp); background:var(--stamp-soft);}
-  .sent-opt-select:disabled{cursor:default;}
-  .sent-opt-row .listen-btn{width:40px; height:40px; flex:none;}
-
-  /* ---------- passport stamp card ---------- */
-  .pin-wrap{display:flex; justify-content:center; padding-top:8px;}
-  .stamp-ring{
-    width:26px; height:26px;
-    border:3px solid var(--stamp);
-    border-radius:50%;
-    margin:0 auto -14px;
-    background:var(--paper-2);
-    position:relative;
-    z-index:2;
-  }
-  .passport-card{
-    background:var(--paper-2);
-    max-width:560px;
-    margin:0 auto;
-    border-radius:8px;
-    padding:30px 28px 26px;
-    box-shadow:0 16px 34px rgba(31,26,10,.18);
-    border:1px solid var(--card-line);
-    position:relative;
-    overflow:hidden;
-  }
-  .passport-card::after{
-    content:"A1 · FRANÇAIS";
-    position:absolute;
-    top:22px; right:-38px;
-    background:var(--stamp);
-    color:#fff;
-    font-family:'Baloo 2'; font-weight:700; font-size:.7rem;
-    letter-spacing:1px;
-    padding:4px 46px;
-    transform:rotate(35deg);
-    opacity:.9;
-  }
-  .passport-card .kicker{font-family:'Caveat',cursive; font-size:1.25rem; color:var(--teal);}
-  .passport-card h3{margin:0 0 12px; font-size:1.35rem;}
-  .passport-card .lines{display:grid; gap:8px; font-size:1.08rem;}
-  .passport-card .lines .placeholder{color:var(--ink-soft); font-style:italic; font-size:1rem;}
-  .card-actions{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;}
-
-  footer{
-    text-align:center;
-    color:var(--ink-soft);
-    font-size:.85rem;
-    margin-top:70px;
-    opacity:.85;
-  }
-
-  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les nationalités &middot; A1.1</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
@@ -560,559 +121,1252 @@
   }
 })();
 </script>
-<div class="page">
+
+<style>
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
+</style>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 86</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
+</div>
 <div class="wrap">
-
-  <header class="hero">
-    <h1>Les Nationalités</h1>
-    <p class="sub">Say where you're from and what your nationality is in French — ten countries, the little word that changes before each one, and the adjective that agrees with you.</p>
-    <div class="stamp-badge">bonjour<br>du monde</div>
-  </header>
-
-  <div class="note-card">
-    <p><strong>The tricky part:</strong> "coming from" a country isn't always <em>de</em> — French picks <em>de la</em>, <em>du</em>, <em>de l'</em>, or <em>des</em> depending on whether the country's name is feminine, masculine, starts with a vowel, or is plural.</p>
-    <div class="formula-grid">
-      <div class="formula-row"><span class="prep">de la</span><span class="arrow">→</span><span class="ex">feminine country — <em>la France</em> → <b>de la</b> France</span></div>
-      <div class="formula-row"><span class="prep">du</span><span class="arrow">→</span><span class="ex">masculine country — <em>le Mexique</em> → <b>du</b> Mexique</span></div>
-      <div class="formula-row"><span class="prep">de l'</span><span class="arrow">→</span><span class="ex">starts with a vowel — <em>l'Inde</em> → <b>de l'</b>Inde</span></div>
-      <div class="formula-row"><span class="prep">des</span><span class="arrow">→</span><span class="ex">plural country — <em>les États-Unis</em> → <b>des</b> États-Unis</span></div>
-    </div>
-    <p style="margin-top:14px;">And nationality adjectives agree with you: most add an <em>-e</em> for a woman speaking (<em>français → française</em>), and words already ending in <em>-e</em> or <em>-s</em> can stay the same or double a consonant (<em>chinois</em> stays <em>chinois</em>).</p>
-  </div>
-
-  <section id="countries">
-    <div class="section-head"><span class="num">1</span><h2>Fais Connaissance</h2></div>
-    <p class="hint">Ten countries from the source deck — flip masc/fem and listen to each.</p>
-    <div class="country-grid" id="countryGrid"></div>
-  </section>
-
-  <section id="builder">
-    <div class="section-head"><span class="num">2</span><h2>Et Toi ? D'où Viens-Tu ?</h2></div>
-    <p class="hint">Pick your country from the list, or choose <strong>Autre / Other</strong> to type in your own — and build your sentence.</p>
-    <div class="builder-shell">
-      <div class="chip-row" id="builderChips"></div>
-      <div class="custom-panel" id="customPanel" style="display:none;">
-        <div>
-          <label for="customCountryInput">Your country (French name if you know it — English is fine too)</label>
-          <input type="text" id="customCountryInput" placeholder="e.g. Corée du Sud, Kenya, Australie...">
-        </div>
-        <div>
-          <label>Which little word goes before it?</label>
-          <div class="prep-pick" id="customPrepPick">
-            <button type="button" data-p="de la">de la</button>
-            <button type="button" data-p="du">du</button>
-            <button type="button" data-p="de l'">de l'</button>
-            <button type="button" data-p="des">des</button>
-            <button type="button" data-p="de">de</button>
-          </div>
-          <p class="custom-hint">Not sure? de la = feminine, du = masculine, de l' = starts with a vowel, des = plural, de = no article (like Cuba).</p>
-        </div>
-        <div class="custom-two">
-          <div>
-            <label for="customMInput">Nationality word — masculine</label>
-            <input type="text" id="customMInput" placeholder="e.g. kényan">
-          </div>
-          <div>
-            <label for="customFInput">Nationality word — feminine</label>
-            <input type="text" id="customFInput" placeholder="e.g. kényane">
-          </div>
-        </div>
-      </div>
-      <div class="gender-choice">
-        <button type="button" class="gender-btn" data-g="m" id="genM">🧑 Je suis... (masculin)</button>
-        <button type="button" class="gender-btn" data-g="f" id="genF">👩 Je suis... (féminin)</button>
-      </div>
-      <div class="builder-result" id="builderResult"></div>
-    </div>
-  </section>
-
-  <section id="prepquiz">
-    <div class="section-head"><span class="num">3</span><h2>Quiz : Quelle Préposition ?</h2></div>
-    <p class="hint">de la, du, de l', or des — which one goes with this country?</p>
-    <div class="quiz-shell">
-      <div class="quiz-top">
-        <span class="quiz-score mono" id="prepScore">Score : 0 / 0</span>
-        <button class="btn ghost" id="prepSkip" type="button">Skip →</button>
-      </div>
-      <div class="quiz-prompt" id="prepPrompt"></div>
-      <div class="quiz-options" id="prepOptions"></div>
-      <div class="quiz-feedback" id="prepFeedback"></div>
-    </div>
-  </section>
-
-  <section id="flagquiz">
-    <div class="section-head"><span class="num">4</span><h2>Activité Finale : D'où Vient Ce Drapeau ?</h2></div>
-    <p class="hint">Pick the correctly formed sentence — tap 🔊 on any option to hear it first.</p>
-    <div class="quiz-shell">
-      <div class="quiz-top">
-        <span class="quiz-score mono" id="flagScore">Score : 0 / 0</span>
-        <button class="btn ghost" id="flagSkip" type="button">Skip →</button>
-      </div>
-      <div class="quiz-prompt" id="flagPrompt"></div>
-      <div id="flagOptions"></div>
-      <div class="quiz-feedback" id="flagFeedback"></div>
-    </div>
-  </section>
-
-  <section id="card">
-    <div class="section-head"><span class="num">5</span><h2>Ton Passeport</h2></div>
-    <div class="pin-wrap"><div class="stamp-ring"></div></div>
-    <div class="passport-card">
-      <span class="kicker">carte d'identité</span>
-      <h3>Mes origines</h3>
-      <div class="lines" id="cardLines"></div>
-      <div class="card-actions">
-        <button class="btn primary" id="playCard" type="button">🔊 Écouter</button>
-        <button class="btn ghost" id="resetCard" type="button">Recommencer</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>Adapted from your "Les nationalités" slides — ten countries, the article rule, and nationality agreement.<br>Prochaine leçon : <em>la famille</em>.</footer>
-
+<header class="hero">
+  <div class="kicker">A1.1 &middot; Les nationalités</div>
+  <h1>Les nationalités<br>et la lecture Tandem Libre</h1>
+  <p class="sub">Dire d'où l'on vient, puis lire trois profils sur un site d'échange de langues&nbsp;&mdash; une seule page, deux parties, tout l'audio.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#p1_lire"><span>&#128214;</span> On lit d'abord <span>5 pts</span></a><a href="#p1_regle"><span>&#9881;&#65039;</span> Les nationalités <span>règle</span></a><a href="#p1_lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#p1_mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#p1_exA"><span>1</span> Pays &#8596; nationalité <span>8 pts</span></a><a href="#p1_exB"><span>2</span> Mets au féminin <span>8 pts</span></a><a href="#p1_exC"><span>3</span> En, au ou aux ? <span>6 pts</span></a><a href="#p1_exD"><span>4</span> Majuscule ? <span>6 pts</span></a><a href="#p1_exE"><span>5</span> Dictée <span>6 pts</span></a><a href="#p1_exF"><span>6</span> Dialogue à trous <span>6 pts</span></a><a href="#p1_prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a><a href="#p2_lire"><span>&#128214;</span> On lit d'abord <span>9 pts</span></a><a href="#p2_regle"><span>&#9881;&#65039;</span> Langues et emploi du temps <span>règle</span></a><a href="#p2_lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#p2_mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#p2_exA"><span>1</span> Mot &#8596; définition <span>8 pts</span></a><a href="#p2_exB"><span>2</span> Vrai ou faux ? <span>6 pts</span></a><a href="#p2_exC"><span>3</span> Parler / apprendre <span>6 pts</span></a><a href="#p2_exD"><span>4</span> La forme négative <span>6 pts</span></a><a href="#p2_exE"><span>5</span> Dictée <span>6 pts</span></a><a href="#p2_prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
+<div class="partsep gros"><span class="pnum">Partie 1</span><span class="ptit">Les nationalités</span><span class="psous">la règle, le lexique et six exercices</span></div><div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">la classe de français, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="p1_lire"><span class="n">&#128214;</span> La classe de français du jeudi</h2>
+<p class="lead">Huit étudiants, huit pays. Lis, puis écoute.</p>
+<div class="texte">
+<p>Le jeudi soir, il y a huit étudiants dans la classe de français de monsieur Bonnet.</p>
+<p><mark>Paulo</mark> vient <mark>du Brésil</mark>&nbsp;: il est <mark>brésilien</mark>. À côté de lui, <mark>Yuki</mark> est <mark>japonaise</mark>&nbsp;; elle habite <mark>au Japon</mark> depuis toujours, mais elle travaille à Lyon cette année.</p>
+<p><mark>Katarzyna</mark> et <mark>Ewa</mark> sont <mark>polonaises</mark>. Elles viennent <mark>de Pologne</mark>, de Gdansk exactement.</p>
+<p><mark>Ryan</mark> est <mark>australien</mark>&nbsp;: il vient <mark>d'Australie</mark>.</p>
+<p><mark>Leila</mark> est <mark>tunisienne</mark> et <mark>Dimitri</mark> est <mark>grec</mark>.</p>
+<p>Et monsieur Bonnet&nbsp;? Il est <mark>français</mark>, bien sûr&nbsp;! Mais sa femme est <mark>suisse</mark>&nbsp;: ils habitent huit mois <mark>en France</mark> et quatre mois <mark>en Suisse</mark>.</p>
+<p>«&nbsp;Dans cette classe, dit-il, on parle français&hellip; et huit autres langues&nbsp;!&nbsp;»</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Le jeudi soir, il y a huit étudiants dans la classe de français de monsieur Bonnet. Paulo vient du Brésil : il est brésilien. À côté de lui, Yuki est japonaise ; elle habite au Japon depuis toujours, mais elle travaille à Lyon cette année. Katarzyna et Ewa sont polonaises. Elles viennent de Pologne, de Gdansk exactement. Ryan est australien : il vient d&#x27;Australie. Leila est tunisienne et Dimitri est grec. Et monsieur Bonnet ? Il est français, bien sûr ! Mais sa femme est suisse : ils habitent huit mois en France et quatre mois en Suisse. Dans cette classe, dit-il, on parle français, et huit autres langues !" style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="p1_bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="du Brésil" data-note="«&amp;nbsp;Paulo vient du Brésil&amp;nbsp;»"><span>D'où vient Paulo&nbsp;?</span><div class="opts"><button class="opt" type="button">du Brésil</button><button class="opt" type="button">de Pologne</button><button class="opt" type="button">de Tunisie</button></div><div class="vd"></div></div>
+<div class="q" data-answer="polonaises" data-note="deux femmes &amp;rarr; féminin pluriel"><span>Katarzyna et Ewa sont…</span><div class="opts"><button class="opt" type="button">polonaises</button><button class="opt" type="button">polonais</button><button class="opt" type="button">polonaise</button></div><div class="vd"></div></div>
+<div class="q" data-answer="d&#x27;Australie" data-note="«&amp;nbsp;il vient d&#x27;Australie&amp;nbsp;»"><span>Ryan vient…</span><div class="opts"><button class="opt" type="button">d'Australie</button><button class="opt" type="button">du Japon</button><button class="opt" type="button">de Grèce</button></div><div class="vd"></div></div>
+<div class="q" data-answer="suisse" data-note="«&amp;nbsp;sa femme est suisse&amp;nbsp;»"><span>La femme de monsieur Bonnet est…</span><div class="opts"><button class="opt" type="button">suisse</button><button class="opt" type="button">française</button><button class="opt" type="button">grecque</button></div><div class="vd"></div></div>
+<div class="q" data-answer="huit" data-note="«&amp;nbsp;il y a huit étudiants&amp;nbsp;»"><span>Combien d'étudiants y a-t-il&nbsp;?</span><div class="opts"><button class="opt" type="button">huit</button><button class="opt" type="button">six</button><button class="opt" type="button">neuf</button></div><div class="vd"></div></div>
 </div>
-
+<div class="cmd"><button class="btn primary" data-check="p1_bLire" type="button">Vérifier</button><button class="btn" data-reset="p1_bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">le féminin, la majuscule, et les prépositions de pays</span></div>
+<h2 class="sec" id="p1_regle"><span class="n">&#9881;&#65039;</span> Les nationalités</h2>
+<p class="lead">Clique sur &#128264; au bout de chaque ligne pour tout entendre.</p>
+<div class="card"><table class="tab"><tr><th>Le pays</th><th>Masculin</th><th>Féminin</th><th>J'habite…</th><th></th></tr><tr data-say-host="la France, français, française, j'habite en France"><td>la France</td><td><b>français</b></td><td><b>française</b></td><td>en France</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="l'Espagne, espagnol, espagnole, j'habite en Espagne"><td>l'Espagne</td><td><b>espagnol</b></td><td><b>espagnole</b></td><td>en Espagne</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="le Mexique, mexicain, mexicaine, j'habite au Mexique"><td>le Mexique</td><td><b>mexicain</b></td><td><b>mexicaine</b></td><td>au Mexique</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="l'Italie, italien, italienne, j'habite en Italie"><td>l'Italie</td><td><b>italien</b></td><td><b>italienne</b></td><td>en Italie</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="le Canada, canadien, canadienne, j'habite au Canada"><td>le Canada</td><td><b>canadien</b></td><td><b>canadienne</b></td><td>au Canada</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="l'Allemagne, allemand, allemande, j'habite en Allemagne"><td>l'Allemagne</td><td><b>allemand</b></td><td><b>allemande</b></td><td>en Allemagne</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="le Japon, japonais, japonaise, j'habite au Japon"><td>le Japon</td><td><b>japonais</b></td><td><b>japonaise</b></td><td>au Japon</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="la Chine, chinois, chinoise, j'habite en Chine"><td>la Chine</td><td><b>chinois</b></td><td><b>chinoise</b></td><td>en Chine</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="le Brésil, brésilien, brésilienne, j'habite au Brésil"><td>le Brésil</td><td><b>brésilien</b></td><td><b>brésilienne</b></td><td>au Brésil</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="la Belgique, belge, belge, j'habite en Belgique"><td>la Belgique</td><td><b>belge</b></td><td><b>belge</b></td><td>en Belgique</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="la Suisse, suisse, suisse, j'habite en Suisse"><td>la Suisse</td><td><b>suisse</b></td><td><b>suisse</b></td><td>en Suisse</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="le Maroc, marocain, marocaine, j'habite au Maroc"><td>le Maroc</td><td><b>marocain</b></td><td><b>marocaine</b></td><td>au Maroc</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="les États-Unis, américain, américaine, j'habite aux États-Unis"><td>les États-Unis</td><td><b>américain</b></td><td><b>américaine</b></td><td>aux États-Unis</td><td><button class="audio" type="button">&#128264;</button></td></tr><tr data-say-host="la Colombie, colombien, colombienne, j'habite en Colombie"><td>la Colombie</td><td><b>colombien</b></td><td><b>colombienne</b></td><td>en Colombie</td><td><button class="audio" type="button">&#128264;</button></td></tr></table></div>
+<div class="card"><div class="regle"><b>1. Le féminin&nbsp;: on ajoute un <b>-e</b></b>C'est la règle de base, et elle fait aussi changer la prononciation&nbsp;: la consonne finale se réveille.<i><em>français &rarr; française</em> &middot; <em>allemand &rarr; allemande</em> &middot; <em>espagnol &rarr; espagnole</em> <button class="audio" type="button" data-say="Français, française. Allemand, allemande. Espagnol, espagnole.">&#128264;</button></i></div><div class="regle"><b>2. En <b>-ien</b> &rarr; <b>-ienne</b></b>On double le <b>n</b> avant le <b>e</b>.<i><em>italien &rarr; italienne</em> &middot; <em>canadien &rarr; canadienne</em> &middot; <em>brésilien &rarr; brésilienne</em> <button class="audio" type="button" data-say="Italien, italienne. Canadien, canadienne. Brésilien, brésilienne.">&#128264;</button></i></div><div class="regle"><b>3. Quelques-uns ne changent pas</b>Ceux qui finissent déjà par <b>-e</b> sont identiques au masculin et au féminin.<i><em>belge, suisse, russe, slovaque</em>&nbsp;: <em>il est belge / elle est belge</em> <button class="audio" type="button" data-say="Il est belge, elle est belge. Il est suisse, elle est suisse.">&#128264;</button></i></div><div class="regle"><b>4. Majuscule ou minuscule&nbsp;?</b><b>La personne</b> prend une majuscule&nbsp;; <b>l'adjectif</b> et <b>la langue</b> n'en prennent pas.<i><em>un <b>F</b>rançais</em> (une personne) &middot; <em>il est <b>f</b>rançais</em> (adjectif) &middot; <em>je parle <b>f</b>rançais</em> (langue) <button class="audio" type="button" data-say="Un Français. Il est français. Je parle français.">&#128264;</button></i></div><div class="regle"><b>5. Habiter&nbsp;: en, au, aux</b><b>en</b> + pays féminin ou commençant par une voyelle &middot; <b>au</b> + pays masculin &middot; <b>aux</b> + pays pluriel.<i><em>en France, en Italie, en Iran</em> &middot; <em>au Mexique, au Japon</em> &middot; <em>aux États-Unis, aux Pays-Bas</em> <button class="audio" type="button" data-say="En France, en Italie, en Iran. Au Mexique, au Japon. Aux États-Unis, aux Pays-Bas.">&#128264;</button></i></div><div class="regle"><b>6. Venir&nbsp;: de la, du, de l', des</b>Comme sur ta fiche&nbsp;: <b>de la</b> + pays féminin &middot; <b>du</b> + pays masculin &middot; <b>de l'</b> + pays qui commence par une voyelle &middot; <b>des</b> + pays pluriel.<i><em>Je viens <b>de la</b> France, <b>de la</b> Chine</em> &middot; <em>Je viens <b>du</b> Mexique, <b>du</b> Canada</em> &middot; <em>Je viens <b>de l'</b>Inde</em> &middot; <em>Je viens <b>des</b> États-Unis</em>. À l'oral, on dit aussi, plus court&nbsp;: <em>je viens de France, d'Inde</em>. <button class="audio" type="button" data-say="Je viens de la France. Je viens de la Chine. Je viens du Mexique. Je viens de l&#x27;Inde. Je viens des États-Unis.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots des pays et des langues</span></div>
+<h2 class="sec" id="p1_lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#127758; Pays, langues et nationalités <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="un pays"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un pays</span><span class="en">a country</span></span></div>
+<div class="mot" data-say-host="une nationalité"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une nationalité</span><span class="en">a nationality</span></span></div>
+<div class="mot" data-say-host="une langue"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une langue</span><span class="en">a language</span><span class="ex">Je parle trois langues.</span></span></div>
+<div class="mot" data-say-host="venir de"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">venir de</span><span class="en">to come from</span><span class="ex">Je viens du Mexique.</span></span></div>
+<div class="mot" data-say-host="habiter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">habiter</span><span class="en">to live</span><span class="ex">J'habite en France.</span></span></div>
+<div class="mot" data-say-host="né , née en"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">né · née en</span><span class="en">born in</span><span class="ex">Je suis née en Colombie.</span></span></div>
+<div class="mot" data-say-host="étranger , étrangère"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">étranger · étrangère</span><span class="en">foreign, a foreigner</span></span></div>
+<div class="mot" data-say-host="une ville"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une ville</span><span class="en">a city</span></span></div>
+<div class="mot" data-say-host="la capitale"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la capitale</span><span class="en">the capital city</span></span></div>
+<div class="mot" data-say-host="à l&#x27;étranger"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">à l'étranger</span><span class="en">abroad</span><span class="ex">Il travaille à l'étranger.</span></span></div>
+<div class="mot" data-say-host="une frontière"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une frontière</span><span class="en">a border</span></span></div>
+<div class="mot" data-say-host="un passeport"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un passeport</span><span class="en">a passport</span></span></div>
+<div class="mot" data-say-host="francophone"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">francophone</span><span class="en">French-speaking</span><span class="ex">Le Québec est francophone.</span></span></div>
+<div class="mot" data-say-host="bilingue"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">bilingue</span><span class="en">bilingual</span></span></div>
+<div class="mot" data-say-host="D&#x27;où venez-vous ?"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">D'où venez-vous ?</span><span class="en">Where are you from?</span></span></div>
+<div class="mot" data-say-host="Vous êtes d&#x27;où ?"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Vous êtes d'où ?</span><span class="en">Where are you from? (casual)</span></span></div>
+</div></div>
+<h2 class="sec" id="p1_mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte&nbsp;: le pays d'un côté, la nationalité de l'autre.</p>
+<div class="card flash" id="p1_fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","p1_fl1",[["la France", "français · française"], ["l'Espagne", "espagnol · espagnole"], ["le Mexique", "mexicain · mexicaine"], ["l'Italie", "italien · italienne"], ["le Canada", "canadien · canadienne"], ["l'Allemagne", "allemand · allemande"], ["le Japon", "japonais · japonaise"], ["la Chine", "chinois · chinoise"], ["le Brésil", "brésilien · brésilienne"], ["la Belgique", "belge · belge"], ["la Suisse", "suisse · suisse"], ["le Maroc", "marocain · marocaine"], ["les États-Unis", "américain · américaine"], ["la Colombie", "colombien · colombienne"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">six exercices autocorrigés &middot; 40 points</span></div>
+<h2 class="sec" id="p1_exA"><span class="n">1</span> Pays &#8596; nationalité</h2>
+<p class="lead">8 points &middot; Associe le pays et l'adjectif masculin.</p>
+<div class="card" id="p1_as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","p1_as1",[["la France", "français"], ["l'Espagne", "espagnol"], ["le Mexique", "mexicain"], ["l'Italie", "italien"], ["le Canada", "canadien"], ["l'Allemagne", "allemand"], ["le Japon", "japonais"], ["la Chine", "chinois"]],8]);</script>
+<h2 class="sec" id="p1_exB"><span class="n">2</span> Mets au féminin</h2>
+<p class="lead">8 points &middot; Écris la forme féminine de l'adjectif.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">allemande</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">belge</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">canadienne</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">espagnole</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">française</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">italienne</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">japonaise</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">mexicaine</span></div><div class="card" id="p1_bB" data-bloc>
+<div class="liste">
+<div class="q" data-note="française">Il est français. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="française|francaise" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="italienne&amp;nbsp;: -ien &amp;rarr; -ienne">Il est italien. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="italienne" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="mexicaine">Il est mexicain. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mexicaine" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="allemande">Il est allemand. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="allemande" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="japonaise">Il est japonais. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="japonaise" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="canadienne">Il est canadien. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="canadienne" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="belge&amp;nbsp;: pas de changement">Il est belge. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="belge" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="espagnole">Il est espagnol. &rarr; Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="espagnole" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p1_bB" type="button">Vérifier</button><button class="btn" data-reset="p1_bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p1_exC"><span class="n">3</span> En, au ou aux&nbsp;?</h2>
+<p class="lead">6 points &middot; Écris la bonne préposition.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">au</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">aux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">en</span></div><div class="card" id="p1_bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="en + pays féminin">J'habite <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="4" autocomplete="off" spellcheck="false"></span> France.<div class="vd"></div></div>
+<div class="q" data-note="au + pays masculin">Il travaille <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="au" size="4" autocomplete="off" spellcheck="false"></span> Japon.<div class="vd"></div></div>
+<div class="q" data-note="aux + pays pluriel">Elles étudient <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="aux" size="5" autocomplete="off" spellcheck="false"></span> États-Unis.<div class="vd"></div></div>
+<div class="q" data-note="en + voyelle">Nous passons l'été <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="4" autocomplete="off" spellcheck="false"></span> Italie.<div class="vd"></div></div>
+<div class="q" data-note="au Mexique">Ma sœur vit <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="au" size="4" autocomplete="off" spellcheck="false"></span> Mexique.<div class="vd"></div></div>
+<div class="q" data-note="en Belgique">Ils sont <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="4" autocomplete="off" spellcheck="false"></span> Belgique.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p1_bC" type="button">Vérifier</button><button class="btn" data-reset="p1_bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p1_exD"><span class="n">4</span> Majuscule ou minuscule&nbsp;?</h2>
+<p class="lead">6 points &middot; Choisis la forme correcte.</p>
+<div class="card" id="p1_bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="français" data-note="La langue&amp;nbsp;: minuscule."><span>Je parle …</span><div class="opts"><button class="opt" type="button">français</button><button class="opt" type="button">Français</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Français" data-note="La personne&amp;nbsp;: majuscule."><span>C'est un … qui habite à Lyon.</span><div class="opts"><button class="opt" type="button">Français</button><button class="opt" type="button">français</button></div><div class="vd"></div></div>
+<div class="q" data-answer="italienne" data-note="L&#x27;adjectif&amp;nbsp;: minuscule."><span>Elle est …</span><div class="opts"><button class="opt" type="button">italienne</button><button class="opt" type="button">Italienne</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Italiens" data-note="Les personnes&amp;nbsp;: majuscule."><span>Les … aiment le café.</span><div class="opts"><button class="opt" type="button">Italiens</button><button class="opt" type="button">italiens</button></div><div class="vd"></div></div>
+<div class="q" data-answer="espagnol" data-note="La langue&amp;nbsp;: minuscule."><span>Il apprend l'…</span><div class="opts"><button class="opt" type="button">espagnol</button><button class="opt" type="button">Espagnol</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Belge" data-note="Un Belge&amp;nbsp;: la personne."><span>Mon voisin est un … très sympathique.</span><div class="opts"><button class="opt" type="button">Belge</button><button class="opt" type="button">belge</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p1_bD" type="button">Vérifier</button><button class="btn" data-reset="p1_bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p1_exE"><span class="n">5</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris la nationalité que tu entends.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">belges</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">canadienne</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">chinois</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">italiennes</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">marocain</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">mexicaine</span></div><div class="card" id="p1_bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="mexicaine"><button class="audio" type="button" data-say="Elle est mexicaine." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mexicaine" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="chinois"><button class="audio" type="button" data-say="Il est chinois." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="chinois" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="italiennes"><button class="audio" type="button" data-say="Elles sont italiennes." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="italiennes" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="marocain"><button class="audio" type="button" data-say="Il est marocain." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="marocain" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="canadienne"><button class="audio" type="button" data-say="Elle est canadienne." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="canadienne" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="belges"><button class="audio" type="button" data-say="Ils sont belges." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="belges" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p1_bE" type="button">Vérifier</button><button class="btn" data-reset="p1_bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<h2 class="sec" id="p1_exF"><span class="n">6</span> Le premier cours &middot; dialogue à trous</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>viens</span><span>du</span><span>suis</span><span>en</span><span>langues</span><span>d'où</span></div>
+<div class="card" id="p1_bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="Vous êtes d&#x27;où&amp;nbsp;?">— Bonjour&nbsp;! Vous êtes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="d&#x27;où|dou|d où" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="Je viens de…">— Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="viens" size="6" autocomplete="off" spellcheck="false"></span> de Colombie, de Medellín.<div class="vd"></div></div>
+<div class="q" data-note="du Japon (pays masculin)">— Et vous&nbsp;?  — Moi, je viens <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="du" size="4" autocomplete="off" spellcheck="false"></span> Japon.<div class="vd"></div></div>
+<div class="q" data-note="en France">— Vous habitez <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="4" autocomplete="off" spellcheck="false"></span> France depuis longtemps&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="Je suis étudiante.">— Deux ans. Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="suis" size="6" autocomplete="off" spellcheck="false"></span> étudiante à Lyon.<div class="vd"></div></div>
+<div class="q" data-note="les langues">— Et vous parlez combien de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="langues" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?  — Trois&nbsp;!<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p1_bF" type="button">Vérifier</button><button class="btn" data-reset="p1_bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="p1_prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; la classe de français (40-50 mots)</h3>
+  <p class="consigne">Présente trois personnes de pays différents&nbsp;: leur nationalité, le pays d'où elles viennent, où elles habitent et les langues qu'elles parlent. Attention aux majuscules.</p>
+  <div class="tags"><span class="tag">Il / Elle vient de…</span><span class="tag">Il est… / Elle est…</span><span class="tag">Il habite en / au / aux…</span><span class="tag">Il parle…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="p1_m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="p1_m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Dans ma classe, il y a Yuki : elle vient du Japon, elle est japonaise et elle parle japonais et anglais. Paulo est brésilien ; il vient du Brésil et il habite à Paris depuis un an. Ewa est polonaise : elle vient de Pologne et elle parle trois langues. Moi, je suis colombienne.">&#128264;</button><br><em>Dans ma classe, il y a Yuki&nbsp;: elle vient du Japon, elle est japonaise et elle parle japonais et anglais. Paulo est brésilien&nbsp;; il vient du Brésil et il habite à Paris depuis un an. Ewa est polonaise&nbsp;: elle vient de Pologne et elle parle trois langues. Moi, je suis colombienne.</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Je suis mexicaine, je viens du Mexique et j&#x27;habite à Guadalajara."><strong>1.</strong> Dis ta nationalité, le pays d'où tu viens et la ville où tu habites. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Italien, italienne. Canadien, canadienne. Japonais, japonaise. Belge, belge."><strong>2.</strong> Dis la nationalité, au masculin puis au féminin&nbsp;: Italie, Canada, Japon, Belgique. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="D&#x27;où venez-vous ? Tu es d&#x27;où ?"><strong>3.</strong> Demande à quelqu'un d'où il vient, de deux façons&nbsp;: formelle et familière. <button class="audio" type="button">&#128264;</button></div>
+</div></div><div class="partsep gros"><span class="pnum">Partie 2</span><span class="ptit">Lecture &middot; Tandem Libre</span><span class="psous">un site d'échange de langues, ses profils et cinq exercices</span></div><div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">le site Tandem Libre et trois profils &middot; 9 points</span></div>
+<h2 class="sec" id="p2_lire"><span class="n">&#128214;</span> Tandem Libre, la communauté des langues</h2>
+<p class="lead">Un site d'échange linguistique. Lis la page d'accueil, puis les trois profils.</p>
+<div class="texte">
+<h3 style="margin:0 0 .6em">La page d'accueil</h3>
+<p><b>&#127760; www.tandemlibre.org</b> &mdash; <i>Parler, aider, progresser&nbsp;: 42 langues, 6 millions de membres, une communauté mondiale.</i> L'inscription est <mark>gratuite</mark>.</p>
+<p>Sur Tandem Libre, chacun indique sa <mark>langue maternelle</mark>, les langues qu'il parle et celles qu'il <mark>voudrait</mark> apprendre. Ensuite, on <mark>cherche</mark> un partenaire et on <mark>discute</mark>.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Tandem Libre. Parler, aider, progresser : quarante-deux langues, six millions de membres, une communauté mondiale. L&#x27;inscription est gratuite. Sur Tandem Libre, chacun indique sa langue maternelle, les langues qu&#x27;il parle et celles qu&#x27;il voudrait apprendre. Ensuite, on cherche un partenaire et on discute." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="texte">
+<h3 style="margin:0 0 .6em">Les trois profils</h3>
+<p><b>&#127477;&#127466; Nilda Rojas, 24 ans</b> &mdash; «&nbsp;Je suis péruvienne, j'ai 24 ans. J'étudie l'architecture et, le dimanche, j'apprends le japonais avec une voisine. Je suis <mark>bilingue</mark>&nbsp;: je parle espagnol et portugais. Je ne parle pas bien allemand.&nbsp;» <i>Elle cherche&nbsp;: discuter avec des gens du monde entier.</i></p>
+<p><b>&#127480;&#127475; Amadou Diop, 28 ans</b> &mdash; «&nbsp;J'ai 28 ans, je suis sénégalais. J'étudie la médecine. Je parle wolof, français et anglais&nbsp;; j'apprends l'italien. Je suis à l'hôpital <mark>tous les matins</mark>, mais je suis libre les lundis et mercredis <mark>soir</mark>&nbsp;; je ne travaille jamais le dimanche.&nbsp;» <i>Il cherche&nbsp;: discuter, et aider les autres à apprendre le français.</i></p>
+<p><b>&#127465;&#127472; Astrid Jensen, 22 ans</b> &mdash; «&nbsp;Ma nationalité&nbsp;: je suis danoise. Mon âge&nbsp;: 22 ans. Mes études&nbsp;: l'histoire de l'art. Je parle danois, anglais, allemand et espagnol&nbsp;; j'apprends le français. J'ai cours l'après-midi, je suis libre le matin. <mark>À bientôt</mark> sur Tandem Libre&nbsp;!&nbsp;» <i>Elle cherche&nbsp;: aider les autres, et discuter.</i></p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Nilda Rojas, vingt-quatre ans. Je suis péruvienne. J&#x27;étudie l&#x27;architecture et, le dimanche, j&#x27;apprends le japonais avec une voisine. Je suis bilingue : je parle espagnol et portugais. Je ne parle pas bien allemand. Amadou Diop, vingt-huit ans. J&#x27;ai vingt-huit ans, je suis sénégalais. J&#x27;étudie la médecine. Je parle wolof, français et anglais ; j&#x27;apprends l&#x27;italien. Je suis à l&#x27;hôpital tous les matins, mais je suis libre les lundis et mercredis soir ; je ne travaille jamais le dimanche. Astrid Jensen, vingt-deux ans. Ma nationalité : je suis danoise. Mon âge : vingt-deux ans. Mes études : l&#x27;histoire de l&#x27;art. Je parle danois, anglais, allemand et espagnol ; j&#x27;apprends le français. J&#x27;ai cours l&#x27;après-midi, je suis libre le matin. À bientôt sur Tandem Libre !" style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="p2_bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="une communauté pour pratiquer les langues" data-note="Ce n&#x27;est pas une école&amp;nbsp;: c&#x27;est une communauté mondiale."><span>Tandem Libre, c'est…</span><div class="opts"><button class="opt" type="button">une communauté pour pratiquer les langues</button><button class="opt" type="button">une école de langues</button><button class="opt" type="button">une université</button></div><div class="vd"></div></div>
+<div class="q" data-answer="42" data-note="«&amp;nbsp;42 langues&amp;nbsp;»"><span>Combien de langues&nbsp;?</span><div class="opts"><button class="opt" type="button">42</button><button class="opt" type="button">38</button><button class="opt" type="button">26</button></div><div class="vd"></div></div>
+<div class="q" data-answer="gratuite" data-note="«&amp;nbsp;L&#x27;inscription est gratuite.&amp;nbsp;»"><span>L'inscription est…</span><div class="opts"><button class="opt" type="button">gratuite</button><button class="opt" type="button">payante</button><button class="opt" type="button">réservée aux étudiants</button></div><div class="vd"></div></div>
+<div class="q" data-answer="péruvienne" data-note="«&amp;nbsp;Je suis péruvienne&amp;nbsp;»"><span>Nilda est…</span><div class="opts"><button class="opt" type="button">péruvienne</button><button class="opt" type="button">sénégalaise</button><button class="opt" type="button">danoise</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;allemand" data-note="«&amp;nbsp;Je ne parle pas bien allemand.&amp;nbsp;»"><span>Quelle langue Nilda ne parle-t-elle pas bien&nbsp;?</span><div class="opts"><button class="opt" type="button">l'allemand</button><button class="opt" type="button">le portugais</button><button class="opt" type="button">l'espagnol</button></div><div class="vd"></div></div>
+<div class="q" data-answer="les lundis et mercredis soir" data-note="«&amp;nbsp;je suis libre les lundis et mercredis soir&amp;nbsp;»"><span>Amadou est libre…</span><div class="opts"><button class="opt" type="button">les lundis et mercredis soir</button><button class="opt" type="button">tous les matins</button><button class="opt" type="button">le dimanche matin</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;histoire de l&#x27;art" data-note="«&amp;nbsp;Mes études&amp;nbsp;: l&#x27;histoire de l&#x27;art.&amp;nbsp;»"><span>Astrid étudie…</span><div class="opts"><button class="opt" type="button">l'histoire de l'art</button><button class="opt" type="button">la médecine</button><button class="opt" type="button">l'architecture</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Astrid" data-note="danois, anglais, allemand et espagnol."><span>Qui parle quatre langues&nbsp;?</span><div class="opts"><button class="opt" type="button">Astrid</button><button class="opt" type="button">Nilda</button><button class="opt" type="button">Amadou</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Amadou" data-note="Amadou est sénégalais, parle wolof et apprend l&#x27;italien."><span>Un formulaire dit&nbsp;: langue maternelle <i>wolof</i>, apprend <i>italien</i>, âge <i>20-30 ans</i>. Qui est-ce&nbsp;?</span><div class="opts"><button class="opt" type="button">Amadou</button><button class="opt" type="button">Nilda</button><button class="opt" type="button">Astrid</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p2_bLire" type="button">Vérifier</button><button class="btn" data-reset="p2_bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">parler de ses langues et de son emploi du temps</span></div>
+<h2 class="sec" id="p2_regle"><span class="n">&#9881;&#65039;</span> Dire ce qu'on parle et ce qu'on apprend</h2>
+<p class="lead">Écoute chaque encadré, puis répète.</p>
+<div class="card"><div class="regle"><b>1. Parler + langue, sans article</b>Après <b>parler</b>, la langue n'a pas d'article&nbsp;; après <b>apprendre</b> ou <b>étudier</b>, elle en a un.<i><em>Je parle espagnol.</em> &middot; <em>J'apprends <b>le</b> chinois.</em> &middot; <em>J'étudie <b>l'</b>économie.</em> <button class="audio" type="button" data-say="Je parle espagnol. J&#x27;apprends le chinois. J&#x27;étudie l&#x27;économie.">&#128264;</button></i></div><div class="regle"><b>2. Dire ce qu'on ne fait pas&nbsp;: ne … pas</b>On entoure le verbe conjugué.<i><em>Je <b>ne</b> parle <b>pas</b> bien anglais.</em> &middot; <em>Je <b>n'</b>ai <b>pas</b> cours l'après-midi.</em> &middot; <em>Je <b>ne</b> travaille <b>pas</b> le week-end.</em> <button class="audio" type="button" data-say="Je ne parle pas bien anglais. Je n&#x27;ai pas cours l&#x27;après-midi. Je ne travaille pas le week-end.">&#128264;</button></i></div><div class="regle"><b>3. Les moments de la journée et de la semaine</b>Avec <b>le</b>, c'est une habitude&nbsp;; sans article, c'est une fois.<i><em>le matin, l'après-midi, le soir</em> &middot; <em>le samedi</em> (tous les samedis) &middot; <em>samedi</em> (ce samedi) &middot; <em>tous les jours, le week-end</em> <button class="audio" type="button" data-say="Le matin, l&#x27;après-midi, le soir. Le samedi. Samedi. Tous les jours, le week-end.">&#128264;</button></i></div><div class="regle"><b>4. «&nbsp;Je voudrais&nbsp;»&nbsp;: le souhait poli</b>C'est la forme polie de <b>je veux</b>&nbsp;; elle est suivie d'un infinitif ou d'un nom.<i><em>Je voudrais apprendre le français.</em> &middot; <em>Je voudrais un contact en Norvège.</em> <button class="audio" type="button" data-say="Je voudrais apprendre le français. Je voudrais un contact en Norvège.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots du site et des profils</span></div>
+<h2 class="sec" id="p2_lex"><span class="n">&#128218;</span> Les mots de la lecture</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#128172; Échanger et apprendre <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="la langue maternelle"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la langue maternelle</span><span class="en">native language</span></span></div>
+<div class="mot" data-say-host="bilingue"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">bilingue</span><span class="en">bilingual</span><span class="ex">Je suis bilingue.</span></span></div>
+<div class="mot" data-say-host="je voudrais"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">je voudrais</span><span class="en">I would like</span><span class="ex">Je voudrais apprendre le russe.</span></span></div>
+<div class="mot" data-say-host="apprendre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">apprendre</span><span class="en">to learn</span><span class="ex">J'apprends le chinois.</span></span></div>
+<div class="mot" data-say-host="aider"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">aider</span><span class="en">to help</span><span class="ex">aider les autres</span></span></div>
+<div class="mot" data-say-host="chercher"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">chercher</span><span class="en">to look for</span><span class="ex">Je cherche des contacts.</span></span></div>
+<div class="mot" data-say-host="communiquer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">communiquer</span><span class="en">to communicate</span></span></div>
+<div class="mot" data-say-host="gratuit , gratuite"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">gratuit · gratuite</span><span class="en">free (no cost)</span><span class="ex">L'inscription est gratuite.</span></span></div>
+<div class="mot" data-say-host="l&#x27;inscription"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'inscription</span><span class="en">sign-up, registration</span></span></div>
+<div class="mot" data-say-host="un contact"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un contact</span><span class="en">a contact</span></span></div>
+<div class="mot" data-say-host="une communauté"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une communauté</span><span class="en">a community</span><span class="ex">une communauté mondiale</span></span></div>
+<div class="mot" data-say-host="je n&#x27;ai pas cours"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">je n'ai pas cours</span><span class="en">I don't have class</span></span></div>
+<div class="mot" data-say-host="tous les jours"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">tous les jours</span><span class="en">every day</span></span></div>
+<div class="mot" data-say-host="l&#x27;après-midi , le matin"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'après-midi · le matin</span><span class="en">the afternoon · the morning</span></span></div>
+<div class="mot" data-say-host="le week-end"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le week-end</span><span class="en">the weekend</span></span></div>
+<div class="mot" data-say-host="À bientôt !"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">À bientôt !</span><span class="en">See you soon!</span></span></div>
+</div></div>
+<h2 class="sec" id="p2_mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="p2_fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","p2_fl1",[["la langue maternelle", "native language"], ["bilingue", "bilingual"], ["je voudrais", "I would like"], ["apprendre", "to learn"], ["aider", "to help"], ["chercher", "to look for"], ["communiquer", "to communicate"], ["gratuit · gratuite", "free (no cost)"], ["l'inscription", "sign-up, registration"], ["un contact", "a contact"], ["une communauté", "a community"], ["je n'ai pas cours", "I don't have class"], ["tous les jours", "every day"], ["l'après-midi · le matin", "the afternoon · the morning"], ["le week-end", "the weekend"], ["À bientôt !", "See you soon!"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">cinq exercices autocorrigés &middot; 34 points</span></div>
+<h2 class="sec" id="p2_exA"><span class="n">1</span> Mot &#8596; définition</h2>
+<p class="lead">8 points &middot; Associe chaque mot à son explication.</p>
+<div class="card" id="p2_as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","p2_as1",[["la langue maternelle", "la première langue qu'on apprend, enfant"], ["bilingue", "qui parle deux langues très bien"], ["gratuit", "qui ne coûte rien"], ["l'inscription", "le moment où on crée son compte"], ["chercher", "essayer de trouver"], ["aider", "faire quelque chose pour quelqu'un"], ["tous les jours", "du lundi au dimanche"], ["À bientôt !", "on se revoit dans peu de temps"]],8]);</script>
+<h2 class="sec" id="p2_exB"><span class="n">2</span> Vrai ou faux&nbsp;?</h2>
+<p class="lead">6 points &middot; Relis les profils avant de répondre.</p>
+<div class="card" id="p2_bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="faux" data-note="C&#x27;est une communauté."><span>Tandem Libre est une école de langues.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;L&#x27;inscription est gratuite.&amp;nbsp;»"><span>L'inscription est gratuite.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;le dimanche, j&#x27;apprends le japonais&amp;nbsp;»"><span>Nilda apprend le japonais le dimanche.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="faux" data-note="«&amp;nbsp;je ne travaille jamais le dimanche&amp;nbsp;»"><span>Amadou travaille le dimanche.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;J&#x27;ai cours l&#x27;après-midi, je suis libre le matin.&amp;nbsp;»"><span>Astrid est libre le matin.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="faux" data-note="24, 28 et 22 ans."><span>Les trois personnes ont le même âge.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p2_bB" type="button">Vérifier</button><button class="btn" data-reset="p2_bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p2_exC"><span class="n">3</span> Parler, apprendre, étudier</h2>
+<p class="lead">6 points &middot; Avec ou sans article&nbsp;?</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">anglais</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">espagnol</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">l'</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">le</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">les</span></div><div class="card" id="p2_bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="parler + langue, sans article">Je parle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="espagnol" size="10" autocomplete="off" spellcheck="false"></span> et français.<div class="vd"></div></div>
+<div class="q" data-note="apprendre + &lt;b&gt;le&lt;/b&gt; chinois">J'apprends <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le" size="4" autocomplete="off" spellcheck="false"></span> chinois.<div class="vd"></div></div>
+<div class="q" data-note="étudier + l&#x27;économie">Elle étudie <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="l&#x27;|l" size="4" autocomplete="off" spellcheck="false"></span>économie.<div class="vd"></div></div>
+<div class="q" data-note="apprendre + l&#x27;espagnol">Il apprend <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="l&#x27;|l" size="4" autocomplete="off" spellcheck="false"></span>espagnol.<div class="vd"></div></div>
+<div class="q" data-note="parler + langue, sans article">Nous parlons <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="anglais" size="9" autocomplete="off" spellcheck="false"></span> tous les jours.<div class="vd"></div></div>
+<div class="q" data-note="étudier les langues">Vous étudiez <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="les" size="5" autocomplete="off" spellcheck="false"></span> langues et la littérature&nbsp;?<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p2_bC" type="button">Vérifier</button><button class="btn" data-reset="p2_bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p2_exD"><span class="n">4</span> Mets à la forme négative</h2>
+<p class="lead">6 points &middot; Écris les deux mots de la négation.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">n'</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ne</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">pas</span></div><div class="card" id="p2_bD" data-bloc>
+<div class="liste">
+<div class="q" data-note="ne … pas">Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ne" size="4" autocomplete="off" spellcheck="false"></span> parle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pas" size="4" autocomplete="off" spellcheck="false"></span> bien anglais.<div class="vd"></div></div>
+<div class="q" data-note="n&#x27;ai pas (devant une voyelle)">Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="n&#x27;|n" size="4" autocomplete="off" spellcheck="false"></span>ai <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pas" size="4" autocomplete="off" spellcheck="false"></span> cours l'après-midi.<div class="vd"></div></div>
+<div class="q" data-note="ne travaille pas">Elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ne" size="4" autocomplete="off" spellcheck="false"></span> travaille <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pas" size="4" autocomplete="off" spellcheck="false"></span> le week-end.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p2_bD" type="button">Vérifier</button><button class="btn" data-reset="p2_bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="p2_exE"><span class="n">5</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris le mot qui manque.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">bientôt</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">bilingue</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cours</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">gratuite</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">maternelle</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">voudrais</span></div><div class="card" id="p2_bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="la langue maternelle"><button class="audio" type="button" data-say="Ma langue maternelle est l&#x27;espagnol." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="maternelle" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="bilingue"><button class="audio" type="button" data-say="Je suis bilingue." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bilingue" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="gratuite"><button class="audio" type="button" data-say="L&#x27;inscription est gratuite." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="gratuite" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="je voudrais"><button class="audio" type="button" data-say="Je voudrais apprendre le français." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="voudrais" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="je n&#x27;ai pas cours"><button class="audio" type="button" data-say="Je n&#x27;ai pas cours l&#x27;après-midi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cours" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="À bientôt&amp;nbsp;!"><button class="audio" type="button" data-say="À bientôt sur Tandem Libre." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bientôt|bientot" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="p2_bE" type="button">Vérifier</button><button class="btn" data-reset="p2_bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">ton profil à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="p2_prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ton profil Tandem Libre (40-60 mots)</h3>
+  <p class="consigne">Écris ton profil comme Nilda, Amadou et Astrid&nbsp;: ta nationalité, ton âge, tes études, les langues que tu parles, celle que tu apprends, et ce que tu cherches sur le site. Mets au moins une phrase négative.</p>
+  <div class="tags"><span class="tag">Je suis… / J'ai … ans.</span><span class="tag">J'étudie…</span><span class="tag">Je parle…</span><span class="tag">J'apprends…</span><span class="tag">Je ne … pas…</span><span class="tag">Je voudrais…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="p2_m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="p2_m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Bonjour ! Je m&#x27;appelle Karla, je suis mexicaine et j&#x27;ai trente ans. J&#x27;étudie les langues. Je parle espagnol, anglais et français ; j&#x27;apprends l&#x27;italien. Je ne parle pas allemand. Je n&#x27;ai pas cours le vendredi. Je voudrais aider les autres à apprendre l&#x27;espagnol. À bientôt !">&#128264;</button><br><em>Bonjour&nbsp;! Je m'appelle Karla, je suis mexicaine et j'ai trente ans. J'étudie les langues. Je parle espagnol, anglais et français&nbsp;; j'apprends l'italien. Je ne parle pas allemand. Je n'ai pas cours le vendredi. Je voudrais aider les autres à apprendre l'espagnol. À bientôt&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Amadou est sénégalais, il a vingt-huit ans. Il étudie la commerce international. Il parle espagnol et français."><strong>1.</strong> Présente Amadou en trois phrases, sans relire le texte. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Ma langue maternelle est l&#x27;espagnol. Je parle anglais et français. Je voudrais apprendre l&#x27;italien."><strong>2.</strong> Dis ta langue maternelle, les langues que tu parles et celle que tu voudrais apprendre. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Je ne parle pas allemand. Je ne travaille pas le week-end. Je n&#x27;ai pas cours le matin."><strong>3.</strong> Dis trois choses que tu ne fais pas&nbsp;: «&nbsp;Je ne… pas&nbsp;». <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.1</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 86;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  /* ---------------- speech ---------------- */
-  var cachedVoices = [];
-  function loadVoices(){
-    try{ if('speechSynthesis' in window){ cachedVoices = window.speechSynthesis.getVoices() || []; } }catch(e){}
-  }
-  loadVoices();
-  try{ if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = loadVoices; } }catch(e){}
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  function pickFrenchVoice(){
-    if(!cachedVoices.length) loadVoices();
-    if(!cachedVoices.length) return null;
-    var exact = cachedVoices.find(function(v){ return v.lang && v.lang.toLowerCase() === 'fr-fr'; });
-    if(exact) return exact;
-    var starts = cachedVoices.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf('fr') === 0; });
-    if(starts) return starts;
-    var byName = cachedVoices.find(function(v){ return /fran[cç]ais|french/i.test(v.name || ''); });
-    if(byName) return byName;
-    return null;
-  }
-
-  function speak(text){
-    try{
-      if(!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      var say = function(){
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'fr-FR';
-        u.rate = 0.92;
-        var v = pickFrenchVoice();
-        if(v){ u.voice = v; u.lang = v.lang; }
-        window.speechSynthesis.speak(u);
-      };
-      if(!cachedVoices.length){ setTimeout(say, 150); } else { say(); }
-    }catch(e){}
-  }
-
-  /* ---------------- data ---------------- */
-  var COUNTRIES = [
-    {country:'France',       prep:'de la', flag:'🇫🇷', m:'français',   f:'française',   phonM:'frahn-SAY',      phonF:'frahn-SEZ'},
-    {country:'Mexique',      prep:'du',    flag:'🇲🇽', m:'mexicain',   f:'mexicaine',   phonM:'mek-see-KAN',    phonF:'mek-see-KEN'},
-    {country:'Inde',         prep:"de l'", flag:'🇮🇳', m:'indien',     f:'indienne',    phonM:'an-DYAN',        phonF:'an-DYEN'},
-    {country:'Allemagne',    prep:"de l'", flag:'🇩🇪', m:'allemand',   f:'allemande',   phonM:'al-MAHN',        phonF:'al-MAHND'},
-    {country:'Chine',        prep:'de la', flag:'🇨🇳', m:'chinois',    f:'chinoise',    phonM:'shee-NWAH',      phonF:'shee-NWAZ'},
-    {country:'États-Unis',   prep:'des',   flag:'🇺🇸', m:'américain',  f:'américaine',  phonM:'ah-may-ree-KAN', phonF:'ah-may-ree-KEN'},
-    {country:'Canada',       prep:'du',    flag:'🇨🇦', m:'canadien',   f:'canadienne',  phonM:'kah-nah-DYAN',   phonF:'kah-nah-DYEN'},
-    {country:'Brésil',       prep:'du',    flag:'🇧🇷', m:'brésilien',  f:'brésilienne', phonM:'bray-zee-LYAN',  phonF:'bray-zee-LYEN'},
-    {country:'Colombie',     prep:'de la', flag:'🇨🇴', m:'colombien',  f:'colombienne', phonM:'koh-lohm-BYAN',  phonF:'koh-lohm-BYEN'},
-    {country:'Chili',        prep:'du',    flag:'🇨🇱', m:'chilien',    f:'chilienne',   phonM:'shee-LYAN',      phonF:'shee-LYEN'}
-  ];
-  var PREPS = ['de la', 'du', "de l'", 'des'];
-
-  /* extra countries for the section-2 builder only — sections 1/3/4 stay faithful to the 10-country PDF deck */
-  var EXTRA_COUNTRIES = [
-    {country:'Espagne',        prep:"de l'", flag:'🇪🇸', m:'espagnol',      f:'espagnole'},
-    {country:'Italie',         prep:"de l'", flag:'🇮🇹', m:'italien',       f:'italienne'},
-    {country:'Portugal',       prep:'du',    flag:'🇵🇹', m:'portugais',     f:'portugaise'},
-    {country:'Royaume-Uni',    prep:'du',    flag:'🇬🇧', m:'britannique',   f:'britannique'},
-    {country:'Irlande',        prep:"de l'", flag:'🇮🇪', m:'irlandais',     f:'irlandaise'},
-    {country:'Pays-Bas',       prep:'des',   flag:'🇳🇱', m:'néerlandais',   f:'néerlandaise'},
-    {country:'Belgique',       prep:'de la', flag:'🇧🇪', m:'belge',         f:'belge'},
-    {country:'Suisse',         prep:'de la', flag:'🇨🇭', m:'suisse',        f:'suisse'},
-    {country:'Suède',          prep:'de la', flag:'🇸🇪', m:'suédois',       f:'suédoise'},
-    {country:'Norvège',        prep:'de la', flag:'🇳🇴', m:'norvégien',     f:'norvégienne'},
-    {country:'Danemark',       prep:'du',    flag:'🇩🇰', m:'danois',        f:'danoise'},
-    {country:'Pologne',        prep:'de la', flag:'🇵🇱', m:'polonais',      f:'polonaise'},
-    {country:'Russie',         prep:'de la', flag:'🇷🇺', m:'russe',         f:'russe'},
-    {country:'Grèce',          prep:'de la', flag:'🇬🇷', m:'grec',          f:'grecque'},
-    {country:'Turquie',        prep:'de la', flag:'🇹🇷', m:'turc',          f:'turque'},
-    {country:'Maroc',          prep:'du',    flag:'🇲🇦', m:'marocain',      f:'marocaine'},
-    {country:'Égypte',         prep:"de l'", flag:'🇪🇬', m:'égyptien',      f:'égyptienne'},
-    {country:'Sénégal',        prep:'du',    flag:'🇸🇳', m:'sénégalais',    f:'sénégalaise'},
-    {country:"Côte d'Ivoire",  prep:'de la', flag:'🇨🇮', m:'ivoirien',      f:'ivoirienne'},
-    {country:'Afrique du Sud', prep:"de l'", flag:'🇿🇦', m:'sud-africain',  f:'sud-africaine'},
-    {country:'Nigéria',        prep:'du',    flag:'🇳🇬', m:'nigérian',      f:'nigériane'},
-    {country:'Argentine',      prep:"de l'", flag:'🇦🇷', m:'argentin',      f:'argentine'},
-    {country:'Pérou',          prep:'du',    flag:'🇵🇪', m:'péruvien',      f:'péruvienne'},
-    {country:'Venezuela',      prep:'du',    flag:'🇻🇪', m:'vénézuélien',   f:'vénézuélienne'},
-    {country:'Cuba',           prep:'de',    flag:'🇨🇺', m:'cubain',        f:'cubaine'},
-    {country:'Japon',          prep:'du',    flag:'🇯🇵', m:'japonais',      f:'japonaise'},
-    {country:'Corée du Sud',   prep:'de la', flag:'🇰🇷', m:'coréen',        f:'coréenne'},
-    {country:'Vietnam',        prep:'du',    flag:'🇻🇳', m:'vietnamien',    f:'vietnamienne'},
-    {country:'Thaïlande',      prep:'de la', flag:'🇹🇭', m:'thaïlandais',   f:'thaïlandaise'},
-    {country:'Philippines',    prep:'des',   flag:'🇵🇭', m:'philippin',     f:'philippine'},
-    {country:'Indonésie',      prep:"de l'", flag:'🇮🇩', m:'indonésien',    f:'indonésienne'},
-    {country:'Pakistan',       prep:'du',    flag:'🇵🇰', m:'pakistanais',   f:'pakistanaise'},
-    {country:'Liban',          prep:'du',    flag:'🇱🇧', m:'libanais',      f:'libanaise'},
-    {country:'Australie',      prep:"de l'", flag:'🇦🇺', m:'australien',    f:'australienne'}
-  ];
-  var BUILDER_COUNTRIES = COUNTRIES.concat(EXTRA_COUNTRIES);
-
-  function prepJoiner(prep){ return prep.slice(-1) === "'" ? '' : ' '; }
-  function venirSentence(c){ return 'Je viens ' + c.prep + prepJoiner(c.prep) + c.country + '.'; }
-  function suisSentence(c, gender){ return 'Je suis ' + (gender==='f' ? c.f : c.m) + '.'; }
-
-  /* ---------------- country reference cards ---------------- */
-  var cardGender = {}; // idx -> 'm' | 'f'
-
-  function renderCountryGrid(){
-    var grid = document.getElementById('countryGrid');
-    grid.innerHTML = '';
-    COUNTRIES.forEach(function(c, i){
-      if(!cardGender[i]) cardGender[i] = 'm';
-      var card = document.createElement('div');
-      card.className = 'postcard';
-      card.innerHTML =
-        '<div class="top-row"><span class="flag">' + c.flag + '</span><span class="country-name">' + c.country + '</span></div>' +
-        '<div class="venir">' + venirSentence(c) + '</div>' +
-        '<div class="gender-pill">' +
-          '<button type="button" data-g="m" class="' + (cardGender[i]==='m'?'active':'') + '">masc.</button>' +
-          '<button type="button" data-g="f" class="' + (cardGender[i]==='f'?'active':'') + '">fém.</button>' +
-        '</div>' +
-        '<div class="je-suis"><span id="je-suis-' + i + '"></span></div>' +
-        '<div class="phon mono" id="phon-' + i + '"></div>';
-      grid.appendChild(card);
-
-      function refreshCard(){
-        var g = cardGender[i];
-        var jsEl = card.querySelector('#je-suis-' + i);
-        jsEl.textContent = suisSentence(c, g);
-        card.querySelector('#phon-' + i).textContent = g==='f' ? c.phonF : c.phonM;
-        card.querySelectorAll('.gender-pill button').forEach(function(b){
-          b.classList.toggle('active', b.getAttribute('data-g') === g);
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
         });
-      }
-      refreshCard();
-
-      var listenBtn = document.createElement('button');
-      listenBtn.type = 'button';
-      listenBtn.className = 'listen-btn';
-      listenBtn.setAttribute('aria-label', 'Listen');
-      listenBtn.innerHTML = '🔊';
-      listenBtn.addEventListener('click', function(){
-        speak(venirSentence(c) + ' ' + suisSentence(c, cardGender[i]));
-      });
-      card.querySelector('.je-suis').appendChild(listenBtn);
-
-      card.querySelectorAll('.gender-pill button').forEach(function(b){
-        b.addEventListener('click', function(){
-          cardGender[i] = b.getAttribute('data-g');
-          refreshCard();
-        });
-      });
-    });
-  }
-
-  /* ---------------- personal builder ---------------- */
-  var builderCountry = null; // index into BUILDER_COUNTRIES, or the string 'autre'
-  var builderGender = null;
-  var customCountry = '', customPrep = null, customM = '', customF = '';
-
-  function renderBuilderChips(){
-    var wrap = document.getElementById('builderChips');
-    wrap.innerHTML = '';
-    BUILDER_COUNTRIES.forEach(function(c, i){
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'flag-chip' + (builderCountry===i ? ' sel' : '');
-      chip.innerHTML = '<span>' + c.flag + '</span><span>' + c.country + '</span>';
-      chip.addEventListener('click', function(){
-        builderCountry = i;
-        renderBuilder();
-      });
-      wrap.appendChild(chip);
-    });
-    var autreChip = document.createElement('button');
-    autreChip.type = 'button';
-    autreChip.className = 'flag-chip autre' + (builderCountry==='autre' ? ' sel' : '');
-    autreChip.innerHTML = '<span>✏️</span><span>Autre / Other</span>';
-    autreChip.addEventListener('click', function(){
-      builderCountry = 'autre';
-      renderBuilder();
-    });
-    wrap.appendChild(autreChip);
-  }
-
-  document.getElementById('genM').addEventListener('click', function(){ builderGender='m'; renderBuilder(); });
-  document.getElementById('genF').addEventListener('click', function(){ builderGender='f'; renderBuilder(); });
-
-  document.getElementById('customCountryInput').addEventListener('input', function(){
-    customCountry = this.value.trim();
-    renderBuilder();
-  });
-  document.getElementById('customMInput').addEventListener('input', function(){
-    customM = this.value.trim();
-    renderBuilder();
-  });
-  document.getElementById('customFInput').addEventListener('input', function(){
-    customF = this.value.trim();
-    renderBuilder();
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('#customPrepPick button'), function(b){
-    b.addEventListener('click', function(){
-      customPrep = b.getAttribute('data-p');
-      Array.prototype.forEach.call(document.querySelectorAll('#customPrepPick button'), function(x){
-        x.classList.toggle('sel', x===b);
-      });
-      renderBuilder();
-    });
-  });
-
-  function builderSentence(){
-    if(builderCountry === 'autre'){
-      if(!customCountry || !customPrep || !builderGender) return null;
-      var adj = builderGender === 'f' ? customF : customM;
-      if(!adj) return null;
-      return 'Je viens ' + customPrep + prepJoiner(customPrep) + customCountry + '. Je suis ' + adj + '.';
-    }
-    if(builderCountry === null || !builderGender) return null;
-    var c = BUILDER_COUNTRIES[builderCountry];
-    return venirSentence(c) + ' ' + suisSentence(c, builderGender);
-  }
-
-  function renderBuilder(){
-    renderBuilderChips();
-    document.getElementById('genM').classList.toggle('selected', builderGender==='m');
-    document.getElementById('genF').classList.toggle('selected', builderGender==='f');
-    document.getElementById('customPanel').style.display = (builderCountry === 'autre') ? 'grid' : 'none';
-
-    var result = document.getElementById('builderResult');
-    var sent = builderSentence();
-    if(!sent){
-      var need = [];
-      if(builderCountry === null){
-        need.push('a country');
-      } else if(builderCountry === 'autre'){
-        if(!customCountry) need.push("your country's name");
-        if(!customPrep) need.push('a preposition');
-        if(!builderGender) need.push('masculin / féminin');
-        else if((builderGender==='f' && !customF) || (builderGender==='m' && !customM)) need.push('the nationality word');
-      }
-      if(builderCountry !== null && builderCountry !== 'autre' && !builderGender) need.push('masculin / féminin');
-      result.innerHTML = '<span class="placeholder">Pick ' + need.join(' and ') + ' to build your sentence.</span>';
+      }catch(e){ direNav(txt, btn, rate); }
     } else {
-      result.innerHTML = '<span class="txt">' + sent + '</span>';
-      var btn = document.createElement('button');
-      btn.className = 'listen-btn';
-      btn.type = 'button';
-      btn.setAttribute('aria-label','Listen');
-      btn.innerHTML = '🔊';
-      btn.addEventListener('click', function(){ speak(sent); });
-      result.appendChild(btn);
+      direNav(txt, btn, rate);
     }
-    updateCard();
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
 
-  /* ---------------- prep quiz ---------------- */
-  var prepCorrect = 0, prepTotal = 0, prepAnswered = false, prepTarget = null;
-
-  function newPrepRound(){
-    prepAnswered = false;
-    prepTarget = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
-    document.getElementById('prepPrompt').textContent = prepTarget.flag + '  ' + prepTarget.country + '  →  ?';
-    var opts = document.getElementById('prepOptions');
-    opts.innerHTML = '';
-    var shuffled = PREPS.slice().sort(function(){ return Math.random() - 0.5; });
-    shuffled.forEach(function(p){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'quiz-opt';
-      b.textContent = p;
-      b.addEventListener('click', function(){ answerPrep(p, b); });
-      opts.appendChild(b);
-    });
-    document.getElementById('prepFeedback').textContent = '';
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
   }
+  return "non";
+}
+window.juge = juge;
 
-  function answerPrep(chosen, btnEl){
-    if(prepAnswered) return;
-    prepAnswered = true;
-    prepTotal++;
-    var correct = chosen === prepTarget.prep;
-    if(correct) prepCorrect++;
-    document.getElementById('prepScore').textContent = 'Score : ' + prepCorrect + ' / ' + prepTotal;
-    document.querySelectorAll('#prepOptions .quiz-opt').forEach(function(b){
-      b.disabled = true;
-      if(b.textContent === prepTarget.prep) b.classList.add('correct');
-    });
-    if(!correct) btnEl.classList.add('wrong');
-    document.getElementById('prepFeedback').textContent = correct ?
-      '✅ Exactement — ' + venirSentence(prepTarget) :
-      '💡 ' + venirSentence(prepTarget);
-    if(window.__gtMark){
-      window.__gtWrongByEx = window.__gtWrongByEx || {};
-      if(!correct) (window.__gtWrongByEx['rr_nat_prep'] = window.__gtWrongByEx['rr_nat_prep'] || []).push(venirSentence(prepTarget));
-      window.__gtMark('rr_nat_prep', window.__gtWrongByEx['rr_nat_prep'] || []);
-    }
-    setTimeout(newPrepRound, 1600);
-  }
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
 
-  document.getElementById('prepSkip').addEventListener('click', newPrepRound);
-
-  /* ---------------- flag quiz (final activity) ---------------- */
-  var flagCorrect = 0, flagTotal = 0, flagAnswered = false, flagTarget = null;
-
-  function fullSentenceFor(c){ return venirSentence(c) + ' ' + suisSentence(c, 'm'); }
-
-  function buildFlagOptions(c){
-    var correct = fullSentenceFor(c);
-
-    // wrong preposition, same country + adjective
-    var otherPreps = PREPS.filter(function(p){ return p !== c.prep; });
-    var wrongPrep = otherPreps[Math.floor(Math.random()*otherPreps.length)];
-    var wrongPrepSent = 'Je viens ' + wrongPrep + ' ' + c.country + '. ' + suisSentence(c, 'm');
-
-    // wrong nationality word, same country + prep
-    var others = COUNTRIES.filter(function(o){ return o.country !== c.country; });
-    var swap = others[Math.floor(Math.random()*others.length)];
-    var wrongAdjSent = venirSentence(c) + ' Je suis ' + swap.m + '.';
-
-    // a completely different country's sentence
-    var swap2 = others[Math.floor(Math.random()*others.length)];
-    var wrongAllSent = fullSentenceFor(swap2);
-
-    var opts = [
-      {text: correct, correct: true},
-      {text: wrongPrepSent, correct: false},
-      {text: wrongAdjSent, correct: false},
-      {text: wrongAllSent, correct: false}
-    ];
-    // de-dupe in the rare case two distractors collide
-    var seen = {};
-    opts = opts.filter(function(o){
-      if(seen[o.text]) return false;
-      seen[o.text] = true;
-      return true;
-    });
-    while(opts.length < 4){
-      var extra = others[Math.floor(Math.random()*others.length)];
-      var t = fullSentenceFor(extra);
-      if(!seen[t]){ seen[t] = true; opts.push({text:t, correct:false}); }
-    }
-    return opts.sort(function(){ return Math.random() - 0.5; });
-  }
-
-  function newFlagRound(){
-    flagAnswered = false;
-    flagTarget = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
-    document.getElementById('flagPrompt').innerHTML = '<span class="flag-big">' + flagTarget.flag + '</span>';
-
-    var opts = buildFlagOptions(flagTarget);
-    var wrap = document.getElementById('flagOptions');
-    wrap.innerHTML = '';
-    opts.forEach(function(opt){
-      var row = document.createElement('div');
-      row.className = 'sent-opt-row';
-
-      var sel = document.createElement('button');
-      sel.type = 'button';
-      sel.className = 'sent-opt-select';
-      sel.textContent = opt.text;
-      sel.addEventListener('click', function(){ answerFlag(opt.correct, sel); });
-
-      var listenBtn = document.createElement('button');
-      listenBtn.type = 'button';
-      listenBtn.className = 'listen-btn';
-      listenBtn.setAttribute('aria-label', 'Listen');
-      listenBtn.innerHTML = '🔊';
-      listenBtn.addEventListener('click', function(){ speak(opt.text); });
-
-      row.appendChild(sel);
-      row.appendChild(listenBtn);
-      wrap.appendChild(row);
-    });
-    document.getElementById('flagFeedback').textContent = '';
-  }
-
-  function answerFlag(isCorrect, selEl){
-    if(flagAnswered) return;
-    flagAnswered = true;
-    flagTotal++;
-    if(isCorrect) flagCorrect++;
-    document.getElementById('flagScore').textContent = 'Score : ' + flagCorrect + ' / ' + flagTotal;
-    var correctText = fullSentenceFor(flagTarget);
-    document.querySelectorAll('#flagOptions .sent-opt-select').forEach(function(b){
-      b.disabled = true;
-      if(b.textContent === correctText) b.classList.add('correct');
-    });
-    if(!isCorrect) selEl.classList.add('wrong');
-    document.getElementById('flagFeedback').textContent = isCorrect ?
-      '✅ Exactement !' :
-      '💡 La bonne réponse : "' + correctText + '"';
-    if(window.__gtMark){
-      window.__gtWrongByEx = window.__gtWrongByEx || {};
-      if(!isCorrect) (window.__gtWrongByEx['rr_nat_flag'] = window.__gtWrongByEx['rr_nat_flag'] || []).push(correctText);
-      window.__gtMark('rr_nat_flag', window.__gtWrongByEx['rr_nat_flag'] || []);
-    }
-    setTimeout(newFlagRound, 1900);
-  }
-
-  document.getElementById('flagSkip').addEventListener('click', newFlagRound);
-
-  /* ---------------- passport card ---------------- */
-  function updateCard(){
-    var lines = document.getElementById('cardLines');
-    var sent = builderSentence();
-    if(!sent){
-      lines.innerHTML = '<div class="placeholder">Finish section 2 above — your sentence lands here.</div>';
-      return;
-    }
-    if(builderCountry === 'autre'){
-      var adj = builderGender === 'f' ? customF : customM;
-      lines.innerHTML =
-        '<div>Je viens ' + customPrep + prepJoiner(customPrep) + customCountry + '.</div>' +
-        '<div>Je suis ' + adj + '.</div>';
-      return;
-    }
-    var c = BUILDER_COUNTRIES[builderCountry];
-    lines.innerHTML =
-      '<div>' + venirSentence(c) + '</div>' +
-      '<div>' + suisSentence(c, builderGender) + '</div>';
-  }
-
-  document.getElementById('playCard').addEventListener('click', function(){
-    var sent = builderSentence();
-    if(sent) speak(sent);
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
   });
-  document.getElementById('resetCard').addEventListener('click', function(){
-    builderCountry = null;
-    builderGender = null;
-    customCountry = ''; customPrep = null; customM = ''; customF = '';
-    document.getElementById('customCountryInput').value = '';
-    document.getElementById('customMInput').value = '';
-    document.getElementById('customFInput').value = '';
-    Array.prototype.forEach.call(document.querySelectorAll('#customPrepPick button'), function(x){ x.classList.remove('sel'); });
-    renderBuilder();
-    document.getElementById('builder').scrollIntoView({behavior:'smooth', block:'start'});
-  });
+}
 
-  /* ---------------- init ---------------- */
-  renderCountryGrid();
-  renderBuilder();
-  newPrepRound();
-  newFlagRound();
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
+
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
+
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
+
+maj();
 })();
 </script>
+<script>
+(function(){
+"use strict";
 
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
+      }
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
+
+})();
+</script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
+  });
+})();
+</script>
 <script src="../../assets/i18n.js?v=3"></script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

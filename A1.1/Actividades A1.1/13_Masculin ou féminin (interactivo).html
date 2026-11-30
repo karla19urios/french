@@ -1,10 +1,17 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masculin ou féminin ? &middot; A1.1</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
+<script src="../../assets/tts.js?v=3"></script>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -114,695 +121,1141 @@
   }
 })();
 </script>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Masculin ou Féminin</title>
+
 <style>
-  
-  :root{
-    --bg:#EAF2FE;
-    --paper:#ffffff;
-    --paper-2:#F5F9FF;
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --line:#D5E3F8;
-    --bleu:#393B66;
-    --rouge:#378EF6;
-    --accent:#393B66;
-    --accent-ink:#393B66;
-    --green:#3f8f6d;
-    --green-bg:#e7f3ed;
-    --red:#ED2939;
-    --red-bg:#fdecec;
-    --shadow: 0 1px 2px rgba(57,59,102,.06), 0 8px 24px -12px rgba(57,59,102,.18);
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1D1F3A;
-      --paper:#2A2C50;
-      --paper-2:#31345E;
-      --ink:#F4F6FF;
-      --ink-soft:#B8B8B8;
-      --line:#3F4278;
-      --bleu:#378EF6;
-      --rouge:#7DB6FA;
-      --accent:#7DB6FA;
-      --accent-ink:#7DB6FA;
-      --green:#63c299;
-      --green-bg:#173226;
-      --red:#ED2939;
-      --red-bg:#3a1418;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1D1F3A;
-    --paper:#2A2C50;
-    --paper-2:#31345E;
-    --ink:#F4F6FF;
-    --ink-soft:#B8B8B8;
-    --line:#3F4278;
-    --bleu:#378EF6;
-    --rouge:#7DB6FA;
-    --accent:#7DB6FA;
-    --accent-ink:#7DB6FA;
-    --green:#63c299;
-    --green-bg:#173226;
-    --red:#ED2939;
-    --red-bg:#3a1418;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px 90px;}
-  h1,h2,h3{font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; color:var(--ink);}
-  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:.7188rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); font-weight:600;}
-  code, .mono{font-family:'IBM Plex Mono', monospace;}
-
-  /* ---- Tricolor stripe ---- */
-  .stripe{height:8px; background:linear-gradient(90deg, var(--bleu) 33%, #ffffff 33%, #ffffff 66%, var(--rouge) 66%);}
-
-  /* ---- Hero ---- */
-  .hero{
-    background: linear-gradient(180deg, var(--bleu) 0%, #000f42 100%);
-    color:#f3f5ff; padding:40px 20px 40px;
-  }
-  .hero-inner{max-width:900px; margin:0 auto;}
-  .hero h1{font-size:clamp(30px,4.4vw,44px); font-weight:600; color:#ffffff; letter-spacing:-.01em;}
-  .hero-meta{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap;}
-  .hero-meta div{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:#a9b6e8;}
-  .hero-meta b{display:block; color:#f3f5ff; font-size:.875rem; font-family:'Work Sans',sans-serif; font-weight:600; margin-top:2px;}
-
-  section{margin-top:46px;}
-  .wrap > section:first-of-type{margin-top:36px;}
-  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px;}
-  .sec-num{font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--accent-ink); font-weight:600;}
-  section h2{font-size:1.5625rem; font-weight:600;}
-  .sec-intro{color:var(--ink-soft); font-size:.9375rem; max-width:66ch; margin-top:6px;}
-
-  .card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:var(--shadow);}
-  .card + .card{margin-top:14px;}
-
-  table.poss{width:100%; border-collapse:collapse; margin-top:12px; font-size:.9062rem;}
-  table.poss th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.6562rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); padding:6px 10px; border-bottom:2px solid var(--line);}
-  table.poss td{padding:8px 10px; border-bottom:1px solid var(--line);}
-  table.poss tr:last-child td{border-bottom:none;}
-  table.poss .pron{color:var(--ink-soft); width:150px;}
-  table.poss .pos{font-weight:700; color:var(--accent-ink);}
-
-  .instr-box{border-left:3px solid var(--accent); background:var(--paper-2); border-radius:0 10px 10px 0; padding:14px 18px; margin:16px 0; font-size:.9062rem;}
-  .instr-box b{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
-  .instr-box s{color:var(--ink-soft);}
-
-  .note-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
-  @media (max-width:640px){.note-grid{grid-template-columns:1fr;}}
-  .note{background:var(--paper-2); border-radius:10px; padding:14px 16px; font-size:.8625rem;}
-  .note b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:6px;}
-  .note .fr{font-style:italic; color:var(--ink); display:block; margin-top:4px;}
-
-  /* suffix reference */
-  .suffix-cols{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px;}
-  @media (max-width:640px){.suffix-cols{grid-template-columns:1fr;}}
-  .suffix-col-h{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-ink); font-weight:600; margin-bottom:8px; padding-bottom:6px; border-bottom:2px solid var(--line);}
-  .suffix-row{display:flex; align-items:baseline; gap:8px; padding:5px 0; font-size:.85rem; border-bottom:1px dashed var(--line);}
-  .suffix-row:last-child{border-bottom:none;}
-  .suf{font-family:'IBM Plex Mono',monospace; font-weight:700; background:var(--paper-2); border-radius:5px; padding:1px 6px; font-size:.7812rem; flex:0 0 auto; color:var(--accent-ink);}
-  .suffix-row .ex{color:var(--ink);}
-  .suffix-row .tr{color:var(--ink-soft); font-size:.75rem;}
-
-  /* exercises */
-  .ex-block{margin-top:16px;}
-  .ex-tag{
-    display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
-    background:var(--bleu); color:#ffffff; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.8125rem;
-    margin-right:8px; flex:0 0 auto;
-  }
-  .ex-title{font-weight:600; font-size:.9688rem; display:flex; align-items:center; margin-bottom:4px;}
-  .ex-sub{color:var(--ink-soft); font-size:.8313rem; margin:2px 0 14px 34px;}
-  .ex-part{font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; margin:16px 0 6px;}
-  .ex-part:first-of-type{margin-top:4px;}
-  .cat-label{font-weight:700; font-size:.875rem; color:var(--ink); margin:14px 0 4px;}
-  .cat-label:first-child{margin-top:0;}
-  .cat-given{color:var(--ink-soft); font-weight:400; font-size:.8125rem; margin-left:8px;}
-
-  .fill-line{
-    display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 4px; padding:9px 0; font-size:.9375rem; border-bottom:1px dashed var(--line);
-  }
-  .fill-line:last-child{border-bottom:none;}
-  .fill-line .qn{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:.7812rem; width:16px;}
-  .blank{
-    padding:5px 8px; border-radius:6px; border:1px solid var(--line); background:var(--paper-2);
-    color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem;
-  }
-  .blank.w-full{width:100%; margin-top:4px;}
-  .blank.w-med{width:220px;}
-  .blank.w-sm{width:66px; text-align:center;}
-  .blank.tiny{width:56px; text-align:center;}
-  .blank:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .blank.ok{border-color:var(--green); background:var(--green-bg);}
-  .blank.no{border-color:var(--red); background:var(--red-bg);}
-  .given{font-weight:600; color:var(--accent-ink);}
-
-  .hint-chip{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--accent-ink); background:var(--paper-2); border:1px solid var(--line); border-radius:6px; padding:2px 7px; margin-right:6px; white-space:nowrap;}
-
-  .btn{font-family:'Work Sans',sans-serif; font-weight:600; font-size:.875rem; padding:10px 18px; border-radius:9px; border:none; cursor:pointer; background:var(--bleu); color:#ffffff;}
-  .btn:hover{background:var(--rouge);}
-  .btn.secondary{background:transparent; color:var(--ink); border:1px solid var(--line);}
-  .btn.secondary:hover{border-color:var(--accent); color:var(--accent-ink);}
-  .btn-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
-
-  /* phrase bank / production */
-  .phrase-bank{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;}
-  .phrase{font-family:'IBM Plex Mono',monospace; font-size:.7812rem; background:var(--paper-2); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer;}
-  .phrase:hover{border-color:var(--accent);}
-  .phrase .g{color:var(--ink-soft); margin-left:3px;}
-  textarea, input[type="text"].free{width:100%; min-height:44px; border-radius:10px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem; padding:11px 13px; resize:vertical;}
-  textarea:focus, input[type="text"].free:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .model-answer{display:none; margin-top:10px; background:var(--green-bg); border-radius:10px; padding:13px 16px; font-size:.875rem;}
-  .model-answer.show{display:block;}
-  .model-answer b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.07em; color:var(--green); margin-bottom:7px;}
-  .model-answer p{margin:3px 0;}
-
-  /* select drill */
-  .sel-line{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; font-size:.9375rem; padding:8px 0; border-bottom:1px dashed var(--line);}
-  .sel-line:last-child{border-bottom:none;}
-  select.blank{appearance:auto; cursor:pointer;}
-
-  .score-banner{margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--paper-2); border:1px solid var(--line); display:none; align-items:center; gap:14px;}
-  .score-banner.show{display:flex;}
-  .score-num{font-family:'Fraunces',serif; font-size:1.875rem; font-weight:600; color:var(--accent-ink);}
-
-  footer{max-width:900px; margin:60px auto 0; padding:20px; text-align:center; color:var(--ink-soft); font-size:.7812rem; font-family:'IBM Plex Mono',monospace;}
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
 </style>
-
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
 <div class="stripe"></div>
-<div class="hero">
-  <div class="hero-inner">
-    <h1>Masculin ou Féminin</h1>
-    <div class="hero-meta">
-      <div>Language<b>French · A1</b></div>
-      <div>Focus<b>Noun &amp; article gender</b></div>
-      <div>Time<b>~20 minutes</b></div>
-    </div>
-  </div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 63</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
 <div class="wrap">
-
-  <section id="sec-intro">
-    <div class="sec-head"><span class="sec-num">01</span><h2>How this lesson works</h2></div>
-    <p class="sec-intro">Every French noun is either masculine or feminine, and the article (<em>un/une</em>, <em>le/la</em>) has to match. First, how to spot the gender of people — then how word endings hint at the gender of everything else. Then every exercise from your worksheet, checked as you type.</p>
-  </section>
-
-  <!-- THEORY: PEOPLE -->
-  <section id="sec-people">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Le nom et l'article</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">A French noun almost always needs an article in front of it — and the article has to be the same gender as the noun.</p>
-      <div class="instr-box">
-        <b>Say it with an article</b>
-        <s style="color:var(--ink-soft);">Homme marche.</s> ✗ &nbsp;→&nbsp; <b style="color:var(--ink)">Un</b> homme marche. ✓
-      </div>
-      <table class="poss">
-        <tr><th></th><th>Masculin</th><th>Féminin</th></tr>
-        <tr><td class="pron">Personne</td><td class="pos">un homme</td><td class="pos">une femme</td></tr>
-        <tr><td class="pron">Chose</td><td class="pos">un arbre</td><td class="pos">une route</td></tr>
-      </table>
-      <p class="sec-intro" style="margin-top:10px;">Same liaison rule as before: <span class="mono">un ami</span>, <span class="mono">un homme</span> — the "n" links to the vowel that follows.</p>
-    </div>
-
-    <div class="card">
-      <div class="instr-box">
-        <b>Feminine of people = feminine of adjectives</b>
-        Add <b style="color:var(--ink)">-e</b> (or double the last consonant + e) — the same pattern you already know from adjectives.
-      </div>
-      <table class="poss">
-        <tr><th></th><th>Masculin</th><th>Féminin</th></tr>
-        <tr><td class="pron">student</td><td>un étudiant élégant</td><td>une étudiante élégante</td></tr>
-        <tr><td class="pron">musician</td><td>un musicien italien</td><td>une musicienne italienne</td></tr>
-        <tr><td class="pron">waiter</td><td>un serveur rêveur</td><td>une serveuse rêveuse</td></tr>
-        <tr><td class="pron">actor</td><td>un acteur séducteur</td><td>une actrice séductrice</td></tr>
-        <tr><td class="pron">journalist</td><td>un journaliste triste</td><td>une journaliste triste <span class="tr">(no change)</span></td></tr>
-      </table>
-      <div class="instr-box">
-        <b>Irregular pairs — different word entirely</b>
-        un homme → une femme &nbsp;·&nbsp; un monsieur → une dame &nbsp;·&nbsp; un garçon → une fille
-      </div>
-    </div>
-
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;"><b style="color:var(--ink)">Professions</b> follow a handful of suffix patterns:</p>
-      <table class="poss">
-        <tr><th>Pattern</th><th>Masculin</th><th>Féminin</th></tr>
-        <tr><td class="pron mono">-teur / -trice</td><td>acteur, réalisateur</td><td>actrice, réalisatrice</td></tr>
-        <tr><td class="pron mono">-er / -ère</td><td>boulanger</td><td>boulangère</td></tr>
-        <tr><td class="pron mono">-ier / -ière</td><td>poissonnier</td><td>poissonnière</td></tr>
-        <tr><td class="pron mono">-eur / -euse</td><td>danseur, chanteur</td><td>danseuse, chanteuse</td></tr>
-        <tr><td class="pron mono">-ien / -ienne</td><td>pharmacien, musicien</td><td>pharmacienne, musicienne</td></tr>
-      </table>
-      <div class="instr-box">
-        <b>Same word for both — épicène</b>
-        un/une ingénieur &nbsp;·&nbsp; un/une dentiste &nbsp;·&nbsp; un/une professeur(e) &nbsp;·&nbsp; un/une médecin
-      </div>
-    </div>
-  </section>
-
-  <!-- THEORY: ENDINGS -->
-  <section id="sec-endings">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Deviner le genre par la terminaison</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">For everything else — objects, places, ideas — the <b style="color:var(--ink)">ending of the word</b> is usually a reliable clue. From your slides:</p>
-      <div class="suffix-cols">
-        <div>
-          <div class="suffix-col-h">Masculine endings</div>
-          <div class="suffix-row"><span class="suf">-ment</span><span class="ex">le bâtiment</span><span class="tr">(building)</span></div>
-          <div class="suffix-row"><span class="suf">-oir</span><span class="ex">le devoir</span><span class="tr">(homework)</span></div>
-          <div class="suffix-row"><span class="suf">-al</span><span class="ex">le cheval</span><span class="tr">(horse)</span></div>
-          <div class="suffix-row"><span class="suf">-eau</span><span class="ex">le bureau</span><span class="tr">(desk/office)</span></div>
-          <div class="suffix-row"><span class="suf">-age</span><span class="ex">le mariage, le fromage</span></div>
-          <div class="suffix-row"><span class="suf">-ai</span><span class="ex">le délai</span><span class="tr">(delay)</span></div>
-          <div class="suffix-row"><span class="suf">-ou</span><span class="ex">le bijou</span><span class="tr">(jewelry)</span></div>
-          <div class="suffix-row"><span class="suf">-ier</span><span class="ex">le policier</span><span class="tr">(police officer)</span></div>
-          <div class="suffix-row"><span class="suf">-isme</span><span class="ex">le socialisme, le capitalisme</span></div>
-          <div class="suffix-row"><span class="suf">-phone</span><span class="ex">le téléphone</span></div>
-          <div class="suffix-row"><span class="suf">-cide</span><span class="ex">l'homicide</span></div>
-          <div class="suffix-row"><span class="suf">-drome</span><span class="ex">le syndrome</span></div>
-          <div class="suffix-row"><span class="suf">-scope</span><span class="ex">le microscope</span></div>
-          <div class="suffix-row"><span class="suf">-mètre</span><span class="ex">le sonomètre</span></div>
-          <div class="suffix-row"><span class="suf">-gramme</span><span class="ex">le télégramme</span></div>
-        </div>
-        <div>
-          <div class="suffix-col-h">Feminine endings</div>
-          <div class="suffix-row"><span class="suf">-tion</span><span class="ex">la relation</span></div>
-          <div class="suffix-row"><span class="suf">-sion</span><span class="ex">la vision, la compréhension</span></div>
-          <div class="suffix-row"><span class="suf">-ance</span><span class="ex">la nuance, la persévérance, la tolérance</span></div>
-          <div class="suffix-row"><span class="suf">-ence</span><span class="ex">la science, l'intelligence, l'importance</span></div>
-          <div class="suffix-row"><span class="suf">-ade</span><span class="ex">la promenade</span></div>
-          <div class="suffix-row"><span class="suf">-té</span><span class="ex">la liberté, l'égalité, la pauvreté</span></div>
-          <div class="suffix-row"><span class="suf">-ure</span><span class="ex">la voiture</span></div>
-          <div class="suffix-row"><span class="suf">-ie</span><span class="ex">la pharmacie, la vie, la technologie</span></div>
-          <div class="suffix-row"><span class="suf">-ière</span><span class="ex">la policière</span></div>
-          <div class="suffix-row"><span class="suf">-ette</span><span class="ex">la recette</span><span class="tr">(recipe)</span></div>
-          <div class="suffix-row"><span class="suf">-elle</span><span class="ex">l'intelligence artificielle</span></div>
-          <div class="suffix-row"><span class="suf">-esse</span><span class="ex">la richesse</span><span class="tr">(richness)</span></div>
-          <div class="suffix-row"><span class="suf">-ine</span><span class="ex">la vitamine</span></div>
-          <div class="suffix-row"><span class="suf">-logie</span><span class="ex">la sociologie, la psychologie</span></div>
-          <div class="suffix-row"><span class="suf">-phobie</span><span class="ex">la claustrophobie</span></div>
-          <div class="suffix-row"><span class="suf">-ée</span><span class="ex">la matinée, la soirée, la journée</span></div>
-        </div>
-      </div>
-      <div class="instr-box">
-        <b>Short (m) for counting, -ée (f) for the whole stretch of time</b>
-        un jour / la journée &nbsp;·&nbsp; un an / l'année &nbsp;·&nbsp; un matin / la matinée &nbsp;·&nbsp; un soir / la soirée
-      </div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title">Quick drill — <span style="margin-left:6px;">le</span>&nbsp;or&nbsp;<span>la</span>&nbsp;?</div>
-      <div class="ex-sub">New words, same endings from the table above.</div>
-      <div id="drill"></div>
-      <div class="btn-row" style="align-items:center;">
-        <button class="btn" data-check="drill">Check my answers</button>
-        <button class="btn secondary" data-reveal="drill">Show answers</button>
-        <button class="btn secondary" id="drill-continue">Next page →</button>
-        <span id="drill-page" class="hint-chip" style="margin-left:auto;">Page 1 of 3</span>
-      </div>
-      <div class="score-banner" id="drill-score"><div class="score-num" id="drill-score-num">0/8</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- PRACTICE -->
-  <section id="sec-practice">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Practice</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Placez l'article « un » ou « une », selon le modèle.</div>
-      <div class="ex-sub">The gender is given in parentheses — just pick the right article.</div>
-      <div id="ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="ex1">Check my answers</button><button class="btn secondary" data-reveal="ex1">Show answers</button></div>
-      <div class="score-banner" id="ex1-score"><div class="score-num" id="ex1-score-num">0/22</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">2</span>Complétez avec « un » ou « une ». Observez les adjectifs.</div>
-      <div class="ex-sub"><span class="given">1. une voiture française</span> — this time the adjective's ending gives away the gender.</div>
-      <div id="ex2"></div>
-      <div class="btn-row"><button class="btn" data-check="ex2">Check my answers</button><button class="btn secondary" data-reveal="ex2">Show answers</button></div>
-      <div class="score-banner" id="ex2-score"><div class="score-num" id="ex2-score-num">0/11</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">4</span>Complétez avec « un » ou « une ».</div>
-      <div class="ex-sub"><span class="given">1. Une dame entre dans une maison.</span> — every sentence has two articles to place.</div>
-      <div id="ex4"></div>
-      <div class="btn-row"><button class="btn" data-check="ex4">Check my answers</button><button class="btn secondary" data-reveal="ex4">Show answers</button></div>
-      <div class="score-banner" id="ex4-score"><div class="score-num" id="ex4-score-num">0/11</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">5</span>Observez l'adjectif et trouvez le nom. Continuez librement.</div>
-      <div class="ex-sub"><span class="given">1. Victoria Abril est une actrice espagnole.</span> — the adjective's ending tells you which word from the pair to pick.</div>
-      <div id="ex5"></div>
-      <div class="btn-row"><button class="btn" data-check="ex5">Check my answers</button><button class="btn secondary" data-reveal="ex5">Show answers</button></div>
-      <div class="score-banner" id="ex5-score"><div class="score-num" id="ex5-score-num">0/3</div><div>correct</div></div>
-
-      <div class="ex-part">Continuez librement</div>
-      <textarea id="produce5" placeholder="Un(e) autre exemple : … est un/une … (adjectif)…"></textarea>
-    </div>
-
-  </section>
-
+<header class="hero">
+  <div class="kicker">A1.1 &middot; Masculin ou féminin</div>
+  <h1>Masculin<br>ou féminin&nbsp;?</h1>
+  <p class="sub">Chaque nom français a un genre, et l'article doit suivre&nbsp;: <em>un / une</em>, <em>le / la / l'</em>. Les personnes, les professions, et les terminaisons qui trahissent le genre des choses.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> On lit d'abord <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Masculin ou féminin <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Terminaison &#8596; exemple <span>8 pts</span></a><a href="#exB"><span>2</span> un ou une ? <span>10 pts</span></a><a href="#exC"><span>3</span> Observe l'adjectif <span>10 pts</span></a><a href="#exD"><span>4</span> Deux articles <span>6 pts</span></a><a href="#exE"><span>5</span> le ou la ? <span>12 pts</span></a><a href="#exF"><span>6</span> Trouve le nom <span>6 pts</span></a><a href="#exG"><span>7</span> Dictée <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
-
-<footer>Adapted from the uploaded worksheet &amp; slides &middot; Leçon — Masculin ou féminin</footer>
-
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">une petite scène, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Sur le quai de la gare</h2>
+<p class="lead">Lis le texte, puis écoute-le. Observe les articles.</p>
+<div class="texte">
+<p>Il est sept heures. <mark>Un</mark> contrôleur siffle. <mark>Le</mark> train va partir.</p>
+<p><mark>Une</mark> dame court avec <mark>une</mark> valise rouge et <mark>un</mark> parapluie.</p>
+<p><mark>Un</mark> enfant mange <mark>une</mark> glace devant <mark>le</mark> kiosque à journaux.</p>
+<p><mark>Une</mark> étudiante cherche <mark>un</mark> siège&nbsp;: <mark>la</mark> voiture numéro 12 est pleine.</p>
+<p><mark>Un</mark> monsieur lit <mark>un</mark> magazine&nbsp;; à côté, <mark>une</mark> femme téléphone à <mark>sa</mark> sœur.</p>
+<p>Et devant <mark>l'</mark>horloge, <mark>un</mark> musicien joue de <mark>la</mark> guitare&nbsp;: <mark>les</mark> voyageurs sourient et <mark>le</mark> quai devient presque agréable&nbsp;!</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Il est sept heures. Un contrôleur siffle. Le train va partir. Une dame court avec une valise rouge et un parapluie. Un enfant mange une glace devant le kiosque à journaux. Une étudiante cherche un siège : la voiture numéro 12 est pleine. Un monsieur lit un magazine ; à côté, une femme téléphone à sa sœur. Et devant l&#x27;horloge, un musicien joue de la guitare : les voyageurs sourient et le quai devient presque agréable !" style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="une dame" data-note="«&amp;nbsp;Une dame court avec une valise rouge&amp;nbsp;»"><span>Qui court avec une valise rouge&nbsp;?</span><div class="opts"><button class="opt" type="button">une dame</button><button class="opt" type="button">un enfant</button><button class="opt" type="button">une étudiante</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une glace" data-note="«&amp;nbsp;Un enfant mange une glace&amp;nbsp;»"><span>L'enfant mange…</span><div class="opts"><button class="opt" type="button">une glace</button><button class="opt" type="button">un magazine</button><button class="opt" type="button">un gâteau</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un siège" data-note="«&amp;nbsp;Une étudiante cherche un siège&amp;nbsp;»"><span>Que cherche l'étudiante&nbsp;?</span><div class="opts"><button class="opt" type="button">un siège</button><button class="opt" type="button">un parapluie</button><button class="opt" type="button">une valise</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un magazine" data-note="«&amp;nbsp;Un monsieur lit un magazine&amp;nbsp;»"><span>Le monsieur lit…</span><div class="opts"><button class="opt" type="button">un magazine</button><button class="opt" type="button">un journal</button><button class="opt" type="button">un livre</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de la guitare" data-note="«&amp;nbsp;un musicien joue de la guitare&amp;nbsp;»"><span>De quoi joue le musicien&nbsp;?</span><div class="opts"><button class="opt" type="button">de la guitare</button><button class="opt" type="button">du piano</button><button class="opt" type="button">de la trompette</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">l'article, le féminin des personnes, les terminaisons</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Masculin ou féminin&nbsp;?</h2>
+<p class="lead">Écoute chaque exemple, puis répète.</p>
+<div class="card"><div class="regle"><b>1. En français, le nom va presque toujours avec un article</b>Et l'article doit être du <b>même genre</b> que le nom. On ne dit pas «&nbsp;Homme marche&nbsp;».<i><em><b>Un</b> homme marche.</em> &middot; <em><b>Une</b> femme marche.</em> &middot; <em>l'article indéfini&nbsp;: <b>un / une</b> &middot; l'article défini&nbsp;: <b>le / la / l'</b></em> <button class="audio" type="button" data-say="Un homme marche. Une femme marche. Un homme, une femme. Le livre, la table.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><table class="tab"><tr><th></th><th>Masculin</th><th>Féminin</th></tr><tr><td>Personne</td><td><b>un</b> homme, <b>un</b> garçon</td><td><b>une</b> femme, <b>une</b> fille</td></tr><tr><td>Chose</td><td><b>un</b> arbre, <b>le</b> train</td><td><b>une</b> route, <b>la</b> voiture</td></tr></table><p class="lead" style="margin:6px 0 0">Même liaison que d'habitude&nbsp;: <em>un<u>n</u>ami</em>, <em>un<u>n</u>homme</em>.</p><div style="margin:6px 0 0"><button class="audio" type="button" data-say="Un homme, une femme. Un garçon, une fille. Un arbre, une route. Le train, la voiture. Un ami, un homme." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter</button></div></div><div class="regle"><b>2. Le féminin des personnes&nbsp;: souvent + e</b>C'est la même règle que pour les adjectifs&nbsp;: on ajoute <b>-e</b>, parfois en doublant la consonne.<i><em>un étudiant élégant &rarr; une étudiant<b>e</b> élégant<b>e</b></em> &middot; <em>un musicien italien &rarr; une musicien<b>ne</b> italien<b>ne</b></em> &middot; <em>un serveur rêveur &rarr; une serv<b>euse</b> rêv<b>euse</b></em> &middot; <em>un acteur &rarr; une ac<b>trice</b></em> &middot; <em>un journaliste &rarr; une journaliste</em> (pas de changement) <button class="audio" type="button" data-say="Un étudiant élégant, une étudiante élégante. Un musicien italien, une musicienne italienne. Un serveur rêveur, une serveuse rêveuse. Un acteur, une actrice. Un journaliste, une journaliste.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><h3>&#128188; Les professions</h3><table class="tab"><tr><th>Terminaison</th><th>Masculin</th><th>Féminin</th></tr><tr><td>-teur / -trice</td><td>acteur, réalisateur</td><td>actrice, réalisatrice</td></tr><tr><td>-er / -ère</td><td>boulanger</td><td>boulangère</td></tr><tr><td>-ier / -ière</td><td>poissonnier</td><td>poissonnière</td></tr><tr><td>-eur / -euse</td><td>danseur, chanteur</td><td>danseuse, chanteuse</td></tr><tr><td>-ien / -ienne</td><td>pharmacien, musicien</td><td>pharmacienne, musicienne</td></tr><tr><td>même mot</td><td colspan="2">un/une dentiste &middot; un/une médecin &middot; un/une ingénieur &middot; un/une architecte</td></tr><tr><td>tout change</td><td colspan="2">un homme &rarr; une femme &middot; un monsieur &rarr; une dame &middot; un garçon &rarr; une fille</td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="Un acteur, une actrice. Un boulanger, une boulangère. Un poissonnier, une poissonnière. Un danseur, une danseuse. Un pharmacien, une pharmacienne. Un dentiste, une dentiste. Un homme, une femme. Un monsieur, une dame." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter les professions</button></div></div><div class="regle"><b>3. Pour les choses&nbsp;: regarde la terminaison du mot</b>Pour les objets, les lieux et les idées, la <b>fin du mot</b> donne presque toujours le genre.<i><b>Masculin</b>&nbsp;: -ment <em>(le bâtiment)</em>, -oir <em>(le devoir)</em>, -al <em>(le cheval)</em>, -eau <em>(le bureau)</em>, -age <em>(le fromage)</em>, -ou <em>(le bijou)</em>, -ier <em>(le cahier)</em>, -isme <em>(le socialisme)</em>, -phone <em>(le téléphone)</em>, -scope <em>(le microscope)</em>, -mètre <em>(le thermomètre)</em>, -gramme <em>(le programme)</em>, -cide <em>(le pesticide)</em><br><b>Féminin</b>&nbsp;: -tion <em>(la relation)</em>, -sion <em>(la vision)</em>, -ance <em>(la nuance)</em>, -ence <em>(la science)</em>, -ade <em>(la promenade)</em>, -té <em>(la liberté)</em>, -ure <em>(la voiture)</em>, -ie <em>(la sortie)</em>, -ette <em>(la baguette)</em>, -esse <em>(la vitesse)</em>, -ine <em>(la cuisine)</em>, -elle <em>(la nouvelle)</em>, -logie <em>(la biologie)</em>, -phobie <em>(la claustrophobie)</em>, -ée <em>(la journée)</em> <button class="audio" type="button" data-say="Le bâtiment, le devoir, le cheval, le bureau, le fromage. La relation, la vision, la nuance, la science, la promenade, la liberté, la voiture.">&#128264;</button></i></div><div class="regle"><b>4. Un petit piège&nbsp;: le jour et la journée</b>Le mot court sert à <b>compter</b>&nbsp;; le mot en <b>-ée</b> parle de la <b>durée</b> entière.<i><em>un jour / la journée</em> &middot; <em>un an / l'année</em> &middot; <em>un matin / la matinée</em> &middot; <em>un soir / la soirée</em> <button class="audio" type="button" data-say="Un jour, la journée. Un an, l&#x27;année. Un matin, la matinée. Un soir, la soirée.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots, toujours avec leur article</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#127991;&#65039; Avec son article <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="un homme &amp;middot; une femme"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un homme &middot; une femme</span><span class="en">a man · a woman</span></span></div>
+<div class="mot" data-say-host="un garçon &amp;middot; une fille"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un garçon &middot; une fille</span><span class="en">a boy · a girl</span></span></div>
+<div class="mot" data-say-host="un ami &amp;middot; une amie"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un ami &middot; une amie</span><span class="en">a friend</span></span></div>
+<div class="mot" data-say-host="une voiture"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une voiture</span><span class="en">a car</span></span></div>
+<div class="mot" data-say-host="un train &amp;middot; un bus"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un train &middot; un bus</span><span class="en">a train · a bus</span></span></div>
+<div class="mot" data-say-host="un avion &amp;middot; un bateau"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un avion &middot; un bateau</span><span class="en">a plane · a boat</span></span></div>
+<div class="mot" data-say-host="un hôtel"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un hôtel</span><span class="en">a hotel</span></span></div>
+<div class="mot" data-say-host="une maison"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une maison</span><span class="en">a house</span></span></div>
+<div class="mot" data-say-host="un appartement"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un appartement</span><span class="en">a flat</span></span></div>
+<div class="mot" data-say-host="une chambre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une chambre</span><span class="en">a bedroom</span></span></div>
+<div class="mot" data-say-host="un lit &amp;middot; un fauteuil"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un lit &middot; un fauteuil</span><span class="en">a bed · an armchair</span></span></div>
+<div class="mot" data-say-host="une table &amp;middot; une chaise"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une table &middot; une chaise</span><span class="en">a table · a chair</span></span></div>
+<div class="mot" data-say-host="un sandwich"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un sandwich</span><span class="en">a sandwich</span></span></div>
+<div class="mot" data-say-host="une salade"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une salade</span><span class="en">a salad</span></span></div>
+<div class="mot" data-say-host="un croissant &amp;middot; un gâteau"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un croissant &middot; un gâteau</span><span class="en">a croissant · a cake</span></span></div>
+<div class="mot" data-say-host="un livre &amp;middot; une leçon"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un livre &middot; une leçon</span><span class="en">a book · a lesson</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["un homme &middot; une femme", "a man · a woman"], ["un garçon &middot; une fille", "a boy · a girl"], ["un ami &middot; une amie", "a friend"], ["une voiture", "a car"], ["un train &middot; un bus", "a train · a bus"], ["un avion &middot; un bateau", "a plane · a boat"], ["un hôtel", "a hotel"], ["une maison", "a house"], ["un appartement", "a flat"], ["une chambre", "a bedroom"], ["un lit &middot; un fauteuil", "a bed · an armchair"], ["une table &middot; une chaise", "a table · a chair"], ["un sandwich", "a sandwich"], ["une salade", "a salad"], ["un croissant &middot; un gâteau", "a croissant · a cake"], ["un livre &middot; une leçon", "a book · a lesson"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">sept exercices autocorrigés &middot; 58 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Terminaison &#8596; exemple</h2>
+<p class="lead">8 points &middot; Associe chaque terminaison à son exemple.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["-ment → masculin", "le bâtiment"], ["-eau → masculin", "le bureau"], ["-age → masculin", "le fromage"], ["-isme → masculin", "le socialisme"], ["-tion → féminin", "la relation"], ["-té → féminin", "la liberté"], ["-ure → féminin", "la voiture"], ["-ence → féminin", "la science"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> «&nbsp;un&nbsp;» ou «&nbsp;une&nbsp;»&nbsp;?</h2>
+<p class="lead">10 points &middot; Le genre est entre parenthèses&nbsp;: choisis l'article.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="un" data-note="masculin &amp;rarr; un"><span>… homme <i>(m)</i></span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin &amp;rarr; une"><span>… femme <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin &amp;rarr; une"><span>… amie <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin"><span>… voiture <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un" data-note="masculin"><span>… avion <i>(m)</i></span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin"><span>… chambre <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un" data-note="masculin"><span>… fauteuil <i>(m)</i></span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin"><span>… chaise <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un" data-note="masculin"><span>… gâteau <i>(m)</i></span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="féminin"><span>… salade <i>(f)</i></span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Observe l'adjectif</h2>
+<p class="lead">10 points &middot; La terminaison de l'adjectif trahit le genre du nom.</p>
+<div class="pastille"><span>un</span><span>une</span></div>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="blonde &amp;rarr; féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une|Une" size="4" autocomplete="off" spellcheck="false"></span> femme blonde<div class="vd"></div></div>
+<div class="q" data-note="blanche &amp;rarr; féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une|Une" size="4" autocomplete="off" spellcheck="false"></span> maison blanche<div class="vd"></div></div>
+<div class="q" data-note="italien &amp;rarr; masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un|Un" size="3" autocomplete="off" spellcheck="false"></span> restaurant italien<div class="vd"></div></div>
+<div class="q" data-note="bon &amp;rarr; masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un|Un" size="3" autocomplete="off" spellcheck="false"></span> bon disque<div class="vd"></div></div>
+<div class="q" data-note="verte &amp;rarr; féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une|Une" size="4" autocomplete="off" spellcheck="false"></span> salade verte<div class="vd"></div></div>
+<div class="q" data-note="américain &amp;rarr; masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un|Un" size="3" autocomplete="off" spellcheck="false"></span> ami américain<div class="vd"></div></div>
+<div class="q" data-note="intéressant &amp;rarr; masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un|Un" size="3" autocomplete="off" spellcheck="false"></span> film intéressant<div class="vd"></div></div>
+<div class="q" data-note="importante &amp;rarr; féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une|Une" size="4" autocomplete="off" spellcheck="false"></span> leçon importante<div class="vd"></div></div>
+<div class="q" data-note="vert &amp;rarr; masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un|Un" size="3" autocomplete="off" spellcheck="false"></span> bus vert<div class="vd"></div></div>
+<div class="q" data-note="noire &amp;rarr; féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une|Une" size="4" autocomplete="off" spellcheck="false"></span> valise noire<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Deux articles par phrase</h2>
+<p class="lead">6 points &middot; Un article est donné, complète l'autre.</p>
+<div class="pastille"><span>un</span><span>une</span></div>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-note="maison = féminin">Une dame entre dans <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une" size="4" autocomplete="off" spellcheck="false"></span> maison.<div class="vd"></div></div>
+<div class="q" data-note="garçon = masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Un|un" size="3" autocomplete="off" spellcheck="false"></span> garçon regarde une voiture.<div class="vd"></div></div>
+<div class="q" data-note="gâteau = masculin">Une fille mange <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un" size="3" autocomplete="off" spellcheck="false"></span> gâteau.<div class="vd"></div></div>
+<div class="q" data-note="homme = masculin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Un|un" size="3" autocomplete="off" spellcheck="false"></span> homme dîne dans un restaurant.<div class="vd"></div></div>
+<div class="q" data-note="livre = masculin">Un étudiant achète <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un" size="3" autocomplete="off" spellcheck="false"></span> livre.<div class="vd"></div></div>
+<div class="q" data-note="femme = féminin"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Une|une" size="4" autocomplete="off" spellcheck="false"></span> femme cherche un appartement.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> «&nbsp;le&nbsp;» ou «&nbsp;la&nbsp;»&nbsp;? La terminaison décide</h2>
+<p class="lead">12 points &middot; Des mots nouveaux, les mêmes terminaisons.</p>
+<div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-answer="le" data-note="-ment &amp;rarr; masculin"><span>… gouvernement <i>(-ment)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-tion &amp;rarr; féminin"><span>… question <i>(-tion)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le" data-note="-oir &amp;rarr; masculin"><span>… miroir <i>(-oir)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-ance &amp;rarr; féminin"><span>… chance <i>(-ance)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le" data-note="-eau &amp;rarr; masculin"><span>… tableau <i>(-eau)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-ence &amp;rarr; féminin"><span>… présence <i>(-ence)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le" data-note="-age &amp;rarr; masculin"><span>… voyage <i>(-age)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-té &amp;rarr; féminin"><span>… santé <i>(-té)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le" data-note="-ier &amp;rarr; masculin"><span>… cahier <i>(-ier)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-ure &amp;rarr; féminin"><span>… nature <i>(-ure)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le" data-note="-isme &amp;rarr; masculin"><span>… réalisme <i>(-isme)</i></span><div class="opts"><button class="opt" type="button">le</button><button class="opt" type="button">la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la" data-note="-ette &amp;rarr; féminin"><span>… baguette <i>(-ette)</i></span><div class="opts"><button class="opt" type="button">la</button><button class="opt" type="button">le</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exF"><span class="n">6</span> Trouve le nom</h2>
+<p class="lead">6 points &middot; L'adjectif te dit quel mot de la paire choisir.</p>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-answer="une actrice" data-note="espagnole &amp;rarr; féminin"><span>Victoria Abril est … espagnole.</span><div class="opts"><button class="opt" type="button">une actrice</button><button class="opt" type="button">un acteur</button><button class="opt" type="button">une acteur</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un musicien" data-note="indien &amp;rarr; masculin"><span>Ravi Shankar est … indien.</span><div class="opts"><button class="opt" type="button">un musicien</button><button class="opt" type="button">une musicienne</button><button class="opt" type="button">un musicienne</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une architecte" data-note="italienne &amp;rarr; féminin"><span>Gae Aulenti est … italienne.</span><div class="opts"><button class="opt" type="button">une architecte</button><button class="opt" type="button">un architecte</button><button class="opt" type="button">une architecture</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une danseuse" data-note="américaine &amp;rarr; féminin"><span>Carolyn Carlson est … américaine.</span><div class="opts"><button class="opt" type="button">une danseuse</button><button class="opt" type="button">un danseur</button><button class="opt" type="button">une danseur</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une scientifique" data-note="polonaise &amp;rarr; féminin"><span>Marie Curie est … polonaise.</span><div class="opts"><button class="opt" type="button">une scientifique</button><button class="opt" type="button">un scientifique</button><button class="opt" type="button">une science</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un entraîneur" data-note="français &amp;rarr; masculin"><span>Zinédine Zidane est … français.</span><div class="opts"><button class="opt" type="button">un entraîneur</button><button class="opt" type="button">une entraîneuse</button><button class="opt" type="button">un entraîneuse</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exG"><span class="n">7</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris l'article que tu entends.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">L'</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">La</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Le</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Un</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Une</span></div><div class="card" id="bG" data-bloc>
+<div class="liste">
+<div class="q" data-note="une dame"><button class="audio" type="button" data-say="Une dame entre dans la maison." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Une|une" size="5" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="un garçon"><button class="audio" type="button" data-say="Un garçon regarde la voiture." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Un|un" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="la fille"><button class="audio" type="button" data-say="La fille mange un gâteau." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="La|la" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="le restaurant"><button class="audio" type="button" data-say="Le restaurant est italien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Le|le" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="la leçon"><button class="audio" type="button" data-say="La leçon est importante." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="La|la" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="l&#x27;hôtel"><button class="audio" type="button" data-say="L&#x27;hôtel est grand." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="L&#x27;|l&#x27;" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ma chambre (40-50 mots)</h3>
+  <p class="consigne">Décris ta chambre ou ta classe en six phrases. Chaque nom doit avoir son article&nbsp;: <b>un, une, le, la, l'</b>. Ajoute un adjectif accordé à chaque fois.</p>
+  <div class="tags"><span class="tag">Dans ma chambre, il y a…</span><span class="tag">un / une</span><span class="tag">le / la / l'</span><span class="tag">Le … est…</span><span class="tag">La … est…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Dans ma chambre, il y a un lit, une table et une chaise. Le lit est grand et la table est petite. Il y a aussi un fauteuil bleu et une lampe blanche. La fenêtre est grande : j&#x27;aime beaucoup la lumière ! Sur la table, il y a un livre et un téléphone.">&#128264;</button><br><em>Dans ma chambre, il y a un lit, une table et une chaise. Le lit est grand et la table est petite. Il y a aussi un fauteuil bleu et une lampe blanche. La fenêtre est grande&nbsp;: j'aime beaucoup la lumière&nbsp;! Sur la table, il y a un livre et un téléphone.</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Un téléphone, une table, une chaise, un livre, un sac."><strong>1.</strong> Nomme cinq objets autour de toi avec <em>un</em> ou <em>une</em>. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Mon père est boulanger. Ma mère est pharmacienne. Ma sœur est danseuse."><strong>2.</strong> Dis la profession de trois personnes de ta famille, au masculin ou au féminin. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="La liberté, parce que ça finit par -té. Le bâtiment, parce que ça finit par -ment."><strong>3.</strong> Devine le genre&nbsp;: la liberté, le bâtiment, la promenade, le bureau. Explique pourquoi. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.1</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 63;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  function norm(s){
-    return (s||"").normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()
-      .replace(/\s+/g,' ').replace(/['’]/g,"'").replace(/[?!.]+$/g,'').trim();
-  }
-  function matches(val, answers){
-    var v = norm(val);
-    if(!v) return false;
-    return answers.some(function(a){ return norm(a) === v; });
-  }
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  function buildFillExercise(containerId, items){
-    var container = document.getElementById(containerId);
-    items.forEach(function(item, i){
-      var line = document.createElement('div');
-      line.className = 'fill-line';
-      var html = '<span class="qn">'+(i+1)+'.</span> ';
-      html += item.hint ? '<span class="hint-chip">'+item.hint+'</span>' : '';
-      html += item.pre ? '<span>'+item.pre+'</span> ' : '';
-      if(item.given){
-        html += '<span class="given">'+item.given+'</span>';
-      } else {
-        html += '<input class="blank '+(item.width||'w-med')+'" type="text" autocomplete="off" data-idx="'+i+'">';
-      }
-      html += item.post ? ' <span>'+item.post+'</span>' : '';
-      line.innerHTML = html;
-      container.appendChild(line);
-    });
-
-    function allInputs(){ return container.querySelectorAll('input.blank'); }
-
-    document.querySelector('[data-check="'+containerId+'"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx;
-        var item = items[idx];
-        total++;
-        input.classList.remove('ok','no');
-        if(matches(input.value, item.answers)){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      var sb = document.getElementById(containerId+'-score');
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = score+'/'+total; }
-    });
-    document.querySelector('[data-reveal="'+containerId+'"]').addEventListener('click', function(){
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = items[idx].answers[0];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      var sb = document.getElementById(containerId+'-score');
-      var totalBlanks = allInputs().length;
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = totalBlanks+'/'+totalBlanks; }
-    });
-  }
-
-  /* ---------------- Quick drill: le / la ---------------- */
-  (function(){
-    var container = document.getElementById('drill');
-    var items = [
-      {word:"gouvernement", suf:"-ment", answer:"le"},
-      {word:"question", suf:"-tion", answer:"la"},
-      {word:"miroir", suf:"-oir", answer:"le"},
-      {word:"chance", suf:"-ance", answer:"la"},
-      {word:"canal", suf:"-al", answer:"le"},
-      {word:"présence", suf:"-ence", answer:"la"},
-      {word:"tableau", suf:"-eau", answer:"le"},
-      {word:"façade", suf:"-ade", answer:"la"},
-      {word:"voyage", suf:"-age", answer:"le"},
-      {word:"santé", suf:"-té", answer:"la"},
-      {word:"balai", suf:"-ai", answer:"le"},
-      {word:"nature", suf:"-ure", answer:"la"},
-      {word:"genou", suf:"-ou", answer:"le"},
-      {word:"sortie", suf:"-ie", answer:"la"},
-      {word:"cahier", suf:"-ier", answer:"le"},
-      {word:"rivière", suf:"-ière", answer:"la"},
-      {word:"réalisme", suf:"-isme", answer:"le"},
-      {word:"baguette", suf:"-ette", answer:"la"},
-      {word:"saxophone", suf:"-phone", answer:"le"},
-      {word:"vitesse", suf:"-esse", answer:"la"},
-      {word:"pesticide", suf:"-cide", answer:"le"},
-      {word:"cuisine", suf:"-ine", answer:"la"},
-      {word:"syndrome", suf:"-drome", answer:"le"},
-      {word:"géologie", suf:"-logie", answer:"la"}
-    ];
-    var BATCH = 8;
-    var totalPages = Math.ceil(items.length / BATCH);
-    var page = 0;
-    var continueBtn = document.getElementById('drill-continue');
-    var pageLabel = document.getElementById('drill-page');
-    var scoreBanner = document.getElementById('drill-score');
-
-    function renderPage(p){
-      container.innerHTML = '';
-      var start = p * BATCH;
-      var end = Math.min(start + BATCH, items.length);
-      for(var i = start; i < end; i++){
-        var item = items[i];
-        var line = document.createElement('div');
-        line.className = 'sel-line';
-        line.innerHTML = '<span class="qn">'+(i+1)+'.</span> ' +
-          '<select class="blank" data-idx="'+i+'"><option value="">…</option><option value="le">le</option><option value="la">la</option></select> ' +
-          item.word+' <span class="hint-chip" style="margin-left:6px;">'+item.suf+'</span>';
-        container.appendChild(line);
-      }
-      scoreBanner.classList.remove('show');
-      pageLabel.textContent = 'Page '+(p+1)+' of '+totalPages;
-      continueBtn.textContent = (p+1 < totalPages) ? 'Next page →' : 'Restart from page 1';
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
     }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
+  }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
 
-    renderPage(page);
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
 
-    continueBtn.addEventListener('click', function(){
-      page = (page + 1) % totalPages;
-      renderPage(page);
-    });
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
 
-    document.querySelector('[data-check="drill"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx;
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
+  });
+}
+
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
         total++;
-        sel.classList.remove('ok','no');
-        if(sel.value === items[idx].answer){ sel.classList.add('ok'); score++; }
-        else { sel.classList.add('no'); }
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
       });
-      scoreBanner.classList.add('show');
-      document.getElementById('drill-score-num').textContent = score+'/'+total;
-    });
-    document.querySelector('[data-reveal="drill"]').addEventListener('click', function(){
-      var total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx;
-        total++;
-        sel.value = items[idx].answer;
-        sel.classList.remove('no'); sel.classList.add('ok');
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
       });
-      scoreBanner.classList.add('show');
-      document.getElementById('drill-score-num').textContent = total+'/'+total;
-    });
-  })();
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
 
-  /* ---------------- Ex1: un / une by category ---------------- */
-  (function(){
-    var container = document.getElementById('ex1');
-    var categories = [
-      {label:"Personnes", given:"un garçon (m) · une fille (f)", items:[["homme","m"],["femme","f"],["ami","m"],["amie","f"]]},
-      {label:"Transports", items:[["voiture","f"],["bus","m"],["train","m"],["avion","m"],["bateau","m"]]},
-      {label:"Logement", items:[["hôtel","m"],["maison","f"],["appartement","m"],["chambre","f"]]},
-      {label:"Meubles", items:[["lit","m"],["table","f"],["chaise","f"],["divan","m"],["fauteuil","m"]]},
-      {label:"Aliments", items:[["sandwich","m"],["salade","f"],["croissant","m"],["gâteau","m"]]}
-    ];
-    var answers = [];
-    categories.forEach(function(cat){
-      var head = document.createElement('div');
-      head.className = 'cat-label';
-      head.innerHTML = cat.label+' :' + (cat.given ? '<span class="cat-given">'+cat.given+'</span>' : '');
-      container.appendChild(head);
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
 
-      cat.items.forEach(function(it){
-        var word = it[0], gender = it[1];
-        var idx = answers.length;
-        answers.push(gender === 'm' ? 'un' : 'une');
-        var line = document.createElement('div');
-        line.className = 'fill-line';
-        line.innerHTML = '<input class="blank tiny" type="text" autocomplete="off" data-idx="'+idx+'"> '+word+' <span class="hint-chip">'+gender+'</span>';
-        container.appendChild(line);
-      });
-    });
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
 
-    document.querySelector('[data-check="ex1"]').addEventListener('click', function(){
-      var score = 0;
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.classList.remove('ok','no');
-        if(matches(input.value, [answers[idx]])){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      document.getElementById('ex1-score').classList.add('show');
-      document.getElementById('ex1-score-num').textContent = score+'/'+answers.length;
-    });
-    document.querySelector('[data-reveal="ex1"]').addEventListener('click', function(){
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = answers[idx];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      document.getElementById('ex1-score').classList.add('show');
-      document.getElementById('ex1-score-num').textContent = answers.length+'/'+answers.length;
-    });
-  })();
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
 
-  /* ---------------- Ex2: un / une from the adjective ---------------- */
-  buildFillExercise('ex2', [
-    {post:"femme blonde", answers:["une"], width:"w-sm"},
-    {post:"maison blanche", answers:["une"], width:"w-sm"},
-    {post:"restaurant italien", answers:["un"], width:"w-sm"},
-    {post:"bon disque", answers:["un"], width:"w-sm"},
-    {post:"salade verte", answers:["une"], width:"w-sm"},
-    {post:"ami américain", answers:["un"], width:"w-sm"},
-    {post:"film intéressant", answers:["un"], width:"w-sm"},
-    {post:"leçon importante", answers:["une"], width:"w-sm"},
-    {post:"bus vert", answers:["un"], width:"w-sm"},
-    {post:"garçon blond", answers:["un"], width:"w-sm"},
-    {post:"valise noire", answers:["une"], width:"w-sm"}
-  ]);
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
 
-  /* ---------------- Ex4: two articles per sentence ---------------- */
-  (function(){
-    var container = document.getElementById('ex4');
-    var sentences = [
-      {given1:"Une", t1:" dame entre dans", ans2:"une", t2:" maison."},
-      {ans1:"un", t1:" garçon regarde", ans2:"une", t2:" voiture."},
-      {ans1:"une", t1:" fille mange", ans2:"un", t2:" gâteau."},
-      {ans1:"un", t1:" homme dîne dans", ans2:"un", t2:" restaurant."},
-      {ans1:"un", t1:" étudiant achète", ans2:"un", t2:" livre."},
-      {ans1:"une", t1:" femme cherche", ans2:"un", t2:" appartement."}
-    ];
-    var answers = [];
-    sentences.forEach(function(s, i){
-      var line = document.createElement('div');
-      line.className = 'fill-line';
-      var html = '<span class="qn">'+(i+1)+'.</span> ';
-      if(s.given1){
-        html += '<span class="given">'+s.given1+'</span>';
-      } else {
-        html += '<input class="blank tiny" type="text" autocomplete="off" data-idx="'+answers.length+'">';
-        answers.push(s.ans1);
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
       }
-      html += '<span>'+s.t1+'</span> ';
-      html += '<input class="blank tiny" type="text" autocomplete="off" data-idx="'+answers.length+'">';
-      answers.push(s.ans2);
-      html += '<span>'+s.t2+'</span>';
-      line.innerHTML = html;
-      container.appendChild(line);
-    });
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
 
-    document.querySelector('[data-check="ex4"]').addEventListener('click', function(){
-      var score = 0;
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.classList.remove('ok','no');
-        if(matches(input.value, [answers[idx]])){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      document.getElementById('ex4-score').classList.add('show');
-      document.getElementById('ex4-score-num').textContent = score+'/'+answers.length;
-    });
-    document.querySelector('[data-reveal="ex4"]').addEventListener('click', function(){
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = answers[idx];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      document.getElementById('ex4-score').classList.add('show');
-      document.getElementById('ex4-score-num').textContent = answers.length+'/'+answers.length;
-    });
-  })();
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
 
-  /* ---------------- Ex5: choose the right word from the pair ---------------- */
-  buildFillExercise('ex5', [
-    {hint:"un musicien / une musicienne", pre:"Ravi Shankar est", answers:["un musicien"], width:"w-med", post:"indien."},
-    {hint:"un architecte / une architecte", pre:"Gae Aulenti est", answers:["une architecte"], width:"w-med", post:"italienne."},
-    {hint:"un danseur / une danseuse", pre:"Carolyn Carlson est", answers:["une danseuse"], width:"w-med", post:"américaine."}
-  ]);
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
 
 })();
 </script>
-
-<script data-gt-datacheck-instrumentation="1">
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
 (function(){
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.dataset || !t.dataset.check) return;
-    var id = t.dataset.check;
-    var container = document.getElementById(id);
-    if(!container) return;
-    var wrongList = [];
-    container.querySelectorAll('.no, .bad').forEach(function(el){
-      var row = el;
-      if(el.tagName === 'INPUT' || el.tagName === 'SELECT'){
-        row = el.closest('.fill-line, .sel-line') || el.parentElement || el;
-      }
-      var txt = (row.textContent || '').replace(/\s+/g,' ').trim();
-      if(txt) wrongList.push(txt);
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
     });
-    if(window.__gtMark) window.__gtMark(id, wrongList);
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
   });
 })();
 </script>
 <script src="../../assets/i18n.js?v=3"></script>
-<script>
-I18N.add({
-"Every French noun is either masculine or feminine, and the article (":{es:"Todo sustantivo francés es masculino o femenino, y el artículo (",fr:"Tout nom français est masculin ou féminin, et l'article ("},
-") has to match. First, how to spot the gender of people — then how word endings hint at the gender of everything else. Then every exercise from your worksheet, checked as you type.":{es:") tiene que concordar. Primero, cómo reconocer el género de las personas; después, cómo la terminación de la palabra indica el género de todo lo demás. Y luego todos los ejercicios de tu hoja, corregidos mientras escribes.",fr:") doit s'accorder. D'abord, comment reconnaître le genre des personnes — puis comment la terminaison du mot indique le genre de tout le reste. Ensuite, tous les exercices de votre fiche, corrigés au fil de la frappe."},
-"A French noun almost always needs an article in front of it — and the article has to be the same gender as the noun.":{es:"Un sustantivo francés casi siempre necesita un artículo delante, y ese artículo tiene que ser del mismo género que el sustantivo.",fr:"Un nom français a presque toujours besoin d'un article devant lui — et cet article doit être du même genre que le nom."},
-"Say it with an article":{es:"Dilo con artículo",fr:"Dites-le avec un article"},
-"Same liaison rule as before:":{es:"La misma regla de liaison de antes:",fr:"Même règle de liaison qu'avant :"},
-"— the \"n\" links to the vowel that follows.":{es:"— la «n» se enlaza con la vocal que sigue.",fr:"— le « n » se lie à la voyelle qui suit."},
-"(or double the last consonant + e) — the same pattern you already know from adjectives.":{es:"(o duplicar la última consonante + e): el mismo patrón que ya conoces de los adjetivos.",fr:"(ou doubler la dernière consonne + e) — le même schéma que pour les adjectifs."},
-"(no change)":{es:"(sin cambio)",fr:"(pas de changement)"},
-"Irregular pairs — different word entirely":{es:"Parejas irregulares: palabra totalmente distinta",fr:"Paires irrégulières — un mot complètement différent"},
-"Same word for both — épicène":{es:"La misma palabra para los dos: epiceno",fr:"Le même mot pour les deux — épicène"},
-"For everything else — objects, places, ideas — the":{es:"Para todo lo demás —objetos, lugares, ideas— la",fr:"Pour tout le reste — objets, lieux, idées — la"},
-"ending of the word":{es:"terminación de la palabra",fr:"terminaison du mot"},
-"is usually a reliable clue. From your slides:":{es:"suele ser una pista fiable. De tus diapositivas:",fr:"est en général un indice fiable. D'après vos diapositives :"},
-"Short (m) for counting, -ée (f) for the whole stretch of time":{es:"Forma corta (m) para contar, -ée (f) para el periodo completo",fr:"Forme courte (m) pour compter, -ée (f) pour la durée entière"},
-"Quick drill —":{es:"Práctica rápida:",fr:"Exercice rapide —"},
-"New words, same endings from the table above.":{es:"Palabras nuevas, las mismas terminaciones de la tabla de arriba.",fr:"De nouveaux mots, les mêmes terminaisons que dans le tableau ci-dessus."},
-"Next page →":{es:"Página siguiente →",fr:"Page suivante →"},
-"Practice":{es:"Práctica",fr:"Pratique"},
-"The gender is given in parentheses — just pick the right article.":{es:"El género viene entre paréntesis: solo elige el artículo correcto.",fr:"Le genre est donné entre parenthèses — choisissez simplement le bon article."},
-"— this time the adjective's ending gives away the gender.":{es:"— esta vez la terminación del adjetivo delata el género.",fr:"— cette fois, la terminaison de l'adjectif révèle le genre."},
-"— every sentence has two articles to place.":{es:"— cada frase lleva dos artículos que colocar.",fr:"— chaque phrase contient deux articles à placer."},
-"— the adjective's ending tells you which word from the pair to pick.":{es:"— la terminación del adjetivo te dice cuál de las dos palabras elegir.",fr:"— la terminaison de l'adjectif indique lequel des deux mots choisir."},
-"Adapted from the uploaded worksheet & slides · Leçon — Masculin ou féminin":{es:"Adaptado de la hoja y las diapositivas del curso · Lección — Masculin ou féminin",fr:"Adapté de la fiche et des diapositives du cours · Leçon — Masculin ou féminin"}
-});
-</script>
-
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

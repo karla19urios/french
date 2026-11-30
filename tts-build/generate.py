@@ -67,11 +67,11 @@ def main():
     ca = sorted(v["ShortName"] for v in voices if v.get("Locale") == "fr-CA" and v["ShortName"].endswith("Neural") and ":" not in v["ShortName"])  # standard neural voices (HD variants are billed separately)
     fem = [v["ShortName"] for v in voices if v["ShortName"] in ca and v.get("Gender") == "Female"]
     mal = [v["ShortName"] for v in voices if v["ShortName"] in ca and v.get("Gender") == "Male"]
-    # alternate women and men so lessons hear several Quebec voices
-    rota = []
-    for i in range(max(len(fem), len(mal)) * 2):
-        src = fem if i % 2 == 0 else mal
-        if src: rota.append(src[(i // 2) % len(src)])
+    # the four Quebec characters in equal shares: the voice is picked by the hash of the
+    # text, so a plain list of the four gives each of them a quarter of the phrases.
+    # The old rotation repeated the single woman between the men and left her reading half
+    # the site. Phrases already generated keep the voice they were made with.
+    rota = fem + mal
     print("voices:", ", ".join(ca), flush=True)
 
     texts = set()

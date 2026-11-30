@@ -1,10 +1,17 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La nourriture &middot; A1.2</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
+<script src="../../assets/tts.js?v=3"></script>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -114,589 +121,1162 @@
   }
 })();
 </script>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>La Nourriture</title>
+
 <style>
-  
-  :root{
-    --bg:#EAF2FE;
-    --paper:#ffffff;
-    --paper-2:#F5F9FF;
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --line:#D5E3F8;
-    --bleu:#393B66;
-    --rouge:#378EF6;
-    --accent:#393B66;
-    --accent-ink:#393B66;
-    --green:#3f8f6d;
-    --green-bg:#e7f3ed;
-    --red:#ED2939;
-    --red-bg:#fdecec;
-    --shadow: 0 1px 2px rgba(57,59,102,.06), 0 8px 24px -12px rgba(57,59,102,.18);
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1D1F3A;
-      --paper:#2A2C50;
-      --paper-2:#31345E;
-      --ink:#F4F6FF;
-      --ink-soft:#B8B8B8;
-      --line:#3F4278;
-      --bleu:#378EF6;
-      --rouge:#7DB6FA;
-      --accent:#7DB6FA;
-      --accent-ink:#7DB6FA;
-      --green:#63c299;
-      --green-bg:#173226;
-      --red:#ED2939;
-      --red-bg:#3a1418;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1D1F3A;
-    --paper:#2A2C50;
-    --paper-2:#31345E;
-    --ink:#F4F6FF;
-    --ink-soft:#B8B8B8;
-    --line:#3F4278;
-    --bleu:#378EF6;
-    --rouge:#7DB6FA;
-    --accent:#7DB6FA;
-    --accent-ink:#7DB6FA;
-    --green:#63c299;
-    --green-bg:#173226;
-    --red:#ED2939;
-    --red-bg:#3a1418;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px 90px;}
-  h1,h2,h3{font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; color:var(--ink);}
-  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:.7188rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); font-weight:600;}
-  code, .mono{font-family:'IBM Plex Mono', monospace;}
-
-  /* ---- Tricolor stripe ---- */
-  .stripe{height:8px; background:linear-gradient(90deg, var(--bleu) 33%, #ffffff 33%, #ffffff 66%, var(--rouge) 66%);}
-
-  /* ---- Hero ---- */
-  .hero{
-    background: linear-gradient(180deg, var(--bleu) 0%, #000f42 100%);
-    color:#f3f5ff; padding:40px 20px 40px;
-  }
-  .hero-inner{max-width:900px; margin:0 auto;}
-  .hero h1{font-size:clamp(30px,4.4vw,44px); font-weight:600; color:#ffffff; letter-spacing:-.01em;}
-  .hero-meta{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap;}
-  .hero-meta div{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:#a9b6e8;}
-  .hero-meta b{display:block; color:#f3f5ff; font-size:.875rem; font-family:'Work Sans',sans-serif; font-weight:600; margin-top:2px;}
-
-  section{margin-top:46px;}
-  .wrap > section:first-of-type{margin-top:36px;}
-  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px;}
-  .sec-num{font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--accent-ink); font-weight:600;}
-  section h2{font-size:1.5625rem; font-weight:600;}
-  .sec-intro{color:var(--ink-soft); font-size:.9375rem; max-width:66ch; margin-top:6px;}
-
-  .card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:var(--shadow);}
-  .card + .card{margin-top:14px;}
-
-  table.poss{width:100%; border-collapse:collapse; margin-top:12px; font-size:.9062rem;}
-  table.poss th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.6562rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); padding:6px 10px; border-bottom:2px solid var(--line);}
-  table.poss td{padding:8px 10px; border-bottom:1px solid var(--line);}
-  table.poss tr:last-child td{border-bottom:none;}
-  table.poss .pron{color:var(--ink-soft); width:150px;}
-  table.poss .pos{font-weight:700; color:var(--accent-ink);}
-
-  .instr-box{border-left:3px solid var(--accent); background:var(--paper-2); border-radius:0 10px 10px 0; padding:14px 18px; margin:16px 0; font-size:.9062rem;}
-  .instr-box b{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
-  .instr-box s{color:var(--ink-soft);}
-
-  .note-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
-  @media (max-width:640px){.note-grid{grid-template-columns:1fr;}}
-  .note{background:var(--paper-2); border-radius:10px; padding:14px 16px; font-size:.8625rem;}
-  .note b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:6px;}
-  .note .fr{font-style:italic; color:var(--ink); display:block; margin-top:4px;}
-
-  /* vocab reference */
-  .vocab-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:6px;}
-  @media (max-width:720px){.vocab-cols{grid-template-columns:1fr;}}
-  .vocab-col-h{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-ink); font-weight:600; margin-bottom:8px; padding-bottom:6px; border-bottom:2px solid var(--line);}
-  .vocab-item{padding:4px 0; font-size:.8625rem; border-bottom:1px dashed var(--line);}
-  .vocab-item:last-child{border-bottom:none;}
-  .vocab-item .g{color:var(--ink-soft); font-size:.75rem; margin-left:3px;}
-
-  /* exercises */
-  .ex-block{margin-top:16px;}
-  .ex-tag{
-    display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
-    background:var(--bleu); color:#ffffff; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.8125rem;
-    margin-right:8px; flex:0 0 auto;
-  }
-  .ex-title{font-weight:600; font-size:.9688rem; display:flex; align-items:center; margin-bottom:4px;}
-  .ex-sub{color:var(--ink-soft); font-size:.8313rem; margin:2px 0 14px 34px;}
-  .ex-part{font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; margin:16px 0 6px;}
-  .ex-part:first-of-type{margin-top:4px;}
-  .prod-q{font-weight:600; font-size:.9062rem; color:var(--ink); margin:16px 0 6px;}
-  .prod-q:first-of-type{margin-top:6px;}
-
-  .fill-line{
-    display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 4px; padding:9px 0; font-size:.9375rem; border-bottom:1px dashed var(--line);
-  }
-  .fill-line:last-child{border-bottom:none;}
-  .fill-line .qn{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:.7812rem; width:16px;}
-  .blank{
-    padding:5px 8px; border-radius:6px; border:1px solid var(--line); background:var(--paper-2);
-    color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem;
-  }
-  .blank.w-full{width:100%; margin-top:4px;}
-  .blank.w-med{width:220px;}
-  .blank.w-sm{width:80px; text-align:center;}
-  .blank:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .blank.ok{border-color:var(--green); background:var(--green-bg);}
-  .blank.no{border-color:var(--red); background:var(--red-bg);}
-  .given{font-weight:600; color:var(--accent-ink);}
-
-  .hint-chip{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--accent-ink); background:var(--paper-2); border:1px solid var(--line); border-radius:6px; padding:2px 7px; margin-right:6px; white-space:nowrap;}
-
-  .btn{font-family:'Work Sans',sans-serif; font-weight:600; font-size:.875rem; padding:10px 18px; border-radius:9px; border:none; cursor:pointer; background:var(--bleu); color:#ffffff;}
-  .btn:hover{background:var(--rouge);}
-  .btn.secondary{background:transparent; color:var(--ink); border:1px solid var(--line);}
-  .btn.secondary:hover{border-color:var(--accent); color:var(--accent-ink);}
-  .btn-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
-
-  /* phrase bank / production */
-  .phrase-bank{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;}
-  .phrase{font-family:'IBM Plex Mono',monospace; font-size:.7812rem; background:var(--paper-2); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer;}
-  .phrase:hover{border-color:var(--accent);}
-  .phrase .g{color:var(--ink-soft); margin-left:3px;}
-  textarea, input[type="text"].free{width:100%; min-height:44px; border-radius:10px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem; padding:11px 13px; resize:vertical;}
-  textarea:focus, input[type="text"].free:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .model-answer{display:none; margin-top:10px; background:var(--green-bg); border-radius:10px; padding:13px 16px; font-size:.875rem;}
-  .model-answer.show{display:block;}
-  .model-answer b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.07em; color:var(--green); margin-bottom:7px;}
-  .model-answer p{margin:3px 0;}
-
-  /* select drill */
-  .sel-line{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; font-size:.9375rem; padding:8px 0; border-bottom:1px dashed var(--line);}
-  .sel-line:last-child{border-bottom:none;}
-  select.blank{appearance:auto; cursor:pointer;}
-
-  .score-banner{margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--paper-2); border:1px solid var(--line); display:none; align-items:center; gap:14px;}
-  .score-banner.show{display:flex;}
-  .score-num{font-family:'Fraunces',serif; font-size:1.875rem; font-weight:600; color:var(--accent-ink);}
-
-  footer{max-width:900px; margin:60px auto 0; padding:20px; text-align:center; color:var(--ink-soft); font-size:.7812rem; font-family:'IBM Plex Mono',monospace;}
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
 </style>
-
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
 <div class="stripe"></div>
-<div class="hero">
-  <div class="hero-inner">
-    <h1>La Nourriture</h1>
-    <div class="hero-meta">
-      <div>Language<b>French · A1</b></div>
-      <div>Focus<b>Partitive articles &amp; food vocabulary</b></div>
-      <div>Time<b>~20 minutes</b></div>
-    </div>
-  </div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 51</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
 <div class="wrap">
-
-  <section id="sec-intro">
-    <div class="sec-head"><span class="sec-num">01</span><h2>How this lesson works</h2></div>
-    <p class="sec-intro">To talk about food in French you almost always need a <b style="color:var(--ink)">partitive article</b> — <em>du, de la, de l', des</em> — meaning "some." First the theory, then the vocabulary from your slides, then practice using them together.</p>
-  </section>
-
-  <!-- THEORY: PARTITIVE ARTICLES -->
-  <section id="sec-partitif">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Parler des quantités</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">To say "some" of something — an unspecified amount — French uses <b style="color:var(--ink)">de</b> combined with the article, matching the noun's gender.</p>
-      <table class="poss">
-        <tr><th></th><th>Article</th><th>Exemple</th></tr>
-        <tr><td class="pron">Masculin (de + le)</td><td class="pos">du</td><td>Je mange <b style="color:var(--ink)">du</b> riz.</td></tr>
-        <tr><td class="pron">Féminin (de + la)</td><td class="pos">de la</td><td>Je mange <b style="color:var(--ink)">de la</b> confiture.</td></tr>
-        <tr><td class="pron">Devant une voyelle</td><td class="pos">de l'</td><td>Je bois <b style="color:var(--ink)">de l'</b>eau.</td></tr>
-        <tr><td class="pron">Pluriel</td><td class="pos">des</td><td>Je mange <b style="color:var(--ink)">des</b> pâtes.</td></tr>
-      </table>
-      <p class="sec-intro" style="margin-top:10px;">Same idea as <span class="mono">un/une/des</span> for countable things — but for food and drink, you usually can't count it, so <span class="mono">du/de la/de l'</span> mark "some of it" instead.</p>
-    </div>
-  </section>
-
-  <!-- THEORY: NEGATION -->
-  <section id="sec-neg">
-    <div class="sec-head"><span class="sec-num">03</span><h2>La négation</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">In a negative sentence, <b style="color:var(--ink)">every</b> partitive article — du, de la, de l', des — collapses to a plain <b style="color:var(--ink)">de</b> (or <b style="color:var(--ink)">d'</b> before a vowel).</p>
-      <table class="poss">
-        <tr><th>Affirmative</th><th>Négative</th><th>Exemple</th></tr>
-        <tr><td class="pos">du</td><td class="pos">→ de</td><td>Je ne mange pas <b style="color:var(--ink)">de</b> riz.</td></tr>
-        <tr><td class="pos">de la</td><td class="pos">→ de</td><td>Je ne mange pas <b style="color:var(--ink)">de</b> confiture.</td></tr>
-        <tr><td class="pos">de l'</td><td class="pos">→ d'</td><td>Je ne bois pas <b style="color:var(--ink)">d'</b>eau.</td></tr>
-        <tr><td class="pos">des</td><td class="pos">→ de</td><td>Je ne mange pas <b style="color:var(--ink)">de</b> pâtes.</td></tr>
-      </table>
-      <div class="instr-box">
-        <b>Why</b>
-        You're no longer talking about "some" of a specific amount — you're saying there's <em>none at all</em>, so the article that marked the quantity disappears.
-      </div>
-    </div>
-  </section>
-
-  <!-- VOCAB REFERENCE -->
-  <section id="sec-vocab">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Vocabulaire</h2></div>
-    <div class="card">
-      <div class="vocab-cols">
-        <div>
-          <div class="vocab-col-h">Les légumes</div>
-          <div class="vocab-item">🥕 la carotte <span class="g">(f)</span></div>
-          <div class="vocab-item">🥒 le concombre <span class="g">(m)</span></div>
-          <div class="vocab-item">🧅 l'oignon <span class="g">(m)</span></div>
-          <div class="vocab-item">🍅 la tomate <span class="g">(f)</span></div>
-          <div class="vocab-item">🥦 le brocoli <span class="g">(m)</span></div>
-          <div class="vocab-item">🥬 la laitue <span class="g">(f)</span></div>
-          <div class="vocab-item">🥔 la pomme de terre <span class="g">(f)</span></div>
-          <div class="vocab-item">🌿 le céleri <span class="g">(m)</span></div>
-          <div class="vocab-item">🌽 le maïs <span class="g">(m)</span></div>
-          <div class="vocab-item">🌶️ le piment <span class="g">(m)</span></div>
-          <div class="vocab-item">🫛 les petits pois <span class="g">(m, pl)</span></div>
-          <div class="vocab-item">🍄 le champignon <span class="g">(m)</span></div>
-        </div>
-        <div>
-          <div class="vocab-col-h">Les fruits</div>
-          <div class="vocab-item">🍎 la pomme <span class="g">(f)</span></div>
-          <div class="vocab-item">🍌 la banane <span class="g">(f)</span></div>
-          <div class="vocab-item">🫐 la mûre <span class="g">(f)</span></div>
-          <div class="vocab-item">🍒 la cerise <span class="g">(f)</span></div>
-          <div class="vocab-item">🍑 la pêche <span class="g">(f)</span></div>
-          <div class="vocab-item">🥑 l'avocat <span class="g">(m)</span></div>
-          <div class="vocab-item">🍇 le raisin <span class="g">(m)</span></div>
-          <div class="vocab-item">🍋 le citron <span class="g">(m)</span></div>
-          <div class="vocab-item">🥭 la mangue <span class="g">(f)</span></div>
-          <div class="vocab-item">🍈 le melon <span class="g">(m)</span></div>
-          <div class="vocab-item">🍐 la poire <span class="g">(f)</span></div>
-          <div class="vocab-item">🍍 l'ananas <span class="g">(m)</span></div>
-          <div class="vocab-item">🟣 la prune <span class="g">(f)</span></div>
-          <div class="vocab-item">🍊 la mandarine <span class="g">(f)</span></div>
-          <div class="vocab-item">🍓 la fraise <span class="g">(f)</span></div>
-        </div>
-        <div>
-          <div class="vocab-col-h">La nourriture</div>
-          <div class="vocab-item">🥩 la viande <span class="g">(f)</span></div>
-          <div class="vocab-item">🍞 le pain <span class="g">(m)</span></div>
-          <div class="vocab-item">🥛 le lait <span class="g">(m)</span></div>
-          <div class="vocab-item">🧀 le fromage <span class="g">(m)</span></div>
-          <div class="vocab-item">🐟 le poisson <span class="g">(m)</span></div>
-          <div class="vocab-item">🍗 le poulet <span class="g">(m)</span></div>
-          <div class="vocab-item">🐄 le bœuf <span class="g">(m)</span></div>
-          <div class="vocab-item">🍚 le riz <span class="g">(m)</span></div>
-          <div class="vocab-item">🧈 le beurre <span class="g">(m)</span></div>
-          <div class="vocab-item">🍝 les pâtes <span class="g">(f, pl)</span></div>
-          <div class="vocab-item">🍰 le gâteau <span class="g">(m)</span></div>
-          <div class="vocab-item">🍦 la glace <span class="g">(f)</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRACTICE -->
-  <section id="sec-practice">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Practice</h2></div>
-    <p class="sec-intro">Your slides didn't include a separate exercise sheet, so these are built from the grammar and vocabulary above.</p>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Du, de la, de l' ou des ?</div>
-      <div class="ex-sub">Pick the right partitive article for each word.</div>
-      <div id="ex1"></div>
-      <div class="btn-row" style="align-items:center;">
-        <button class="btn" data-check="ex1">Check my answers</button>
-        <button class="btn secondary" data-reveal="ex1">Show answers</button>
-        <button class="btn secondary" id="ex1-continue">Next page →</button>
-        <span id="ex1-page" class="hint-chip" style="margin-left:auto;">Page 1 of 2</span>
-      </div>
-      <div class="score-banner" id="ex1-score"><div class="score-num" id="ex1-score-num">0/8</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">2</span>Mettez à la forme négative.</div>
-      <div class="ex-sub"><span class="given">Je mange du riz. → Je ne mange pas de riz.</span></div>
-      <div id="ex2"></div>
-      <div class="btn-row"><button class="btn" data-check="ex2">Check my answers</button><button class="btn secondary" data-reveal="ex2">Show answers</button></div>
-      <div class="score-banner" id="ex2-score"><div class="score-num" id="ex2-score-num">0/8</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">3</span>Qu'est-ce que vous mangez et buvez ?</div>
-      <div class="ex-sub">Open practice — click a word to insert it into whichever box you're writing in, then give it the right partitive article.</div>
-      <div class="phrase-bank" id="bank3"></div>
-
-      <div class="prod-q">Qu'est-ce que vous mangez et buvez pour le petit-déjeuner ?</div>
-      <textarea id="produce3-pdj" placeholder="Je mange… / Je bois…"></textarea>
-
-      <div class="prod-q">Qu'est-ce que vous mangez et buvez pour le déjeuner ?</div>
-      <textarea id="produce3-dej" placeholder="Je mange… / Je bois…"></textarea>
-
-      <div class="prod-q">Qu'est-ce que vous mangez et buvez pour le dîner ?</div>
-      <textarea id="produce3-din" placeholder="Je mange… / Je bois…"></textarea>
-
-      <div class="prod-q">Qu'est-ce que vous mangez et buvez pour l'apéritif ?</div>
-      <textarea id="produce3-ape" placeholder="Je mange… / Je bois…"></textarea>
-
-      <div class="btn-row"><button class="btn secondary" data-model="model3">Show the pattern</button></div>
-      <div class="model-answer" id="model3">
-        <b>Pattern — not the answer, just the shape</b>
-        <p><b>du</b> + nom masculin &nbsp;·&nbsp; <b>de la</b> + nom féminin &nbsp;·&nbsp; <b>de l'</b> + nom devant une voyelle &nbsp;·&nbsp; <b>des</b> + nom pluriel</p>
-        <p class="sec-intro" style="margin-top:6px;">In the negative, all four become <b style="color:var(--ink)">de</b>/<b style="color:var(--ink)">d'</b>.</p>
-      </div>
-    </div>
-
-  </section>
-
+<header class="hero">
+  <div class="kicker">A1.2 &middot; La nourriture</div>
+  <h1>La nourriture</h1>
+  <p class="sub">Les partitifs <em>du, de la, de l', des</em>, ce qu'ils deviennent à la négative, les quantités précises &mdash; et un micro-trottoir au marché.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> Compréhension écrite <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Les partitifs <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>39 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#ecoute"><span>&#127911;</span> Compréhension orale <span>4 pts</span></a><a href="#exA"><span>1</span> Mot &#8596; famille <span>8 pts</span></a><a href="#exB"><span>2</span> Du, de la, des ? <span>8 pts</span></a><a href="#exC"><span>3</span> Forme négative <span>8 pts</span></a><a href="#exD"><span>4</span> Les quantités <span>6 pts</span></a><a href="#exE"><span>5</span> Dictée <span>6 pts</span></a><a href="#exF"><span>6</span> Au marché <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
-
-<footer>Adapted from the uploaded slides &middot; Leçon — La nourriture</footer>
-
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">Compréhension écrite</span><span class="psous">un texte, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Le frigo de Yacine</h2>
+<p class="lead">Lis le texte, puis écoute-le.</p>
+<div class="texte">
+<p>Ce soir, Yacine invite deux amis à dîner. Il ouvre le frigo et il regarde&hellip;</p>
+<p>Il y a <mark>du</mark> beurre, <mark>des</mark> œufs et <mark>un peu de</mark> fromage. Il reste aussi <mark>de la</mark> salade et <mark>deux</mark> tomates, mais il n'y a plus <mark>de</mark> pain.</p>
+<p>«&nbsp;Pas <mark>de</mark> panique&nbsp;!&nbsp;» dit Yacine. «&nbsp;Je fais une omelette&nbsp;!&nbsp;»</p>
+<p>Il descend à l'épicerie du coin. Il achète <mark>une baguette</mark>, <mark>un litre de</mark> lait et <mark>500 grammes de</mark> champignons.</p>
+<p>À la caisse, il hésite&nbsp;: «&nbsp;Je prends aussi <mark>de la</mark> glace pour le dessert&nbsp;?&nbsp;» &mdash; «&nbsp;Bien sûr&nbsp;!&nbsp;» répond l'épicier en riant.</p>
+<p>Yacine n'achète pas <mark>de</mark> viande&nbsp;: son ami Marco est végétarien.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Ce soir, Yacine invite deux amis à dîner. Il ouvre le frigo et il regarde… Il y a du beurre, des œufs et un peu de fromage. Il reste aussi de la salade et deux tomates, mais il n&#x27;y a plus de pain. Pas de panique ! dit Yacine. Je fais une omelette ! Il descend à l&#x27;épicerie du coin. Il achète une baguette, un litre de lait et 500 grammes de champignons. À la caisse, il hésite : Je prends aussi de la glace pour le dessert ? Bien sûr ! répond l&#x27;épicier en riant. Yacine n&#x27;achète pas de viande : son ami Marco est végétarien." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="deux amis" data-note="«&amp;nbsp;Yacine invite deux amis à dîner.&amp;nbsp;»"><span>Qui vient dîner chez Yacine&nbsp;?</span><div class="opts"><button class="opt" type="button">deux amis</button><button class="opt" type="button">ses parents</button><button class="opt" type="button">son frère</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de pain" data-note="«&amp;nbsp;il n&#x27;y a plus de pain&amp;nbsp;»"><span>Qu'est-ce qu'il n'y a plus dans le frigo&nbsp;?</span><div class="opts"><button class="opt" type="button">de pain</button><button class="opt" type="button">de beurre</button><button class="opt" type="button">de salade</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une omelette" data-note="«&amp;nbsp;Je fais une omelette&amp;nbsp;!&amp;nbsp;»"><span>Qu'est-ce que Yacine va cuisiner&nbsp;?</span><div class="opts"><button class="opt" type="button">une omelette</button><button class="opt" type="button">une pizza</button><button class="opt" type="button">une soupe</button></div><div class="vd"></div></div>
+<div class="q" data-answer="500 grammes" data-note="«&amp;nbsp;500 grammes de champignons&amp;nbsp;»"><span>Combien de champignons achète-t-il&nbsp;?</span><div class="opts"><button class="opt" type="button">500 grammes</button><button class="opt" type="button">un kilo</button><button class="opt" type="button">un litre</button></div><div class="vd"></div></div>
+<div class="q" data-answer="son ami est végétarien" data-note="«&amp;nbsp;son ami Marco est végétarien&amp;nbsp;»"><span>Pourquoi n'achète-t-il pas de viande&nbsp;?</span><div class="opts"><button class="opt" type="button">son ami est végétarien</button><button class="opt" type="button">c'est trop cher</button><button class="opt" type="button">il n'aime pas ça</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">du, de la, de l', des &mdash; et ce qui se passe à la négative</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Parler des quantités</h2>
+<p class="lead">Écoute chaque exemple, puis répète.</p>
+<div class="card"><div class="regle"><b>1. L'article partitif&nbsp;: une partie, pas la totalité</b>Pour une quantité qu'on ne compte pas, le français met <b>de + l'article</b>. C'est le «&nbsp;some&nbsp;» de l'anglais, mais en français il est <u>obligatoire</u>.<i><em>Je mange <b>du</b> riz.</em> (de + le) &middot; <em>Je mange <b>de la</b> confiture.</em> (de + la) &middot; <em>Je bois <b>de l'</b>eau.</em> (devant une voyelle) &middot; <em>Je mange <b>des</b> pâtes.</em> (pluriel) <button class="audio" type="button" data-say="Je mange du riz. Je mange de la confiture. Je bois de l&#x27;eau. Je mange des pâtes.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><table class="tab"><tr><th>Genre</th><th>Article</th><th>Exemple</th></tr><tr><td>masculin <i>(de + le)</i></td><td><b>du</b></td><td>Je mange <b>du</b> riz.</td></tr><tr><td>féminin <i>(de + la)</i></td><td><b>de la</b></td><td>Je mange <b>de la</b> viande.</td></tr><tr><td>devant une voyelle</td><td><b>de l'</b></td><td>Je bois <b>de l'</b>eau.</td></tr><tr><td>pluriel</td><td><b>des</b></td><td>Je mange <b>des</b> pâtes.</td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="du riz, de la viande, de l'eau, des pâtes" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter le tableau</button></div></div><div class="regle"><b>2. À la négative, tout devient «&nbsp;de&nbsp;»</b>Après <b>ne&hellip;pas</b>, <em>du / de la / de l' / des</em> disparaissent et laissent un simple <b>de</b> (<b>d'</b> devant une voyelle). Logique&nbsp;: il n'y a plus de quantité du tout.<i><em>Je mange du riz.</em> &rarr; <em>Je ne mange pas <b>de</b> riz.</em><br><em>Je bois de l'eau.</em> &rarr; <em>Je ne bois pas <b>d'</b>eau.</em><br><em>Je mange des pâtes.</em> &rarr; <em>Je ne mange pas <b>de</b> pâtes.</em> <button class="audio" type="button" data-say="Je mange du riz. Je ne mange pas de riz. Je bois de l&#x27;eau. Je ne bois pas d&#x27;eau. Je mange des pâtes. Je ne mange pas de pâtes.">&#128264;</button></i></div><div class="regle"><b>3. Dire la quantité précise&nbsp;: toujours + de</b>Après une mesure ou une quantité, on met <b>de</b> tout seul, jamais <em>du / de la / des</em>.<i><em>un kilo <b>de</b> tomates</em> &middot; <em>un litre <b>de</b> lait</em> &middot; <em>une bouteille <b>d'</b>eau</em> &middot; <em>un peu <b>de</b> sel</em> &middot; <em>beaucoup <b>de</b> fruits</em> &middot; <em>trop <b>de</b> sucre</em> <button class="audio" type="button" data-say="Un kilo de tomates. Un litre de lait. Une bouteille d&#x27;eau. Un peu de sel. Beaucoup de fruits. Trop de sucre.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">trente-neuf mots en trois familles</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#129365; Les légumes <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="la carotte"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la carotte</span><span class="en">carrot</span></span></div>
+<div class="mot" data-say-host="le concombre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le concombre</span><span class="en">cucumber</span></span></div>
+<div class="mot" data-say-host="l&#x27;oignon"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'oignon</span><span class="en">onion</span></span></div>
+<div class="mot" data-say-host="la tomate"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la tomate</span><span class="en">tomato</span></span></div>
+<div class="mot" data-say-host="le brocoli"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le brocoli</span><span class="en">broccoli</span></span></div>
+<div class="mot" data-say-host="la laitue"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la laitue</span><span class="en">lettuce</span></span></div>
+<div class="mot" data-say-host="la pomme de terre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la pomme de terre</span><span class="en">potato</span></span></div>
+<div class="mot" data-say-host="le céleri"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le céleri</span><span class="en">celery</span></span></div>
+<div class="mot" data-say-host="le maïs"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le maïs</span><span class="en">corn</span></span></div>
+<div class="mot" data-say-host="le piment"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le piment</span><span class="en">chilli</span></span></div>
+<div class="mot" data-say-host="les petits pois"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">les petits pois</span><span class="en">peas</span></span></div>
+<div class="mot" data-say-host="le champignon"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le champignon</span><span class="en">mushroom</span></span></div>
+</div><div class="groupe-titre">&#127822; Les fruits <span class="niv n2">B1</span></div>
+<div class="lex" data-niv="2">
+<div class="mot" data-say-host="la pomme"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la pomme</span><span class="en">apple</span></span></div>
+<div class="mot" data-say-host="la banane"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la banane</span><span class="en">banana</span></span></div>
+<div class="mot" data-say-host="la cerise"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la cerise</span><span class="en">cherry</span></span></div>
+<div class="mot" data-say-host="la pêche"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la pêche</span><span class="en">peach</span></span></div>
+<div class="mot" data-say-host="l&#x27;avocat"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'avocat</span><span class="en">avocado</span></span></div>
+<div class="mot" data-say-host="le raisin"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le raisin</span><span class="en">grapes</span></span></div>
+<div class="mot" data-say-host="le citron"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le citron</span><span class="en">lemon</span></span></div>
+<div class="mot" data-say-host="la mangue"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la mangue</span><span class="en">mango</span></span></div>
+<div class="mot" data-say-host="le melon"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le melon</span><span class="en">melon</span></span></div>
+<div class="mot" data-say-host="la poire"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la poire</span><span class="en">pear</span></span></div>
+<div class="mot" data-say-host="l&#x27;ananas"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'ananas</span><span class="en">pineapple</span></span></div>
+<div class="mot" data-say-host="la fraise"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la fraise</span><span class="en">strawberry</span></span></div>
+<div class="mot" data-say-host="la mûre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la mûre</span><span class="en">blackberry</span></span></div>
+<div class="mot" data-say-host="la prune"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la prune</span><span class="en">plum</span></span></div>
+<div class="mot" data-say-host="la mandarine"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la mandarine</span><span class="en">mandarin</span></span></div>
+</div><div class="groupe-titre">&#127836; La nourriture <span class="niv n3">B2+</span></div>
+<div class="lex" data-niv="3">
+<div class="mot" data-say-host="la viande"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la viande</span><span class="en">meat</span></span></div>
+<div class="mot" data-say-host="le pain"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le pain</span><span class="en">bread</span></span></div>
+<div class="mot" data-say-host="le lait"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le lait</span><span class="en">milk</span></span></div>
+<div class="mot" data-say-host="le fromage"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le fromage</span><span class="en">cheese</span></span></div>
+<div class="mot" data-say-host="le poisson"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le poisson</span><span class="en">fish</span></span></div>
+<div class="mot" data-say-host="le poulet"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le poulet</span><span class="en">chicken</span></span></div>
+<div class="mot" data-say-host="le bœuf"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le bœuf</span><span class="en">beef</span></span></div>
+<div class="mot" data-say-host="le riz"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le riz</span><span class="en">rice</span></span></div>
+<div class="mot" data-say-host="le beurre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le beurre</span><span class="en">butter</span></span></div>
+<div class="mot" data-say-host="les pâtes"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">les pâtes</span><span class="en">pasta</span></span></div>
+<div class="mot" data-say-host="le gâteau"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le gâteau</span><span class="en">cake</span></span></div>
+<div class="mot" data-say-host="la glace"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la glace</span><span class="en">ice cream</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["la carotte", "carrot"], ["le concombre", "cucumber"], ["l'oignon", "onion"], ["la tomate", "tomato"], ["le brocoli", "broccoli"], ["la laitue", "lettuce"], ["la pomme de terre", "potato"], ["le céleri", "celery"], ["le maïs", "corn"], ["le piment", "chilli"], ["les petits pois", "peas"], ["le champignon", "mushroom"], ["la pomme", "apple"], ["la banane", "banana"], ["la cerise", "cherry"], ["la pêche", "peach"], ["l'avocat", "avocado"], ["le raisin", "grapes"], ["le citron", "lemon"], ["la mangue", "mango"], ["le melon", "melon"], ["la poire", "pear"], ["l'ananas", "pineapple"], ["la fraise", "strawberry"], ["la mûre", "blackberry"], ["la prune", "plum"], ["la mandarine", "mandarin"], ["la viande", "meat"], ["le pain", "bread"], ["le lait", "milk"], ["le fromage", "cheese"], ["le poisson", "fish"], ["le poulet", "chicken"], ["le bœuf", "beef"], ["le riz", "rice"], ["le beurre", "butter"], ["les pâtes", "pasta"], ["le gâteau", "cake"], ["la glace", "ice cream"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">Compréhension orale</span><span class="psous">un micro-trottoir original &middot; 4 points</span></div>
+<h2 class="sec" id="ecoute"><span class="n">&#127911;</span> Micro-trottoir au marché</h2>
+<p class="lead">Écoute l'enquête, puis réponds. Tu peux réécouter autant de fois que tu veux.</p>
+<div class="card">
+<h3>&#127908; Qu'est-ce que vous mangez le matin&nbsp;?</h3>
+<p class="lead">Trois personnes répondent au micro. Écoute bien les partitifs&nbsp;!</p>
+<div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour ! Nous sommes au marché de Belleville, à Paris. Dites-nous : qu&#x27;est-ce que vous mangez le matin ? Moi, je prends du café et deux tartines avec du beurre. Je ne mange jamais de fruits avant midi. Et vous, madame ? Moi, je bois du thé et je mange un yaourt avec des céréales. Et de la banane ! Merci beaucoup. Et vous, monsieur ? Moi, rien du tout. Je n&#x27;ai pas faim le matin. Je bois juste un grand verre d&#x27;eau." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter l'enquête</button></div>
+</div>
+<div class="card" id="bEcoute" data-bloc>
+<div class="liste">
+<div class="q" data-answer="au marché de Belleville" data-note="«&amp;nbsp;Nous sommes au marché de Belleville&amp;nbsp;»"><span>Où se passe l'enquête&nbsp;?</span><div class="opts"><button class="opt" type="button">au marché de Belleville</button><button class="opt" type="button">dans un supermarché</button><button class="opt" type="button">au restaurant</button></div><div class="vd"></div></div>
+<div class="q" data-answer="du café et des tartines" data-note="«&amp;nbsp;je prends du café et deux tartines avec du beurre&amp;nbsp;»"><span>La première personne prend…</span><div class="opts"><button class="opt" type="button">du café et des tartines</button><button class="opt" type="button">du thé et un yaourt</button><button class="opt" type="button">rien du tout</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un yaourt et de la banane" data-note="«&amp;nbsp;un yaourt avec des céréales. Et de la banane&amp;nbsp;!&amp;nbsp;»"><span>Qu'est-ce que la dame mange avec ses céréales&nbsp;?</span><div class="opts"><button class="opt" type="button">un yaourt et de la banane</button><button class="opt" type="button">du pain et du beurre</button><button class="opt" type="button">des œufs</button></div><div class="vd"></div></div>
+<div class="q" data-answer="boit seulement de l&#x27;eau" data-note="«&amp;nbsp;Je bois juste un grand verre d&#x27;eau.&amp;nbsp;»"><span>Le troisième monsieur, le matin…</span><div class="opts"><button class="opt" type="button">boit seulement de l'eau</button><button class="opt" type="button">mange beaucoup</button><button class="opt" type="button">prend du café</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bEcoute" type="button">Vérifier</button><button class="btn" data-reset="bEcoute" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">On s'entraîne</span><span class="psous">six exercices autocorrigés &middot; 42 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Mot &#8596; famille</h2>
+<p class="lead">8 points &middot; Associe chaque aliment à sa catégorie.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["la carotte", "un légume orange"], ["la fraise", "un petit fruit rouge"], ["le bœuf", "une viande rouge"], ["le saumon", "un poisson"], ["le fromage", "un produit laitier"], ["le pain", "on l'achète à la boulangerie"], ["les pâtes", "on les mange avec une sauce"], ["la glace", "un dessert froid"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Du, de la, de l' ou des&nbsp;?</h2>
+<p class="lead">8 points &middot; Regarde le genre et la première lettre.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="du" data-note="riz = masculin"><span>Je mange … riz. 🍚</span><div class="opts"><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">de l'</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de la" data-note="viande = féminin"><span>Je mange … viande. 🥩</span><div class="opts"><button class="opt" type="button">de la</button><button class="opt" type="button">du</button><button class="opt" type="button">de l'</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de l&#x27;" data-note="eau commence par une voyelle"><span>Je bois … eau. 💧</span><div class="opts"><button class="opt" type="button">de l'</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="des" data-note="pâtes = pluriel"><span>Je mange … pâtes. 🍝</span><div class="opts"><button class="opt" type="button">des</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">de l'</button></div><div class="vd"></div></div>
+<div class="q" data-answer="du" data-note="fromage = masculin"><span>Je mange … fromage. 🧀</span><div class="opts"><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">de l'</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de la" data-note="glace = féminin"><span>Je mange … glace. 🍦</span><div class="opts"><button class="opt" type="button">de la</button><button class="opt" type="button">du</button><button class="opt" type="button">de l'</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de l&#x27;" data-note="avocat&amp;nbsp;: voyelle"><span>Je mange … avocat. 🥑</span><div class="opts"><button class="opt" type="button">de l'</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+<div class="q" data-answer="des" data-note="fraises = pluriel"><span>J'achète … fraises. 🍓</span><div class="opts"><button class="opt" type="button">des</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button><button class="opt" type="button">de l'</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Mettez à la forme négative</h2>
+<p class="lead">8 points &middot; Tout devient «&nbsp;de&nbsp;» ou «&nbsp;d'&nbsp;».</p>
+<div class="pastille"><span>de</span><span>d'</span></div>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="du &amp;rarr; de">Je mange du pain. 🍞 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> pain.<div class="vd"></div></div>
+<div class="q" data-note="de la &amp;rarr; de">Je mange de la viande. 🥩 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> viande.<div class="vd"></div></div>
+<div class="q" data-note="de l&#x27; &amp;rarr; d&#x27;">Je bois de l'eau. 💧 &rarr; Je ne bois pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="d&#x27;" size="3" autocomplete="off" spellcheck="false"></span> eau.<div class="vd"></div></div>
+<div class="q" data-note="des &amp;rarr; de">Je mange des pâtes. 🍝 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> pâtes.<div class="vd"></div></div>
+<div class="q" data-note="du &amp;rarr; de">Je mange du fromage. 🧀 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> fromage.<div class="vd"></div></div>
+<div class="q" data-note="de la &amp;rarr; de">Je mange de la glace. 🍦 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> glace.<div class="vd"></div></div>
+<div class="q" data-note="de l&#x27; &amp;rarr; d&#x27;">Je mange de l'avocat. 🥑 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="d&#x27;" size="3" autocomplete="off" spellcheck="false"></span> avocat.<div class="vd"></div></div>
+<div class="q" data-note="des &amp;rarr; de">Je mange des carottes. 🥕 &rarr; Je ne mange pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> carottes.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Les quantités précises</h2>
+<p class="lead">6 points &middot; Après une mesure&nbsp;: <em>de</em> tout seul.</p>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="de" data-note="après une mesure&amp;nbsp;: de"><span>un kilo … tomates</span><div class="opts"><button class="opt" type="button">de</button><button class="opt" type="button">des</button><button class="opt" type="button">du</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de" data-note="après une mesure&amp;nbsp;: de"><span>un litre … lait</span><div class="opts"><button class="opt" type="button">de</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="d&#x27;" data-note="devant une voyelle&amp;nbsp;: d&#x27;"><span>une bouteille … eau</span><div class="opts"><button class="opt" type="button">d'</button><button class="opt" type="button">de l'</button><button class="opt" type="button">de la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de" data-note="beaucoup de + nom"><span>beaucoup … fruits</span><div class="opts"><button class="opt" type="button">de</button><button class="opt" type="button">des</button><button class="opt" type="button">du</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de" data-note="un peu de + nom"><span>un peu … sel</span><div class="opts"><button class="opt" type="button">de</button><button class="opt" type="button">du</button><button class="opt" type="button">de la</button></div><div class="vd"></div></div>
+<div class="q" data-answer="de" data-note="trop de + nom"><span>trop … sucre</span><div class="opts"><button class="opt" type="button">de</button><button class="opt" type="button">du</button><button class="opt" type="button">des</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris l'article que tu entends.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">de</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">de l'</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">de la</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">des</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">du</span></div><div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="du pain"><button class="audio" type="button" data-say="Je mange du pain." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="du" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="de la viande"><button class="audio" type="button" data-say="Elle achète de la viande." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de la" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="de l&#x27;eau"><button class="audio" type="button" data-say="Il boit de l&#x27;eau." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de l&#x27;" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="des fraises"><button class="audio" type="button" data-say="Nous achetons des fraises." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="des" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="pas de poisson"><button class="audio" type="button" data-say="Je ne mange pas de poisson." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="un kilo de tomates"><button class="audio" type="button" data-say="Un kilo de tomates, s&#x27;il vous plaît." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="4" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<h2 class="sec" id="exF"><span class="n">6</span> Au marché &middot; dialogue à trous</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>du</span><span>de la</span><span>de l'</span><span>des</span><span>de</span></div>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="tomates = pluriel">— Bonjour&nbsp;! Je voudrais <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="des" size="4" autocomplete="off" spellcheck="false"></span> tomates, s'il vous plaît.<div class="vd"></div></div>
+<div class="q" data-note="après un kilo&amp;nbsp;: de">— Et avec ça&nbsp;?  — Un kilo <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> pommes de terre.<div class="vd"></div></div>
+<div class="q" data-note="fromage = masculin">— Vous voulez <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="du" size="3" autocomplete="off" spellcheck="false"></span> fromage&nbsp;?  — Oui, un morceau.<div class="vd"></div></div>
+<div class="q" data-note="salade = féminin">— Je prends aussi <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de la" size="6" autocomplete="off" spellcheck="false"></span> salade.<div class="vd"></div></div>
+<div class="q" data-note="une bouteille d&#x27;eau">— Et une bouteille <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="d&#x27;" size="3" autocomplete="off" spellcheck="false"></span> eau minérale.<div class="vd"></div></div>
+<div class="q" data-note="à la négative&amp;nbsp;: pas de">— Vous avez du poisson&nbsp;?  — Non, désolé, je n'ai pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="de" size="3" autocomplete="off" spellcheck="false"></span> poisson aujourd'hui.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 6</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ma liste de courses (40-50 mots)</h3>
+  <p class="consigne">Écris ce que tu achètes cette semaine et ce que tu n'achètes jamais. Utilise <b>du, de la, de l', des</b>, au moins une quantité précise (<em>un kilo de&hellip;</em>) et une phrase négative.</p>
+  <div class="tags"><span class="tag">J'achète du / de la / des…</span><span class="tag">un kilo de…</span><span class="tag">une bouteille de…</span><span class="tag">Je n'achète jamais de…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Cette semaine, j&#x27;achète du pain, de la viande et des légumes : des tomates, des carottes et du brocoli. Je prends aussi un kilo de pommes de terre et une bouteille d&#x27;eau minérale. Pour le dessert, de la glace et des fraises. Je n&#x27;achète jamais de poisson : je n&#x27;aime pas ça !">&#128264;</button><br><em>Cette semaine, j'achète du pain, de la viande et des légumes&nbsp;: des tomates, des carottes et du brocoli. Je prends aussi un kilo de pommes de terre et une bouteille d'eau minérale. Pour le dessert, de la glace et des fraises. Je n'achète jamais de poisson&nbsp;: je n'aime pas ça&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Je mange du pain avec du beurre et je bois du café. Je prends aussi des fruits."><strong>1.</strong> Qu'est-ce que tu manges au petit-déjeuner&nbsp;? Utilise trois partitifs. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Je ne mange pas de poisson. Je ne mange pas d&#x27;oignon. Je ne bois pas de lait."><strong>2.</strong> Qu'est-ce que tu ne manges jamais&nbsp;? Trois phrases négatives. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Un kilo de tomates, un litre de lait et une bouteille d&#x27;eau, s&#x27;il vous plaît."><strong>3.</strong> Commande au marché&nbsp;: trois produits avec une quantité précise. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.2</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 51;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  function norm(s){
-    return (s||"").normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()
-      .replace(/\s+/g,' ').replace(/['’]/g,"'").replace(/[?!.]+$/g,'').trim();
-  }
-  function matches(val, answers){
-    var v = norm(val);
-    if(!v) return false;
-    return answers.some(function(a){ return norm(a) === v; });
-  }
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  function buildFillExercise(containerId, items){
-    var container = document.getElementById(containerId);
-    items.forEach(function(item, i){
-      var line = document.createElement('div');
-      line.className = 'fill-line';
-      var html = '<span class="qn">'+(i+1)+'.</span> ';
-      html += item.hint ? '<span class="hint-chip">'+item.hint+'</span>' : '';
-      html += item.pre ? '<span>'+item.pre+'</span> ' : '';
-      if(item.given){
-        html += '<span class="given">'+item.given+'</span>';
-      } else {
-        html += '<input class="blank '+(item.width||'w-med')+'" type="text" autocomplete="off" data-idx="'+i+'">';
-      }
-      html += item.post ? ' <span>'+item.post+'</span>' : '';
-      line.innerHTML = html;
-      container.appendChild(line);
-    });
-
-    function allInputs(){ return container.querySelectorAll('input.blank'); }
-
-    document.querySelector('[data-check="'+containerId+'"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx;
-        var item = items[idx];
-        total++;
-        input.classList.remove('ok','no');
-        if(matches(input.value, item.answers)){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      var sb = document.getElementById(containerId+'-score');
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = score+'/'+total; }
-    });
-    document.querySelector('[data-reveal="'+containerId+'"]').addEventListener('click', function(){
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = items[idx].answers[0];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      var sb = document.getElementById(containerId+'-score');
-      var totalBlanks = allInputs().length;
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = totalBlanks+'/'+totalBlanks; }
-    });
-  }
-
-  /* ---------------- Ex1: du / de la / de l' / des ---------------- */
-  (function(){
-    var container = document.getElementById('ex1');
-    var items = [
-      {word:"riz", emoji:"🍚", answer:"du"},
-      {word:"viande", emoji:"🥩", answer:"de la"},
-      {word:"eau", emoji:"💧", answer:"de l'"},
-      {word:"pâtes", emoji:"🍝", answer:"des"},
-      {word:"pain", emoji:"🍞", answer:"du"},
-      {word:"tomate", emoji:"🍅", answer:"de la"},
-      {word:"oignon", emoji:"🧅", answer:"de l'"},
-      {word:"petits pois", emoji:"🫛", answer:"des"},
-      {word:"fromage", emoji:"🧀", answer:"du"},
-      {word:"glace", emoji:"🍦", answer:"de la"},
-      {word:"avocat", emoji:"🥑", answer:"de l'"},
-      {word:"carottes", emoji:"🥕", answer:"des"},
-      {word:"poulet", emoji:"🍗", answer:"du"},
-      {word:"mangue", emoji:"🥭", answer:"de la"},
-      {word:"ananas", emoji:"🍍", answer:"de l'"},
-      {word:"fraises", emoji:"🍓", answer:"des"}
-    ];
-
-    var BATCH = 8;
-    var totalPages = Math.ceil(items.length / BATCH);
-    var page = 0;
-    var continueBtn = document.getElementById('ex1-continue');
-    var pageLabel = document.getElementById('ex1-page');
-    var scoreBanner = document.getElementById('ex1-score');
-
-    function renderPage(p){
-      container.innerHTML = '';
-      var start = p * BATCH;
-      var end = Math.min(start + BATCH, items.length);
-      for(var i = start; i < end; i++){
-        var item = items[i];
-        var line = document.createElement('div');
-        line.className = 'sel-line';
-        line.innerHTML = '<span class="qn">'+(i+1)+'.</span> Je mange ' +
-          '<select class="blank" data-idx="'+i+'"><option value="">…</option>' +
-          '<option value="du">du</option><option value="de la">de la</option>' +
-          '<option value="de l\'">de l\'</option><option value="des">des</option></select> ' +
-          '<span style="font-size:1.125rem;">'+item.emoji+'</span> '+item.word;
-        container.appendChild(line);
-      }
-      scoreBanner.classList.remove('show');
-      pageLabel.textContent = 'Page '+(p+1)+' of '+totalPages;
-      continueBtn.textContent = (p+1 < totalPages) ? 'Next page →' : 'Restart from page 1';
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
     }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
+  }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
 
-    renderPage(page);
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
 
-    continueBtn.addEventListener('click', function(){
-      page = (page + 1) % totalPages;
-      renderPage(page);
-    });
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
 
-    document.querySelector('[data-check="ex1"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx;
-        total++;
-        sel.classList.remove('ok','no');
-        if(sel.value === items[idx].answer){ sel.classList.add('ok'); score++; }
-        else { sel.classList.add('no'); }
-      });
-      scoreBanner.classList.add('show');
-      document.getElementById('ex1-score-num').textContent = score+'/'+total;
-    });
-    document.querySelector('[data-reveal="ex1"]').addEventListener('click', function(){
-      var total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx;
-        total++;
-        sel.value = items[idx].answer;
-        sel.classList.remove('no'); sel.classList.add('ok');
-      });
-      scoreBanner.classList.add('show');
-      document.getElementById('ex1-score-num').textContent = total+'/'+total;
-    });
-  })();
-
-  /* ---------------- Ex2: negation ---------------- */
-  buildFillExercise('ex2', [
-    {pre:"Je mange du pain. 🍞", answers:["je ne mange pas de pain"], width:"w-med"},
-    {pre:"Je mange de la viande. 🥩", answers:["je ne mange pas de viande"], width:"w-med"},
-    {pre:"Je bois de l'eau. 💧", answers:["je ne bois pas d'eau","je ne bois pas deau"], width:"w-med"},
-    {pre:"Je mange des pâtes. 🍝", answers:["je ne mange pas de pâtes","je ne mange pas de pates"], width:"w-med"},
-    {pre:"Je mange du fromage. 🧀", answers:["je ne mange pas de fromage"], width:"w-med"},
-    {pre:"Je mange de la glace. 🍦", answers:["je ne mange pas de glace"], width:"w-med"},
-    {pre:"Je mange de l'avocat. 🥑", answers:["je ne mange pas d'avocat","je ne mange pas davocat"], width:"w-med"},
-    {pre:"Je mange des carottes. 🥕", answers:["je ne mange pas de carottes"], width:"w-med"}
-  ]);
-
-  /* ---------------- Ex3 phrase bank ---------------- */
-  var words3 = [["pain","m","🍞"],["viande","f","🥩"],["eau","vowel","💧"],["fromage","m","🧀"],["pâtes","pl","🍝"],["carottes","pl","🥕"],["poulet","m","🍗"],["glace","f","🍦"],["riz","m","🍚"],["fraises","pl","🍓"]];
-  (function(){
-    var bank = document.getElementById('bank3');
-    var areas = [
-      document.getElementById('produce3-pdj'),
-      document.getElementById('produce3-dej'),
-      document.getElementById('produce3-din'),
-      document.getElementById('produce3-ape')
-    ];
-    var activeArea = areas[0];
-    areas.forEach(function(a){
-      a.addEventListener('focus', function(){ activeArea = a; });
-    });
-    words3.forEach(function(w){
-      var b = document.createElement('button');
-      b.className = 'phrase'; b.type = 'button';
-      b.innerHTML = w[2]+' '+w[0]+'<span class="g">('+w[1]+')</span>';
-      b.addEventListener('click', function(){
-        activeArea.value += (activeArea.value.length ? ' ' : '') + w[0];
-        activeArea.focus();
-      });
-      bank.appendChild(b);
-    });
-  })();
-
-  /* ---------------- Model-answer toggles ---------------- */
-  document.querySelectorAll('[data-model]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.getElementById(btn.dataset.model).classList.toggle('show');
-    });
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
   });
+}
+
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
+
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
+
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
+
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
+      }
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
 
 })();
 </script>
-
-<script data-gt-datacheck-instrumentation="1">
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
 (function(){
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.dataset || !t.dataset.check) return;
-    var id = t.dataset.check;
-    var container = document.getElementById(id);
-    if(!container) return;
-    var wrongList = [];
-    container.querySelectorAll('.no, .bad').forEach(function(el){
-      var row = el;
-      if(el.tagName === 'INPUT' || el.tagName === 'SELECT'){
-        row = el.closest('.fill-line, .sel-line') || el.parentElement || el;
-      }
-      var txt = (row.textContent || '').replace(/\s+/g,' ').trim();
-      if(txt) wrongList.push(txt);
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
     });
-    if(window.__gtMark) window.__gtMark(id, wrongList);
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
   });
 })();
 </script>
 <script src="../../assets/i18n.js?v=3"></script>
-<script>
-I18N.add({
-"To talk about food in French you almost always need a":{es:"Para hablar de comida en francés casi siempre necesitas un",fr:"Pour parler de nourriture en français, il faut presque toujours un"},
-"— meaning \"some.\" First the theory, then the vocabulary from your slides, then practice using them together.":{es:"— que equivale a «algo de». Primero la teoría, después el vocabulario de tus diapositivas y luego la práctica para usarlos juntos.",fr:"— qui exprime une quantité indéterminée. D'abord la théorie, puis le vocabulaire de vos diapositives, puis la pratique pour les combiner."},
-"To say \"some\" of something — an unspecified amount — French uses":{es:"Para decir «algo de» una cosa —una cantidad indeterminada— el francés usa",fr:"Pour exprimer une quantité indéterminée, le français utilise"},
-"combined with the article, matching the noun's gender.":{es:"combinado con el artículo, concordando con el género del sustantivo.",fr:"combiné à l'article, accordé au genre du nom."},
-"Same idea as":{es:"La misma idea que",fr:"La même idée que"},
-"for countable things — but for food and drink, you usually can't count it, so":{es:"para las cosas contables; pero con la comida y la bebida normalmente no puedes contar, así que",fr:"pour les choses comptables — mais pour la nourriture et les boissons, on ne compte pas, donc"},
-"every":{es:"todos",fr:"tous"},
-"You're no longer talking about \"some\" of a specific amount — you're saying there's":{es:"Ya no hablas de «algo de» una cantidad concreta: estás diciendo que hay",fr:"On ne parle plus d'une quantité précise — on dit qu'il y a"},
-", so the article that marked the quantity disappears.":{es:", así que el artículo que marcaba la cantidad desaparece.",fr:", donc l'article qui marquait la quantité disparaît."},
-"Practice":{es:"Práctica",fr:"Pratique"},
-"Your slides didn't include a separate exercise sheet, so these are built from the grammar and vocabulary above.":{es:"Tus diapositivas no traían una hoja de ejercicios aparte, así que estos están hechos con la gramática y el vocabulario de arriba.",fr:"Vos diapositives ne comportaient pas de fiche d'exercices séparée : ceux-ci sont construits à partir de la grammaire et du vocabulaire ci-dessus."},
-"Pick the right partitive article for each word.":{es:"Elige el artículo partitivo correcto para cada palabra.",fr:"Choisissez le bon article partitif pour chaque mot."},
-"Next page →":{es:"Página siguiente →",fr:"Page suivante →"},
-"Open practice — click a word to insert it into whichever box you're writing in, then give it the right partitive article.":{es:"Práctica libre: haz clic en una palabra para insertarla en el cuadro donde estés escribiendo y ponle el artículo partitivo correcto.",fr:"Pratique libre — cliquez sur un mot pour l'insérer dans la case où vous écrivez, puis donnez-lui le bon article partitif."},
-"Show the pattern":{es:"Ver el esquema",fr:"Voir le modèle"},
-"Pattern — not the answer, just the shape":{es:"Esquema: no es la respuesta, solo la forma",fr:"Modèle — pas la réponse, juste la forme"},
-"In the negative, all four become":{es:"En la negación, los cuatro se convierten en",fr:"À la forme négative, les quatre deviennent"},
-"Adapted from the uploaded slides · Leçon — La nourriture":{es:"Adaptado de las diapositivas del curso · Lección — La nourriture",fr:"Adapté des diapositives du cours · Leçon — La nourriture"}
-});
-</script>
-
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

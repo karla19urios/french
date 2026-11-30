@@ -1,11 +1,17 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dans ma maison il y a… &middot; A1.2</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
 <script src="../../assets/tts.js?v=3"></script>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -115,828 +121,1167 @@
   }
 })();
 </script>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>18 · Dans ma maison il y a…</title>
+
 <style>
 :root{
-  --bleu:#393B66;
-  --blanc:#ffffff;
-  --rouge:#378EF6;
-  --bg:#EAF2FE;
-  --card:#ffffff;
-  --text:#393B66;
-  --muted:#646363;
-  --border:#D5E3F8;
-  --shadow:rgba(57,59,102,.08);
-  --shadow-lg:rgba(16,24,40,.14);
-  --bleu-soft:rgba(55,142,246,.12);
-  --rouge-soft:rgba(55,142,246,.10);
-  --vert:#1a7f4f;
-  --vert-soft:rgba(26,127,79,.12);
-  --radius:16px;
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bleu:#378EF6;--rouge:#7DB6FA;
-    --bg:#1D1F3A;
-    --card:#2A2C50;
-    --text:#F4F6FF;
-    --muted:#B8B8B8;
-    --border:#3F4278;
-    --shadow:rgba(0,0,0,.35);
-    --shadow-lg:rgba(0,0,0,.5);
-    --bleu-soft:rgba(55,142,246,.16);
-    --rouge-soft:rgba(125,182,250,.14);
-    --vert:#4ec98a;
-    --vert-soft:rgba(78,201,138,.15);
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
   }
 }
-
-:root[data-theme="dark"]{--bleu:#378EF6;--rouge:#7DB6FA;
-    --bg:#1D1F3A;
-    --card:#2A2C50;
-    --text:#F4F6FF;
-    --muted:#B8B8B8;
-    --border:#3F4278;
-    --shadow:rgba(0,0,0,.35);
-    --shadow-lg:rgba(0,0,0,.5);
-    --bleu-soft:rgba(55,142,246,.16);
-    --rouge-soft:rgba(125,182,250,.14);
-    --vert:#4ec98a;
-    --vert-soft:rgba(78,201,138,.15);
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
 }
-
-:root[data-theme="dark"] .eyebrow{color:#7DB6FA}
-:root[data-theme="dark"] .floor-label .fr{color:#7DB6FA}
-:root[data-theme="dark"] .phrase b{color:#7DB6FA}
-:root[data-theme="dark"] .g.m{color:#7DB6FA}
-:root[data-theme="dark"] .listen{color:#7DB6FA}
-:root[data-theme="dark"] .btn:hover{color:#7DB6FA}
-:root[data-theme="dark"] .ex-meta .sc{color:#7DB6FA}
-:root[data-theme="dark"] .bilan .big{color:#7DB6FA}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-.flagbar{height:8px;background:linear-gradient(to right,var(--bleu) 0 33.33%,var(--blanc) 33.33% 66.66%,var(--rouge) 66.66% 100%)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
-
-/* ---------- hero ---------- */
-.hero{padding:3.5rem 0 2rem;text-align:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.5rem;
-  font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--bleu);background:var(--bleu-soft);
-  padding:.35rem .75rem;border-radius:999px;
-}
-@media (prefers-color-scheme: dark){.eyebrow{color:#7DB6FA}}
-.hero h1{font-size:clamp(1.9rem,5vw,2.9rem);margin:.9rem 0 .4rem;letter-spacing:-.02em;line-height:1.12}
-.hero p{color:var(--muted);margin:0 auto;max-width:60ch;font-size:1.02rem}
-
-/* ---------- sections ---------- */
-section{margin-top:3rem}
-.sec-head{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin-bottom:.35rem}
-.sec-head h2{font-size:1.4rem;margin:0;letter-spacing:-.01em}
-.sec-num{
-  font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--rouge);
-  background:var(--rouge-soft);padding:.2rem .55rem;border-radius:6px;
-}
-.sec-sub{color:var(--muted);margin:0 0 1.25rem;font-size:.95rem}
-
-/* ---------- maison ---------- */
-.house{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:18px;box-shadow:0 1px 3px var(--shadow);overflow:hidden;
-}
-.roof{
-  height:56px;width:min(74%,620px);background:var(--rouge);margin:0 auto -1px;
-  clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-.floor{
-  border:1px solid var(--border);border-top:none;padding:14px 14px 16px;background:var(--bg);
-}
-.floor:first-of-type{border-top:1px solid var(--border);border-radius:10px 10px 0 0}
-.floor:last-of-type{border-radius:0 0 10px 10px}
-.floor-label{
-  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
-  font-size:.7rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:.7rem;
-}
-.floor-label .fr{color:var(--bleu);font-size:.82rem;letter-spacing:.02em;text-transform:none}
-@media (prefers-color-scheme: dark){.floor-label .fr{color:#7DB6FA}}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.room{
-  display:flex;align-items:center;gap:.6rem;text-align:left;
-  background:var(--card);border:1px solid var(--border);border-radius:12px;
-  padding:.7rem .8rem;cursor:pointer;font:inherit;color:var(--text);
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
-  position:relative;
-}
-.room:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow);border-color:var(--bleu)}
-.room[aria-pressed="true"]{border-color:var(--bleu);box-shadow:inset 0 0 0 1px var(--bleu),0 6px 16px var(--shadow)}
-.room .ico{font-size:1.5rem;line-height:1}
-.room .nm{font-weight:700;font-size:.94rem;display:block}
-.room .es{font-size:.76rem;color:var(--muted);display:block}
-.room .count{
-  position:absolute;top:6px;right:8px;font-size:.65rem;font-weight:800;
-  color:var(--muted);
-}
-
-/* ---------- detail panel ---------- */
-.detail{
-  margin-top:16px;background:var(--card);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px var(--shadow);
-  border-top:3px solid var(--bleu);
-}
-.detail.empty{border-top-color:var(--border);text-align:center;color:var(--muted);padding:34px 20px}
-.detail-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
-.detail-head h3{margin:0;font-size:1.25rem}
-.detail-head .es{color:var(--muted);font-size:.9rem;font-weight:500}
-.phrase{
-  background:var(--bleu-soft);border-radius:10px;padding:.75rem .9rem;margin-bottom:1rem;
-  font-size:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
-}
-.phrase b{color:var(--bleu);font-weight:800}
-@media (prefers-color-scheme: dark){.phrase b{color:#7DB6FA}}
-
-/* ---------- word cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.word{
-  background:var(--card);border:1px solid var(--border);border-radius:12px;
-  padding:.8rem .85rem;position:relative;transition:transform .15s ease,box-shadow .15s ease;
-}
-.detail .word{background:var(--bg)}
-.word:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow)}
-.word .fr{font-weight:800;font-size:1rem;display:block;letter-spacing:-.01em;padding-right:30px;overflow-wrap:break-word}
-.word .ph{font-size:.78rem;padding-right:30px;color:var(--muted);font-style:italic;display:block;margin-top:1px}
-.word .es{font-size:.85rem;color:var(--muted);display:block;margin-top:.35rem}
-.g{
-  display:inline-block;font-size:.62rem;font-weight:900;letter-spacing:.08em;
-  padding:.12rem .38rem;border-radius:5px;vertical-align:middle;margin-left:.45rem;white-space:nowrap;font-style:normal;
-}
-.g.m{background:var(--bleu-soft);color:var(--bleu)}
-.g.f{background:var(--rouge-soft);color:var(--rouge)}
-.g.p{background:rgba(107,114,128,.15);color:var(--muted)}
-@media (prefers-color-scheme: dark){.g.m{color:#7DB6FA}}
-.listen{
-  position:absolute;top:.6rem;right:.6rem;width:30px;height:30px;border-radius:50%;
-  border:1px solid var(--border);background:var(--card);cursor:pointer;
-  display:grid;place-items:center;font-size:.85rem;color:var(--bleu);
-  transition:background .15s ease,transform .15s ease;padding:0;
-}
-.listen:hover{background:var(--bleu);color:#fff;transform:scale(1.08)}
-.listen.on{background:var(--bleu);color:#fff}
-@media (prefers-color-scheme: dark){.listen{color:#7DB6FA}}
-
-/* ---------- controls ---------- */
-.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-.search{
-  flex:1 1 200px;min-width:170px;padding:.6rem .85rem;border-radius:10px;
-  border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:.92rem;
-}
-.search::placeholder{color:var(--muted)}
-.chip{
-  border:1px solid var(--border);background:var(--card);color:var(--text);
-  border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.85rem;font-weight:600;
-  cursor:pointer;transition:all .15s ease;
-}
-.chip:hover{border-color:var(--bleu)}
-.chip[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.btn{
-  border:1px solid var(--border);background:var(--card);color:var(--text);
-  border-radius:10px;padding:.5rem .9rem;font:inherit;font-size:.86rem;font-weight:700;
-  cursor:pointer;transition:all .15s ease;display:inline-flex;align-items:center;gap:.4rem;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
 .btn:hover{border-color:var(--bleu);color:var(--bleu)}
 .btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.btn.primary:hover{opacity:.9;color:#fff}
-@media (prefers-color-scheme: dark){.btn:hover{color:#7DB6FA}}
-
-.note{
-  margin-top:1.25rem;font-size:.86rem;color:var(--muted);
-  border-left:3px solid var(--rouge);padding:.15rem 0 .15rem .8rem;
-}
-.empty-msg{color:var(--muted);font-size:.9rem;padding:1rem 0}
-
-/* ---------- exercices ---------- */
-.ex{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:20px;box-shadow:0 1px 3px var(--shadow);margin-bottom:16px;border-top:3px solid var(--rouge);
-}
-.ex-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.25rem}
-.ex-head h3{margin:0;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
-.ex-head .tag{
-  font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--rouge-soft);color:var(--rouge);padding:.2rem .5rem;border-radius:5px;
-}
-.ex-sub{color:var(--muted);font-size:.85rem;margin:.15rem 0 1rem}
-.ex-meta{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--muted);font-weight:700}
-.ex-meta .sc{background:var(--bleu-soft);color:var(--bleu);padding:.2rem .55rem;border-radius:999px}
-@media (prefers-color-scheme: dark){.ex-meta .sc{color:#7DB6FA}}
-.bar{height:5px;background:var(--border);border-radius:999px;overflow:hidden;margin:.9rem 0 1.1rem}
-.bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s ease}
-.ex-q{
-  background:var(--bg);border:1px solid var(--border);border-radius:12px;
-  padding:1rem 1.1rem;font-size:1.15rem;font-weight:700;display:flex;align-items:center;
-  gap:.6rem;flex-wrap:wrap;min-height:64px;
-}
-.ex-q .hint{font-size:.85rem;font-weight:600;color:var(--muted)}
-.blank{color:var(--rouge);letter-spacing:.06em}
-.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.opt{
-  flex:1 1 140px;border:1px solid var(--border);background:var(--card);color:var(--text);
-  border-radius:12px;padding:.75rem .9rem;font:inherit;font-size:.98rem;font-weight:700;
-  cursor:pointer;transition:all .15s ease;text-align:center;
-}
-.opt:hover:not(:disabled){border-color:var(--bleu);transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow)}
-.opt:disabled{cursor:default;opacity:.75}
-.opt.good{background:var(--vert-soft);border-color:var(--vert);color:var(--vert);opacity:1}
-.opt.bad{background:var(--rouge-soft);border-color:var(--rouge);color:var(--rouge);opacity:1}
-.fb{margin-top:.9rem;font-size:.92rem;font-weight:700;min-height:1.4em}
-.fb.good{color:var(--vert)}
-.fb.bad{color:var(--rouge)}
-.fb small{display:block;font-weight:500;color:var(--muted);margin-top:.15rem}
-.answer-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.answer-row input{
-  flex:1 1 220px;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--border);
-  background:var(--card);color:var(--text);font:inherit;font-size:1rem;
-}
-.answer-row input.good{border-color:var(--vert)}
-.answer-row input.bad{border-color:var(--rouge)}
-.bilan{
-  background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
-  border-radius:var(--radius);padding:20px;display:flex;align-items:center;
-  justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 1px 3px var(--shadow);
-}
-.bilan .big{font-size:1.9rem;font-weight:900;color:var(--bleu);letter-spacing:-.02em}
-@media (prefers-color-scheme: dark){.bilan .big{color:#7DB6FA}}
-.bilan .lbl{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.bilan-list{display:flex;gap:1.4rem;flex-wrap:wrap}
-
-footer{
-  margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--border);
-  color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-}
-footer b{color:var(--text)}
-:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:6px}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
-@media (max-width:560px){
-  .hero{padding:2.5rem 0 1.5rem}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
 </style>
-<div class="flagbar"></div>
-<div class="wrap">
-
-  <header class="hero">
-    <span class="eyebrow">A1.2 · Leçon 18</span>
-    <h1>Dans ma maison il y a…</h1>
-    <p>Cliquez sur une pièce du plan pour découvrir son vocabulaire, puis écoutez chaque mot en français. Haz clic en cada habitación y escucha la pronunciación.</p>
-  </header>
-
-  <section id="plan">
-    <div class="sec-head"><span class="sec-num">01</span><h2>Le plan de la maison</h2></div>
-    <p class="sec-sub">De la cave au grenier — <em>del sótano al desván</em>.</p>
-
-    <div class="house">
-      <div class="roof"></div>
-      <div id="floors"></div>
-    </div>
-
-    <div id="detail" class="detail empty">Choisissez une pièce sur le plan ↑</div>
-  </section>
-
-  <section id="mur">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Le mur de vocabulaire</h2></div>
-    <p class="sec-sub">26 mots de la leçon. Cherchez, filtrez par genre et écoutez.</p>
-
-    <div class="controls">
-      <input id="q" class="search" type="search" placeholder="Chercher un mot… (fr / es)" aria-label="Chercher un mot">
-      <button class="chip" data-f="all" aria-pressed="true">Tous</button>
-      <button class="chip" data-f="m" aria-pressed="false">un / le · masculin</button>
-      <button class="chip" data-f="f" aria-pressed="false">une / la · féminin</button>
-      <button class="chip" data-f="p" aria-pressed="false">des / les · pluriel</button>
-      <button class="btn" id="playAll">▶ Tout écouter</button>
-    </div>
-
-    <div id="wall" class="grid"></div>
-    <p class="note"><b>Attention :</b> on écrit <b>une baignoire</b> (et non « baignière »). Le mot <b>cuisine</b> = la pièce ; <b>cuisinière</b> = l'appareil pour cuire.</p>
-  </section>
-
-  <section id="exercices">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Exercices — vérifiez vos connaissances</h2></div>
-    <p class="sec-sub">Quatre activités pour contrôler le vocabulaire de la leçon. <em>Cuatro ejercicios para comprobar lo aprendido.</em></p>
-
-    <div class="ex" id="ex1">
-      <div class="ex-head">
-        <h3><span class="tag">Ex. 1</span> Un ou une ?</h3>
-        <div class="ex-meta"><span class="sc" id="sc1">0 / 0</span><button class="btn" type="button" data-reset="1">↻ Recommencer</button></div>
-      </div>
-      <p class="ex-sub">Choisissez le bon article. <em>Elige el artículo correcto.</em></p>
-      <div class="bar"><i id="bar1"></i></div>
-      <div class="ex-q" id="q1"></div>
-      <div class="opts" id="o1"></div>
-      <div class="fb" id="f1"></div>
-    </div>
-
-    <div class="ex" id="ex2">
-      <div class="ex-head">
-        <h3><span class="tag">Ex. 2</span> Dans quelle pièce ?</h3>
-        <div class="ex-meta"><span class="sc" id="sc2">0 / 0</span><button class="btn" type="button" data-reset="2">↻ Recommencer</button></div>
-      </div>
-      <p class="ex-sub">Où trouve-t-on cet objet ? <em>¿En qué habitación está este objeto?</em></p>
-      <div class="bar"><i id="bar2"></i></div>
-      <div class="ex-q" id="q2"></div>
-      <div class="opts" id="o2"></div>
-      <div class="fb" id="f2"></div>
-    </div>
-
-    <div class="ex" id="ex3">
-      <div class="ex-head">
-        <h3><span class="tag">Ex. 3</span> Écoutez et choisissez</h3>
-        <div class="ex-meta"><span class="sc" id="sc3">0 / 0</span><button class="btn" type="button" data-reset="3">↻ Recommencer</button></div>
-      </div>
-      <p class="ex-sub">Cliquez sur 🔊, écoutez le mot et choisissez la bonne réponse. <em>Escucha y elige.</em></p>
-      <div class="bar"><i id="bar3"></i></div>
-      <div class="ex-q" id="q3"></div>
-      <div class="opts" id="o3"></div>
-      <div class="fb" id="f3"></div>
-    </div>
-
-    <div class="ex" id="ex4">
-      <div class="ex-head">
-        <h3><span class="tag">Ex. 4</span> Complétez la phrase</h3>
-        <div class="ex-meta"><span class="sc" id="sc4">0 / 0</span><button class="btn" type="button" data-reset="4">↻ Recommencer</button></div>
-      </div>
-      <p class="ex-sub">Écrivez le mot en français, avec son article. <em>Escribe la palabra en francés con su artículo (los acentos no cuentan).</em></p>
-      <div class="bar"><i id="bar4"></i></div>
-      <div class="ex-q" id="q4"></div>
-      <div class="answer-row">
-        <input id="in4" type="text" placeholder="un / une / des + mot…" autocomplete="off" spellcheck="false" aria-label="Votre réponse">
-        <button class="btn primary" type="button" id="check4">Vérifier</button>
-        <button class="btn" type="button" id="show4">Voir la réponse</button>
-      </div>
-      <div class="fb" id="f4"></div>
-    </div>
-
-    <div class="bilan">
-      <div class="bilan-list">
-        <div><div class="lbl">Total</div><div class="big" id="bTotal">0 / 0</div></div>
-        <div><div class="lbl">Réussite</div><div class="big" id="bPct">—</div></div>
-      </div>
-      <button class="btn primary" type="button" id="resetAll">↻ Tout recommencer</button>
-    </div>
-  </section>
-
-  <footer>
-    <span>Source : <b>18_Dans ma maison il y a….pdf</b> · A1.2</span>
-    <span>Prochaine leçon → <b>les loisirs</b></span>
-  </footer>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 53</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">A1.2 &middot; Dans ma maison il y a…</div>
+  <h1>Dans ma maison<br>il y a&hellip;</h1>
+  <p class="sub">Les pièces, les meubles et les prépositions de lieu, autour de l'article «&nbsp;La maison de vos rêves&nbsp;» et du plan de la maison.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> Compréhension écrite <span>5 pts</span></a><a href="#plan"><span>&#127968;</span> Le plan de la maison <span>image</span></a><a href="#regle"><span>&#9881;&#65039;</span> Décrire un logement <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>46 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Objet &#8596; pièce <span>8 pts</span></a><a href="#exB"><span>2</span> Un ou une ? <span>8 pts</span></a><a href="#exC"><span>3</span> Dans quelle pièce ? <span>8 pts</span></a><a href="#exD"><span>4</span> Vrai ou faux ? <span>7 pts</span></a><a href="#exE"><span>5</span> Les chiffres du texte <span>5 pts</span></a><a href="#exF"><span>6</span> Situe les pièces <span>6 pts</span></a><a href="#exG"><span>7</span> Dictée <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
+</div>
+<div class="partsep gros"><span class="pnum">Partie 1</span><span class="ptit">La maison de vos rêves</span><span class="psous">la lecture, le plan et le vocabulaire</span></div>
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">Compréhension écrite</span><span class="psous">l'article, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Trois logements, trois vies</h2>
+<p class="lead">Un reportage&nbsp;: trois familles ouvrent leur porte. Lis l'article, puis écoute-le.</p>
+<div class="texte">
+<p><b>1. Chez Amélie</b> &mdash; un <mark>studio</mark> de <mark>26 m²</mark>, à Rennes.<br>Une seule pièce&nbsp;: le <mark>lit</mark> est <mark>près de la fenêtre</mark>, le <mark>canapé</mark> est <mark>au milieu</mark> et la petite <mark>cuisine</mark> est <mark>au fond</mark>. La <mark>salle de bains</mark> fait <mark>4 m²</mark>. «&nbsp;Il n'y a pas de salle à manger, mais il y a un <mark>balcon</mark>&nbsp;!&nbsp;»</p>
+<p><b>2. Chez les Nkolo</b> &mdash; un <mark>appartement</mark> de <mark>78 m²</mark>, au <mark>4<sup>e</sup> étage</mark>, à Lille.<br><mark>Trois chambres</mark>, un <mark>salon</mark> avec la <mark>salle à manger</mark>, une cuisine séparée et <mark>deux WC</mark>. Les parents dorment <mark>à droite du couloir</mark>, les enfants <mark>à gauche</mark>. Pas de jardin, mais une grande <mark>terrasse</mark>.</p>
+<p><b>3. Chez les Perrin</b> &mdash; une <mark>maison</mark> de <mark>130 m²</mark>, à la campagne, près de Dijon.<br><mark>Au rez-de-chaussée</mark>&nbsp;: l'<mark>entrée</mark>, le salon, la salle à manger et la cuisine. <mark>À l'étage</mark>&nbsp;: <mark>quatre chambres</mark> et deux salles de bains. <mark>Derrière</mark> la maison, il y a un <mark>jardin</mark> de <mark>400 m²</mark> et un <mark>garage</mark>.</p>
+<p>Et le rêve de tout le monde&nbsp;? Une pièce en plus&nbsp;: un <mark>bureau</mark>, pour travailler à la maison.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Trois logements, trois vies. Chez Amélie : un studio de vingt-six mètres carrés, à Rennes. Une seule pièce. Le lit est près de la fenêtre, le canapé est au milieu et la petite cuisine est au fond. La salle de bains fait quatre mètres carrés. Il n&#x27;y a pas de salle à manger, mais il y a un balcon. Chez les Nkolo : un appartement de soixante-dix-huit mètres carrés, au quatrième étage, à Lille. Trois chambres, un salon avec la salle à manger, une cuisine séparée et deux WC. Les parents dorment à droite du couloir, les enfants à gauche. Pas de jardin, mais une grande terrasse. Chez les Perrin : une maison de cent trente mètres carrés, à la campagne, près de Dijon. Au rez-de-chaussée : l&#x27;entrée, le salon, la salle à manger et la cuisine. À l&#x27;étage : quatre chambres et deux salles de bains. Derrière la maison, il y a un jardin de quatre cents mètres carrés et un garage. Et le rêve de tout le monde ? Une pièce en plus : un bureau, pour travailler à la maison." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="26 m²" data-note="«&amp;nbsp;un studio de 26&amp;nbsp;m², à Rennes&amp;nbsp;»"><span>Le studio d'Amélie fait…</span><div class="opts"><button class="opt" type="button">26 m²</button><button class="opt" type="button">78 m²</button><button class="opt" type="button">130 m²</button></div><div class="vd"></div></div>
+<div class="q" data-answer="près de la fenêtre" data-note="«&amp;nbsp;le lit est près de la fenêtre&amp;nbsp;»"><span>Où est le lit d'Amélie&nbsp;?</span><div class="opts"><button class="opt" type="button">près de la fenêtre</button><button class="opt" type="button">au milieu de la pièce</button><button class="opt" type="button">au fond</button></div><div class="vd"></div></div>
+<div class="q" data-answer="à gauche du couloir" data-note="«&amp;nbsp;les parents à droite du couloir, les enfants à gauche&amp;nbsp;»"><span>Chez les Nkolo, les enfants dorment…</span><div class="opts"><button class="opt" type="button">à gauche du couloir</button><button class="opt" type="button">à droite du couloir</button><button class="opt" type="button">à l'étage</button></div><div class="vd"></div></div>
+<div class="q" data-answer="quatre" data-note="«&amp;nbsp;À l&#x27;étage&amp;nbsp;: quatre chambres&amp;nbsp;»"><span>Combien de chambres y a-t-il chez les Perrin&nbsp;?</span><div class="opts"><button class="opt" type="button">quatre</button><button class="opt" type="button">trois</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un bureau" data-note="«&amp;nbsp;Une pièce en plus&amp;nbsp;: un bureau&amp;nbsp;»"><span>Quelle pièce tout le monde rêve d'avoir&nbsp;?</span><div class="opts"><button class="opt" type="button">un bureau</button><button class="opt" type="button">un garage</button><button class="opt" type="button">un balcon</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="plan"><span class="n">&#127968;</span> Le plan de la maison</h2>
+<p class="lead">Regarde bien le plan&nbsp;: tu en auras besoin pour les exercices.</p>
+<div class="card"><img alt="Plan de la maison avec les pièces étiquetées en français" style="width:100%;border-radius:12px;display:block" src="img/dans-ma-maison-il-y-a-1.jpg"><p class="lead" style="margin-top:8px">De gauche à droite&nbsp;: l'entrée, le salon, la salle à manger, la cuisine, le couloir, les toilettes, la suite parentale, le bureau (chambre d'amis), la salle de bains et deux chambres d'enfant. Dehors&nbsp;: le jardin et la terrasse.</p></div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">dire ce qu'il y a, et où ça se trouve</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Décrire un logement</h2>
+<p class="lead">Écoute chaque exemple, puis répète.</p>
+<div class="card"><div class="regle"><b>1. «&nbsp;Il y a&nbsp;» ne change jamais</b>Une seule forme pour le singulier et le pluriel. À la négative&nbsp;: <b>il n'y a pas <u>de</u></b> (l'article disparaît, comme avec les partitifs).<i><em><b>Il y a</b> un salon et une cuisine.</em> &middot; <em><b>Il y a</b> deux chambres.</em> &middot; <em><b>Il n'y a pas de</b> garage.</em> &middot; <em><b>Il n'y a pas d'</b>ascenseur.</em> <button class="audio" type="button" data-say="Il y a un salon et une cuisine. Il y a deux chambres. Il n&#x27;y a pas de garage. Il n&#x27;y a pas d&#x27;ascenseur.">&#128264;</button></i></div><div class="regle"><b>2. Situer une pièce&nbsp;: les prépositions de lieu</b>Attention aux contractions&nbsp;: <b>de + le = du</b>, <b>de + les = des</b>.<i><em>La cuisine est <b>à côté de</b> la salle à manger.</em> &middot; <em>Les toilettes sont <b>près de</b> l'entrée.</em> &middot; <em>Ma chambre est <b>loin du</b> salon.</em> &middot; <em><b>Au rez-de-chaussée</b>, il y a le salon&nbsp;; <b>à l'étage</b>, les chambres.</em> &middot; <em>Le jardin est <b>autour de</b> la maison.</em> <button class="audio" type="button" data-say="La cuisine est à côté de la salle à manger. Les toilettes sont près de l&#x27;entrée. Ma chambre est loin du salon. Au rez-de-chaussée, il y a le salon ; à l&#x27;étage, les chambres.">&#128264;</button></i></div><div class="regle"><b>3. Dire ce qu'on préfère</b>Deux structures très utiles pour parler de son logement idéal.<i><em>Je <b>préfère</b> une grande cuisine <b>à</b> une grande salle de bains.</em> &middot; <em>J'<b>ai envie d'</b>une maison avec un jardin.</em> &middot; <em><b>Pour moi</b>, la cuisine est la pièce <b>la plus</b> importante.</em> <button class="audio" type="button" data-say="Je préfère une grande cuisine à une grande salle de bains. J&#x27;ai envie d&#x27;une maison avec un jardin. Pour moi, la cuisine est la pièce la plus importante.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><h3>&#9888;&#65039; Trois pièges</h3><table class="tab"><tr><td>une salle de <b>bains</b></td><td>avec un <b>s</b></td></tr><tr><td><b>les</b> toilettes</td><td>toujours au pluriel</td></tr><tr><td>la cuisine / la cuisinière</td><td>la pièce / l'appareil pour cuire</td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="une salle de bains, les toilettes, la cuisine, la cuisinière" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button></div></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">quarante-six mots en trois familles</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#127968; Les pièces <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="une maison &amp;middot; un logement"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une maison &middot; un logement</span><span class="en">a house · a home</span></span></div>
+<div class="mot" data-say-host="une pièce"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une pièce</span><span class="en">a room</span></span></div>
+<div class="mot" data-say-host="une entrée"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une entrée</span><span class="en">an entrance hall</span></span></div>
+<div class="mot" data-say-host="un couloir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un couloir</span><span class="en">a corridor</span></span></div>
+<div class="mot" data-say-host="un salon"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un salon</span><span class="en">a living room</span></span></div>
+<div class="mot" data-say-host="une salle à manger"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une salle à manger</span><span class="en">a dining room</span></span></div>
+<div class="mot" data-say-host="une cuisine"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une cuisine</span><span class="en">a kitchen</span></span></div>
+<div class="mot" data-say-host="une chambre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une chambre</span><span class="en">a bedroom</span></span></div>
+<div class="mot" data-say-host="une suite parentale"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une suite parentale</span><span class="en">a master bedroom</span></span></div>
+<div class="mot" data-say-host="une chambre d&#x27;amis"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une chambre d'amis</span><span class="en">a guest room</span></span></div>
+<div class="mot" data-say-host="un bureau"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un bureau</span><span class="en">a study · a desk</span></span></div>
+<div class="mot" data-say-host="une salle de bains"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une salle de bains</span><span class="en">a bathroom</span></span></div>
+<div class="mot" data-say-host="les toilettes &amp;middot; un WC"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">les toilettes &middot; un WC</span><span class="en">the toilet</span></span></div>
+<div class="mot" data-say-host="un garage"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un garage</span><span class="en">a garage</span></span></div>
+<div class="mot" data-say-host="un jardin &amp;middot; une terrasse"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un jardin &middot; une terrasse</span><span class="en">a garden · a terrace</span></span></div>
+<div class="mot" data-say-host="le rez-de-chaussée &amp;middot; l&#x27;étage"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le rez-de-chaussée &middot; l'étage</span><span class="en">the ground floor · the upper floor</span></span></div>
+<div class="mot" data-say-host="le grenier &amp;middot; la cave"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le grenier &middot; la cave</span><span class="en">the attic · the cellar</span></span></div>
+</div><div class="groupe-titre">&#128715; Les meubles et les objets <span class="niv n2">B1</span></div>
+<div class="lex" data-niv="2">
+<div class="mot" data-say-host="un canapé &amp;middot; un fauteuil"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un canapé &middot; un fauteuil</span><span class="en">a sofa · an armchair</span></span></div>
+<div class="mot" data-say-host="une table &amp;middot; une table basse"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une table &middot; une table basse</span><span class="en">a table · a coffee table</span></span></div>
+<div class="mot" data-say-host="une chaise"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une chaise</span><span class="en">a chair</span></span></div>
+<div class="mot" data-say-host="une étagère"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une étagère</span><span class="en">a bookcase</span></span></div>
+<div class="mot" data-say-host="un lit &amp;middot; une armoire"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un lit &middot; une armoire</span><span class="en">a bed · a wardrobe</span></span></div>
+<div class="mot" data-say-host="un tapis"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un tapis</span><span class="en">a rug</span></span></div>
+<div class="mot" data-say-host="une fenêtre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une fenêtre</span><span class="en">a window</span></span></div>
+<div class="mot" data-say-host="un escalier"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un escalier</span><span class="en">a staircase</span></span></div>
+<div class="mot" data-say-host="une cuisinière"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une cuisinière</span><span class="en">a cooker</span></span></div>
+<div class="mot" data-say-host="un réfrigérateur (un frigo)"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un réfrigérateur (un frigo)</span><span class="en">a fridge</span></span></div>
+<div class="mot" data-say-host="une baignoire &amp;middot; une douche"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une baignoire &middot; une douche</span><span class="en">a bathtub · a shower</span></span></div>
+<div class="mot" data-say-host="un lavabo &amp;middot; un évier"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un lavabo &middot; un évier</span><span class="en">a washbasin · a sink</span></span></div>
+<div class="mot" data-say-host="un vélo &amp;middot; une voiture"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un vélo &middot; une voiture</span><span class="en">a bike · a car</span></span></div>
+<div class="mot" data-say-host="un dressing &amp;middot; une porte"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un dressing &middot; une porte</span><span class="en">a walk-in closet · a door</span></span></div>
+<div class="mot" data-say-host="un ordinateur &amp;middot; la télé"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un ordinateur &middot; la télé</span><span class="en">a computer · the TV</span></span></div>
+</div><div class="groupe-titre">&#128221; Les mots du texte <span class="niv n3">B2+</span></div>
+<div class="lex" data-niv="3">
+<div class="mot" data-say-host="il y a"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">il y a</span><span class="en">there is · there are</span></span></div>
+<div class="mot" data-say-host="il n&#x27;y a pas de"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">il n'y a pas de</span><span class="en">there isn't · there aren't</span></span></div>
+<div class="mot" data-say-host="à côté de"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">à côté de</span><span class="en">next to</span></span></div>
+<div class="mot" data-say-host="près de &amp;middot; loin de"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">près de &middot; loin de</span><span class="en">near · far from</span></span></div>
+<div class="mot" data-say-host="séparé &amp;middot; pratique"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">séparé &middot; pratique</span><span class="en">separate · practical</span></span></div>
+<div class="mot" data-say-host="avoir envie de"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">avoir envie de</span><span class="en">to feel like, to want</span></span></div>
+<div class="mot" data-say-host="préférer… à…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">préférer… à…</span><span class="en">to prefer… to…</span></span></div>
+<div class="mot" data-say-host="le jardinage &amp;middot; le bricolage"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le jardinage &middot; le bricolage</span><span class="en">gardening · DIY</span></span></div>
+<div class="mot" data-say-host="une étude"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une étude</span><span class="en">a study, a survey</span></span></div>
+<div class="mot" data-say-host="un invité"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un invité</span><span class="en">a guest</span></span></div>
+<div class="mot" data-say-host="il faut"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">il faut</span><span class="en">you need, it takes</span></span></div>
+<div class="mot" data-say-host="presque"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">presque</span><span class="en">almost</span></span></div>
+<div class="mot" data-say-host="un côté &amp;middot; un coin"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un côté &middot; un coin</span><span class="en">a side · a corner</span></span></div>
+<div class="mot" data-say-host="la sieste"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la sieste</span><span class="en">a nap</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["une maison &middot; un logement", "a house · a home"], ["une pièce", "a room"], ["une entrée", "an entrance hall"], ["un couloir", "a corridor"], ["un salon", "a living room"], ["une salle à manger", "a dining room"], ["une cuisine", "a kitchen"], ["une chambre", "a bedroom"], ["une suite parentale", "a master bedroom"], ["une chambre d'amis", "a guest room"], ["un bureau", "a study · a desk"], ["une salle de bains", "a bathroom"], ["les toilettes &middot; un WC", "the toilet"], ["un garage", "a garage"], ["un jardin &middot; une terrasse", "a garden · a terrace"], ["le rez-de-chaussée &middot; l'étage", "the ground floor · the upper floor"], ["le grenier &middot; la cave", "the attic · the cellar"], ["un canapé &middot; un fauteuil", "a sofa · an armchair"], ["une table &middot; une table basse", "a table · a coffee table"], ["une chaise", "a chair"], ["une étagère", "a bookcase"], ["un lit &middot; une armoire", "a bed · a wardrobe"], ["un tapis", "a rug"], ["une fenêtre", "a window"], ["un escalier", "a staircase"], ["une cuisinière", "a cooker"], ["un réfrigérateur (un frigo)", "a fridge"], ["une baignoire &middot; une douche", "a bathtub · a shower"], ["un lavabo &middot; un évier", "a washbasin · a sink"], ["un vélo &middot; une voiture", "a bike · a car"], ["un dressing &middot; une porte", "a walk-in closet · a door"], ["un ordinateur &middot; la télé", "a computer · the TV"], ["il y a", "there is · there are"], ["il n'y a pas de", "there isn't · there aren't"], ["à côté de", "next to"], ["près de &middot; loin de", "near · far from"], ["séparé &middot; pratique", "separate · practical"], ["avoir envie de", "to feel like, to want"], ["préférer… à…", "to prefer… to…"], ["le jardinage &middot; le bricolage", "gardening · DIY"], ["une étude", "a study, a survey"], ["un invité", "a guest"], ["il faut", "you need, it takes"], ["presque", "almost"], ["un côté &middot; un coin", "a side · a corner"], ["la sieste", "a nap"]]]);</script>
+<div class="partsep gros"><span class="pnum">Partie 2</span><span class="ptit">On s'entraîne</span><span class="psous">sept exercices autocorrigés &middot; 48 points</span></div>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">sept exercices autocorrigés &middot; 48 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Objet &#8596; pièce</h2>
+<p class="lead">8 points &middot; Où trouve-t-on cet objet&nbsp;?</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["un canapé", "le salon"], ["une cuisinière", "la cuisine"], ["un lit", "la chambre"], ["une baignoire", "la salle de bains"], ["une voiture", "le garage"], ["des fleurs", "le jardin"], ["un bureau et un ordinateur", "le bureau"], ["un escalier", "le couloir"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Un ou une&nbsp;?</h2>
+<p class="lead">8 points &middot; Choisis le bon article.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="un" data-note="le salon &amp;rarr; un salon"><span>… salon</span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="la cuisine &amp;rarr; une cuisine"><span>… cuisine</span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="la chambre"><span>… chambre</span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un" data-note="le couloir"><span>… couloir</span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="la salle de bains"><span>… salle de bains</span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un" data-note="l&#x27;escalier est masculin"><span>… escalier</span><div class="opts"><button class="opt" type="button">un</button><button class="opt" type="button">une</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="l&#x27;armoire est féminin"><span>… armoire</span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une" data-note="l&#x27;entrée est féminin"><span>… entrée</span><div class="opts"><button class="opt" type="button">une</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Dans quelle pièce&nbsp;?</h2>
+<p class="lead">8 points &middot; Regarde le plan et choisis.</p>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-answer="la cuisine" data-note="« Dans la cuisine, il y a une table. »"><span>On prépare le repas ici, et il y a une table pour manger.</span><div class="opts"><button class="opt" type="button">la cuisine</button><button class="opt" type="button">la salle à manger</button><button class="opt" type="button">le salon</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la suite parentale" data-note="une chambre de parents, loin des enfants"><span>Les parents dorment ici, loin des enfants.</span><div class="opts"><button class="opt" type="button">la suite parentale</button><button class="opt" type="button">la chambre d'enfant</button><button class="opt" type="button">le bureau</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le salon" data-note="le canapé est au salon"><span>On regarde la télé ici, sur le canapé.</span><div class="opts"><button class="opt" type="button">le salon</button><button class="opt" type="button">la salle à manger</button><button class="opt" type="button">l'entrée</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la salle à manger" data-note="on y mange, c&#x27;est la salle à manger"><span>On mange ici, sans télé.</span><div class="opts"><button class="opt" type="button">la salle à manger</button><button class="opt" type="button">la cuisine</button><button class="opt" type="button">le salon</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le bureau" data-note="le bureau sert aussi de chambre d&#x27;amis"><span>Papa travaille ici&nbsp;; c'est aussi la chambre d'amis.</span><div class="opts"><button class="opt" type="button">le bureau</button><button class="opt" type="button">le salon</button><button class="opt" type="button">le garage</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;entrée" data-note="l&#x27;entrée"><span>On arrive dans la maison par cette pièce.</span><div class="opts"><button class="opt" type="button">l'entrée</button><button class="opt" type="button">le couloir</button><button class="opt" type="button">la terrasse</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le couloir" data-note="le couloir, au milieu du plan"><span>Cette pièce sépare les espaces de jour et les espaces de nuit.</span><div class="opts"><button class="opt" type="button">le couloir</button><button class="opt" type="button">l'entrée</button><button class="opt" type="button">le salon</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le jardin" data-note="dehors&amp;nbsp;: le jardin"><span>Les enfants jouent ici, dehors.</span><div class="opts"><button class="opt" type="button">le jardin</button><button class="opt" type="button">le garage</button><button class="opt" type="button">la terrasse</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Vrai ou faux&nbsp;? Regarde le plan</h2>
+<p class="lead">7 points &middot; Lis bien la phrase.</p>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="c&#x27;est faux" data-note="C&#x27;est une &lt;b&gt;maison&lt;/b&gt;&amp;nbsp;: il y a un jardin autour et une terrasse."><span>C'est le plan d'un appartement.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est vrai" data-note="Suite parentale, deux chambres d&#x27;enfant et une chambre d&#x27;amis."><span>C'est un logement pour une famille.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="Il y a &lt;b&gt;quatre&lt;/b&gt; chambres&amp;nbsp;: la suite, deux chambres d&#x27;enfant et le bureau."><span>Il y a deux chambres.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="Il y en a &lt;b&gt;deux&lt;/b&gt;&amp;nbsp;: une dans la suite parentale, une pour les enfants."><span>Il y a une seule salle de bains.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est vrai" data-note="Un WC près de l&#x27;entrée et un WC près des chambres."><span>Il y a deux toilettes.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="Dans la cuisine, il y a &lt;b&gt;une table&lt;/b&gt;&amp;nbsp;: on peut manger ici."><span>On ne peut pas manger dans la cuisine.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est vrai" data-note="Un mur sépare les deux pièces."><span>Le salon et la salle à manger sont des espaces séparés.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Les chiffres du texte</h2>
+<p class="lead">5 points &middot; Relis l'article si nécessaire.</p>
+<div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-answer="26 m²" data-note="§1"><span>Quelle est la surface du studio d'Amélie&nbsp;?</span><div class="opts"><button class="opt" type="button">26 m²</button><button class="opt" type="button">4 m²</button><button class="opt" type="button">78 m²</button></div><div class="vd"></div></div>
+<div class="q" data-answer="4 m²" data-note="§1"><span>Quelle est la surface de sa salle de bains&nbsp;?</span><div class="opts"><button class="opt" type="button">4 m²</button><button class="opt" type="button">26 m²</button><button class="opt" type="button">9 m²</button></div><div class="vd"></div></div>
+<div class="q" data-answer="au 4e étage" data-note="§2"><span>À quel étage habitent les Nkolo&nbsp;?</span><div class="opts"><button class="opt" type="button">au 4e étage</button><button class="opt" type="button">au rez-de-chaussée</button><button class="opt" type="button">au 1er étage</button></div><div class="vd"></div></div>
+<div class="q" data-answer="130 m²" data-note="§3"><span>Quelle est la surface de la maison des Perrin&nbsp;?</span><div class="opts"><button class="opt" type="button">130 m²</button><button class="opt" type="button">400 m²</button><button class="opt" type="button">78 m²</button></div><div class="vd"></div></div>
+<div class="q" data-answer="400 m²" data-note="§3"><span>Quelle est la surface de leur jardin&nbsp;?</span><div class="opts"><button class="opt" type="button">400 m²</button><button class="opt" type="button">130 m²</button><button class="opt" type="button">40 m²</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exF"><span class="n">6</span> Situe les pièces</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>il y a</span><span>à côté de</span><span>près de</span><span>loin du</span><span>dans</span><span>pas de</span></div>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="il y a ne change jamais">Dans ma maison, <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="il y a" size="7" autocomplete="off" spellcheck="false"></span> un salon et une cuisine.<div class="vd"></div></div>
+<div class="q" data-note="à côté de = next to">La cuisine est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="à côté de" size="10" autocomplete="off" spellcheck="false"></span> la salle à manger.<div class="vd"></div></div>
+<div class="q" data-note="près de = near">Les toilettes sont <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="près de" size="8" autocomplete="off" spellcheck="false"></span> l'entrée.<div class="vd"></div></div>
+<div class="q" data-note="de + le = du">La suite parentale est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="loin du" size="8" autocomplete="off" spellcheck="false"></span> salon.<div class="vd"></div></div>
+<div class="q" data-note="dans + lieu"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Dans|dans" size="5" autocomplete="off" spellcheck="false"></span> le jardin, les enfants jouent.<div class="vd"></div></div>
+<div class="q" data-note="à la négative&amp;nbsp;: pas de">Il n'y a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pas de" size="7" autocomplete="off" spellcheck="false"></span> garage dans cette maison.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exG"><span class="n">7</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris la pièce ou le meuble que tu entends.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">armoire</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">baignoire</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">canapé</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cuisine</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">garage</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">toilettes</span></div><div class="card" id="bG" data-bloc>
+<div class="liste">
+<div class="q" data-note="un canapé"><button class="audio" type="button" data-say="Dans le salon, il y a un canapé." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="canapé" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="la cuisine"><button class="audio" type="button" data-say="La cuisine est à côté de la salle à manger." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cuisine" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="les toilettes"><button class="audio" type="button" data-say="Les toilettes sont près de l&#x27;entrée." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="toilettes" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="une armoire"><button class="audio" type="button" data-say="Dans la chambre, il y a une armoire." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="armoire" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="une baignoire"><button class="audio" type="button" data-say="Il y a une baignoire dans la salle de bains." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="baignoire" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="pas de garage"><button class="audio" type="button" data-say="Il n&#x27;y a pas de garage." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="garage" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; la maison de mes rêves (50-60 mots)</h3>
+  <p class="consigne">Décris ton logement idéal en six à huit phrases. Utilise <b>il y a</b> trois fois, cite <b>six pièces</b>, une préposition (<em>à côté de, près de, loin de</em>), une phrase avec <em>je préfère&hellip; à&hellip;</em> et une phrase négative avec <em>il n'y a pas de</em>.</p>
+  <div class="tags"><span class="tag">Dans ma maison, il y a…</span><span class="tag">Au rez-de-chaussée…</span><span class="tag">À l'étage…</span><span class="tag">…est à côté de…</span><span class="tag">Je préfère… à…</span><span class="tag">Il n'y a pas de…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Dans la maison de mes rêves, il y a une grande cuisine, un salon et une salle à manger séparée. Au rez-de-chaussée, il y a aussi un bureau et des toilettes près de l&#x27;entrée. À l&#x27;étage, il y a trois chambres et deux salles de bains. Ma chambre est loin du salon : c&#x27;est plus tranquille. Je préfère une grande cuisine à une grande salle de bains. Il n&#x27;y a pas de garage, mais il y a un jardin !">&#128264;</button><br><em>Dans la maison de mes rêves, il y a une grande cuisine, un salon et une salle à manger séparée. Au rez-de-chaussée, il y a aussi un bureau et des toilettes près de l'entrée. À l'étage, il y a trois chambres et deux salles de bains. Ma chambre est loin du salon&nbsp;: c'est plus tranquille. Je préfère une grande cuisine à une grande salle de bains. Il n'y a pas de garage, mais il y a un jardin&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Je suis dans le salon. Il y a un canapé, une table basse et une étagère."><strong>1.</strong> Décris la pièce où tu es maintenant&nbsp;: trois meubles, avec leur article. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="La cuisine est à côté du salon. Les toilettes sont près de l&#x27;entrée. Ma chambre est loin de la cuisine."><strong>2.</strong> Situe trois pièces de ton logement les unes par rapport aux autres. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Il n&#x27;y a pas de garage. Il n&#x27;y a pas de jardin. Il n&#x27;y a pas de baignoire, il y a une douche."><strong>3.</strong> Qu'est-ce qu'il n'y a pas chez toi&nbsp;? Trois phrases négatives. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.2</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 53;</script>
 <script>
-/* ---------------- data ---------------- */
-var WORDS = [
-  {k:'fenetre',   fr:'la fenêtre',            ph:'fə-nètr',            es:'la ventana',                 g:'f', ico:'🪟'},
-  {k:'entree',    fr:'une entrée',            ph:'an-tré',             es:'una entrada, un recibidor',  g:'f', ico:'🚪'},
-  {k:'salon',     fr:'un salon',              ph:'sa-lon',             es:'una sala, un salón',         g:'m', ico:'🛋️'},
-  {k:'canape',    fr:'un canapé',             ph:'ka-na-pé',           es:'un sofá',                    g:'m', ico:'🛋️'},
-  {k:'etagere',   fr:'une étagère',           ph:'é-ta-jèr',           es:'una estantería, un librero', g:'f', ico:'📚'},
-  {k:'sam',       fr:'une salle à manger',    ph:'sal a man-jé',       es:'un comedor',                 g:'f', ico:'🍽️'},
-  {k:'table',     fr:'une table',             ph:'tabl',               es:'una mesa',                   g:'f', ico:'🪑'},
-  {k:'cuisine',   fr:'une cuisine',           ph:'kui-zin',            es:'una cocina (la pieza)',      g:'f', ico:'🍳'},
-  {k:'cuisiniere',fr:'une cuisinière',        ph:'kui-zi-nièr',        es:'una estufa, una cocina',     g:'f', ico:'🔥'},
-  {k:'frigo',     fr:'un réfrigérateur (un frigo)', ph:'ré-fri-jé-ra-teur', es:'un refrigerador, una nevera', g:'m', ico:'🧊'},
-  {k:'couloir',   fr:'un couloir',            ph:'ku-luar',            es:'un pasillo',                 g:'m', ico:'🚶'},
-  {k:'escalier',  fr:'un escalier',           ph:'es-ka-lié',          es:'una escalera',               g:'m', ico:'🪜'},
-  {k:'chambre',   fr:'une chambre',           ph:'shanbr',             es:'una recámara, un dormitorio',g:'f', ico:'🛏️'},
-  {k:'tapis',     fr:'un tapis',              ph:'ta-pi',              es:'una alfombra',               g:'m', ico:'🟫'},
-  {k:'lit',       fr:'un lit',                ph:'li',                 es:'una cama',                   g:'m', ico:'🛏️'},
-  {k:'armoire',   fr:'une armoire',           ph:'ar-muar',            es:'un armario, un ropero',      g:'f', ico:'🚪'},
-  {k:'sdb',       fr:'une salle de bain',     ph:'sal de ban',         es:'un baño',                    g:'f', ico:'🛁'},
-  {k:'baignoire', fr:'une baignoire',         ph:'bè-ñuar',            es:'una bañera, una tina',       g:'f', ico:'🛁'},
-  {k:'lavabos',   fr:'des lavabos',           ph:'lavabo',             es:'unos lavabos',               g:'p', ico:'🚰'},
-  {k:'velo',      fr:'un vélo',               ph:'vé-lo',              es:'una bicicleta',              g:'m', ico:'🚲'},
-  {k:'garage',    fr:'un garage',             ph:'ga-raj',             es:'una cochera, un garaje',     g:'m', ico:'🅿️'},
-  {k:'voiture',   fr:'une voiture',           ph:'vua-tür',            es:'un coche, un carro',         g:'f', ico:'🚗'},
-  {k:'grenier',   fr:'le grenier',            ph:'gre-nié',            es:'el desván, el ático',        g:'m', ico:'📦'},
-  {k:'etage2',    fr:'le deuxième étage',     ph:'dë-zièm é-taj',      es:'el segundo piso',            g:'m', ico:'2️⃣'},
-  {k:'rdc',       fr:'le rez-de-chaussée',    ph:'ré-de-sho-sé',       es:'la planta baja',             g:'m', ico:'0️⃣'},
-  {k:'cave',      fr:'la cave',               ph:'kav',                es:'el sótano',                  g:'f', ico:'🕯️'}
-];
-var BY = {};
-WORDS.forEach(function(w){ BY[w.k] = w; });
+(function(){
+"use strict";
 
-var FLOORS = [
-  {id:'grenier', label:'Sous le toit', fr:'Le grenier', rooms:[
-    {id:'r_grenier', ico:'📦', nm:'Le grenier', es:'el desván', items:['grenier']}
-  ]},
-  {id:'etage', label:'En haut', fr:'Le deuxième étage', rooms:[
-    {id:'r_chambre', ico:'🛏️', nm:'La chambre',      es:'la recámara', items:['chambre','lit','armoire','tapis','fenetre']},
-    {id:'r_sdb',     ico:'🛁', nm:'La salle de bain', es:'el baño',     items:['sdb','baignoire','lavabos']},
-    {id:'r_etage',   ico:'2️⃣', nm:'L’étage',      es:'el piso',     items:['etage2','escalier','couloir']}
-  ]},
-  {id:'rdc', label:'Au niveau de la rue', fr:'Le rez-de-chaussée', rooms:[
-    {id:'r_entree',  ico:'🚪', nm:'L’entrée',        es:'el recibidor', items:['entree','couloir','escalier']},
-    {id:'r_salon',   ico:'🛋️', nm:'Le salon',           es:'la sala',      items:['salon','canape','etagere','tapis','fenetre']},
-    {id:'r_sam',     ico:'🍽️', nm:'La salle à manger',  es:'el comedor',   items:['sam','table']},
-    {id:'r_cuisine', ico:'🍳', nm:'La cuisine',         es:'la cocina',    items:['cuisine','cuisiniere','frigo','table']},
-    {id:'r_rdc',     ico:'0️⃣', nm:'Le rez-de-chaussée', es:'la planta baja', items:['rdc']}
-  ]},
-  {id:'exterieur', label:'Dehors', fr:'Le garage', rooms:[
-    {id:'r_garage', ico:'🚗', nm:'Le garage', es:'la cochera', items:['garage','voiture','velo']}
-  ]},
-  {id:'cave', label:'En bas', fr:'La cave', rooms:[
-    {id:'r_cave', ico:'🕯️', nm:'La cave', es:'el sótano', items:['cave']}
-  ]}
-];
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-/* ---------------- speech ---------------- */
-var frVoice = null;
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
 function pickVoice(){
-  if(!('speechSynthesis' in window)) return;
-  var vs = window.speechSynthesis.getVoices() || [];
-  frVoice = vs.filter(function(v){ return v.lang === 'fr-FR'; })[0]
-         || vs.filter(function(v){ return (v.lang||'').indexOf('fr') === 0; })[0]
-         || vs.filter(function(v){ return /fran|french/i.test(v.name||''); })[0]
-         || null;
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
 }
-if('speechSynthesis' in window){
-  pickVoice();
-  window.speechSynthesis.onvoiceschanged = pickVoice;
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
 }
-function speak(text, btn){
-  if(!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'fr-FR';
-  u.rate = 0.9;
-  if(frVoice) u.voice = frVoice;
-  if(btn){
-    btn.classList.add('on');
-    u.onend = u.onerror = function(){ btn.classList.remove('on'); };
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
+    }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
-  window.speechSynthesis.speak(u);
-}
-function speakSeq(list, i){
-  if(!('speechSynthesis' in window)) return;
-  i = i || 0;
-  if(i === 0) window.speechSynthesis.cancel();
-  if(i >= list.length) return;
-  var u = new SpeechSynthesisUtterance(list[i]);
-  u.lang = 'fr-FR'; u.rate = 0.9;
-  if(frVoice) u.voice = frVoice;
-  u.onend = function(){ speakSeq(list, i + 1); };
-  window.speechSynthesis.speak(u);
-}
-
-/* ---------------- render helpers ---------------- */
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function sayable(fr){ return fr.replace(/\s*\(.*?\)\s*/g,' ').trim(); }
-function gLabel(g){ return g === 'm' ? 'm.' : (g === 'f' ? 'f.' : 'pl.'); }
-
-function wordCard(w){
-  return '<div class="word">'
-    + '<button class="listen" type="button" data-say="' + esc(sayable(w.fr)) + '" aria-label="Écouter ' + esc(w.fr) + '">🔊</button>'
-    + '<span class="fr">' + w.ico + ' ' + esc(w.fr) + '</span>'
-    + '<span class="ph">[' + esc(w.ph) + ']<span class="g ' + w.g + '">' + gLabel(w.g) + '</span></span>'
-    + '<span class="es">' + esc(w.es) + '</span>'
-    + '</div>';
-}
-
-/* ---------------- plan ---------------- */
-var floorsEl = document.getElementById('floors');
-var detailEl = document.getElementById('detail');
-
-floorsEl.innerHTML = FLOORS.map(function(f){
-  return '<div class="floor">'
-    + '<div class="floor-label">' + esc(f.label) + ' <span class="fr">· ' + esc(f.fr) + '</span></div>'
-    + '<div class="rooms">' + f.rooms.map(function(r){
-        return '<button class="room" type="button" data-room="' + r.id + '" aria-pressed="false">'
-          + '<span class="count">' + r.items.length + '</span>'
-          + '<span class="ico">' + r.ico + '</span>'
-          + '<span><span class="nm">' + esc(r.nm) + '</span><span class="es">' + esc(r.es) + '</span></span>'
-          + '</button>';
-      }).join('') + '</div>'
-    + '</div>';
-}).join('');
-
-var ROOMS = {};
-FLOORS.forEach(function(f){ f.rooms.forEach(function(r){ ROOMS[r.id] = r; }); });
-
-function openRoom(id, btn){
-  var r = ROOMS[id];
-  if(!r) return;
-  document.querySelectorAll('.room').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-  var list = r.items.map(function(k){ return BY[k]; }).filter(Boolean);
-  var phrase = 'Dans ma maison il y a ' + list[0].fr.replace(/^(le|la|les)\s/,'') + '.';
-  detailEl.className = 'detail';
-  detailEl.innerHTML = '<div class="detail-head">'
-      + '<h3>' + r.ico + ' ' + esc(r.nm) + ' <span class="es">— ' + esc(r.es) + '</span></h3>'
-      + '<button class="btn primary" type="button" id="roomAll">▶ Écouter la pièce</button>'
-    + '</div>'
-    + '<div class="phrase">🗣️ <b>Il y a</b> ' + esc(phrase.replace('Dans ma maison il y a ','')) + ' <span class="es" style="color:var(--muted);font-size:.85rem">· hay…</span>'
-      + '<button class="listen" style="position:static;margin-left:auto" type="button" data-say="' + esc(phrase) + '" aria-label="Écouter la phrase">🔊</button></div>'
-    + '<div class="grid">' + list.map(wordCard).join('') + '</div>';
-  document.getElementById('roomAll').addEventListener('click', function(){
-    speakSeq(list.map(function(w){ return sayable(w.fr); }));
-  });
-  detailEl.scrollIntoView({block:'nearest'});
-}
-
-floorsEl.addEventListener('click', function(e){
-  var btn = e.target.closest('.room');
-  if(btn) openRoom(btn.getAttribute('data-room'), btn);
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
 });
 
-/* ---------------- mur de vocabulaire ---------------- */
-var wallEl = document.getElementById('wall');
-var qEl = document.getElementById('q');
-var filter = 'all';
-
-function renderWall(){
-  var q = qEl.value.trim().toLowerCase();
-  var list = WORDS.filter(function(w){
-    if(filter !== 'all' && w.g !== filter) return false;
-    if(!q) return true;
-    return (w.fr + ' ' + w.es + ' ' + w.ph).toLowerCase().indexOf(q) !== -1;
-  });
-  wallEl.innerHTML = list.length
-    ? list.map(wordCard).join('')
-    : '<p class="empty-msg">Aucun mot trouvé. / No se encontró ninguna palabra.</p>';
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
 }
-
-qEl.addEventListener('input', renderWall);
-document.querySelectorAll('.chip').forEach(function(c){
-  c.addEventListener('click', function(){
-    filter = c.getAttribute('data-f');
-    document.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-    renderWall();
-  });
-});
-document.getElementById('playAll').addEventListener('click', function(){
-  var cards = wallEl.querySelectorAll('.listen');
-  var arr = [];
-  cards.forEach(function(b){ arr.push(b.getAttribute('data-say')); });
-  speakSeq(arr);
-});
-
-/* global listen delegation */
-document.addEventListener('click', function(e){
-  var b = e.target.closest('.listen');
-  if(b) speak(b.getAttribute('data-say'), b);
-});
-
-renderWall();
-
-/* ================= EXERCICES ================= */
-var NOUN = {
-  fenetre:'fenêtre', entree:'entrée', salon:'salon', canape:'canapé', etagere:'étagère',
-  sam:'salle à manger', table:'table', cuisine:'cuisine', cuisiniere:'cuisinière',
-  frigo:'réfrigérateur', couloir:'couloir', escalier:'escalier', chambre:'chambre',
-  tapis:'tapis', lit:'lit', armoire:'armoire', sdb:'salle de bain', baignoire:'baignoire',
-  lavabos:'lavabos', velo:'vélo', garage:'garage', voiture:'voiture', grenier:'grenier',
-  etage2:'deuxième étage', rdc:'rez-de-chaussée', cave:'cave'
-};
-var PLACES = ['le salon','la salle à manger','la cuisine','la chambre','la salle de bain','le garage'];
-var PLACEMENT = [
-  {k:'canape',    p:'le salon'},
-  {k:'etagere',   p:'le salon'},
-  {k:'table',     p:'la salle à manger'},
-  {k:'cuisiniere',p:'la cuisine'},
-  {k:'frigo',     p:'la cuisine'},
-  {k:'lit',       p:'la chambre'},
-  {k:'armoire',   p:'la chambre'},
-  {k:'tapis',     p:'la chambre'},
-  {k:'baignoire', p:'la salle de bain'},
-  {k:'lavabos',   p:'la salle de bain'},
-  {k:'voiture',   p:'le garage'},
-  {k:'velo',      p:'le garage'}
-];
-
-function shuffle(a){
-  a = a.slice();
-  for(var i = a.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1));
-    var t = a[i]; a[i] = a[j]; a[j] = t;
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
   }
-  return a;
+  return "non";
 }
-function norm(s){
-  return String(s).toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/[’']/g,"'").replace(/[.,!?;:]/g,'')
-    .replace(/\s+/g,' ').trim();
-}
-function stripArt(s){ return norm(s).replace(/^(un|une|des|le|la|les|l')\s*/,'').trim(); }
+window.juge = juge;
 
-var ROUNDS = 8;
-var EX = {
-  1:{i:0,ok:0,list:[]},
-  2:{i:0,ok:0,list:[]},
-  3:{i:0,ok:0,list:[]},
-  4:{i:0,ok:0,list:[]}
-};
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
 
-function setBar(n){
-  var st = EX[n];
-  document.getElementById('bar' + n).style.width = Math.round(st.i / ROUNDS * 100) + '%';
-  document.getElementById('sc' + n).textContent = st.ok + ' / ' + st.i;
-  updateBilan();
-}
-function updateBilan(){
-  var ok = 0, tot = 0;
-  for(var n = 1; n <= 4; n++){ ok += EX[n].ok; tot += EX[n].i; }
-  document.getElementById('bTotal').textContent = ok + ' / ' + tot;
-  document.getElementById('bPct').textContent = tot ? Math.round(ok / tot * 100) + ' %' : '—';
-}
-function fb(n, good, msg, sub){ if(!good){ window.__gtWrongByEx=window.__gtWrongByEx||{}; (window.__gtWrongByEx[n]=window.__gtWrongByEx[n]||[]).push(msg); }
-  var el = document.getElementById('f' + n);
-  el.className = 'fb ' + (good ? 'good' : 'bad');
-  el.innerHTML = (good ? '✅ ' : '❌ ') + esc(msg) + (sub ? '<small>' + sub + '</small>' : '');
-}
-function done(n){
-  var st = EX[n];
-  document.getElementById('q' + n).innerHTML = '🎉 <span>Terminé — ' + st.ok + ' / ' + ROUNDS + ' bonnes réponses.</span>';
-  document.getElementById('o' + n).innerHTML = '';
-  var el = document.getElementById('f' + n);
-  el.className = 'fb';
-  el.textContent = st.ok >= ROUNDS - 1 ? 'Excellent ! 👏' : (st.ok >= ROUNDS / 2 ? 'Bien ! Recommencez pour progresser.' : 'Révisez le mur de vocabulaire et recommencez.');
-
-  if(window.__gtMark) window.__gtMark(n, (window.__gtWrongByEx && window.__gtWrongByEx[n]) || []);
-  if(window.__gtWrongByEx) window.__gtWrongByEx[n] = [];
-}
-
-/* ---- Ex.1 : un ou une ---- */
-function start1(){
-  EX[1] = {i:0, ok:0, list: shuffle(WORDS.filter(function(w){ return w.g !== 'p'; })).slice(0, ROUNDS)};
-  setBar(1); next1();
-}
-function next1(){
-  var st = EX[1];
-  if(st.i >= ROUNDS){ done(1); return; }
-  var w = st.list[st.i];
-  document.getElementById('q1').innerHTML = '<span>' + w.ico + '</span><span><span class="blank">___</span> ' + esc(NOUN[w.k]) + '</span>'
-    + '<span class="hint">· ' + esc(w.es) + '</span>';
-  document.getElementById('o1').innerHTML =
-      '<button class="opt" type="button" data-v="m">un</button>'
-    + '<button class="opt" type="button" data-v="f">une</button>';
-  document.getElementById('f1').textContent = '';
-}
-document.getElementById('o1').addEventListener('click', function(e){
-  var b = e.target.closest('.opt'); if(!b || b.disabled) return;
-  var st = EX[1], w = st.list[st.i], good = b.getAttribute('data-v') === w.g;
-  document.querySelectorAll('#o1 .opt').forEach(function(x){
-    x.disabled = true;
-    if(x.getAttribute('data-v') === w.g) x.classList.add('good');
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
   });
-  if(!good) b.classList.add('bad');
-  if(good) st.ok++;
-  st.i++;
-  fb(1, good, good ? (w.fr + ' — c’est correct !') : ('On dit : ' + w.fr), '[' + w.ph + '] · ' + w.es);
-  speak(sayable(w.fr));
-  setBar(1);
-  setTimeout(next1, 1500);
-});
+}
 
-/* ---- Ex.2 : dans quelle pièce ---- */
-function start2(){
-  EX[2] = {i:0, ok:0, list: shuffle(PLACEMENT).slice(0, ROUNDS)};
-  setBar(2); next2();
-}
-function next2(){
-  var st = EX[2];
-  if(st.i >= ROUNDS){ done(2); return; }
-  var r = st.list[st.i], w = BY[r.k];
-  document.getElementById('q2').innerHTML = '<span>' + w.ico + '</span><span>Où est <b>' + esc(sayable(w.fr)) + '</b> ?</span>'
-    + '<span class="hint">· ' + esc(w.es) + '</span>';
-  var opts = shuffle(PLACES.filter(function(p){ return p !== r.p; })).slice(0, 3).concat([r.p]);
-  document.getElementById('o2').innerHTML = shuffle(opts).map(function(p){
-    return '<button class="opt" type="button" data-v="' + esc(p) + '">' + esc(p) + '</button>';
-  }).join('');
-  document.getElementById('f2').textContent = '';
-}
-document.getElementById('o2').addEventListener('click', function(e){
-  var b = e.target.closest('.opt'); if(!b || b.disabled) return;
-  var st = EX[2], r = st.list[st.i], w = BY[r.k], good = b.getAttribute('data-v') === r.p;
-  document.querySelectorAll('#o2 .opt').forEach(function(x){
-    x.disabled = true;
-    if(x.getAttribute('data-v') === r.p) x.classList.add('good');
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
   });
-  if(!good) b.classList.add('bad');
-  if(good) st.ok++;
-  st.i++;
-  var phrase = 'Dans ' + r.p + ' il y a ' + w.fr + '.';
-  fb(2, good, phrase, w.es);
-  speak(sayable(phrase));
-  setBar(2);
-  setTimeout(next2, 1900);
-});
+  return {bons:bons, total:total};
+}
 
-/* ---- Ex.3 : écoute ---- */
-function start3(){
-  EX[3] = {i:0, ok:0, list: shuffle(WORDS).slice(0, ROUNDS)};
-  setBar(3); next3();
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
 }
-function next3(){
-  var st = EX[3];
-  if(st.i >= ROUNDS){ done(3); return; }
-  var w = st.list[st.i];
-  document.getElementById('q3').innerHTML = '<button class="btn primary" type="button" id="play3">🔊 Écouter le mot</button>'
-    + '<span class="hint">Question ' + (st.i + 1) + ' / ' + ROUNDS + '</span>';
-  var opts = shuffle(WORDS.filter(function(x){ return x.k !== w.k; })).slice(0, 3).concat([w]);
-  document.getElementById('o3').innerHTML = shuffle(opts).map(function(x){
-    return '<button class="opt" type="button" data-v="' + x.k + '">' + esc(x.fr) + '</button>';
-  }).join('');
-  document.getElementById('f3').textContent = '';
-  document.getElementById('play3').addEventListener('click', function(){ speak(sayable(w.fr)); });
-  speak(sayable(w.fr));
-}
-document.getElementById('o3').addEventListener('click', function(e){
-  var b = e.target.closest('.opt'); if(!b || b.disabled) return;
-  var st = EX[3], w = st.list[st.i], good = b.getAttribute('data-v') === w.k;
-  document.querySelectorAll('#o3 .opt').forEach(function(x){
-    x.disabled = true;
-    if(x.getAttribute('data-v') === w.k) x.classList.add('good');
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
   });
-  if(!good) b.classList.add('bad');
-  if(good) st.ok++;
-  st.i++;
-  fb(3, good, w.fr, '[' + w.ph + '] · ' + w.es);
-  setBar(3);
-  setTimeout(next3, 1600);
 });
 
-/* ---- Ex.4 : complétez ---- */
-function start4(){
-  EX[4] = {i:0, ok:0, list: shuffle(WORDS).slice(0, ROUNDS), tried:false};
-  setBar(4); next4();
-}
-function next4(){
-  var st = EX[4];
-  if(st.i >= ROUNDS){
-    done(4);
-    document.getElementById('in4').disabled = true;
-    return;
-  }
-  st.tried = false;
-  var w = st.list[st.i];
-  document.getElementById('q4').innerHTML = '<span>' + w.ico + '</span><span>Dans ma maison il y a <span class="blank">_______</span></span>'
-    + '<span class="hint">· ' + esc(w.es) + ' — question ' + (st.i + 1) + ' / ' + ROUNDS + '</span>';
-  var inp = document.getElementById('in4');
-  inp.value = ''; inp.className = ''; inp.disabled = false; inp.focus();
-  document.getElementById('f4').textContent = '';
-}
-function check4(){
-  var st = EX[4];
-  if(st.i >= ROUNDS || st.tried) return;
-  var w = st.list[st.i], inp = document.getElementById('in4');
-  var v = norm(inp.value);
-  if(!v) return;
-  var full = norm(sayable(w.fr));
-  var good = (v === full) || (stripArt(v) === stripArt(w.fr) && stripArt(v) !== '');
-  st.tried = true;
-  inp.className = good ? 'good' : 'bad';
-  inp.disabled = true;
-  if(good) st.ok++;
-  st.i++;
-  fb(4, good, good ? ('Dans ma maison il y a ' + sayable(w.fr) + '.') : ('Réponse : ' + w.fr), '[' + w.ph + '] · ' + w.es);
-  speak(sayable(w.fr));
-  setBar(4);
-  setTimeout(next4, 1900);
-}
-document.getElementById('check4').addEventListener('click', check4);
-document.getElementById('in4').addEventListener('keydown', function(e){ if(e.key === 'Enter') check4(); });
-document.getElementById('show4').addEventListener('click', function(){
-  var st = EX[4];
-  if(st.i >= ROUNDS || st.tried) return;
-  var w = st.list[st.i], inp = document.getElementById('in4');
-  st.tried = true; st.i++;
-  inp.value = sayable(w.fr); inp.className = 'bad'; inp.disabled = true;
-  fb(4, false, 'Réponse : ' + w.fr, '[' + w.ph + '] · ' + w.es);
-  speak(sayable(w.fr));
-  setBar(4);
-  setTimeout(next4, 1700);
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
 });
 
-var STARTERS = {1:start1, 2:start2, 3:start3, 4:start4};
-document.querySelectorAll('[data-reset]').forEach(function(b){
-  b.addEventListener('click', function(){ STARTERS[b.getAttribute('data-reset')](); });
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
 });
-document.getElementById('resetAll').addEventListener('click', function(){
-  start1(); start2(); start3(); start4();
-  document.getElementById('exercices').scrollIntoView({block:'start'});
-});
-start1(); start2(); start3(); start4();
+
+maj();
+})();
 </script>
+<script>
+(function(){
+"use strict";
 
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
+      }
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
+
+})();
+</script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
+  });
+})();
+</script>
 <script src="../../assets/i18n.js?v=3"></script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

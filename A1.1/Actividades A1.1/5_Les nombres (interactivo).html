@@ -1,446 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les Nombres — French Numbers Lesson (A1)</title>
-<style>
-  :root{
-    --paper: #ffffff;
-    --grid-blue: #D5E3F8;
-    --margin-red: #378EF6;
-    --ink: #393B66;
-    --ink-soft: #646363;
-    --highlight: #7DB6FA;
-    --highlight-soft: #E1EDFD;
-    --green-ok: #3E8E5A;
-    --red-no: #C24444;
-    --card-bg: #FFFFFF;
-    --grid-size: 26px;
-  }
-
-  *{ box-sizing: border-box; }
-
-  html, body{
-    margin:0; padding:0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Work Sans', sans-serif;
-    scroll-behavior: smooth;
-  }
-
-
-  body{
-    background-image:
-      linear-gradient(var(--grid-blue) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-blue) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
-    background-position: 90px 0, 90px 0;
-    background-attachment: local;
-    position: relative;
-  }
-
-  body::before{
-    content:"";
-    position: fixed;
-    top:0; bottom:0; left:64px;
-    width:2px;
-    background: var(--margin-red);
-    opacity:0.55;
-    z-index: 0;
-    pointer-events:none;
-  }
-
-  .wrap{
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 24px 24px 100px;
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (max-width: 640px){
-    .wrap{ padding: 0 16px 24px 56px; }
-
-    body::before{ left: 36px; }
-  }
-
-  header.hero{
-    padding-top: 56px;
-    padding-bottom: 24px;
-  }
-
-  .eyebrow{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .8125rem;
-    letter-spacing: 0.08em;
-    color: var(--margin-red);
-    text-transform: uppercase;
-    margin: 0 0 6px 2px;
-  }
-
-  h1.title{
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: clamp(52px, 11vw, 92px);
-    line-height: 0.95;
-    margin: 0;
-    color: var(--ink);
-  }
-
-  h1.title .accent{
-    color: var(--margin-red);
-  }
-
-  .subtitle{
-    font-size: 1.0625rem;
-
-    color: var(--ink-soft);
-    max-width: 56ch;
-    margin: 12px 0 0 2px;
-  }
-
-  .meta-row{
-    display:flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 18px 0 0 2px;
-  }
-
-  .meta-chip{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .7812rem;
-    background: var(--card-bg);
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    padding: 5px 12px;
-    color: var(--ink);
-  }
-
-  section{
-    margin-top: 52px;
-  }
-
-  .section-label{
-    display:flex;
-    align-items:baseline;
-    gap: 10px;
-    margin-bottom: 4px;
-  }
-
-
-  .section-num{
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: 2.125rem;
-    color: var(--margin-red);
-  }
-
-  h2{
-    font-family: 'Work Sans', sans-serif;
-    font-weight: 700;
-    font-size: 1.375rem;
-    margin: 0;
-    color: var(--ink);
-  }
-
-  .section-sub{
-    color: var(--ink-soft);
-    font-size: .9375rem;
-    margin: 8px 0 20px 2px;
-    max-width: 62ch;
-  }
-
-  ul.obj-list{
-    list-style: none;
-    margin: 0; padding: 0;
-    display: grid;
-    gap: 10px;
-  }
-
-  ul.obj-list li{
-    background: var(--card-bg);
-
-    border: 1.5px solid #D5E3F8;
-    border-left: 4px solid var(--margin-red);
-    padding: 12px 16px;
-    border-radius: 6px;
-    font-size: .9375rem;
-    line-height: 1.45;
-  }
-
-  /* Flashcards */
-  .card-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 12px;
-  }
-
-  .flip-card{
-    perspective: 800px;
-    height: 110px;
-    cursor: pointer;
-  }
-
-  .flip-inner{
-    position: relative;
-    width:100%; height:100%;
-    transition: transform 0.5s cubic-bezier(.2,.7,.3,1);
-    transform-style: preserve-3d;
-  }
-
-  .flip-card.flipped .flip-inner{
-    transform: rotateY(180deg);
-  }
-
-
-  .flip-face{
-    position:absolute; inset:0;
-    display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
-    border-radius: 10px;
-    backface-visibility: hidden;
-    border: 1.5px solid var(--ink);
-  }
-
-  .flip-front{
-    background: var(--card-bg);
-  }
-
-  .flip-front .num{
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: 2.75rem;
-    color: var(--ink);
-  }
-
-  .flip-front .hint{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .625rem;
-    color: #646363;
-    margin-top: 2px;
-  }
-
-  .flip-back{
-    background: var(--ink);
-    color: var(--paper);
-    transform: rotateY(180deg);
-    padding: 8px;
-
-    text-align:center;
-  }
-
-  .flip-back .word{
-    font-weight: 600;
-    font-size: .9375rem;
-  }
-
-  .flip-back .pron{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .6875rem;
-    color: var(--highlight);
-    margin-top: 4px;
-  }
-
-  /* Matching game */
-  .match-wrap{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  @media (max-width: 560px){
-    .match-wrap{ grid-template-columns: 1fr; }
-  }
-
-  .match-col h3{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-
-    margin: 0 0 10px 2px;
-  }
-
-  .match-item{
-    background: var(--card-bg);
-    border: 1.5px solid var(--ink);
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    user-select: none;
-  }
-
-  .match-item:hover{
-    transform: translateX(2px);
-  }
-
-  .match-item.selected{
-    background: var(--highlight-soft);
-    border-color: var(--highlight);
-  }
-
-  .match-item.matched{
-    background: #E7F3EA;
-    border-color: var(--green-ok);
-    color: var(--green-ok);
-    cursor: default;
-    opacity: 0.8;
-  }
-
-
-  .match-item.wrong{
-    background: #FBEAEA;
-    border-color: var(--red-no);
-    animation: shake 0.3s;
-  }
-
-  @keyframes shake{
-    0%,100%{ transform: translateX(0); }
-    25%{ transform: translateX(-4px); }
-    75%{ transform: translateX(4px); }
-  }
-
-  .match-status{
-    margin-top: 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .8125rem;
-    color: var(--ink-soft);
-  }
-
-  .reset-btn{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .75rem;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    cursor: pointer;
-    margin-top: 12px;
-  }
-
-  .reset-btn:hover{ background: var(--margin-red); }
-
-
-  /* Quiz */
-  .quiz-card{
-    background: var(--card-bg);
-    border: 1.5px solid var(--ink);
-    border-radius: 10px;
-    padding: 22px;
-  }
-
-  .quiz-progress{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .75rem;
-    color: var(--ink-soft);
-    margin-bottom: 10px;
-  }
-
-  .quiz-q{
-    font-size: 1.1875rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .quiz-options{
-    display:grid;
-    gap: 8px;
-  }
-
-  .quiz-opt{
-    text-align:left;
-    background: var(--paper);
-    border: 1.5px solid #BCD3F5;
-    border-radius: 7px;
-
-    padding: 10px 14px;
-    font-size: .9375rem;
-    font-family: inherit;
-    cursor: pointer;
-    color: var(--ink);
-  }
-
-  .quiz-opt:hover{ border-color: var(--ink); }
-
-  .quiz-opt.correct{
-    background: #E7F3EA;
-    border-color: var(--green-ok);
-    color: var(--green-ok);
-    font-weight: 600;
-  }
-
-  .quiz-opt.incorrect{
-    background: #FBEAEA;
-    border-color: var(--red-no);
-    color: var(--red-no);
-  }
-
-  .quiz-feedback{
-    margin-top: 12px;
-    font-size: .875rem;
-    min-height: 20px;
-    color: var(--ink-soft);
-  }
-
-  .quiz-nav{
-    margin-top: 16px;
-    display:flex;
-
-    justify-content: flex-end;
-  }
-
-  .quiz-nav button{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .8125rem;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    border-radius: 6px;
-    padding: 9px 16px;
-    cursor: pointer;
-    opacity: 0.4;
-    pointer-events: none;
-  }
-
-  .quiz-nav button.active{
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .quiz-nav button:hover.active{ background: var(--margin-red); }
-
-  .quiz-result{
-    text-align:center;
-    padding: 30px 20px;
-  }
-
-  .quiz-result .score{
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: 4rem;
-
-    color: var(--margin-red);
-  }
-
-  footer{
-    margin-top: 60px;
-    padding: 20px 0 40px;
-    text-align:center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .6875rem;
-    color: #646363;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les nombres de 0 à 20 &middot; A1.1</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
+<script src="../../assets/tts.js?v=3"></script>
 </head>
 <body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
@@ -552,312 +121,1141 @@
   }
 })();
 </script>
-<div class="wrap">
 
-  <header class="hero">
-    <p class="eyebrow">French · Level A1 · 50 minutes</p>
-    <h1 class="title">Les <span class="accent">Nombres</span></h1>
-    <p class="subtitle">A lesson for learning to count in French — from zero to twenty, and a bit beyond.</p>
-    <div class="meta-row">
-      <span class="meta-chip">⏱ 50 min</span>
-      <span class="meta-chip">🎯 Level A1</span>
-      <span class="meta-chip">🔢 0–20 (+ tens)</span>
-    </div>
-  </header>
-
-  <section id="objectives">
-    <div class="section-label">
-      <span class="section-num">1</span>
-      <h2>Learning objectives</h2>
-    </div>
-
-    <p class="section-sub">By the end of class, students will be able to:</p>
-    <ul class="obj-list">
-      <li>Recognize and correctly pronounce the numbers 0 to 20 in French.</li>
-      <li>Answer the question <em>"Combien de...?"</em> by counting objects out loud.</li>
-      <li>Identify the tens (30, 40, 50... 100) by sound and in writing.</li>
-    </ul>
-  </section>
-
-  <section id="activity1">
-    <div class="section-label">
-      <span class="section-num">2</span>
-      <h2>Activity 1 — Flashcards and repetition (15 min)</h2>
-    </div>
-    <p class="section-sub">The teacher says each number out loud and the class repeats in chorus. Then each student taps the cards to review pronunciation on their own.</p>
-    <div class="card-grid" id="flashcards"></div>
-  </section>
-
-  <section id="activity2">
-    <div class="section-label">
-      <span class="section-num">3</span>
-      <h2>Activity 2 — Matching game (20 min)</h2>
-    </div>
-    <p class="section-sub">In pairs or individually: click a number, then click the French word that matches it. Classroom variant: split the group into two teams and turn it into a board competition.</p>
-    <div class="match-wrap">
-      <div class="match-col">
-        <h3>Chiffres</h3>
-        <div id="match-numbers"></div>
-      </div>
-      <div class="match-col">
-        <h3>Mots</h3>
-        <div id="match-words"></div>
-      </div>
-
-    </div>
-    <p class="match-status" id="match-status">0 / 8 pairs found</p>
-    <button class="reset-btn" id="match-reset">↻ Restart game</button>
-  </section>
-
-  <section id="check">
-    <div class="section-label">
-      <span class="section-num">4</span>
-      <h2>Quick comprehension check (10 min)</h2>
-    </div>
-    <p class="section-sub">A 5-question quiz. Each student answers individually; review together as a class at the end.</p>
-    <div class="quiz-card" id="quiz-container"></div>
-  </section>
-
-  <footer>fait avec un cahier Seyès · lesson generated for your class</footer>
+<style>
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
+</style>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 47</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">A1.1 &middot; Les nombres 0-20</div>
+  <h1>Les nombres<br>de 0 à 20</h1>
+  <p class="sub">Compter, acheter, demander un prix&nbsp;&mdash; avec les pièges de six, huit et dix, l'audio, la dictée et une scène de marché.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> On lit d'abord <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Les nombres de 0 à 20 <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Chiffre &#8596; mot <span>8 pts</span></a><a href="#exB"><span>2</span> Écoute et choisis <span>8 pts</span></a><a href="#exC"><span>3</span> Écris en lettres <span>8 pts</span></a><a href="#exD"><span>4</span> Petits calculs <span>6 pts</span></a><a href="#exE"><span>5</span> Dictée <span>6 pts</span></a><a href="#exF"><span>6</span> Dialogue à trous <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">une scène à la boulangerie, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> À la boulangerie, dimanche matin</h2>
+<p class="lead">Lis la scène, puis écoute-la. Compte avec eux&nbsp;!</p>
+<div class="texte">
+<p><span class="qui">La boulangère</span> &mdash; Bonjour&nbsp;! Vous désirez&nbsp;?</p>
+<p><span class="qui">Le client</span> &mdash; Bonjour. <mark>Deux</mark> baguettes et <mark>six</mark> croissants, s'il vous plaît.</p>
+<p><span class="qui">La boulangère</span> &mdash; <mark>Six</mark> croissants&hellip; Je n'en ai plus que <mark>cinq</mark>&nbsp;! Ça va&nbsp;?</p>
+<p><span class="qui">Le client</span> &mdash; D'accord pour <mark>cinq</mark>. Et <mark>quatre</mark> pains au chocolat.</p>
+<p><span class="qui">La boulangère</span> &mdash; Voilà. Alors&nbsp;: <mark>deux</mark> et <mark>cinq</mark> et <mark>quatre</mark>&hellip; ça fait <mark>onze</mark> articles. <mark>Dix-huit</mark> euros, s'il vous plaît.</p>
+<p><span class="qui">Le client</span> &mdash; Je vous donne <mark>vingt</mark> euros.</p>
+<p><span class="qui">La boulangère</span> &mdash; Et je vous rends <mark>deux</mark> euros. Au fait, mon fils a <mark>quatorze</mark> ans aujourd'hui&nbsp;!</p>
+<p><span class="qui">Le client</span> &mdash; <mark>Quatorze</mark> ans&nbsp;! Bon anniversaire à lui&nbsp;!</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Bonjour ! Vous désirez ? Bonjour. Deux baguettes et six croissants, s&#x27;il vous plaît. Six croissants… Je n&#x27;en ai plus que cinq ! Ça va ? D&#x27;accord pour cinq. Et quatre pains au chocolat. Voilà. Alors : deux et cinq et quatre… ça fait onze articles. Dix-huit euros, s&#x27;il vous plaît. Je vous donne vingt euros. Et je vous rends deux euros. Au fait, mon fils a quatorze ans aujourd&#x27;hui ! Quatorze ans ! Bon anniversaire à lui !" style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="deux" data-note="«&amp;nbsp;Deux baguettes&amp;nbsp;»"><span>Combien de baguettes achète le client&nbsp;?</span><div class="opts"><button class="opt" type="button">deux</button><button class="opt" type="button">six</button><button class="opt" type="button">quatre</button></div><div class="vd"></div></div>
+<div class="q" data-answer="cinq" data-note="«&amp;nbsp;Je n&#x27;en ai plus que cinq&amp;nbsp;!&amp;nbsp;»"><span>Combien de croissants reste-t-il&nbsp;?</span><div class="opts"><button class="opt" type="button">cinq</button><button class="opt" type="button">six</button><button class="opt" type="button">onze</button></div><div class="vd"></div></div>
+<div class="q" data-answer="onze" data-note="2 + 5 + 4 = 11"><span>Combien d'articles en tout&nbsp;?</span><div class="opts"><button class="opt" type="button">onze</button><button class="opt" type="button">dix</button><button class="opt" type="button">douze</button></div><div class="vd"></div></div>
+<div class="q" data-answer="18 euros" data-note="«&amp;nbsp;Dix-huit euros, s&#x27;il vous plaît.&amp;nbsp;»"><span>Combien paie-t-il&nbsp;?</span><div class="opts"><button class="opt" type="button">18 euros</button><button class="opt" type="button">20 euros</button><button class="opt" type="button">2 euros</button></div><div class="vd"></div></div>
+<div class="q" data-answer="14 ans" data-note="«&amp;nbsp;mon fils a quatorze ans aujourd&#x27;hui&amp;nbsp;!&amp;nbsp;»"><span>Quel âge a le fils de la boulangère&nbsp;?</span><div class="opts"><button class="opt" type="button">14 ans</button><button class="opt" type="button">4 ans</button><button class="opt" type="button">20 ans</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">de zéro à vingt, et comment on les dit vraiment</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Les nombres de 0 à 20</h2>
+<p class="lead">Clique sur &#128264; sous chaque nombre pour l'entendre.</p>
+<div class="card"><div class="pastille">
+<span data-say-host="zéro"><b style="color:var(--bleu)">0</b> zéro <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="un"><b style="color:var(--bleu)">1</b> un <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="deux"><b style="color:var(--bleu)">2</b> deux <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="trois"><b style="color:var(--bleu)">3</b> trois <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="quatre"><b style="color:var(--bleu)">4</b> quatre <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="cinq"><b style="color:var(--bleu)">5</b> cinq <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="six"><b style="color:var(--bleu)">6</b> six <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="sept"><b style="color:var(--bleu)">7</b> sept <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="huit"><b style="color:var(--bleu)">8</b> huit <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="neuf"><b style="color:var(--bleu)">9</b> neuf <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="dix"><b style="color:var(--bleu)">10</b> dix <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="onze"><b style="color:var(--bleu)">11</b> onze <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="douze"><b style="color:var(--bleu)">12</b> douze <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="treize"><b style="color:var(--bleu)">13</b> treize <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="quatorze"><b style="color:var(--bleu)">14</b> quatorze <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="quinze"><b style="color:var(--bleu)">15</b> quinze <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="seize"><b style="color:var(--bleu)">16</b> seize <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="dix-sept"><b style="color:var(--bleu)">17</b> dix-sept <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="dix-huit"><b style="color:var(--bleu)">18</b> dix-huit <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="dix-neuf"><b style="color:var(--bleu)">19</b> dix-neuf <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="vingt"><b style="color:var(--bleu)">20</b> vingt <button class="audio" type="button">&#128264;</button></span></div></div>
+<div class="card"><div class="regle"><b>1. De 0 à 10&nbsp;: à apprendre par cœur</b>Ce sont les dix briques de base&nbsp;: tout le reste se construit avec elles.<i><em>zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</em> <button class="audio" type="button" data-say="Zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix.">&#128264;</button></i></div><div class="regle"><b>2. De 11 à 16&nbsp;: six mots irréguliers</b>Ils ne ressemblent à rien&nbsp;: il faut les retenir tels quels.<i><em>onze, douze, treize, quatorze, quinze, seize</em> <button class="audio" type="button" data-say="Onze, douze, treize, quatorze, quinze, seize.">&#128264;</button></i></div><div class="regle"><b>3. De 17 à 19&nbsp;: dix + le chiffre</b>Là, c'est facile&nbsp;: on additionne, avec un trait d'union.<i><em>dix-sept (10+7), dix-huit (10+8), dix-neuf (10+9)</em> <button class="audio" type="button" data-say="Dix-sept, dix-huit, dix-neuf.">&#128264;</button></i></div><div class="regle"><b>4. Attention&nbsp;: six, huit, dix changent de son</b>Seuls, on prononce la consonne finale. Devant un nom qui commence par une consonne, elle disparaît. Devant une voyelle, elle se transforme.<i><em>J'en veux six</em> [sis] &middot; <em>six pommes</em> [si] &middot; <em>six œufs</em> [siz] <button class="audio" type="button" data-say="J&#x27;en veux six. Six pommes. Six œufs.">&#128264;</button></i></div><div class="regle"><b>5. « un » devient « une »</b>Le nombre 1 s'accorde avec le nom&nbsp;: c'est le seul.<i><em>un euro, un livre</em> &middot; <em>une pomme, une table</em> <button class="audio" type="button" data-say="Un euro, un livre. Une pomme, une table.">&#128264;</button></i></div><div class="regle"><b>6. Demander et dire un prix</b>Trois formules suffisent pour tous les marchés de France.<i><em>Combien ça coûte&nbsp;?</em> &middot; <em>Ça fait combien&nbsp;?</em> &middot; <em>Ça fait quinze euros.</em> <button class="audio" type="button" data-say="Combien ça coûte ? Ça fait combien ? Ça fait quinze euros.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots pour compter, acheter et demander</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#128176; Compter et acheter <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="un nombre , un chiffre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un nombre · un chiffre</span><span class="en">a number · a digit</span></span></div>
+<div class="mot" data-say-host="Combien ?"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Combien ?</span><span class="en">How many? How much?</span><span class="ex">Combien de pommes&nbsp;?</span></span></div>
+<div class="mot" data-say-host="Ça fait combien ?"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Ça fait combien ?</span><span class="en">How much is it?</span></span></div>
+<div class="mot" data-say-host="Ça coûte…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Ça coûte…</span><span class="en">It costs…</span><span class="ex">Ça coûte dix euros.</span></span></div>
+<div class="mot" data-say-host="un euro"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un euro</span><span class="en">a euro</span></span></div>
+<div class="mot" data-say-host="Je voudrais…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Je voudrais…</span><span class="en">I would like…</span><span class="ex">Je voudrais six pommes.</span></span></div>
+<div class="mot" data-say-host="s&#x27;il vous plaît"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">s'il vous plaît</span><span class="en">please</span></span></div>
+<div class="mot" data-say-host="il y a…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">il y a…</span><span class="en">there is / there are…</span><span class="ex">Il y a vingt élèves.</span></span></div>
+<div class="mot" data-say-host="il reste…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">il reste…</span><span class="en">there is … left</span><span class="ex">Il reste deux tomates.</span></span></div>
+<div class="mot" data-say-host="compter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">compter</span><span class="en">to count</span><span class="ex">Compte de un à vingt.</span></span></div>
+<div class="mot" data-say-host="plus , moins"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">plus · moins</span><span class="en">plus · minus</span><span class="ex">trois plus quatre</span></span></div>
+<div class="mot" data-say-host="égale"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">égale</span><span class="en">equals</span><span class="ex">deux plus deux égale quatre</span></span></div>
+<div class="mot" data-say-host="premier , première"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">premier · première</span><span class="en">first</span></span></div>
+<div class="mot" data-say-host="le numéro"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le numéro</span><span class="en">the number (phone, house)</span><span class="ex">le numéro de téléphone</span></span></div>
+<div class="mot" data-say-host="l&#x27;âge"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'âge</span><span class="en">age</span><span class="ex">J'ai dix-neuf ans.</span></span></div>
+<div class="mot" data-say-host="Bonne journée !"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Bonne journée !</span><span class="en">Have a nice day!</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["3", "trois"], ["6", "six"], ["7", "sept"], ["8", "huit"], ["11", "onze"], ["12", "douze"], ["13", "treize"], ["14", "quatorze"], ["15", "quinze"], ["16", "seize"], ["17", "dix-sept"], ["18", "dix-huit"], ["19", "dix-neuf"], ["20", "vingt"], ["Combien ?", "How many?"], ["Ça fait combien ?", "How much is it?"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">six exercices autocorrigés &middot; 42 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Chiffre &#8596; mot</h2>
+<p class="lead">8 points &middot; Associe le chiffre et le mot.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["4", "quatre"], ["7", "sept"], ["11", "onze"], ["13", "treize"], ["15", "quinze"], ["16", "seize"], ["18", "dix-huit"], ["20", "vingt"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Écoute et choisis le nombre</h2>
+<p class="lead">8 points &middot; Attention aux pièges&nbsp;: 6/16, 2/12, 3/13.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="6" data-note="six"><span><button class="audio" type="button" data-say="six" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">6</button><button class="opt" type="button">16</button><button class="opt" type="button">10</button></div><div class="vd"></div></div>
+<div class="q" data-answer="16" data-note="seize"><span><button class="audio" type="button" data-say="seize" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">16</button><button class="opt" type="button">6</button><button class="opt" type="button">13</button></div><div class="vd"></div></div>
+<div class="q" data-answer="2" data-note="deux"><span><button class="audio" type="button" data-say="deux" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">2</button><button class="opt" type="button">12</button><button class="opt" type="button">20</button></div><div class="vd"></div></div>
+<div class="q" data-answer="12" data-note="douze"><span><button class="audio" type="button" data-say="douze" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">12</button><button class="opt" type="button">2</button><button class="opt" type="button">10</button></div><div class="vd"></div></div>
+<div class="q" data-answer="13" data-note="treize"><span><button class="audio" type="button" data-say="treize" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">13</button><button class="opt" type="button">3</button><button class="opt" type="button">16</button></div><div class="vd"></div></div>
+<div class="q" data-answer="15" data-note="quinze"><span><button class="audio" type="button" data-say="quinze" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">15</button><button class="opt" type="button">5</button><button class="opt" type="button">14</button></div><div class="vd"></div></div>
+<div class="q" data-answer="19" data-note="dix-neuf = 10 + 9"><span><button class="audio" type="button" data-say="dix-neuf" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">19</button><button class="opt" type="button">9</button><button class="opt" type="button">10</button></div><div class="vd"></div></div>
+<div class="q" data-answer="20" data-note="vingt"><span><button class="audio" type="button" data-say="vingt" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> C'est…</span><div class="opts"><button class="opt" type="button">20</button><button class="opt" type="button">2</button><button class="opt" type="button">22</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Écris le nombre en lettres</h2>
+<p class="lead">8 points &middot; En minuscules, avec le trait d'union si besoin.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cinq</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dix-huit</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dix-sept</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">neuf</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">onze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quatorze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">seize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vingt</span></div><div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="cinq">5 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cinq" size="7" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="neuf">9 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="neuf" size="7" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="onze">11 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="onze" size="7" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="quatorze">14 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="quatorze" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="seize">16 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="seize" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="dix-sept">17 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dix-sept|dix sept" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="dix-huit">18 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dix-huit|dix huit" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="vingt">20 &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="vingt" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Petits calculs</h2>
+<p class="lead">6 points &middot; Écris le résultat en lettres.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">douze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quinze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">seize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sept</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">treize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vingt</span></div><div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-note="sept">3 + 4 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sept" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="douze">10 + 2 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="douze" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="quinze">20 &minus; 5 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="quinze" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="seize">8 + 8 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="seize" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="treize">19 &minus; 6 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="treize" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="vingt">2 &times; 10 = <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="vingt" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Dictée &middot; écoute le prix</h2>
+<p class="lead">6 points &middot; Écris le nombre en chiffres.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">11</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">13</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">15</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">17</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">20</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">8</span></div><div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="huit euros"><button class="audio" type="button" data-say="Ça fait huit euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="8|huit" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="treize euros"><button class="audio" type="button" data-say="Ça fait treize euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="13|treize" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="quinze euros"><button class="audio" type="button" data-say="Ça fait quinze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="15|quinze" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="dix-sept euros"><button class="audio" type="button" data-say="Ça fait dix-sept euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="17|dix-sept|dix sept" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="onze euros"><button class="audio" type="button" data-say="Ça fait onze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="11|onze" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="vingt euros"><button class="audio" type="button" data-say="Ça fait vingt euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="20|vingt" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<h2 class="sec" id="exF"><span class="n">6</span> Au marché &middot; dialogue à trous</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>voudrais</span><span>combien</span><span>fait</span><span>reste</span><span>euros</span><span>journée</span></div>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="Je voudrais… (poli)">— Bonjour&nbsp;! Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="voudrais" size="9" autocomplete="off" spellcheck="false"></span> six pommes, s'il vous plaît.<div class="vd"></div></div>
+<div class="q" data-note="Il reste deux tomates.">— Voilà. Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="reste" size="7" autocomplete="off" spellcheck="false"></span> aussi deux tomates, vous les voulez&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="Ça fait combien&amp;nbsp;?">— Oui, merci. Ça fait <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="combien" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="Ça fait quinze euros.">— Ça <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fait" size="6" autocomplete="off" spellcheck="false"></span> quinze euros.<div class="vd"></div></div>
+<div class="q" data-note="vingt euros">— Voilà vingt <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="euros" size="7" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="Bonne journée&amp;nbsp;!">— Et cinq euros pour vous. Bonne <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="journée|journee" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;!<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ta liste de courses (30-40 mots)</h3>
+  <p class="consigne">Écris ta liste pour le marché&nbsp;: quatre produits avec leur quantité, en lettres. Puis demande le prix et donne le total.</p>
+  <div class="tags"><span class="tag">Je voudrais…</span><span class="tag">six pommes</span><span class="tag">douze œufs</span><span class="tag">Ça fait combien ?</span><span class="tag">Ça fait … euros.</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Bonjour ! Je voudrais six pommes, douze œufs, trois tomates et deux baguettes, s&#x27;il vous plaît. Ça fait combien ? Ça fait dix-neuf euros. Voilà vingt euros. Merci, bonne journée !">&#128264;</button><br><em>Bonjour&nbsp;! Je voudrais six pommes, douze œufs, trois tomates et deux baguettes, s'il vous plaît. Ça fait combien&nbsp;? — Ça fait dix-neuf euros. Voilà vingt euros. Merci, bonne journée&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt."><strong>1.</strong> Compte de zéro à vingt à voix haute, puis à l'envers&nbsp;: de vingt à zéro. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="J&#x27;ai dix-neuf ans. Mon numéro est le zéro six, douze, quinze, dix-huit, vingt."><strong>2.</strong> Dis ton âge, ton numéro de téléphone et le numéro de ta rue. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Bonjour, je voudrais quatre pommes et deux baguettes, s&#x27;il vous plaît. Ça fait combien ?"><strong>3.</strong> Joue la scène du marché&nbsp;: demande trois produits et demande le prix. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.1</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 47;</script>
 <script>
-// ---------- Data ----------
-const numbers = [
-  {n:0, fr:"zéro", pron:"zé-ro"},
-  {n:1, fr:"un", pron:" œ̃"},
-  {n:2, fr:"deux", pron:"deu"},
-  {n:3, fr:"trois", pron:"trwa"},
-  {n:4, fr:"quatre", pron:"katr"},
-  {n:5, fr:"cinq", pron:"sank"},
-  {n:6, fr:"six", pron:"sis"},
-  {n:7, fr:"sept", pron:"set"},
-  {n:8, fr:"huit", pron:"wit"},
-  {n:9, fr:"neuf", pron:"neuf"},
-  {n:10, fr:"dix", pron:"dis"},
-  {n:11, fr:"onze", pron:"onz"},
+(function(){
+"use strict";
 
-  {n:12, fr:"douze", pron:"duz"},
-  {n:13, fr:"treize", pron:"trez"},
-  {n:14, fr:"quatorze", pron:"ka-torz"},
-  {n:15, fr:"quinze", pron:"kanz"},
-  {n:16, fr:"seize", pron:"sez"},
-  {n:17, fr:"dix-sept", pron:"di-set"},
-  {n:18, fr:"dix-huit", pron:"di-zwit"},
-  {n:19, fr:"dix-neuf", pron:"diz-neuf"},
-  {n:20, fr:"vingt", pron:"van"}
-];
-
-// ---------- Flashcards ----------
-const flashGrid = document.getElementById('flashcards');
-numbers.forEach(item => {
-  const card = document.createElement('div');
-  card.className = 'flip-card';
-  card.innerHTML = `
-    <div class="flip-inner">
-      <div class="flip-face flip-front">
-        <div class="num">${item.n}</div>
-        <div class="hint">tap to reveal</div>
-      </div>
-      <div class="flip-face flip-back">
-        <div class="word">${item.fr}</div>
-        <div class="pron">/${item.pron}/</div>
-      </div>
-    </div>`;
-  card.addEventListener('click', () => card.classList.toggle('flipped'));
-  flashGrid.appendChild(card);
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
 });
 
-// ---------- Matching game ----------
-
-const matchSet = [1,3,5,7,9,12,15,20].map(n => numbers.find(x => x.n === n));
-
-function shuffled(arr){
-  return [...arr].sort(() => Math.random() - 0.5);
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
 }
-
-let selectedNum = null;
-let selectedWord = null;
-let matchedCount = 0;
-
-function renderMatch(){
-  matchedCount = 0;
-  selectedNum = null;
-  selectedWord = null;
-  const numCol = document.getElementById('match-numbers');
-  const wordCol = document.getElementById('match-words');
-  numCol.innerHTML = '';
-  wordCol.innerHTML = '';
-
-  shuffled(matchSet).forEach(item => {
-    const el = document.createElement('div');
-    el.className = 'match-item';
-    el.textContent = item.n;
-    el.dataset.n = item.n;
-    el.addEventListener('click', () => handlePick(el, 'num', item.n));
-    numCol.appendChild(el);
-  });
-
-  shuffled(matchSet).forEach(item => {
-    const el = document.createElement('div');
-    el.className = 'match-item';
-    el.textContent = item.fr;
-
-    el.dataset.n = item.n;
-    el.addEventListener('click', () => handlePick(el, 'word', item.n));
-    wordCol.appendChild(el);
-  });
-
-  updateStatus();
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
 }
-
-function updateStatus(){
-  document.getElementById('match-status').textContent =
-    matchedCount === matchSet.length
-      ? `🎉 Complete! ${matchedCount} / ${matchSet.length} pairs found`
-      : `${matchedCount} / ${matchSet.length} pairs found`;
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
 }
-
-function handlePick(el, type, n){
-  if(el.classList.contains('matched')) return;
-
-  if(type === 'num'){
-    if(selectedNum) selectedNum.classList.remove('selected');
-    selectedNum = el;
-  } else {
-    if(selectedWord) selectedWord.classList.remove('selected');
-    selectedWord = el;
-  }
-  el.classList.add('selected');
-
-  if(selectedNum && selectedWord){
-    if(selectedNum.dataset.n === selectedWord.dataset.n){
-      selectedNum.classList.remove('selected');
-      selectedWord.classList.remove('selected');
-      selectedNum.classList.add('matched');
-
-      selectedWord.classList.add('matched');
-      matchedCount++;
-      selectedNum = null;
-      selectedWord = null;
-      updateStatus();
-      if(matchedCount === matchSet.length && window.__gtMark) window.__gtMark('match', []);
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
     } else {
-      const a = selectedNum, b = selectedWord;
-      a.classList.add('wrong');
-      b.classList.add('wrong');
-      setTimeout(() => {
-        a.classList.remove('wrong','selected');
-        b.classList.remove('wrong','selected');
-      }, 400);
-      selectedNum = null;
-      selectedWord = null;
+      direNav(txt, btn, rate);
     }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
+
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
+
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
+  });
 }
 
-document.getElementById('match-reset').addEventListener('click', renderMatch);
-renderMatch();
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
 
-// ---------- Quiz ----------
-const quizQuestions = [
-  {
-    q: "How do you say 7 in French?",
-    options: ["sept", "six", "huit", "neuf"],
-    correct: 0
-  },
-  {
-    q: "Which number is 'quinze'?",
-    options: ["5", "14", "15", "16"],
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
 
-    correct: 2
-  },
-  {
-    q: "Complete: 'dix-___' means 17.",
-    options: ["huit", "neuf", "sept", "six"],
-    correct: 2
-  },
-  {
-    q: "Which tens number comes right after 'quarante' (40)?",
-    options: ["cinquante", "soixante", "trente", "quatre-vingts"],
-    correct: 0
-  },
-  {
-    q: "How do you say 0 in French?",
-    options: ["une", "zéro", "onze", "deux"],
-    correct: 1
-  }
-];
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
 
-let currentQ = 0;
-let score = 0;
-let answered = false;
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
 
-function renderQuiz(){
-  const container = document.getElementById('quiz-container');
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
 
-  if(currentQ >= quizQuestions.length){
-    container.innerHTML = `
-      <div class="quiz-result">
-        <div class="score">${score}/${quizQuestions.length}</div>
-        <p>correct answers</p>
-        <button class="reset-btn" id="quiz-restart">↻ Retake quiz</button>
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
 
-      </div>`;
-    document.getElementById('quiz-restart').addEventListener('click', () => {
-      currentQ = 0; score = 0; answered = false; renderQuiz();
-    });
-    if(window.__gtMark) window.__gtMark('numQuiz', (window.__gtWrongByEx && window.__gtWrongByEx['numQuiz']) || []);
-    if(window.__gtWrongByEx) window.__gtWrongByEx['numQuiz'] = [];
-    return;
-  }
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
 
-  const item = quizQuestions[currentQ];
-  answered = false;
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
 
-  container.innerHTML = `
-    <div class="quiz-progress">Question ${currentQ + 1} of ${quizQuestions.length} · Score: ${score}</div>
-    <div class="quiz-q">${item.q}</div>
-    <div class="quiz-options">
-      ${item.options.map((opt, i) => `<button class="quiz-opt" data-i="${i}">${opt}</button>`).join('')}
-    </div>
-    <div class="quiz-feedback" id="quiz-feedback"></div>
-    <div class="quiz-nav"><button id="quiz-next">Next →</button></div>
-  `;
-
-  const opts = container.querySelectorAll('.quiz-opt');
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      if(answered) return;
-      answered = true;
-      const i = parseInt(btn.dataset.i);
-      const feedback = document.getElementById('quiz-feedback');
-      if(i === item.correct){
-        btn.classList.add('correct');
-        score++;
-        feedback.textContent = "✓ Correct!";
-      } else {
-
-        btn.classList.add('incorrect');
-        opts[item.correct].classList.add('correct');
-        feedback.textContent = "✗ Not quite — check the correct answer in green.";
-        window.__gtWrongByEx = window.__gtWrongByEx || {};
-        (window.__gtWrongByEx['numQuiz'] = window.__gtWrongByEx['numQuiz'] || []).push(item.q + ' → ' + item.options[item.correct]);
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
       }
-      document.getElementById('quiz-next').classList.add('active');
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
+
+})();
+</script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
     });
   });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
 
-  document.getElementById('quiz-next').addEventListener('click', () => {
-    if(!answered) return;
-    currentQ++;
-    renderQuiz();
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
   });
-}
-
-renderQuiz();
+})();
 </script>
 <script src="../../assets/i18n.js?v=3"></script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
-</body>
-</html>
+</body></html>

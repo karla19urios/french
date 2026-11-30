@@ -1,606 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les Mois et les Saisons</title>
-<style>
-  
-  :root{
-    --paper:#ffffff;
-    --paper-2:#F5F9FF;
-    --rule:rgba(55,142,246,.11);
-    --margin:rgba(55,142,246,.28);
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --blue:#378EF6;
-    --blue-soft:rgba(55,142,246,.1);
-    --green:#1c7a4d;
-    --green-soft:rgba(28,122,77,.1);
-    --orange:#dd7a37;
-    --orange-soft:#E1EDFD;
-    --sun:#e2a730;
-    --sun-soft:rgba(226,167,48,.14);
-    --sky:#4f9bcf;
-    --sky-soft:rgba(79,155,207,.12);
-    --card-line:rgba(57,59,102,.12);
-    --shadow:0 10px 26px rgba(57,59,102,.1);
-    --radius:16px;
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Nunito Sans', system-ui, sans-serif;
-    line-height:1.55;
-    margin:0;
-  }
-  img,svg{max-width:100%;}
-  ::selection{background:var(--blue-soft); color:#393B66;}
-  a{color:var(--blue);}
-
-  h1,h2,h3,.display{
-    font-family:'Baloo 2','Nunito Sans',sans-serif;
-    text-wrap:balance;
-  }
-  .mono{font-family:'IBM Plex Mono', ui-monospace, monospace;}
-  .hand{font-family:'Caveat',cursive;}
-
-  /* ruled notebook paper background */
-  .page{
-    position:relative;
-    background:
-      repeating-linear-gradient(var(--paper) 0 34px, var(--rule) 34px 35px);
-  }
-  .page::before{
-    content:"";
-    position:fixed;
-    top:0; bottom:0; left:0;
-    width:56px;
-    background:var(--margin);
-    opacity:.55;
-    z-index:0;
-    pointer-events:none;
-  }
-  .page::after{
-    content:"";
-    position:fixed;
-    top:0; bottom:0; left:22px;
-    width:2px;
-    background:repeating-radial-gradient(circle, transparent 0 6px, rgba(42,42,40,.12) 6px 8px, transparent 8px 40px);
-    z-index:0;
-    pointer-events:none;
-  }
-
-  .wrap{
-    max-width:960px;
-    margin:0 auto;
-    padding:0 24px 100px 76px;
-    position:relative;
-    z-index:1;
-  }
-  @media (max-width:640px){
-    .wrap{padding:0 18px 90px 54px;}
-    .page::before{width:34px;}
-    .page::after{left:14px;}
-  }
-
-  /* torn paper divider */
-  .torn{
-    height:26px;
-    margin:8px 0;
-    background:var(--paper);
-    -webkit-mask-image:linear-gradient(90deg,#000 0 100%);
-  }
-  .torn svg{display:block; width:100%; height:100%;}
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding:60px 0 26px;
-  }
-  .hero .kicker{
-    font-family:'Caveat',cursive;
-    font-size:1.35rem;
-    color:var(--blue);
-    margin-bottom:2px;
-  }
-  .hero h1{
-    font-size:clamp(2.4rem,6.4vw,4rem);
-    font-weight:800;
-    color:var(--blue);
-    margin:0 0 6px;
-  }
-  .hero h1 .accent{color:var(--blue);}
-  .hero p.sub{
-    max-width:560px;
-    color:var(--ink-soft);
-    font-size:1.05rem;
-    margin:0;
-  }
-  .season-strip{
-    display:flex;
-    gap:8px;
-    margin-top:20px;
-  }
-  .season-strip span{
-    flex:1;
-    height:9px;
-    border-radius:5px;
-  }
-  .season-strip .s-hiver{background:var(--sky);}
-  .season-strip .s-printemps{background:var(--green);}
-  .season-strip .s-ete{background:var(--sun);}
-  .season-strip .s-automne{background:var(--orange);}
-
-  /* ---------- section heads ---------- */
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:12px;
-    margin:56px 0 18px;
-  }
-  .section-head .num{
-    font-family:'Baloo 2';
-    font-size:1.1rem;
-    color:var(--paper-2);
-    background:var(--blue);
-    width:30px;height:30px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    flex:none;
-  }
-  .section-head h2{
-    font-size:clamp(1.4rem,3.4vw,1.9rem);
-    margin:0;
-    color:var(--ink);
-  }
-  .section-head p.hint{
-    margin:4px 0 0 42px;
-    color:var(--ink-soft);
-    font-size:.92rem;
-    grid-column:1/-1;
-  }
-
-  .note-card{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-left:5px solid var(--blue);
-    border-radius:10px;
-    padding:20px 22px;
-    box-shadow:var(--shadow);
-  }
-  .note-card p{margin:0 0 8px; color:var(--ink-soft);}
-  .note-card p:last-child{margin-bottom:0;}
-  .note-card strong{color:var(--ink);}
-
-  /* ---------- month explorer ---------- */
-  .month-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-  }
-  @media (max-width:640px){ .month-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:420px){ .month-grid{grid-template-columns:1fr;} }
-
-  .month-tile{
-    background:var(--paper-2);
-    border:2px solid var(--card-line);
-    border-radius:12px;
-    padding:10px 8px 10px 12px;
-    display:flex;
-    align-items:center;
-    gap:4px;
-    transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
-  }
-  .month-tile:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
-  .month-tile.sel{border-color:var(--blue); box-shadow:var(--shadow);}
-  .month-select{
-    appearance:none; cursor:pointer; text-align:left;
-    background:transparent; border:none; padding:2px 0;
-    display:flex; align-items:center; gap:8px;
-    flex:1; min-width:0;
-  }
-  .month-select:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-  .month-select .fr{font-family:'Baloo 2'; font-size:1.02rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .month-select .check{color:var(--blue); font-weight:800;}
-  .month-tile .dot{width:9px;height:9px;border-radius:50%; flex:none;}
-  .month-tile .listen-btn{width:30px; height:30px; font-size:.8rem;}
-
-  .dot.hiver{background:var(--sky);}
-  .dot.printemps{background:var(--green);}
-  .dot.ete{background:var(--sun);}
-  .dot.automne{background:var(--orange);}
-
-  .detail-bar{
-    margin-top:16px;
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:12px;
-    padding:16px 20px;
-    display:flex;
-    align-items:center;
-    gap:16px;
-    box-shadow:var(--shadow);
-  }
-  .detail-bar .placeholder{color:var(--ink-soft); font-style:italic;}
-  .detail-bar .big{font-family:'Baloo 2'; font-size:1.5rem;}
-  .detail-bar .meta{color:var(--ink-soft); font-size:.9rem;}
-
-  .listen-btn{
-    appearance:none;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    color:var(--ink);
-    width:38px;height:38px;
-    border-radius:50%;
-    cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    font-size:1rem;
-    flex:none;
-    transition:transform .15s ease, background .15s ease;
-  }
-  .listen-btn:hover{background:var(--sun); transform:scale(1.06);}
-  .listen-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-
-  /* ---------- season cards ---------- */
-  .season-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-  }
-  @media (max-width:600px){ .season-grid{grid-template-columns:1fr;} }
-
-  .season-card{
-    position:relative;
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:20px 22px;
-    box-shadow:var(--shadow);
-  }
-  .season-card.match{outline:2px solid var(--blue); outline-offset:3px;}
-  .season-card .badge{
-    position:absolute; top:14px; right:14px;
-    font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.4px;
-    background:var(--blue); color:#fff;
-    padding:3px 8px; border-radius:6px;
-    display:none;
-  }
-  .season-card.match .badge{display:inline-block;}
-  .season-card .icon{font-size:1.8rem;}
-  .season-card .name-row{display:flex; align-items:center; gap:8px; margin:6px 0 0;}
-  .season-card h3{margin:0; font-size:1.3rem;}
-  .season-card .name-row .listen-btn{width:30px; height:30px; font-size:.8rem;}
-  .season-card .en{color:var(--ink-soft); font-size:.88rem; margin-bottom:10px;}
-  .season-card .weather-line{
-    display:flex; align-items:center; gap:10px;
-    padding:6px 0;
-    border-top:1px dashed var(--card-line);
-    font-size:.95rem;
-  }
-  .season-card .weather-line:first-of-type{border-top:none; padding-top:0;}
-  .season-card .weather-line .en{margin:0; flex:1;}
-  .season-card .weather-line .fr-w{font-weight:700; min-width:150px;}
-  .season-card .weather-line .listen-btn{width:28px; height:28px; font-size:.75rem;}
-  .season-card .months-line{
-    margin-top:10px;
-    font-size:.8rem;
-    color:var(--ink-soft);
-  }
-  .season-card .months-line b{color:var(--ink);}
-
-  /* ---------- quiz ---------- */
-  .quiz-shell{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:22px 24px;
-    box-shadow:var(--shadow);
-  }
-  .quiz-top{
-    display:flex; justify-content:space-between; align-items:center;
-    margin-bottom:14px;
-  }
-  .quiz-score{
-    font-family:'IBM Plex Mono'; font-size:.85rem; color:var(--ink-soft);
-    font-variant-numeric:tabular-nums;
-  }
-  .quiz-prompt{
-    font-family:'Baloo 2'; font-size:1.6rem; color:var(--ink); margin-bottom:14px;
-  }
-  .quiz-options{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-  }
-  @media (max-width:480px){ .quiz-options{grid-template-columns:1fr;} }
-  .quiz-opt{
-    appearance:none; cursor:pointer;
-    border:2px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:12px 14px;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.98rem;
-    display:flex; align-items:center; gap:8px;
-    color:var(--ink);
-  }
-  .quiz-opt:hover{border-color:var(--blue);}
-  .quiz-opt.correct{border-color:var(--green); background:var(--green-soft);}
-  .quiz-opt.wrong{border-color:#c94f4f; background:rgba(201,79,79,.1);}
-  .quiz-opt:disabled{cursor:default;}
-  .quiz-feedback{margin-top:12px; font-size:.92rem; min-height:1.4em; color:var(--ink-soft);}
-  .quiz-actions{margin-top:14px;}
-
-  /* ---------- date practice ---------- */
-  .date-target{
-    font-family:'IBM Plex Mono'; font-weight:600; font-size:2rem;
-    color:var(--blue);
-    letter-spacing:.5px;
-    font-variant-numeric:tabular-nums;
-    margin-bottom:4px;
-  }
-  .date-target-note{color:var(--ink-soft); font-size:.82rem; margin-bottom:16px;}
-  .date-opt-row{
-    display:flex; align-items:stretch; gap:8px;
-    margin-bottom:10px;
-  }
-  .date-opt-select{
-    appearance:none; cursor:pointer; text-align:left; flex:1;
-    border:2px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:11px 14px;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.94rem;
-    color:var(--ink);
-  }
-  .date-opt-select:hover{border-color:var(--blue);}
-  .date-opt-select:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-  .date-opt-select.correct{border-color:var(--green); background:var(--green-soft);}
-  .date-opt-select.wrong{border-color:#c94f4f; background:rgba(201,79,79,.1);}
-  .date-opt-select:disabled{cursor:default;}
-  .date-opt-row .listen-btn{width:40px; height:40px; flex:none;}
-
-  /* ---------- weather composer ---------- */
-  .weather-shell{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:22px 24px;
-    box-shadow:var(--shadow);
-  }
-  .weather-shell .placeholder{color:var(--ink-soft); font-style:italic;}
-  .temp-row{
-    display:flex; align-items:center; gap:16px;
-    margin-top:16px;
-  }
-  .temp-row input[type="range"]{flex:1; accent-color:var(--blue);}
-  .temp-readout{
-    font-family:'IBM Plex Mono'; font-weight:600; font-size:1.4rem;
-    min-width:82px; text-align:right;
-    font-variant-numeric:tabular-nums;
-    color:var(--blue);
-  }
-  .compose-line{
-    margin-top:16px;
-    background:var(--paper);
-    border:1px dashed var(--card-line);
-    border-radius:10px;
-    padding:14px 16px;
-    display:flex; align-items:center; gap:12px;
-  }
-  .compose-line .txt{font-family:'Baloo 2'; font-size:1.2rem; flex:1;}
-
-  /* ---------- weekdays + today ---------- */
-  .weekday-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-  }
-  @media (max-width:640px){ .weekday-grid{grid-template-columns:repeat(2,1fr);} }
-  .weekday-card{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:12px;
-    padding:12px 14px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-  }
-  .weekday-card .fr{font-family:'Baloo 2'; font-size:1.02rem;}
-  .weekday-card .meta{color:var(--ink-soft); font-size:.78rem;}
-  .weekday-card .listen-btn{width:32px; height:32px; font-size:.85rem;}
-
-  .formula-row{
-    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-    margin-bottom:20px;
-  }
-  .formula-chip{
-    font-family:'Baloo 2'; font-size:1.05rem;
-    background:var(--blue-soft); color:var(--blue);
-    padding:8px 14px; border-radius:8px;
-  }
-  .formula-plus{color:var(--ink-soft); font-family:'Baloo 2'; font-size:1.1rem;}
-
-  .today-card{
-    margin-top:18px;
-    background:var(--paper);
-    border:1px dashed var(--card-line);
-    border-radius:12px;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-  .today-card .label{
-    font-size:.72rem; text-transform:uppercase; letter-spacing:.8px;
-    color:var(--ink-soft); margin-bottom:4px;
-  }
-  .today-card .txt{font-family:'Baloo 2'; font-size:1.2rem; flex:1;}
-  .today-card .year-note{font-size:.82rem; color:var(--ink-soft); margin-top:4px;}
-
-  /* ---------- date expresser ---------- */
-  .mode-toggle{
-    display:inline-flex;
-    background:var(--paper);
-    border:1px solid var(--card-line);
-    border-radius:999px;
-    padding:4px;
-    gap:2px;
-    margin-bottom:16px;
-  }
-  .mode-toggle button{
-    appearance:none; border:none; cursor:pointer;
-    font-family:'Baloo 2'; font-size:.85rem;
-    padding:8px 16px; border-radius:999px;
-    background:transparent; color:var(--ink-soft);
-  }
-  .mode-toggle button.active{color:#fff;}
-  .mode-toggle button[data-mode="formal"].active{background:var(--blue);}
-  .mode-toggle button[data-mode="casual"].active{background:var(--orange);}
-  .mode-toggle button:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-
-  .date-shell{
-    background:var(--paper-2);
-    border:1px solid var(--card-line);
-    border-radius:var(--radius);
-    padding:22px 24px;
-    box-shadow:var(--shadow);
-  }
-  .prompt-q{
-    font-family:'Baloo 2'; font-size:1.3rem; color:var(--ink); margin-bottom:2px;
-  }
-  .prompt-en{color:var(--ink-soft); font-size:.88rem; margin-bottom:16px;}
-
-  .day-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(42px,1fr));
-    gap:6px;
-    margin-bottom:16px;
-  }
-  .day-btn{
-    appearance:none; cursor:pointer;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    border-radius:8px;
-    padding:8px 0;
-    font-family:'IBM Plex Mono'; font-size:.85rem;
-    color:var(--ink);
-  }
-  .day-btn:hover{border-color:var(--blue);}
-  .day-btn.sel{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:700;}
-  .day-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-  .day-btn:disabled{opacity:.3; cursor:not-allowed;}
-
-  .year-row{
-    display:flex; align-items:center; gap:10px;
-    margin-bottom:16px;
-  }
-  .year-row label{
-    font-family:'Nunito Sans'; font-weight:700; font-size:.9rem; color:var(--ink-soft);
-  }
-  .year-step{
-    appearance:none; cursor:pointer;
-    width:34px; height:34px; border-radius:8px;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    font-family:'Baloo 2'; font-size:1.1rem; color:var(--ink);
-  }
-  .year-step:hover{border-color:var(--blue);}
-  .year-step:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-  .year-input{
-    width:96px;
-    text-align:center;
-    font-family:'IBM Plex Mono'; font-size:1rem;
-    border:1px solid var(--card-line);
-    border-radius:8px;
-    padding:8px 6px;
-    background:var(--paper);
-    color:var(--ink);
-  }
-  .year-input:focus-visible{outline:2px solid var(--blue); outline-offset:1px;}
-  .year-words{
-    font-family:'Caveat',cursive; font-size:1.15rem; color:var(--green);
-  }
-
-  .gender-choice{display:flex; gap:10px; margin-bottom:16px;}
-  .gender-btn{
-    flex:1; cursor:pointer;
-    border:1px solid var(--card-line);
-    background:var(--paper);
-    border-radius:10px;
-    padding:10px;
-    text-align:center;
-    font-family:'Nunito Sans'; font-weight:700; font-size:.9rem;
-    color:var(--ink);
-  }
-  .gender-btn.selected{border-color:var(--blue); background:var(--blue-soft); color:var(--blue);}
-
-  .date-result{
-    display:flex; align-items:center; gap:12px;
-    background:var(--paper);
-    border:1px dashed var(--card-line);
-    border-radius:10px;
-    padding:14px 16px;
-  }
-  .date-result .txt{font-family:'Baloo 2'; font-size:1.25rem; flex:1;}
-  .date-result .placeholder{color:var(--ink-soft); font-style:italic; font-family:'Nunito Sans'; font-weight:400; font-size:1rem;}
-
-  /* ---------- birthday card ---------- */
-  .pin-wrap{display:flex; justify-content:center; padding-top:8px;}
-  .washi{
-    width:120px; height:26px;
-    background:repeating-linear-gradient(45deg, var(--orange) 0 8px, var(--sun) 8px 16px);
-    opacity:.85;
-    margin:0 auto -14px;
-    transform:rotate(-3deg);
-    box-shadow:0 3px 6px rgba(0,0,0,.15);
-    position:relative;
-    z-index:2;
-  }
-  .card-note{
-    background:var(--paper-2);
-    max-width:560px;
-    margin:0 auto;
-    border-radius:8px;
-    padding:30px 28px 26px;
-    box-shadow:0 16px 34px rgba(57,59,102,.16);
-    border:1px solid var(--card-line);
-    transform:rotate(.5deg);
-  }
-  .card-note .kicker{font-family:'Caveat',cursive; font-size:1.25rem; color:var(--green);}
-  .card-note h3{margin:0 0 12px; font-size:1.35rem;}
-  .card-note .lines{display:grid; gap:8px; font-size:1.05rem;}
-  .card-note .lines .placeholder{color:var(--ink-soft); font-style:italic;}
-  .card-note .season-tag{
-    display:inline-flex; align-items:center; gap:6px;
-    margin-top:10px;
-    font-size:.85rem; color:var(--ink-soft);
-  }
-  .card-actions{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;}
-
-  .btn{
-    appearance:none; border:none; cursor:pointer;
-    font-family:'Baloo 2'; font-size:.92rem;
-    padding:11px 20px; border-radius:10px;
-    transition:transform .12s ease, filter .12s ease;
-  }
-  .btn:hover{filter:brightness(1.06);}
-  .btn:active{transform:scale(.97);}
-  .btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
-  .btn.primary{background:var(--blue); color:#fff;}
-  .btn.ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--card-line);}
-  .btn.ghost:hover{color:var(--ink); border-color:var(--ink-soft);}
-
-  footer{
-    text-align:center;
-    color:var(--ink-soft);
-    font-size:.85rem;
-    margin-top:70px;
-    opacity:.85;
-  }
-
-  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les mois, les saisons et la date &middot; A1.1</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
@@ -717,739 +121,1176 @@
   }
 })();
 </script>
-<div class="page">
+
+<style>
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
+</style>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 61</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
+</div>
 <div class="wrap">
-
-  <header class="hero">
-    <h1>Les Mois <span class="accent">&amp;</span> les Saisons</h1>
-    <p class="sub">Twelve months, four seasons, the weather that goes with each, and how to say a date out loud — starting with your own birthday.</p>
-    <div class="season-strip"><span class="s-hiver"></span><span class="s-printemps"></span><span class="s-ete"></span><span class="s-automne"></span></div>
-  </header>
-
-  <div class="note-card">
-    <p><strong>The goal of this lesson</strong> (straight from the source deck): <em>exprimer sa date de naissance et connaître les saisons</em>, meaning express your date of birth and know the seasons.</p>
-    <p>Pick a month below to anchor the lesson — everything after it (the matching season, its weather, and your date sentence) updates to match.</p>
-  </div>
-
-  <section id="months">
-    <div class="section-head"><span class="num">1</span><h2>Choisis un mois</h2></div>
-    <p class="hint">Tap a month to select it — it's color-coded by season.</p>
-    <div class="month-grid" id="monthGrid"></div>
-    <div class="detail-bar" id="detailBar"></div>
-  </section>
-
-  <section id="seasons">
-    <div class="section-head"><span class="num">2</span><h2>Les 4 Saisons</h2></div>
-    <p class="hint">The season card matching your chosen month gets marked "ton mois."</p>
-    <div class="season-grid" id="seasonGrid"></div>
-  </section>
-
-  <section id="quiz">
-    <div class="section-head"><span class="num">3</span><h2>Mini-Quiz: Mois → Saison</h2></div>
-    <p class="hint">Which season does this month belong to?</p>
-    <div class="quiz-shell">
-      <div class="quiz-top">
-        <span class="quiz-score mono" id="quizScore">Score : 0 / 0</span>
-        <button class="btn ghost" id="quizSkip" type="button">Skip →</button>
-      </div>
-      <div class="quiz-prompt" id="quizPrompt"></div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-    </div>
-  </section>
-
-  <section id="weather">
-    <div class="section-head"><span class="num">4</span><h2>Quel temps fait-il ?</h2></div>
-    <p class="hint">Drag the temperature — the weather phrase and season it implies update to match, so you never get "il neige" at 38°C.</p>
-    <div class="weather-shell" id="weatherShell"></div>
-  </section>
-
-  <section id="fulldate">
-    <div class="section-head"><span class="num">5</span><h2>La Date Complète</h2></div>
-    <p class="hint">A full date in French stacks three pieces, in this order:</p>
-    <div class="date-shell">
-      <div class="formula-row">
-        <span class="formula-chip">Jour</span><span class="formula-plus">+</span>
-        <span class="formula-chip">Mois</span><span class="formula-plus">+</span>
-        <span class="formula-chip">An</span>
-      </div>
-      <p class="hint" style="margin:0 0 14px;">"Jour" here covers both pieces of the day: the weekday name and the day number. Here are the seven weekday names first:</p>
-      <div class="weekday-grid" id="weekdayGrid"></div>
-
-      <div class="today-card">
-        <div style="flex:1;">
-          <div class="label">Quelle est la date d'aujourd'hui ?</div>
-          <div class="txt" id="todaySentence"></div>
-          <div class="year-note">This updates automatically — it's always today's real date.</div>
-        </div>
-        <button class="listen-btn" id="listenToday" type="button" aria-label="Listen to today's date">🔊</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="date">
-    <div class="section-head"><span class="num">6</span><h2>Exprimer ta date de naissance</h2></div>
-    <p class="hint">French skips the "of" — it's <em>le 5 mai</em>, never <em>le 5 de mai</em>. The 1st is the one exception: <em>le premier</em>, not <em>le un</em>.</p>
-    <div class="date-shell">
-      <div class="mode-toggle" role="group" aria-label="Formal or casual question">
-        <button type="button" class="active" data-mode="formal" id="btn-formal">Vous · formal</button>
-        <button type="button" data-mode="casual" id="btn-casual">Tu · casual</button>
-      </div>
-      <div class="prompt-q" id="dateQ"></div>
-      <div class="prompt-en" id="dateQEn">What's your date of birth?</div>
-
-      <div class="gender-choice">
-        <button type="button" class="gender-btn" data-g="m" id="genM">🧑 Je suis né...</button>
-        <button type="button" class="gender-btn" data-g="f" id="genF">👩 Je suis née...</button>
-      </div>
-
-      <div class="day-grid" id="dayGrid"></div>
-
-      <div class="year-row">
-        <label for="yearInput">Année :</label>
-        <button type="button" class="year-step" id="yearMinus" aria-label="One year earlier">−</button>
-        <input type="number" id="yearInput" class="year-input" placeholder="ex. 2005" min="1900" max="2026">
-        <button type="button" class="year-step" id="yearPlus" aria-label="One year later">+</button>
-        <span class="year-words hand" id="yearWords"></span>
-      </div>
-
-      <div class="date-result" id="dateResult"></div>
-    </div>
-  </section>
-
-  <section id="datequiz">
-    <div class="section-head"><span class="num">7</span><h2>Activité Finale : Pratique les Dates</h2></div>
-    <p class="hint">A date shows up as numbers — pick how it's actually said out loud. Tap 🔊 on any option to hear it first.</p>
-    <div class="quiz-shell">
-      <div class="quiz-top">
-        <span class="quiz-score mono" id="dateQuizScore">Score : 0 / 0</span>
-        <button class="btn ghost" id="dateQuizSkip" type="button">Skip →</button>
-      </div>
-      <div class="date-target" id="dateQuizTarget"></div>
-      <div class="date-target-note">jour / mois / année — comment dit-on cette date ?</div>
-      <div id="dateQuizOptions"></div>
-      <div class="quiz-feedback" id="dateQuizFeedback"></div>
-    </div>
-  </section>
-
-  <section id="card">
-    <div class="section-head"><span class="num">8</span><h2>Ta Carte d'Anniversaire</h2></div>
-    <div class="pin-wrap"><div class="washi"></div></div>
-    <div class="card-note">
-      <span class="kicker">carte d'anniversaire</span>
-      <h3>Mon anniversaire</h3>
-      <div class="lines" id="cardLines"></div>
-      <div class="card-actions">
-        <button class="btn primary" id="playCard" type="button">🔊 Écouter</button>
-        <button class="btn ghost" id="resetCard" type="button">Recommencer</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>Adapted from your "Les mois en français" slides — months, seasons, weather, and dates, end to end.<br>Prochaine leçon : <em>les nombres (20–10 000)</em>.</footer>
-
+<header class="hero">
+  <div class="kicker">A1.1 &middot; Les mois et les saisons</div>
+  <h1>Les mois, les saisons<br>et la date</h1>
+  <p class="sub">Le calendrier, les quatre saisons et la météo&nbsp;&mdash; autour d'un article sur le climat de Strasbourg, avec l'audio, la dictée et les températures mois par mois &mdash; puis la date complète et comment dire sa date de naissance.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> On lit d'abord <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Mois, saisons et météo <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Mot &#8596; définition <span>8 pts</span></a><a href="#exB"><span>2</span> Quelle saison ? <span>8 pts</span></a><a href="#exC"><span>3</span> En, au, le <span>8 pts</span></a><a href="#exD"><span>4</span> Il fait… ou il… ? <span>6 pts</span></a><a href="#exE"><span>5</span> Dictée <span>6 pts</span></a><a href="#exF"><span>6</span> Dialogue à trous <span>6 pts</span></a><a href="#regle2"><span>&#128197;</span> Dire la date <span>règle</span></a><a href="#exG"><span>7</span> Comment dit-on cette date ? <span>8 pts</span></a><a href="#exH"><span>8</span> Ta date de naissance <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
+<div class="partsep gros"><span class="pnum">Partie 1</span><span class="ptit">Les mois, les saisons et la météo</span><span class="psous">le climat de Strasbourg et six exercices</span></div>
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">un article de guide de voyage, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Le climat à Strasbourg</h2>
+<p class="lead">Un article de guide de voyage. Lis-le, puis écoute-le.</p>
+<div class="texte">
+<p><b>Voyage-et-saisons.fr &middot; Guide &gt; France &gt; Strasbourg &gt; Climat et météo</b></p>
+<p><b>Quatre saisons très marquées &mdash; et un marché de Noël dans le froid.</b> Les températures <mark>varient</mark> beaucoup&nbsp;: &minus;10&nbsp;°C certaines nuits de janvier, 36&nbsp;°C pendant la <mark>canicule</mark> de juillet. Prenez un manteau&hellip; et des lunettes de soleil&nbsp;!</p>
+<p><b>&#9728;&#65039; En été</b> &mdash; En juin, il fait déjà chaud. En juillet et en août, il fait très chaud et parfois lourd&nbsp;; il y a des orages le soir. Le temps commence à <mark>se rafraîchir</mark> fin août.</p>
+<p><b>&#127810; En automne</b> &mdash; En septembre, les journées restent douces mais les nuits sont <mark>fraîches</mark>. En octobre, les vignes deviennent jaunes et rouges&nbsp;: c'est la plus belle saison de la région. En novembre, il commence à <mark>geler</mark> et il pleut souvent.</p>
+<p><b>&#10052;&#65039; En hiver</b> &mdash; En décembre, janvier et février, il fait froid. Décembre est le mois du marché de Noël&nbsp;: toute la ville est illuminée. Il neige deux ou trois fois par hiver, mais la neige n'est plus <mark>systématique</mark>&nbsp;: les hivers deviennent plus <mark>doux</mark>. Seuls les sommets des Vosges restent <mark>enneigés</mark>.</p>
+<p><b>&#127793; Au printemps</b> &mdash; En mars, il fait encore frais. En avril et en mai, il y a de belles journées <mark>ensoleillées</mark>, la nature <mark>s'éveille</mark> et les cigognes reviennent sur les toits.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Le climat à Strasbourg. Quatre saisons très marquées, et un marché de Noël dans le froid. Les températures varient beaucoup : moins dix degrés certaines nuits de janvier, trente-six degrés pendant la canicule de juillet. En été : en juin, il fait déjà chaud. En juillet et en août, il fait très chaud et parfois lourd ; il y a des orages le soir. Le temps commence à se rafraîchir fin août. En automne : en septembre, les journées restent douces mais les nuits sont fraîches. En octobre, les vignes deviennent jaunes et rouges. En novembre, il commence à geler et il pleut souvent. En hiver : en décembre, janvier et février, il fait froid. Décembre est le mois du marché de Noël. Il neige deux ou trois fois par hiver, mais la neige ne reste pas : les hivers deviennent plus doux. Seuls les sommets des Vosges restent enneigés. Au printemps : en mars, il fait encore frais. En avril et en mai, il y a de belles journées ensoleillées, la nature s&#x27;éveille et les cigognes reviennent." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="très chaud" data-note="«&amp;nbsp;36&amp;nbsp;°C pendant la canicule de juillet&amp;nbsp;»"><span>En juillet, à Strasbourg, il fait…</span><div class="opts"><button class="opt" type="button">très chaud</button><button class="opt" type="button">très froid</button><button class="opt" type="button">frais</button></div><div class="vd"></div></div>
+<div class="q" data-answer="fin août" data-note="«&amp;nbsp;Le temps commence à se rafraîchir fin août.&amp;nbsp;»"><span>Quand est-ce que le temps commence à se rafraîchir&nbsp;?</span><div class="opts"><button class="opt" type="button">fin août</button><button class="opt" type="button">en juin</button><button class="opt" type="button">en mai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="il commence à geler" data-note="«&amp;nbsp;En novembre, il commence à geler&amp;nbsp;»"><span>En novembre…</span><div class="opts"><button class="opt" type="button">il commence à geler</button><button class="opt" type="button">il fait très chaud</button><button class="opt" type="button">la nature s'éveille</button></div><div class="vd"></div></div>
+<div class="q" data-answer="deviennent plus doux" data-note="«&amp;nbsp;les hivers deviennent plus doux&amp;nbsp;»"><span>Les hivers de Strasbourg…</span><div class="opts"><button class="opt" type="button">deviennent plus doux</button><button class="opt" type="button">sont toujours identiques</button><button class="opt" type="button">sont de plus en plus froids</button></div><div class="vd"></div></div>
+<div class="q" data-answer="les cigognes" data-note="«&amp;nbsp;les cigognes reviennent sur les toits&amp;nbsp;»"><span>Qu'est-ce qui revient au printemps&nbsp;?</span><div class="opts"><button class="opt" type="button">les cigognes</button><button class="opt" type="button">la neige</button><button class="opt" type="button">les orages</button></div><div class="vd"></div></div>
 </div>
-
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">les douze mois, les quatre saisons, et comment dire le temps qu'il fait</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Les mois et les saisons</h2>
+<p class="lead">Clique sur un mois pour entendre ses températures à Strasbourg.</p>
+<div class="card"><div class="pastille">
+<span data-say-host="En janvier, il fait -6 degrés le jour et -14 degrés la nuit."><b style="color:var(--bleu)">janvier</b> <span style="color:var(--muted);font-weight:400">-6° / -14°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En février, il fait -4 degrés le jour et -12 degrés la nuit."><b style="color:var(--bleu)">février</b> <span style="color:var(--muted);font-weight:400">-4° / -12°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En mars, il fait 1 degrés le jour et -6 degrés la nuit."><b style="color:var(--bleu)">mars</b> <span style="color:var(--muted);font-weight:400">1° / -6°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En avril, il fait 10 degrés le jour et 1 degrés la nuit."><b style="color:var(--bleu)">avril</b> <span style="color:var(--muted);font-weight:400">10° / 1°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En mai, il fait 18 degrés le jour et 9 degrés la nuit."><b style="color:var(--bleu)">mai</b> <span style="color:var(--muted);font-weight:400">18° / 9°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En juin, il fait 23 degrés le jour et 14 degrés la nuit."><b style="color:var(--bleu)">juin</b> <span style="color:var(--muted);font-weight:400">23° / 14°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En juillet, il fait 26 degrés le jour et 17 degrés la nuit."><b style="color:var(--bleu)">juillet</b> <span style="color:var(--muted);font-weight:400">26° / 17°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En août, il fait 24 degrés le jour et 16 degrés la nuit."><b style="color:var(--bleu)">août</b> <span style="color:var(--muted);font-weight:400">24° / 16°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En septembre, il fait 20 degrés le jour et 11 degrés la nuit."><b style="color:var(--bleu)">septembre</b> <span style="color:var(--muted);font-weight:400">20° / 11°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En octobre, il fait 13 degrés le jour et 5 degrés la nuit."><b style="color:var(--bleu)">octobre</b> <span style="color:var(--muted);font-weight:400">13° / 5°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En novembre, il fait 5 degrés le jour et -2 degrés la nuit."><b style="color:var(--bleu)">novembre</b> <span style="color:var(--muted);font-weight:400">5° / -2°</span> <button class="audio" type="button">&#128264;</button></span>
+<span data-say-host="En décembre, il fait -3 degrés le jour et -10 degrés la nuit."><b style="color:var(--bleu)">décembre</b> <span style="color:var(--muted);font-weight:400">-3° / -10°</span> <button class="audio" type="button">&#128264;</button></span></div></div>
+<div class="card"><div class="regle"><b>1. Les mois&nbsp;: toujours en minuscules</b>En français, les mois et les jours s'écrivent <b>sans majuscule</b> — contrairement à l'anglais.<i><em>janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre</em> <button class="audio" type="button" data-say="Janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.">&#128264;</button></i></div><div class="regle"><b>2. « en » + mois, « le » + date</b>Pour un mois&nbsp;: <b>en</b> (ou <b>au mois de</b>). Pour une date&nbsp;: <b>le</b> + chiffre + mois.<i><em>En juillet, il fait chaud.</em> &middot; <em>Le 15 août, le temps se rafraîchit.</em> &middot; <em>Le 1<sup>er</sup> janvier</em> (= le premier janvier) <button class="audio" type="button" data-say="En juillet, il fait chaud. Le quinze août, le temps se rafraîchit. Le premier janvier.">&#128264;</button></i></div><div class="regle"><b>3. Les quatre saisons&nbsp;: attention aux petits mots</b>Trois saisons prennent <b>en</b>, une seule prend <b>au</b>.<i><em><b>au</b> printemps</em> &middot; <em><b>en</b> été</em> &middot; <em><b>en</b> automne</em> &middot; <em><b>en</b> hiver</em> <button class="audio" type="button" data-say="Au printemps, en été, en automne, en hiver.">&#128264;</button></i></div><div class="regle"><b>4. Dire le temps qu'il fait&nbsp;: « il fait… »</b>Le verbe est toujours <b>il fait</b>, jamais «&nbsp;il est&nbsp;».<i><em>Il fait chaud / froid / frais / doux / beau / mauvais.</em> &middot; <em>Il fait &minus;10&nbsp;°C.</em> &middot; Mais&nbsp;: <em>il pleut, il neige, il gèle, il y a du vent.</em> <button class="audio" type="button" data-say="Il fait chaud. Il fait froid. Il fait beau. Il pleut. Il neige. Il gèle. Il y a du vent.">&#128264;</button></i></div><div class="regle"><b>5. Les températures</b>On dit les degrés avec <b>degrés</b>, et le moins avec <b>moins</b>.<i><em>Il fait vingt-six degrés.</em> &middot; <em>Il fait moins quatorze degrés.</em> (&minus;14&nbsp;°C) <button class="audio" type="button" data-say="Il fait vingt-six degrés. Il fait moins quatorze degrés.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots du calendrier et de la météo</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#127780; Les mois et le temps <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="un mois , une saison"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un mois · une saison</span><span class="en">a month · a season</span></span></div>
+<div class="mot" data-say-host="le printemps , l&#x27;été"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le printemps · l'été</span><span class="en">spring · summer</span></span></div>
+<div class="mot" data-say-host="l&#x27;automne , l&#x27;hiver"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">l'automne · l'hiver</span><span class="en">autumn · winter</span></span></div>
+<div class="mot" data-say-host="Il fait chaud , froid"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Il fait chaud · froid</span><span class="en">It's hot · cold</span></span></div>
+<div class="mot" data-say-host="Il fait beau , mauvais"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Il fait beau · mauvais</span><span class="en">The weather is nice · bad</span></span></div>
+<div class="mot" data-say-host="frais , fraîche"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">frais · fraîche</span><span class="en">cool, chilly</span><span class="ex">Les nuits sont fraîches.</span></span></div>
+<div class="mot" data-say-host="doux , douce"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">doux · douce</span><span class="en">mild</span><span class="ex">Les hivers deviennent plus doux.</span></span></div>
+<div class="mot" data-say-host="ensoleillé , ensoleillée"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">ensoleillé · ensoleillée</span><span class="en">sunny</span></span></div>
+<div class="mot" data-say-host="enneigé , enneigée"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">enneigé · enneigée</span><span class="en">snowy</span><span class="ex">un hiver enneigé</span></span></div>
+<div class="mot" data-say-host="la canicule"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la canicule</span><span class="en">a heat wave</span><span class="ex">En juillet, c'est la canicule.</span></span></div>
+<div class="mot" data-say-host="la pluie , il pleut"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la pluie · il pleut</span><span class="en">rain · it's raining</span></span></div>
+<div class="mot" data-say-host="la neige , il neige"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la neige · il neige</span><span class="en">snow · it's snowing</span></span></div>
+<div class="mot" data-say-host="geler , le gel"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">geler · le gel</span><span class="en">to freeze · frost</span><span class="ex">Il commence à geler.</span></span></div>
+<div class="mot" data-say-host="le vent , le brouillard"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">le vent · le brouillard</span><span class="en">wind · fog</span></span></div>
+<div class="mot" data-say-host="un degré"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un degré</span><span class="en">a degree</span><span class="ex">Il fait moins dix degrés.</span></span></div>
+<div class="mot" data-say-host="varier , se rafraîchir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">varier · se rafraîchir</span><span class="en">to vary · to cool down</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["un mois · une saison", "a month · a season"], ["le printemps · l'été", "spring · summer"], ["l'automne · l'hiver", "autumn · winter"], ["Il fait chaud · froid", "It's hot · cold"], ["Il fait beau · mauvais", "The weather is nice · bad"], ["frais · fraîche", "cool, chilly"], ["doux · douce", "mild"], ["ensoleillé · ensoleillée", "sunny"], ["enneigé · enneigée", "snowy"], ["la canicule", "a heat wave"], ["la pluie · il pleut", "rain · it's raining"], ["la neige · il neige", "snow · it's snowing"], ["geler · le gel", "to freeze · frost"], ["le vent · le brouillard", "wind · fog"], ["un degré", "a degree"], ["varier · se rafraîchir", "to vary · to cool down"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">six exercices autocorrigés &middot; 42 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Mot &#8596; définition</h2>
+<p class="lead">8 points &middot; Associe le mot à son explication.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["la canicule", "il fait très très chaud pendant plusieurs jours"], ["enneigé", "couvert de neige"], ["doux", "ni chaud ni froid, agréable"], ["frais", "un peu froid"], ["geler", "l'eau devient de la glace"], ["ensoleillé", "il y a du soleil"], ["le brouillard", "on ne voit pas loin, l'air est blanc"], ["un degré", "l'unité de la température"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Quelle saison&nbsp;?</h2>
+<p class="lead">8 points &middot; Lis la phrase et choisis la saison.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="l&#x27;été" data-note="juin, juillet, août"><span>Il fait très chaud, c'est la canicule.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;hiver" data-note="décembre, janvier, février"><span>Il neige et c'est la saison du ski.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;automne" data-note="septembre, octobre, novembre"><span>Les feuilles sont jaunes et rouges.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le printemps" data-note="mars, avril, mai"><span>La nature s'éveille, les nuits restent fraîches.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;automne" data-note="novembre est en automne."><span>En novembre, il commence à geler.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;été" data-note="juillet est en été."><span>En juillet, on va à la plage.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le printemps" data-note="mai est au printemps."><span>En mai, il fait chaud le jour.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+<div class="q" data-answer="l&#x27;hiver" data-note="février est en hiver."><span>En février, il fait moins douze degrés.</span><div class="opts"><button class="opt" type="button">l'été</button><button class="opt" type="button">l'hiver</button><button class="opt" type="button">l'automne</button><button class="opt" type="button">le printemps</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> En, au, le&nbsp;: complète</h2>
+<p class="lead">8 points &middot; Écris le petit mot qui manque.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Au</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">En</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">en</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Le</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">le</span></div><div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="en + mois"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="En|en" size="4" autocomplete="off" spellcheck="false"></span> juillet, il fait très chaud.<div class="vd"></div></div>
+<div class="q" data-note="au printemps (le seul avec « au »)"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Au|au" size="4" autocomplete="off" spellcheck="false"></span> printemps, la nature s'éveille.<div class="vd"></div></div>
+<div class="q" data-note="en hiver"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="En|en" size="4" autocomplete="off" spellcheck="false"></span> hiver, il neige beaucoup.<div class="vd"></div></div>
+<div class="q" data-note="en automne"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="En|en" size="4" autocomplete="off" spellcheck="false"></span> automne, les nuits sont fraîches.<div class="vd"></div></div>
+<div class="q" data-note="le + date"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Le|le" size="4" autocomplete="off" spellcheck="false"></span> 15 août, le temps se rafraîchit.<div class="vd"></div></div>
+<div class="q" data-note="en mars">Mon anniversaire est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="4" autocomplete="off" spellcheck="false"></span> mars.<div class="vd"></div></div>
+<div class="q" data-note="le premier septembre">Les cours commencent <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le" size="4" autocomplete="off" spellcheck="false"></span> 1er septembre.<div class="vd"></div></div>
+<div class="q" data-note="en été"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="En|en" size="4" autocomplete="off" spellcheck="false"></span> été, il y a des orages.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Il fait… ou il…&nbsp;?</h2>
+<p class="lead">6 points &middot; Choisis la bonne forme.</p>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="Il fait" data-note="La météo&amp;nbsp;: il fait + adjectif."><span>… chaud aujourd'hui.</span><div class="opts"><button class="opt" type="button">Il fait</button><button class="opt" type="button">Il est</button><button class="opt" type="button">Il a</button></div><div class="vd"></div></div>
+<div class="q" data-answer="il neige" data-note="il neige, il pleut, il gèle&amp;nbsp;: un seul verbe."><span>Regarde&nbsp;: … de la neige&nbsp;!</span><div class="opts"><button class="opt" type="button">il neige</button><button class="opt" type="button">il fait neige</button><button class="opt" type="button">il est neige</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Il y a" data-note="il y a du vent, du brouillard, des nuages."><span>… du vent ce matin.</span><div class="opts"><button class="opt" type="button">Il y a</button><button class="opt" type="button">Il fait</button><button class="opt" type="button">Il est</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Il fait" data-note="Il fait + température."><span>… moins dix degrés.</span><div class="opts"><button class="opt" type="button">Il fait</button><button class="opt" type="button">Il y a</button><button class="opt" type="button">Il est</button></div><div class="vd"></div></div>
+<div class="q" data-answer="il pleut" data-note="le verbe pleuvoir&amp;nbsp;: il pleut."><span>En novembre, … souvent.</span><div class="opts"><button class="opt" type="button">il pleut</button><button class="opt" type="button">il fait pluie</button><button class="opt" type="button">il y a pleut</button></div><div class="vd"></div></div>
+<div class="q" data-answer="il fait" data-note="Il fait beau."><span>Aujourd'hui, … beau&nbsp;!</span><div class="opts"><button class="opt" type="button">il fait</button><button class="opt" type="button">il y a</button><button class="opt" type="button">il est</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Dictée &middot; écoute la météo</h2>
+<p class="lead">6 points &middot; Écris le mois ou le mot qui manque.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">canicule</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">décembre</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">doux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">fraîches</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">janvier</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quatorze</span></div><div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="janvier"><button class="audio" type="button" data-say="En janvier, il fait très froid." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="janvier" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="la canicule"><button class="audio" type="button" data-say="En juillet, c&#x27;est la canicule." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="canicule" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="fraîches"><button class="audio" type="button" data-say="En automne, les nuits sont fraîches." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fraîches|fraiches" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="doux"><button class="audio" type="button" data-say="Au printemps, il fait doux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="doux" size="7" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="moins quatorze degrés"><button class="audio" type="button" data-say="Il fait moins quatorze degrés." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="quatorze|14" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="décembre"><button class="audio" type="button" data-say="En décembre, il neige." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="décembre|decembre" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<h2 class="sec" id="exF"><span class="n">6</span> À l'agence de voyage &middot; dialogue à trous</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>saison</span><span>fait</span><span>hiver</span><span>mois</span><span>neige</span><span>degrés</span></div>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="Quelle saison&amp;nbsp;?">— Je voudrais visiter Strasbourg. Quelle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="saison" size="7" autocomplete="off" spellcheck="false"></span> vous me conseillez&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="il fait chaud">— En été, il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fait" size="6" autocomplete="off" spellcheck="false"></span> très chaud&nbsp;: c'est la canicule.<div class="vd"></div></div>
+<div class="q" data-note="en hiver">— Et en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="hiver" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;?  — Moins trente-cinq degrés parfois&nbsp;!<div class="vd"></div></div>
+<div class="q" data-note="la neige">— Oh là là&nbsp;! Et il y a beaucoup de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="neige" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="degrés">— Oui, mais le ciel est bleu. Il fait moins dix <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="degrés|degres" size="8" autocomplete="off" spellcheck="false"></span> en moyenne.<div class="vd"></div></div>
+<div class="q" data-note="au mois de mai">— Alors je viens au <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mois" size="6" autocomplete="off" spellcheck="false"></span> de mai&nbsp;: il fait doux.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep gros"><span class="pnum">Partie 2</span><span class="ptit">La date et l'anniversaire</span><span class="psous">les jours, la date complète et deux exercices</span></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">La règle</span><span class="psous">dire la date, puis sa date de naissance</span></div>
+<h2 class="sec" id="regle2"><span class="n">&#128197;</span> Dire la date</h2>
+<p class="lead">Objectif de la leçon&nbsp;: <em>exprimer sa date de naissance et connaître les saisons</em>.</p>
+<div class="card"><h3>&#128467;&#65039; Les sept jours de la semaine</h3><p class="lead">Ils ne prennent pas de majuscule en français.</p><table class="tab"><tr><th>français</th><th>prononciation</th><th>anglais</th></tr><tr><td>lundi</td><td><i>luhn-DEE</i></td><td>Monday</td></tr><tr><td>mardi</td><td><i>mar-DEE</i></td><td>Tuesday</td></tr><tr><td>mercredi</td><td><i>mair-kruh-DEE</i></td><td>Wednesday</td></tr><tr><td>jeudi</td><td><i>zhuh-DEE</i></td><td>Thursday</td></tr><tr><td>vendredi</td><td><i>vahn-druh-DEE</i></td><td>Friday</td></tr><tr><td>samedi</td><td><i>sam-DEE</i></td><td>Saturday</td></tr><tr><td>dimanche</td><td><i>dee-MAHNSH</i></td><td>Sunday</td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter les sept jours</button></div></div><div class="regle"><b>1. L'ordre de la date&nbsp;: jour + mois + année</b>On commence toujours par le <b>jour</b>, puis le <b>mois</b>, puis l'<b>année</b>. Et surtout&nbsp;: <u>pas de</u> «&nbsp;de&nbsp;» entre le jour et le mois.<i><em><b>le 5 mai</b></em> (jamais «&nbsp;le 5 <s>de</s> mai&nbsp;») &middot; <em><b>le lundi 5 mai 2025</b></em> &middot; <em>Quelle est la date aujourd'hui&nbsp;? &mdash; Nous sommes le 12 mars.</em> <button class="audio" type="button" data-say="Le 5 mai. Le lundi 5 mai 2025. Quelle est la date aujourd&#x27;hui ? Nous sommes le 12 mars.">&#128264;</button></i></div><div class="regle"><b>2. Une seule exception&nbsp;: le premier</b>Pour le 1<sup>er</sup> du mois, on dit <b>le premier</b>, pas «&nbsp;le un&nbsp;». Pour tous les autres jours, on utilise le nombre normal&nbsp;: <em>le deux, le trois, le vingt&hellip;</em><i><em><b>le premier</b> janvier</em> &middot; <em><b>le premier</b> mai</em> &middot; mais <em>le <b>deux</b> janvier</em>, <em>le <b>trente</b> avril</em> <button class="audio" type="button" data-say="Le premier janvier. Le premier mai. Le deux janvier. Le trente avril.">&#128264;</button></i></div><div class="regle"><b>3. Dire sa date de naissance</b>Avec le verbe <b>naître</b> au passé&nbsp;: <b>je suis né</b> (garçon) ou <b>je suis née</b> (fille) &mdash; ça se prononce pareil&nbsp;!<i><em>Je suis né <b>le</b> 5 mai 1998.</em> &middot; <em>Je suis née <b>en</b> mars.</em> &middot; <em>Mon anniversaire, c'est <b>le</b> 14 juillet.</em><br><em>&mdash; Quelle est votre date de naissance&nbsp;? &mdash; Et toi, c'est quand ton anniversaire&nbsp;?</em> <button class="audio" type="button" data-say="Je suis né le 5 mai 1998. Je suis née en mars. Mon anniversaire, c&#x27;est le 14 juillet. Quelle est votre date de naissance ? Et toi, c&#x27;est quand ton anniversaire ?">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 6</span><span class="ptit">On s'entraîne encore</span><span class="psous">deux exercices autocorrigés &middot; 14 points</span></div>
+<h2 class="sec" id="exG"><span class="n">7</span> Comment dit-on cette date&nbsp;?</h2>
+<p class="lead">8 points &middot; La date est écrite en chiffres&nbsp;: choisis comment on la dit.</p>
+<div class="card" id="bG" data-bloc>
+<div class="liste">
+<div class="q" data-answer="le premier janvier" data-note="le 1er &amp;rarr; le premier"><span>01/01</span><div class="opts"><button class="opt" type="button">le premier janvier</button><button class="opt" type="button">le un janvier</button><button class="opt" type="button">le premier de janvier</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le cinq mai" data-note="pas de «&amp;nbsp;de&amp;nbsp;»"><span>05/05</span><div class="opts"><button class="opt" type="button">le cinq mai</button><button class="opt" type="button">le cinq de mai</button><button class="opt" type="button">le premier mai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le quatorze juillet" data-note="jour + mois"><span>14/07</span><div class="opts"><button class="opt" type="button">le quatorze juillet</button><button class="opt" type="button">le quatorze de juillet</button><button class="opt" type="button">juillet quatorze</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le premier août" data-note="le 1er &amp;rarr; le premier"><span>01/08</span><div class="opts"><button class="opt" type="button">le premier août</button><button class="opt" type="button">le un août</button><button class="opt" type="button">le premier d'août</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le vingt-cinq décembre" data-note="jour + mois"><span>25/12</span><div class="opts"><button class="opt" type="button">le vingt-cinq décembre</button><button class="opt" type="button">le vingt-cinq de décembre</button><button class="opt" type="button">décembre vingt-cinq</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le trente-et-un mars" data-note="jour + mois"><span>31/03</span><div class="opts"><button class="opt" type="button">le trente-et-un mars</button><button class="opt" type="button">le trente-et-un de mars</button><button class="opt" type="button">le premier mars</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le lundi deux septembre" data-note="le + jour de la semaine + nombre + mois"><span>lundi 02/09</span><div class="opts"><button class="opt" type="button">le lundi deux septembre</button><button class="opt" type="button">le lundi deux de septembre</button><button class="opt" type="button">lundi le deux septembre</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le quinze juin mille neuf cent quatre-vingt-dix" data-note="1990 = mille neuf cent quatre-vingt-dix"><span>15/06/1990</span><div class="opts"><button class="opt" type="button">le quinze juin mille neuf cent quatre-vingt-dix</button><button class="opt" type="button">le quinze juin dix-neuf quatre-vingt-dix</button><button class="opt" type="button">le quinze de juin 1990</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exH"><span class="n">8</span> Ta date de naissance</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>le</span><span>premier</span><span>né</span><span>née</span><span>en</span><span>anniversaire</span></div>
+<div class="card" id="bH" data-bloc>
+<div class="liste">
+<div class="q" data-note="né (garçon) / née (fille)">&mdash; Quelle est votre date de naissance&nbsp;?  &mdash; Je suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="né|née" size="5" autocomplete="off" spellcheck="false"></span> le 5 mai 1998.<div class="vd"></div></div>
+<div class="q" data-note="Marie &amp;rarr; née, avec un -e">Marie dit&nbsp;: «&nbsp;Je suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="née" size="5" autocomplete="off" spellcheck="false"></span> en septembre.&nbsp;»<div class="vd"></div></div>
+<div class="q" data-note="en + mois">Je suis née <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="en" size="3" autocomplete="off" spellcheck="false"></span> mars.<div class="vd"></div></div>
+<div class="q" data-note="le + jour + mois">Mon anniversaire, c'est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le" size="3" autocomplete="off" spellcheck="false"></span> 14 juillet.<div class="vd"></div></div>
+<div class="q" data-note="le 1er &amp;rarr; le premier">La fête nationale, c'est le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="premier" size="8" autocomplete="off" spellcheck="false"></span> mai en Europe.<div class="vd"></div></div>
+<div class="q" data-note="l&#x27;anniversaire = birthday">Mon <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="anniversaire" size="13" autocomplete="off" spellcheck="false"></span> est en décembre.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bH" type="button">Vérifier</button><button class="btn" data-reset="bH" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 7</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; le climat de ta ville (40-50 mots)</h3>
+  <p class="consigne">Écris un petit article comme celui de Voyage-et-saisons.fr pour ta ville&nbsp;: les quatre saisons, le temps qu'il fait, et le meilleur mois pour la visiter.</p>
+  <div class="tags"><span class="tag">En été, il fait…</span><span class="tag">En hiver…</span><span class="tag">Au printemps…</span><span class="tag">il pleut / il neige</span><span class="tag">Le meilleur mois, c'est…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="À Guadalajara, il fait beau presque toute l&#x27;année. En été, il fait très chaud et il pleut souvent l&#x27;après-midi. En automne, il fait doux. En hiver, les nuits sont fraîches, mais il ne neige jamais. Le meilleur mois pour visiter la ville, c&#x27;est novembre : il fait vingt-cinq degrés et le ciel est bleu.">&#128264;</button><br><em>À Guadalajara, il fait beau presque toute l'année. En été, il fait très chaud et il pleut souvent l'après-midi. En automne, il fait doux. En hiver, les nuits sont fraîches, mais il ne neige jamais. Le meilleur mois pour visiter la ville, c'est novembre&nbsp;: il fait vingt-cinq degrés et le ciel est bleu.</em></div>
+</div>
+<div class="card">
+  <h3>&#127874; À l'écrit &middot; ta carte d'anniversaire (30-40 mots)</h3>
+  <p class="consigne">Écris ta carte d'anniversaire&nbsp;: ta date de naissance complète (<b>le</b> + jour + mois + année), la saison de ton anniversaire et le temps qu'il fait ce jour-là.</p>
+  <div class="tags"><span class="tag">Je suis né(e) le…</span><span class="tag">Mon anniversaire, c'est le…</span><span class="tag">en été / en hiver…</span><span class="tag">Ce jour-là, il fait…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m2" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m2"><strong>Modèle</strong> <button class="audio" type="button" data-say="Mon anniversaire ! Je suis née le quinze juin mille neuf cent quatre-vingt-dix-huit. Mon anniversaire, c&#x27;est le quinze juin : c&#x27;est en été. Ce jour-là, il fait beau et il y a du soleil. J&#x27;adore fêter mon anniversaire au parc !">&#128264;</button><br><em>Mon anniversaire&nbsp;! Je suis née le quinze juin mille neuf cent quatre-vingt-dix-huit. Mon anniversaire, c'est le quinze juin&nbsp;: c'est en été. Ce jour-là, il fait beau et il y a du soleil. J'adore fêter mon anniversaire au parc&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Aujourd&#x27;hui, nous sommes le lundi douze mars. Je suis née le cinq mai mille neuf cent quatre-vingt-dix-huit."><strong>0.</strong> Quelle est la date aujourd'hui&nbsp;? Et quelle est ta date de naissance&nbsp;? <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre. Le printemps, l&#x27;été, l&#x27;automne, l&#x27;hiver."><strong>1.</strong> Dis les douze mois dans l'ordre, puis les quatre saisons. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Aujourd&#x27;hui, il fait beau et il fait vingt-deux degrés."><strong>2.</strong> Dis le temps qu'il fait aujourd'hui chez toi, avec la température. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Mon anniversaire est en mars. En mars, il fait doux et il pleut un peu."><strong>3.</strong> Dis en quel mois est ton anniversaire et quel temps il fait ce mois-là. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.1</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 61;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  /* ---------------- speech ---------------- */
-  var cachedVoices = [];
-  function loadVoices(){
-    try{ if('speechSynthesis' in window){ cachedVoices = window.speechSynthesis.getVoices() || []; } }catch(e){}
-  }
-  loadVoices();
-  try{ if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = loadVoices; } }catch(e){}
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  function pickFrenchVoice(){
-    if(!cachedVoices.length) loadVoices();
-    if(!cachedVoices.length) return null;
-    var exact = cachedVoices.find(function(v){ return v.lang && v.lang.toLowerCase() === 'fr-fr'; });
-    if(exact) return exact;
-    var starts = cachedVoices.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf('fr') === 0; });
-    if(starts) return starts;
-    var byName = cachedVoices.find(function(v){ return /fran[cç]ais|french/i.test(v.name || ''); });
-    if(byName) return byName;
-    return null;
-  }
-
-  function speak(text){
-    try{
-      if(!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      var say = function(){
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'fr-FR';
-        u.rate = 0.92;
-        var v = pickFrenchVoice();
-        if(v){ u.voice = v; u.lang = v.lang; }
-        window.speechSynthesis.speak(u);
-      };
-      if(!cachedVoices.length){ setTimeout(say, 150); } else { say(); }
-    }catch(e){}
-  }
-
-  /* ---------------- data ---------------- */
-  var SEASONS = {
-    hiver:     {fr:'Hiver',     en:'Winter', icon:'❄️', cls:'hiver',     weather:[
-      {fr:'Il neige.', en:"It's snowing."},
-      {fr:'Il fait froid.', en:"It's cold."}
-    ]},
-    printemps: {fr:'Printemps', en:'Spring', icon:'🌸', cls:'printemps', weather:[
-      {fr:'Il fait beau.', en:'The weather is nice.'},
-      {fr:'Il fait chaud.', en:"It's warm."}
-    ]},
-    ete:       {fr:'Été',       en:'Summer', icon:'☀️', cls:'ete',       weather:[
-      {fr:'Il y a du soleil.', en:"It's sunny."},
-      {fr:'Il fait beau.', en:'The weather is nice.'}
-    ]},
-    automne:   {fr:'Automne',   en:'Fall',   icon:'🍂', cls:'automne',   weather:[
-      {fr:'Il fait froid.', en:"It's cold."},
-      {fr:'Il pleut.', en:"It's raining."}
-    ]}
-  };
-  var SEASON_ORDER = ['hiver','printemps','ete','automne'];
-
-  // Which phrase (and season) fits a given temperature — coldest to hottest.
-  var TEMP_BANDS = [
-    {max: 0,   season:'hiver',     fr:'Il neige.',         en:"It's snowing."},
-    {max: 7,   season:'hiver',     fr:'Il fait froid.',    en:"It's cold."},
-    {max: 13,  season:'automne',   fr:'Il pleut.',         en:"It's raining."},
-    {max: 20,  season:'printemps', fr:'Il fait beau.',     en:'The weather is nice.'},
-    {max: 29,  season:'printemps', fr:'Il fait chaud.',    en:"It's warm."},
-    {max: 999, season:'ete',       fr:'Il y a du soleil.', en:"It's sunny."}
-  ];
-  function bandForTemp(t){
-    for(var i=0; i<TEMP_BANDS.length; i++){ if(t <= TEMP_BANDS[i].max) return TEMP_BANDS[i]; }
-    return TEMP_BANDS[TEMP_BANDS.length-1];
-  }
-  var SEASON_SEED_TEMP = {hiver:2, printemps:17, ete:28, automne:11};
-
-  var MONTHS = [
-    {fr:'Janvier',   en:'January',   season:'hiver',     phon:'zhahn-vee-AY',  days:31},
-    {fr:'Février',   en:'February',  season:'hiver',     phon:'fay-vree-AY',   days:28},
-    {fr:'Mars',      en:'March',     season:'printemps', phon:'MARSS',         days:31},
-    {fr:'Avril',     en:'April',     season:'printemps', phon:'ah-VREEL',      days:30},
-    {fr:'Mai',       en:'May',       season:'printemps', phon:'MAY',           days:31},
-    {fr:'Juin',      en:'June',      season:'ete',       phon:'ZHWAN',         days:30},
-    {fr:'Juillet',   en:'July',      season:'ete',       phon:'zhwee-YAY',     days:31},
-    {fr:'Août',      en:'August',    season:'ete',       phon:'OOT',           days:31},
-    {fr:'Septembre', en:'September', season:'automne',   phon:'sep-TAHM-bruh', days:30},
-    {fr:'Octobre',   en:'October',   season:'automne',   phon:'ock-TOH-bruh',  days:31},
-    {fr:'Novembre',  en:'November',  season:'automne',   phon:'noh-VAHM-bruh', days:30},
-    {fr:'Décembre',  en:'December',  season:'hiver',     phon:'day-SAHM-bruh', days:31}
-  ];
-
-  var DATE_WORDS = ["","premier","deux","trois","quatre","cinq","six","sept","huit","neuf","dix",
-    "onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt",
-    "vingt et un","vingt-deux","vingt-trois","vingt-quatre","vingt-cinq","vingt-six","vingt-sept",
-    "vingt-huit","vingt-neuf","trente","trente et un"];
-
-  var WEEKDAYS = [
-    {fr:'Lundi',    en:'Monday',    phon:'luhn-DEE'},
-    {fr:'Mardi',    en:'Tuesday',   phon:'mar-DEE'},
-    {fr:'Mercredi', en:'Wednesday', phon:'mair-kruh-DEE'},
-    {fr:'Jeudi',    en:'Thursday',  phon:'zhuh-DEE'},
-    {fr:'Vendredi', en:'Friday',    phon:'vahn-druh-DEE'},
-    {fr:'Samedi',   en:'Saturday',  phon:'sam-DEE'},
-    {fr:'Dimanche', en:'Sunday',    phon:'dee-MAHNSH'}
-  ];
-  // JS Date.getDay(): 0=Sunday..6=Saturday — map to the WEEKDAYS array above (0=Lundi).
-  var JSDAY_TO_WEEKDAY = [6,0,1,2,3,4,5];
-
-  /* ---------- number words (for years) ---------- */
-  var ONES = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix",
-    "onze","douze","treize","quatorze","quinze","seize"];
-  var TENS = {20:"vingt",30:"trente",40:"quarante",50:"cinquante",60:"soixante"};
-
-  function under100(n){
-    if(n < 17) return ONES[n];
-    if(n < 20) return "dix-" + ONES[n-10];
-    if(n < 70){
-      var t = Math.floor(n/10)*10, r = n%10;
-      if(r === 0) return TENS[t];
-      if(r === 1) return TENS[t] + " et un";
-      return TENS[t] + "-" + ONES[r];
-    }
-    if(n < 80){
-      var r2 = n - 60;
-      if(r2 === 11) return "soixante et onze";
-      return "soixante-" + under100(r2);
-    }
-    if(n === 80) return "quatre-vingts";
-    if(n < 100) return "quatre-vingt-" + under100(n-80);
-    return String(n);
-  }
-
-  function yearToWords(y){
-    y = Math.round(y);
-    if(y <= 0 || y > 9999) return String(y);
-    var thousands = Math.floor(y/1000);
-    var rem1 = y % 1000;
-    var hundreds = Math.floor(rem1/100);
-    var rem2 = rem1 % 100;
-    var parts = [];
-    if(thousands > 0) parts.push(thousands === 1 ? "mille" : under100(thousands) + " mille");
-    if(hundreds > 0){
-      var hw = hundreds === 1 ? "cent" : ONES[hundreds] + " cent";
-      if(hundreds > 1 && rem2 === 0) hw += "s";
-      parts.push(hw);
-    }
-    if(rem2 > 0) parts.push(under100(rem2));
-    return parts.join(" ");
-  }
-
-  /* ---------------- state ---------------- */
-  var selectedMonth = null;
-  var selectedDay = null;
-  var selectedYear = null;
-  var gender = null;
-  var formal = true;
-
-  /* ---------------- month explorer ---------------- */
-  function renderMonths(){
-    var grid = document.getElementById('monthGrid');
-    grid.innerHTML = '';
-    MONTHS.forEach(function(m, i){
-      var tile = document.createElement('div');
-      tile.className = 'month-tile' + (selectedMonth===i ? ' sel' : '');
-
-      var select = document.createElement('button');
-      select.type = 'button';
-      select.className = 'month-select';
-      select.setAttribute('aria-pressed', selectedMonth===i ? 'true' : 'false');
-      select.innerHTML = '<span class="dot ' + m.season + '"></span><span class="fr">' + m.fr + (selectedMonth===i ? ' <span class="check">✓</span>' : '') + '</span>';
-      select.addEventListener('click', function(){
-        selectedMonth = i;
-        if(selectedDay !== null && selectedDay > m.days) selectedDay = null;
-        temp = SEASON_SEED_TEMP[m.season];
-        renderAll();
-      });
-
-      var listenBtn = document.createElement('button');
-      listenBtn.type = 'button';
-      listenBtn.className = 'listen-btn';
-      listenBtn.setAttribute('aria-label', 'Listen to ' + m.fr);
-      listenBtn.innerHTML = '🔊';
-      listenBtn.addEventListener('click', function(){ speak(m.fr); });
-
-      tile.appendChild(select);
-      tile.appendChild(listenBtn);
-      grid.appendChild(tile);
-    });
-
-    var bar = document.getElementById('detailBar');
-    if(selectedMonth === null){
-      bar.innerHTML = '<span class="placeholder">👆 Choose a month above to see its details here.</span>';
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
     } else {
-      var m = MONTHS[selectedMonth];
-      bar.innerHTML =
-        '<div style="flex:1;">' +
-          '<div class="big">' + m.fr + ' <span style="color:var(--ink-soft); font-family:\'Nunito Sans\'; font-weight:600; font-size:.95rem;">— ' + m.en + '</span></div>' +
-          '<div class="meta mono">' + m.phon + '</div>' +
-        '</div>';
-      var btn = document.createElement('button');
-      btn.className = 'listen-btn';
-      btn.type = 'button';
-      btn.setAttribute('aria-label','Listen to ' + m.fr);
-      btn.innerHTML = '🔊';
-      btn.addEventListener('click', function(){ speak(m.fr); });
-      bar.appendChild(btn);
+      direNav(txt, btn, rate);
     }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
 
-  /* ---------------- season cards ---------------- */
-  function renderSeasons(){
-    var grid = document.getElementById('seasonGrid');
-    grid.innerHTML = '';
-    var curSeason = selectedMonth !== null ? MONTHS[selectedMonth].season : null;
-    SEASON_ORDER.forEach(function(key){
-      var s = SEASONS[key];
-      var monthNames = MONTHS.filter(function(m){ return m.season === key; }).map(function(m){ return m.fr; }).join(', ');
-      var card = document.createElement('div');
-      card.className = 'season-card' + (key===curSeason ? ' match' : '');
-      var weatherHtml = s.weather.map(function(w, idx){
-        return '<div class="weather-line"><span class="fr-w">' + w.fr + '</span><span class="en">' + w.en + '</span><button type="button" class="listen-btn" data-w="' + idx + '" aria-label="Listen">🔊</button></div>';
-      }).join('');
-      card.innerHTML =
-        '<span class="badge">ton mois</span>' +
-        '<div class="icon">' + s.icon + '</div>' +
-        '<div class="name-row"><h3>' + s.fr + '</h3><button type="button" class="listen-btn" data-season aria-label="Listen to ' + s.fr + '">🔊</button></div>' +
-        '<div class="en">' + s.en + '</div>' +
-        weatherHtml +
-        '<div class="months-line"><b>Mois :</b> ' + monthNames + '</div>';
-      grid.appendChild(card);
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
 
-      card.querySelector('[data-season]').addEventListener('click', function(){ speak(s.fr); });
-      card.querySelectorAll('[data-w]').forEach(function(btn){
-        var idx = parseInt(btn.getAttribute('data-w'), 10);
-        btn.addEventListener('click', function(){ speak(s.weather[idx].fr); });
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
+  });
+}
+
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
       });
-    });
-  }
-
-  /* ---------------- quiz ---------------- */
-  var quizCorrect = 0, quizTotal = 0, quizAnswered = false, quizMonthIdx = null;
-
-  function newQuizRound(){
-    quizAnswered = false;
-    quizMonthIdx = Math.floor(Math.random() * MONTHS.length);
-    var m = MONTHS[quizMonthIdx];
-    document.getElementById('quizPrompt').textContent = m.fr + ' → ?';
-    var opts = document.getElementById('quizOptions');
-    opts.innerHTML = '';
-    var shuffled = SEASON_ORDER.slice().sort(function(){ return Math.random() - 0.5; });
-    shuffled.forEach(function(key){
-      var s = SEASONS[key];
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'quiz-opt';
-      b.innerHTML = s.icon + ' ' + s.fr;
-      b.addEventListener('click', function(){ answerQuiz(key, b); });
-      opts.appendChild(b);
-    });
-    document.getElementById('quizFeedback').textContent = '';
-  }
-
-  function answerQuiz(key, btnEl){
-    if(quizAnswered) return;
-    quizAnswered = true;
-    var m = MONTHS[quizMonthIdx];
-    quizTotal++;
-    var correct = key === m.season;
-    if(correct) quizCorrect++;
-    document.getElementById('quizScore').textContent = 'Score : ' + quizCorrect + ' / ' + quizTotal;
-    document.querySelectorAll('#quizOptions .quiz-opt').forEach(function(b){
-      b.disabled = true;
-      var bKey = SEASON_ORDER.find(function(k){ return b.textContent.indexOf(SEASONS[k].fr) !== -1; });
-      if(bKey === m.season) b.classList.add('correct');
-    });
-    if(!correct) btnEl.classList.add('wrong');
-    document.getElementById('quizFeedback').textContent = correct ?
-      '✅ Exactement — ' + m.fr + ' is in ' + SEASONS[m.season].en.toLowerCase() + '.' :
-      '💡 ' + m.fr + ' is actually in ' + SEASONS[m.season].fr + ' (' + SEASONS[m.season].en.toLowerCase() + ').';
-    if(window.__gtMark){
-      window.__gtWrongByEx = window.__gtWrongByEx || {};
-      if(!correct) (window.__gtWrongByEx['rr_mois_quiz'] = window.__gtWrongByEx['rr_mois_quiz'] || []).push(m.fr + ' → ' + SEASONS[m.season].fr);
-      window.__gtMark('rr_mois_quiz', window.__gtWrongByEx['rr_mois_quiz'] || []);
     }
-    setTimeout(newQuizRound, 1400);
-  }
-
-  document.getElementById('quizSkip').addEventListener('click', newQuizRound);
-
-  /* ---------------- weather composer ---------------- */
-  var temp = 18;
-
-  function renderWeather(){
-    var shell = document.getElementById('weatherShell');
-    if(selectedMonth === null){
-      shell.innerHTML = '<span class="placeholder">👆 Choose a month first — the temperature you pick here will suggest its own weather and season.</span>';
-      return;
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
     }
-    var chosenSeason = SEASONS[MONTHS[selectedMonth].season];
-    shell.innerHTML =
-      '<div class="temp-row">' +
-        '<input type="range" min="-10" max="38" value="' + temp + '" id="tempSlider" aria-label="Temperature in Celsius">' +
-        '<span class="temp-readout mono" id="tempReadout">' + temp + '°C</span>' +
-      '</div>' +
-      '<div class="compose-line">' +
-        '<span class="txt" id="weatherSentence"></span>' +
-        '<button class="listen-btn" id="listenWeather" type="button" aria-label="Listen">🔊</button>' +
-      '</div>' +
-      '<div class="year-note" id="weatherMonthNote" style="margin-top:10px;"></div>';
-
-    function tempWords(t){
-      var abs = Math.abs(t);
-      var word = under100(abs);
-      var unit = abs <= 1 ? 'degré' : 'degrés';
-      return (t < 0 ? 'moins ' : '') + word + ' ' + unit;
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
     }
-    function sentence(){
-      var band = bandForTemp(temp);
-      return band.fr + ' Il fait ' + tempWords(temp) + '.';
-    }
-    function refresh(){
-      var band = bandForTemp(temp);
-      var s = SEASONS[band.season];
-      document.getElementById('weatherSentence').innerHTML =
-        '<span style="margin-right:6px;">' + s.icon + '</span>' + sentence();
-      document.getElementById('weatherMonthNote').textContent =
-        'Tu as choisi ' + MONTHS[selectedMonth].fr + ' — typiquement ' + chosenSeason.fr.toLowerCase() + '. Fais glisser le curseur pour explorer d\'autres températures et saisons.';
-    }
-    refresh();
-
-    document.getElementById('tempSlider').addEventListener('input', function(e){
-      temp = parseInt(e.target.value, 10);
-      document.getElementById('tempReadout').textContent = temp + '°C';
-      refresh();
-    });
-    document.getElementById('listenWeather').addEventListener('click', function(){ speak(sentence()); });
-  }
-
-  /* ---------------- weekdays + today ---------------- */
-  function renderWeekdays(){
-    var grid = document.getElementById('weekdayGrid');
-    grid.innerHTML = '';
-    WEEKDAYS.forEach(function(w){
-      var card = document.createElement('div');
-      card.className = 'weekday-card';
-      card.innerHTML =
-        '<div><div class="fr">' + w.fr + '</div><div class="meta mono">' + w.phon + ' — ' + w.en + '</div></div>';
-      var btn = document.createElement('button');
-      btn.className = 'listen-btn';
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Listen to ' + w.fr);
-      btn.innerHTML = '🔊';
-      btn.addEventListener('click', function(){ speak(w.fr); });
-      card.appendChild(btn);
-      grid.appendChild(card);
-    });
-  }
-
-  function todaySentence(){
-    var now = new Date();
-    var weekday = WEEKDAYS[JSDAY_TO_WEEKDAY[now.getDay()]].fr.toLowerCase();
-    var day = now.getDate();
-    var month = MONTHS[now.getMonth()].fr.toLowerCase();
-    var year = yearToWords(now.getFullYear());
-    return "Aujourd'hui est le " + weekday + " " + DATE_WORDS[day] + " " + month + " " + year + ".";
-  }
-
-  function renderToday(){
-    var sent = todaySentence();
-    document.getElementById('todaySentence').textContent = sent;
-    document.getElementById('listenToday').addEventListener('click', function(){ speak(sent); });
-  }
-
-  /* ---------------- date expresser ---------------- */
-  function setMode(newFormal){
-    formal = newFormal;
-    document.getElementById('btn-formal').classList.toggle('active', formal);
-    document.getElementById('btn-casual').classList.toggle('active', !formal);
-    renderDate();
-  }
-  document.getElementById('btn-formal').addEventListener('click', function(){ setMode(true); });
-  document.getElementById('btn-casual').addEventListener('click', function(){ setMode(false); });
-
-  document.getElementById('genM').addEventListener('click', function(){ gender='m'; renderDate(); updateCard(); });
-  document.getElementById('genF').addEventListener('click', function(){ gender='f'; renderDate(); updateCard(); });
-
-  function setYear(y){
-    if(y === null || isNaN(y)){ selectedYear = null; }
-    else { selectedYear = Math.min(2026, Math.max(1900, Math.round(y))); }
-    renderDate();
-    updateCard();
-  }
-  document.getElementById('yearInput').addEventListener('input', function(e){
-    var v = e.target.value.trim();
-    setYear(v === '' ? null : parseInt(v, 10));
   });
-  document.getElementById('yearMinus').addEventListener('click', function(){ setYear((selectedYear || 2006) - 1); });
-  document.getElementById('yearPlus').addEventListener('click', function(){ setYear((selectedYear || 2004) + 1); });
+  return {bons:bons, total:total};
+}
 
-  function renderDate(){
-    document.getElementById('dateQ').textContent = formal ? 'Quelle est votre date de naissance ?' : 'Quelle est ta date de naissance ?';
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
 
-    document.getElementById('genM').classList.toggle('selected', gender==='m');
-    document.getElementById('genF').classList.toggle('selected', gender==='f');
-
-    var maxDays = selectedMonth !== null ? MONTHS[selectedMonth].days : 31;
-    var dayGrid = document.getElementById('dayGrid');
-    dayGrid.innerHTML = '';
-    for(var d=1; d<=31; d++){
-      (function(day){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'day-btn' + (selectedDay===day ? ' sel' : '');
-        b.textContent = day===1 ? '1er' : String(day);
-        b.disabled = day > maxDays;
-        b.addEventListener('click', function(){ selectedDay = day; renderDate(); updateCard(); });
-        dayGrid.appendChild(b);
-      })(d);
-    }
-
-    var yearInput = document.getElementById('yearInput');
-    if(document.activeElement !== yearInput){
-      yearInput.value = selectedYear === null ? '' : String(selectedYear);
-    }
-    document.getElementById('yearWords').textContent = selectedYear ? yearToWords(selectedYear) : '';
-
-    var result = document.getElementById('dateResult');
-    if(selectedMonth === null || selectedDay === null || !gender || !selectedYear){
-      var need = [];
-      if(selectedMonth === null) need.push('a month');
-      if(selectedDay === null) need.push('a day');
-      if(!selectedYear) need.push('a year');
-      if(!gender) need.push('né / née');
-      result.innerHTML = '<span class="placeholder">Pick ' + need.join(', ') + ' to build your sentence.</span>';
-      return;
-    }
-    var sentence = fullSentence();
-    result.innerHTML = '<span class="txt">' + sentence + '</span>';
-    var btn = document.createElement('button');
-    btn.className = 'listen-btn';
-    btn.type = 'button';
-    btn.setAttribute('aria-label','Listen');
-    btn.innerHTML = '🔊';
-    btn.addEventListener('click', function(){ speak(sentence); });
-    result.appendChild(btn);
-  }
-
-  /* ---------------- birthday card ---------------- */
-  function fullSentence(){
-    if(selectedMonth === null || selectedDay === null || !gender || !selectedYear) return null;
-    var m = MONTHS[selectedMonth];
-    return "Je suis né" + (gender==='f' ? 'e' : '') + " le " + DATE_WORDS[selectedDay] + " " + m.fr.toLowerCase() + " " + yearToWords(selectedYear) + ".";
-  }
-
-  function updateCard(){
-    var lines = document.getElementById('cardLines');
-    var sent = fullSentence();
-    if(!sent){
-      lines.innerHTML = '<div class="placeholder">Finish picking your month, day, year, and né / née above — your sentence lands here.</div>';
-      return;
-    }
-    var m = MONTHS[selectedMonth];
-    var s = SEASONS[m.season];
-    lines.innerHTML =
-      '<div>' + sent + '</div>' +
-      '<div class="season-tag">' + s.icon + ' Né(e) en ' + s.fr.toLowerCase() + ' — <span class="mono">' + s.weather[0].fr + '</span></div>';
-  }
-
-  document.getElementById('playCard').addEventListener('click', function(){
-    var sent = fullSentence();
-    if(sent) speak(sent);
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
   });
-  document.getElementById('resetCard').addEventListener('click', function(){
-    selectedMonth = null;
-    selectedDay = null;
-    selectedYear = null;
-    gender = null;
-    renderAll();
-    document.getElementById('months').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
   });
+});
 
-  /* ---------------- date practice activity ---------------- */
-  var dateQuizCorrect = 0, dateQuizTotal = 0, dateQuizAnswered = false, dateQuizTarget = null;
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
 
-  function randomTargetDate(){
-    var year = 1950 + Math.floor(Math.random() * 77); // 1950–2026
-    var monthIdx = Math.floor(Math.random() * 12);
-    var maxDay = MONTHS[monthIdx].days;
-    var day = 1 + Math.floor(Math.random() * maxDay);
-    return {year: year, monthIdx: monthIdx, day: day};
-  }
-
-  function dateSentenceFor(day, monthIdx, year){
-    return "Le " + DATE_WORDS[day] + " " + MONTHS[monthIdx].fr.toLowerCase() + " " + yearToWords(year) + ".";
-  }
-
-  function buildDateOptions(t){
-    var correct = dateSentenceFor(t.day, t.monthIdx, t.year);
-
-    // distractor 1: wrong "de" before the month (a common Spanish-to-French slip)
-    var wrongDe = "Le " + DATE_WORDS[t.day] + " de " + MONTHS[t.monthIdx].fr.toLowerCase() + " " + yearToWords(t.year) + ".";
-
-    // distractor 2: off-by-one day
-    var maxDay = MONTHS[t.monthIdx].days;
-    var altDay = t.day + 1 <= maxDay ? t.day + 1 : t.day - 1;
-    if(altDay < 1) altDay = 2;
-    var wrongDay = dateSentenceFor(altDay, t.monthIdx, t.year);
-
-    // distractor 3: wrong year
-    var altYear = t.year + 1 <= 2026 ? t.year + 1 : t.year - 1;
-    var wrongYear = dateSentenceFor(t.day, t.monthIdx, altYear);
-
-    var opts = [
-      {text: correct, correct: true},
-      {text: wrongDe, correct: false},
-      {text: wrongDay, correct: false},
-      {text: wrongYear, correct: false}
-    ];
-    return opts.sort(function(){ return Math.random() - 0.5; });
-  }
-
-  function newDateQuizRound(){
-    dateQuizAnswered = false;
-    dateQuizTarget = randomTargetDate();
-    var t = dateQuizTarget;
-    var dd = String(t.day).padStart(2, '0');
-    var mm = String(t.monthIdx + 1).padStart(2, '0');
-    document.getElementById('dateQuizTarget').textContent = dd + ' / ' + mm + ' / ' + t.year;
-
-    var opts = buildDateOptions(t);
-    var wrap = document.getElementById('dateQuizOptions');
-    wrap.innerHTML = '';
-    opts.forEach(function(opt){
-      var row = document.createElement('div');
-      row.className = 'date-opt-row';
-
-      var sel = document.createElement('button');
-      sel.type = 'button';
-      sel.className = 'date-opt-select';
-      sel.textContent = opt.text;
-      sel.addEventListener('click', function(){ answerDateQuiz(opt.correct, sel); });
-
-      var listenBtn = document.createElement('button');
-      listenBtn.type = 'button';
-      listenBtn.className = 'listen-btn';
-      listenBtn.setAttribute('aria-label', 'Listen');
-      listenBtn.innerHTML = '🔊';
-      listenBtn.addEventListener('click', function(){ speak(opt.text); });
-
-      row.appendChild(sel);
-      row.appendChild(listenBtn);
-      wrap.appendChild(row);
-    });
-    document.getElementById('dateQuizFeedback').textContent = '';
-  }
-
-  function answerDateQuiz(isCorrect, selEl){
-    if(dateQuizAnswered) return;
-    dateQuizAnswered = true;
-    dateQuizTotal++;
-    if(isCorrect) dateQuizCorrect++;
-    document.getElementById('dateQuizScore').textContent = 'Score : ' + dateQuizCorrect + ' / ' + dateQuizTotal;
-    document.querySelectorAll('#dateQuizOptions .date-opt-select').forEach(function(b){
-      b.disabled = true;
-      if(b.textContent === dateSentenceFor(dateQuizTarget.day, dateQuizTarget.monthIdx, dateQuizTarget.year)){
-        b.classList.add('correct');
-      }
-    });
-    if(!isCorrect) selEl.classList.add('wrong');
-    document.getElementById('dateQuizFeedback').textContent = isCorrect ?
-      '✅ Exactement !' :
-      '💡 The right one: "' + dateSentenceFor(dateQuizTarget.day, dateQuizTarget.monthIdx, dateQuizTarget.year) + '"';
-    if(window.__gtMark){
-      window.__gtWrongByEx = window.__gtWrongByEx || {};
-      if(!isCorrect) (window.__gtWrongByEx['rr_mois_date'] = window.__gtWrongByEx['rr_mois_date'] || []).push(dateSentenceFor(dateQuizTarget.day, dateQuizTarget.monthIdx, dateQuizTarget.year));
-      window.__gtMark('rr_mois_date', window.__gtWrongByEx['rr_mois_date'] || []);
-    }
-    setTimeout(newDateQuizRound, 1800);
-  }
-
-  document.getElementById('dateQuizSkip').addEventListener('click', newDateQuizRound);
-
-  /* ---------------- orchestrator ---------------- */
-  function renderAll(){
-    renderMonths();
-    renderSeasons();
-    renderWeather();
-    renderDate();
-    updateCard();
-  }
-
-  renderAll();
-  renderWeekdays();
-  renderToday();
-  newQuizRound();
-  newDateQuizRound();
+maj();
 })();
 </script>
+<script>
+(function(){
+"use strict";
 
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
+      }
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
+
+})();
+</script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
+  });
+})();
+</script>
 <script src="../../assets/i18n.js?v=3"></script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

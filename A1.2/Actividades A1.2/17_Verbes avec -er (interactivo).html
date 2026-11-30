@@ -1,10 +1,17 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les verbes en -er au présent &middot; A1.2</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
+<script src="../../assets/tts.js?v=3"></script>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -114,921 +121,1154 @@
   }
 })();
 </script>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Verbes en -er</title>
+
 <style>
-  :root{
-    --bleu:#393B66; --blanc:#ffffff; --rouge:#378EF6;
-    --bg:#EAF2FE; --card:#ffffff; --card-2:#F5F9FF;
-    --text:#393B66; --muted:#646363; --border:#D5E3F8;
-    --ok:#0f7b52; --ok-bg:#eaf6f0; --ko:#c2202f; --ko-bg:#fdeced;
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1D1F3A; --card:#2A2C50; --card-2:#31345E;
-      --text:#F4F6FF; --muted:#B8B8B8; --border:#3F4278;
-      --bleu:#378EF6; --rouge:#7DB6FA;
-      --ok:#4ade80; --ok-bg:#16281f; --ko:#ff8a94; --ko-bg:#2b1a1e;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1D1F3A; --card:#2A2C50; --card-2:#31345E;
-    --text:#F4F6FF; --muted:#B8B8B8; --border:#3F4278;
-    --bleu:#378EF6; --rouge:#7DB6FA;
-    --ok:#4ade80; --ok-bg:#16281f; --ko:#ff8a94; --ko-bg:#2b1a1e;
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    margin:0; padding-bottom:4.5rem;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.5;
-  }
-  header.flag{
-    background:linear-gradient(90deg,#378EF6 33%,#ffffff 33%,#ffffff 66%,#393B66 66%);
-    height:8px; width:100%;
-  }
-  nav.tabs{ display:flex; justify-content:center; gap:.5rem; flex-wrap:wrap; padding:1.2rem 1rem 0; }
-  nav.tabs a{
-    text-decoration:none; color:var(--muted); font-size:.88rem; font-weight:600;
-    padding:.5rem 1rem; border-radius:999px;
-    border:1px solid var(--border); background:var(--card);
-    transition:border-color .12s ease, color .12s ease;
-  }
-  nav.tabs a:hover{ border-color:var(--bleu); color:var(--bleu); }
-  nav.tabs .here{
-    font-size:.88rem; font-weight:600; padding:.5rem 1rem; border-radius:999px;
-    background:var(--bleu); border:1px solid var(--bleu); color:#fff;
-  }
-
-  .hero{ padding:2.4rem 1.5rem 1.2rem; text-align:center; }
-  .eyebrow{
-    font-size:.75rem; font-weight:700; text-transform:uppercase;
-    letter-spacing:.08em; color:var(--bleu); margin:0 0 .5rem;
-  }
-  .hero h1{ margin:0 0 .4rem; font-size:2.4rem; letter-spacing:-0.02em; text-wrap:balance; }
-  .hero .sub{ margin:0 auto; max-width:56ch; color:var(--muted); font-size:1.05rem; }
-
-  main{
-    max-width:1000px; margin:0 auto; padding:0 1.5rem 3rem;
-    display:flex; flex-direction:column; gap:1.2rem;
-  }
-  .card{
-    background:var(--card); border:1px solid var(--border);
-    border-radius:16px; padding:1.6rem; position:relative; overflow:hidden;
-    scroll-margin-top:1rem;
-  }
-  .card::before{
-    content:""; position:absolute; top:0; left:0; right:0; height:4px;
-    background:linear-gradient(90deg,#378EF6 33%,#ffffff 33%,#ffffff 66%,#393B66 66%);
-  }
-  .sec-label{
-    font-size:.78rem; font-weight:700; text-transform:uppercase;
-    letter-spacing:.06em; color:var(--bleu); margin:0 0 .2rem;
-  }
-  .card h2{ margin:0 0 .5rem; font-size:1.3rem; letter-spacing:-0.01em; }
-  .consigne{ margin:0 0 1rem; color:var(--muted); font-size:.95rem; }
-  .modele{
-    background:var(--card-2); border:1px solid var(--border);
-    border-left:3px solid var(--bleu); border-radius:0 10px 10px 0;
-    padding:.7rem .9rem; margin:0 0 1rem; font-size:.95rem;
-  }
-  .modele .lab{
-    font-size:.68rem; font-weight:700; text-transform:uppercase;
-    letter-spacing:.05em; color:var(--bleu); display:block; margin-bottom:.2rem;
-  }
-  .modele em{ color:var(--muted); }
-
-  /* --- sommaire --- */
-  .toc{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.5rem; }
-  .toc a{
-    display:flex; align-items:center; gap:.5rem;
-    background:var(--card-2); border:1px solid var(--border); border-radius:10px;
-    padding:.5rem .7rem; text-decoration:none; color:var(--text); font-size:.9rem;
-    transition:border-color .12s ease;
-  }
-  .toc a:hover{ border-color:var(--bleu); }
-  .toc a .n{
-    font-size:.7rem; font-weight:700; color:#fff; background:var(--bleu);
-    width:22px; height:22px; border-radius:50%;
-    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
-  }
-  .toc a .pts{ margin-left:auto; font-size:.75rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-
-  /* --- objectif --- */
-  .goals{ margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.35rem; }
-  .goals li::marker{ color:var(--rouge); }
-
-  /* --- règle --- */
-  .formule{
-    display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;
-    background:var(--card-2); border:1px solid var(--border);
-    border-radius:12px; padding:1rem; font-size:1.05rem;
-  }
-  .chip-radical{ font-weight:700; color:var(--bleu); border-bottom:2px solid var(--bleu); padding-bottom:1px; }
-  .chip-fin{ font-weight:700; color:var(--rouge); border-bottom:2px solid var(--rouge); padding-bottom:1px; }
-  .op{ color:var(--muted); }
-  .fin-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:.5rem; margin-top:1rem; }
-  .fin-item{
-    background:var(--card-2); border:1px solid var(--border);
-    border-radius:12px; padding:.6rem .7rem; display:flex; flex-direction:column; gap:.1rem;
-  }
-  .fin-item .pron{ font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
-  .fin-item .end{ font-size:1.2rem; font-weight:700; color:var(--rouge); }
-
-  .rappel-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.7rem; margin-top:1rem; }
-  .rappel{ background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:.9rem 1rem; }
-  .rappel h3{ margin:0 0 .35rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--rouge); }
-  .rappel p{ margin:0; font-size:.92rem; }
-  .rappel b{ color:var(--bleu); }
-
-  /* --- conjugueur --- */
-  .chips{ display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.1rem; }
-  .chip{
-    font:inherit; font-size:.88rem; font-weight:600; color:var(--muted);
-    background:var(--card-2); border:1px solid var(--border); border-radius:999px;
-    padding:.45rem 1rem; cursor:pointer;
-    transition:background .12s ease, color .12s ease, border-color .12s ease;
-  }
-  .chip:hover{ border-color:var(--bleu); color:var(--bleu); }
-  .chip[aria-pressed="true"]{ background:var(--bleu); border-color:var(--bleu); color:#fff; }
-  .conj-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:.5rem; }
-  .conj-row{
-    display:flex; align-items:center; gap:.5rem;
-    background:var(--card-2); border:1px solid var(--border);
-    border-radius:10px; padding:.55rem .85rem; font-size:1.02rem;
-  }
-  .conj-row .pn{ color:var(--muted); min-width:5.6em; font-size:.95rem; }
-  .conj-row.elide{ gap:0; }
-  .conj-row.elide .pn{ text-align:right; }
-  .conj-row .vb b{ color:var(--rouge); }
-  .conj-row.good{ border-color:var(--ok); background:var(--ok-bg); }
-  .conj-row.bad{ border-color:var(--ko); background:var(--ko-bg); }
-  .conj-row.good .verdict{ color:var(--ok); }
-  .conj-row.bad .verdict{ color:var(--ko); }
-  .notes{ margin-top:1rem; display:flex; flex-direction:column; gap:.5rem; }
-  .note{
-    display:flex; gap:.6rem; align-items:flex-start; font-size:.92rem;
-    background:var(--card-2); border:1px solid var(--border);
-    border-left:3px solid var(--rouge); border-radius:0 10px 10px 0; padding:.7rem .9rem;
-  }
-  .note .tag{
-    font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
-    color:var(--rouge); white-space:nowrap; padding-top:.15rem;
-  }
-
-  /* --- items --- */
-  .ex-list{
-    display:flex; flex-direction:column; gap:.6rem;
-    margin:0 0 1rem; padding:0; list-style:none; counter-reset:q;
-  }
-  .q{
-    display:flex; flex-wrap:wrap; align-items:center; gap:.4rem;
-    background:var(--card-2); border:1px solid var(--border);
-    border-radius:10px; padding:.7rem .9rem; font-size:1rem;
-  }
-  .q::before{
-    counter-increment:q; content:counter(q);
-    font-size:.7rem; font-weight:700; color:#fff; background:var(--bleu);
-    width:22px; height:22px; border-radius:50%;
-    display:inline-flex; align-items:center; justify-content:center;
-    flex-shrink:0; margin-right:.2rem;
-  }
-  .q .inf{ color:var(--muted); font-size:.85rem; }
-  .q .full{ flex:1 1 100%; }
-  input.gap, select.pick, textarea.free{
-    font:inherit; font-size:1rem; padding:.3rem .5rem;
-    border-radius:8px; border:1px solid var(--border);
-    background:var(--card); color:var(--text);
-  }
-  input.gap{ width:7.5em; }
-  input.gap.short{ width:4.2em; }
-  input.gap.wide{ width:11em; }
-  textarea.free{ width:100%; min-height:3.2em; resize:vertical; margin-top:.4rem; }
-  input.gap:focus-visible, select.pick:focus-visible, textarea.free:focus-visible,
-  button:focus-visible, .chip:focus-visible, .toc a:focus-visible{
-    outline:2px solid var(--bleu); outline-offset:2px;
-  }
-  .q.good{ border-color:var(--ok); background:var(--ok-bg); }
-  .q.bad{ border-color:var(--ko); background:var(--ko-bg); }
-  .verdict{ font-size:.85rem; font-weight:600; margin-left:auto; white-space:nowrap; }
-  .q.good .verdict{ color:var(--ok); }
-  .q.bad .verdict{ color:var(--ko); }
-  .commentaire{
-    flex:1 1 100%; font-size:.9rem; font-style:italic; color:var(--muted);
-    display:none; padding-top:.3rem; border-top:1px dashed var(--border); margin-top:.3rem;
-  }
-  .q.good .commentaire, .q.bad .commentaire{ display:block; }
-
-  /* --- textes à trous --- */
-  .cloze{
-    background:var(--card-2); border:1px solid var(--border);
-    border-radius:12px; padding:1.1rem 1.2rem;
-    font-size:1.05rem; line-height:2.4; margin-bottom:1rem;
-  }
-  .blank{
-    display:inline-flex; align-items:center; gap:.35rem;
-    padding:.2rem .45rem; border:1px solid transparent; border-radius:8px;
-  }
-  .blank .verdict{ margin-left:0; }
-  .blank .inf{ color:var(--muted); font-size:.85rem; }
-  .blank.good{ border-color:var(--ok); background:var(--ok-bg); }
-  .blank.bad{ border-color:var(--ko); background:var(--ko-bg); }
-  .blank.good .verdict{ color:var(--ok); }
-  .blank.bad .verdict{ color:var(--ko); }
-
-  /* --- production --- */
-  .prompt-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem; }
-  .prompt{ background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:.9rem 1rem; }
-  .prompt .h{ font-weight:700; font-size:.95rem; margin-bottom:.25rem; }
-  .prompt .ex{ color:var(--muted); font-size:.9rem; font-style:italic; }
-
-  .actions{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
-  button.btn{
-    font:inherit; font-size:.9rem; font-weight:600;
-    padding:.55rem 1.1rem; border-radius:999px;
-    border:1px solid var(--bleu); background:var(--bleu); color:#fff; cursor:pointer;
-  }
-  button.btn.ghost{ background:transparent; color:var(--bleu); }
-  button.btn:hover{ filter:brightness(1.08); }
-  .score{ font-size:.88rem; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
-
-  /* --- barre de score --- */
-  .scorebar{
-    position:fixed; left:0; right:0; bottom:0; z-index:20;
-    background:var(--card); border-top:1px solid var(--border);
-    padding:.6rem 1rem;
-    display:flex; align-items:center; gap:1rem;
-    max-width:100%;
-  }
-  .scorebar .inner{
-    max-width:1000px; margin:0 auto; width:100%;
-    display:flex; align-items:center; gap:1rem;
-  }
-  .scorebar .big{ font-size:1.05rem; font-weight:700; color:var(--bleu); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .bar{ flex:1 1 120px; height:8px; border-radius:999px; background:var(--border); overflow:hidden; }
-  .bar > span{ display:block; height:100%; width:0%; background:var(--bleu); transition:width .3s ease; }
-
-  footer{ text-align:center; color:var(--muted); font-size:.82rem; padding:0 1.5rem 2rem; }
-  footer a{ color:var(--bleu); text-decoration:none; font-weight:600; }
-  footer a:hover{ text-decoration:underline; }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
-  html{ scroll-behavior:smooth; }
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
 </style>
-
-<header class="flag"></header>
-<nav class="tabs">
-  <a href="https://karla19urios.github.io/french/A1.2/index.html">🏠 Accueil A1.2</a>
-  <a href="https://karla19urios.github.io/french/A1.2/grammaire.html">🧪 Grammaire</a>
-  <a href="https://karla19urios.github.io/french/A1.2/Grammaire%20A1.2/Verbes%20-er/index.html">🖼️ La fiche</a>
-  <span class="here">📘 Leçon + exercices</span>
-</nav>
-
-<div class="hero">
-  <p class="eyebrow">A1.2 · Leçon 17 · Fiche « Verbes -er »</p>
-  <h1>Les verbes en -er au présent</h1>
-  <p class="sub">La règle, le conjugueur des sept verbes du cours, dix exercices autocorrectifs et deux activités d'expression — tout au même endroit.</p>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 63</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
-<main>
-
-  <section class="card">
-    <p class="sec-label">Sommaire</p>
-    <h2>70 points à gagner</h2>
-    <div class="toc">
-      <a href="#s1"><span class="n">1</span>Complète la terminaison<span class="pts">10 pts</span></a>
-      <a href="#s2"><span class="n">2</span>La conjugaison complète<span class="pts">6 pts</span></a>
-      <a href="#s3"><span class="n">3</span>Choisis la bonne forme<span class="pts">8 pts</span></a>
-      <a href="#s4"><span class="n">4</span>Muette ou sonore ?<span class="pts">6 pts</span></a>
-      <a href="#s5"><span class="n">5</span>Je ou j' ?<span class="pts">6 pts</span></a>
-      <a href="#s6"><span class="n">6</span>Posez la question<span class="pts">6 pts</span></a>
-      <a href="#s7"><span class="n">7</span>Vrai ou faux ?<span class="pts">6 pts</span></a>
-      <a href="#s8"><span class="n">8</span>Le texte de Léa<span class="pts">8 pts</span></a>
-      <a href="#s9"><span class="n">9</span>Mettez au pluriel<span class="pts">6 pts</span></a>
-      <a href="#s10"><span class="n">10</span>Je ↔ nous : l'orthographe<span class="pts">8 pts</span></a>
-      <a href="#s11"><span class="n">11</span>Répondez librement<span class="pts">libre</span></a>
-      <a href="#s12"><span class="n">12</span>Décris ta journée<span class="pts">à l'oral</span></a>
-    </div>
-  </section>
-
-  <section class="card">
-    <p class="sec-label">Objectif</p>
-    <h2>Connaître la conjugaison des verbes qui finissent en -er</h2>
-    <ul class="goals">
-      <li>Trouver le <strong>radical</strong> d'un verbe en -er et y ajouter la bonne terminaison.</li>
-      <li>Conjuguer au présent : <em>manger, regarder, jouer, écouter, parler, demander, poser</em>.</li>
-      <li>Entendre que <em>je parle</em>, <em>tu parles</em>, <em>il parle</em> et <em>ils parlent</em> se prononcent pareil.</li>
-      <li>Reconnaître les verbes qui changent d'orthographe : <em>commencer, voyager, espérer, appeler, jeter, envoyer</em>.</li>
-      <li>Raconter sa journée avec ces verbes.</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <p class="sec-label">La règle</p>
-    <h2>Radical + terminaison</h2>
-    <p class="consigne">On enlève le <strong>-er</strong> de l'infinitif : ce qui reste est le radical. Il ne change pas.</p>
-    <div class="formule">
-      <span>parl<span class="op">er</span></span>
-      <span class="op">→</span>
-      <span class="chip-radical">parl</span>
-      <span class="op">+</span>
-      <span class="chip-fin">-ons</span>
-      <span class="op">=</span>
-      <span><strong>nous parlons</strong></span>
-    </div>
-    <div class="fin-grid">
-      <div class="fin-item"><span class="pron">je</span><span class="end">-e</span></div>
-      <div class="fin-item"><span class="pron">tu</span><span class="end">-es</span></div>
-      <div class="fin-item"><span class="pron">il / elle / on</span><span class="end">-e</span></div>
-      <div class="fin-item"><span class="pron">nous</span><span class="end">-ons</span></div>
-      <div class="fin-item"><span class="pron">vous</span><span class="end">-ez</span></div>
-      <div class="fin-item"><span class="pron">ils / elles</span><span class="end">-ent</span></div>
-    </div>
-    <div class="rappel-grid">
-      <div class="rappel"><h3>Prononciation</h3><p>Sauf avec <b>nous</b> et <b>vous</b>, la finale est muette : on entend seulement le radical. <em>je parle · tu parles · ils parlent</em> → [paʁl]</p></div>
-      <div class="rappel"><h3>Élision</h3><p><b>je</b> devient <b>j'</b> devant une voyelle ou un h muet : <em>j'arrive, j'habite, j'écoute</em>.</p></div>
-      <div class="rappel"><h3>Verbes en -ier</h3><p>On garde le <b>i</b> : <em>étudier → j'étudie</em>, <em>apprécier → j'apprécie</em>.</p></div>
-      <div class="rappel"><h3>Négation</h3><p>Le verbe se place entre <b>ne</b> et <b>pas</b> : <em>je ne parle pas</em>, <em>vous ne travaillez pas</em>.</p></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <p class="sec-label">Conjugueur</p>
-    <h2>Choisis un verbe</h2>
-    <div class="chips" id="chips" role="group" aria-label="Choisir un verbe"></div>
-    <div class="conj-grid" id="conj"></div>
-    <div class="notes" id="notes"></div>
-  </section>
-
-  <section class="card" id="s1">
-    <p class="sec-label">Exercice 1</p>
-    <h2>Complète la terminaison</h2>
-    <p class="consigne">Écris seulement la fin du verbe (par exemple : <strong>ons</strong>). Le radical est déjà là.</p>
-    <ul class="ex-list" id="ex1"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex1">Vérifier</button>
-      <button class="btn ghost" data-reset="ex1">Recommencer</button>
-      <span class="score" id="sc-ex1">— / 10</span>
-    </div>
-  </section>
-
-  <section class="card" id="s2">
-    <p class="sec-label">Exercice 2</p>
-    <h2>La conjugaison complète</h2>
-    <p class="consigne">Écris le verbe <strong>travailler</strong> à toutes les personnes.</p>
-    <div class="conj-grid" id="ex2" style="margin-bottom:1rem;"></div>
-    <div class="actions">
-      <button class="btn" data-check="ex2">Vérifier</button>
-      <button class="btn ghost" data-reset="ex2">Recommencer</button>
-      <span class="score" id="sc-ex2">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s3">
-    <p class="sec-label">Exercice 3</p>
-    <h2>Choisis la bonne forme</h2>
-    <p class="consigne">Attention au pronom : c'est lui qui commande la terminaison.</p>
-    <ul class="ex-list" id="ex3"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex3">Vérifier</button>
-      <button class="btn ghost" data-reset="ex3">Recommencer</button>
-      <span class="score" id="sc-ex3">— / 8</span>
-    </div>
-  </section>
-
-  <section class="card" id="s4">
-    <p class="sec-label">Exercice 4</p>
-    <h2>Muette ou sonore ?</h2>
-    <p class="consigne">Est-ce qu'on entend la terminaison du verbe ?</p>
-    <ul class="ex-list" id="ex4"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex4">Vérifier</button>
-      <button class="btn ghost" data-reset="ex4">Recommencer</button>
-      <span class="score" id="sc-ex4">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s5">
-    <p class="sec-label">Exercice 5</p>
-    <h2>Je ou j' ?</h2>
-    <p class="consigne">Écris le pronom et le verbe conjugué.</p>
-    <div class="modele"><span class="lab">Modèle</span>habiter → <em>J'habite à Lyon.</em></div>
-    <ul class="ex-list" id="ex5"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex5">Vérifier</button>
-      <button class="btn ghost" data-reset="ex5">Recommencer</button>
-      <span class="score" id="sc-ex5">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s6">
-    <p class="sec-label">Exercice 6</p>
-    <h2>Posez la question</h2>
-    <p class="consigne">Transforme la phrase avec <strong>vous</strong>.</p>
-    <div class="modele"><span class="lab">Modèle</span>Je commence à neuf heures. — <em>Et vous, vous commencez à quelle heure ?</em></div>
-    <ul class="ex-list" id="ex6"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex6">Vérifier</button>
-      <button class="btn ghost" data-reset="ex6">Recommencer</button>
-      <span class="score" id="sc-ex6">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s7">
-    <p class="sec-label">Exercice 7</p>
-    <h2>C'est vrai ou c'est faux ?</h2>
-    <p class="consigne">Choisis, puis lis le commentaire.</p>
-    <div class="modele"><span class="lab">Modèle</span>Les Colombiens parlent espagnol. — <em>C'est vrai. Ils parlent espagnol.</em></div>
-    <ul class="ex-list" id="ex7"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex7">Vérifier</button>
-      <button class="btn ghost" data-reset="ex7">Recommencer</button>
-      <span class="score" id="sc-ex7">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s8">
-    <p class="sec-label">Exercice 8</p>
-    <h2>Le texte de Léa</h2>
-    <p class="consigne">Écris le verbe entier, conjugué. Ici, les accents sont tolérés.</p>
-    <div class="cloze" id="ex8"></div>
-    <div class="actions">
-      <button class="btn" data-check="ex8">Vérifier</button>
-      <button class="btn ghost" data-reset="ex8">Recommencer</button>
-      <span class="score" id="sc-ex8">— / 8</span>
-    </div>
-  </section>
-
-  <section class="card" id="s9">
-    <p class="sec-label">Exercice 9</p>
-    <h2>Mettez le texte au pluriel</h2>
-    <p class="consigne">« Mon voisin » devient « Mes voisins ». Écris les verbes.</p>
-    <div class="cloze" id="ex9"></div>
-    <div class="actions">
-      <button class="btn" data-check="ex9">Vérifier</button>
-      <button class="btn ghost" data-reset="ex9">Recommencer</button>
-      <span class="score" id="sc-ex9">— / 6</span>
-    </div>
-  </section>
-
-  <section class="card" id="s10">
-    <p class="sec-label">Exercice 10</p>
-    <h2>Je ↔ nous : attention à l'orthographe</h2>
-    <p class="consigne">Certains verbes en -er changent d'orthographe. Ici, les accents et la cédille comptent.</p>
-    <div class="rappel-grid" style="margin-top:0; margin-bottom:1rem;">
-      <div class="rappel"><h3>-cer / -ger</h3><p>nous commen<b>ç</b>ons · nous mang<b>e</b>ons · nous voyag<b>e</b>ons</p></div>
-      <div class="rappel"><h3>é + consonne + er</h3><p>j'esp<b>è</b>re · nous esp<b>é</b>rons — je préf<b>è</b>re · nous préf<b>é</b>rons</p></div>
-      <div class="rappel"><h3>-eler / -eter</h3><p>j'appe<b>ll</b>e · nous appelons — je je<b>tt</b>e · nous jetons</p></div>
-      <div class="rappel"><h3>-yer</h3><p>j'envo<b>i</b>e · nous envo<b>y</b>ons — je pa<b>i</b>e · nous pa<b>y</b>ons</p></div>
-    </div>
-    <ul class="ex-list" id="ex10"></ul>
-    <div class="actions">
-      <button class="btn" data-check="ex10">Vérifier</button>
-      <button class="btn ghost" data-reset="ex10">Recommencer</button>
-      <span class="score" id="sc-ex10">— / 8</span>
-    </div>
-  </section>
-
-  <section class="card" id="s11">
-    <p class="sec-label">Exercice 11 · Expression écrite</p>
-    <h2>Répondez librement</h2>
-    <p class="consigne">Vie quotidienne. Réponds par une phrase complète, puis compare avec le modèle.</p>
-    <ul class="ex-list" id="ex11"></ul>
-    <div class="actions">
-      <button class="btn ghost" id="showModels">Voir les modèles</button>
-      <span class="score">non noté</span>
-    </div>
-  </section>
-
-  <section class="card" id="s12">
-    <p class="sec-label">À l'oral</p>
-    <h2>Décris ta journée</h2>
-    <p class="consigne">Trois minutes par personne, puis on échange. Utilise au moins cinq verbes en -er et deux pronoms différents.</p>
-    <div class="prompt-grid">
-      <div class="prompt"><div class="h">Le matin</div><div class="ex">« J'écoute la radio et je parle avec ma mère. »</div></div>
-      <div class="prompt"><div class="h">À l'école / au travail</div><div class="ex">« Le professeur pose des questions et nous demandons des explications. »</div></div>
-      <div class="prompt"><div class="h">Le midi</div><div class="ex">« Nous mangeons à la cantine. »</div></div>
-      <div class="prompt"><div class="h">Le soir</div><div class="ex">« Mes amis et moi, nous jouons et nous regardons un film. »</div></div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  Prochaine leçon : <strong>L'heure en français</strong> · <a href="https://karla19urios.github.io/french/A1.2/grammaire.html">Laboratoire de grammaire A1.2</a>
-</footer>
-
-<div class="scorebar">
-  <div class="inner">
-    <span class="big" id="total">0 / 70</span>
-    <span class="bar"><span id="bar"></span></span>
-    <button class="btn ghost" id="resetAll">Tout recommencer</button>
-  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">A1.2 &middot; Les verbes en -er</div>
+  <h1>Les verbes en -er<br>au présent</h1>
+  <p class="sub">Un radical, six terminaisons, quatre formes muettes à l'oreille &mdash; et les quatre familles qui changent d'orthographe&nbsp;: <em>commençons, mangeons, j'espère, j'appelle, j'envoie</em>.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> Compréhension écrite <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Les verbes en -er <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>16 verbes</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Infinitif &#8596; nous <span>8 pts</span></a><a href="#exB"><span>2</span> Complète la conjugaison <span>6 pts</span></a><a href="#exC"><span>3</span> Muette ou sonore ? <span>6 pts</span></a><a href="#exD"><span>4</span> Je ou j' ? <span>6 pts</span></a><a href="#exE"><span>5</span> Posez la question <span>6 pts</span></a><a href="#exF"><span>6</span> Vrai ou faux ? <span>6 pts</span></a><a href="#exG"><span>7</span> Au pluriel <span>6 pts</span></a><a href="#exH"><span>8</span> Orthographe <span>8 pts</span></a><a href="#exI"><span>9</span> Dictée <span>6 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
-
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">Compréhension écrite</span><span class="psous">un texte, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Les journées de Tarek</h2>
+<p class="lead">Lis le texte, puis écoute-le. Les verbes en <em>-er</em> sont en couleur.</p>
+<div class="texte">
+<p>Je m'appelle Tarek et j'<mark>habite</mark> à Toulouse, près du canal.</p>
+<p>Je <mark>travaille</mark> dans une boulangerie et j'<mark>étudie</mark> l'anglais le soir, sur mon téléphone.</p>
+<p>Je <mark>commence</mark> très tôt&nbsp;: à cinq heures, je <mark>prépare</mark> les croissants.</p>
+<p>À onze heures, nous <mark>commençons</mark> le service. Les clients <mark>arrivent</mark>, nous <mark>parlons</mark>, nous <mark>rigolons</mark>.</p>
+<p>Nous <mark>mangeons</mark> un sandwich debout, puis nous <mark>nettoyons</mark> le four.</p>
+<p>Le lundi, la boulangerie <mark>ferme</mark>. J'<mark>achète</mark> des fruits au marché Victor-Hugo et j'<mark>invite</mark> mon cousin Samir.</p>
+<p>Nous <mark>regardons</mark> un match, nous <mark>écoutons</mark> de la musique et nous <mark>dînons</mark> tard.</p>
+<p>Et toi&nbsp;? Tu <mark>habites</mark> loin&nbsp;? Tu <mark>travailles</mark> le week-end&nbsp;?</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Je m&#x27;appelle Tarek et j&#x27;habite à Toulouse, près du canal. Je travaille dans une boulangerie et j&#x27;étudie l&#x27;anglais le soir, sur mon téléphone. Je commence très tôt : à cinq heures, je prépare les croissants. À onze heures, nous commençons le service. Les clients arrivent, nous parlons, nous rigolons. Nous mangeons un sandwich debout, puis nous nettoyons le four. Le lundi, la boulangerie ferme. J&#x27;achète des fruits au marché Victor-Hugo et j&#x27;invite mon cousin Samir. Nous regardons un match, nous écoutons de la musique et nous dînons tard. Et toi ? Tu habites loin ? Tu travailles le week-end ?" style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="à Toulouse, près du canal" data-note="«&amp;nbsp;j&#x27;habite à Toulouse, près du canal&amp;nbsp;»"><span>Tarek habite…</span><div class="opts"><button class="opt" type="button">à Toulouse, près du canal</button><button class="opt" type="button">à Lyon, au centre-ville</button><button class="opt" type="button">à la campagne</button></div><div class="vd"></div></div>
+<div class="q" data-answer="dans une boulangerie" data-note="«&amp;nbsp;Je travaille dans une boulangerie.&amp;nbsp;»"><span>Il travaille…</span><div class="opts"><button class="opt" type="button">dans une boulangerie</button><button class="opt" type="button">dans une librairie</button><button class="opt" type="button">au marché</button></div><div class="vd"></div></div>
+<div class="q" data-answer="prépare les croissants" data-note="«&amp;nbsp;à cinq heures, je prépare les croissants&amp;nbsp;»"><span>À cinq heures, il…</span><div class="opts"><button class="opt" type="button">prépare les croissants</button><button class="opt" type="button">commence le service</button><button class="opt" type="button">dîne avec son cousin</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la boulangerie ferme" data-note="«&amp;nbsp;Le lundi, la boulangerie ferme.&amp;nbsp;»"><span>Le lundi…</span><div class="opts"><button class="opt" type="button">la boulangerie ferme</button><button class="opt" type="button">il commence plus tôt</button><button class="opt" type="button">il étudie l'anglais</button></div><div class="vd"></div></div>
+<div class="q" data-answer="regarde un match et écoute de la musique" data-note="«&amp;nbsp;Nous regardons un match, nous écoutons de la musique&amp;nbsp;»"><span>Avec son cousin, il…</span><div class="opts"><button class="opt" type="button">regarde un match et écoute de la musique</button><button class="opt" type="button">nettoie le four</button><button class="opt" type="button">travaille à la boulangerie</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">un radical, six terminaisons &mdash; et quelques pièges d'orthographe</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Les verbes en -er au présent</h2>
+<p class="lead">Écoute chaque exemple, puis répète.</p>
+<div class="card"><div class="regle"><b>1. Un seul radical, six terminaisons</b>On enlève <b>-er</b> de l'infinitif&nbsp;: il reste le <b>radical</b>, qui ne change pas. On ajoute ensuite la terminaison du sujet.<i><em>parl<b>er</b> &rarr; <b>parl-</b></em> &nbsp;&rarr;&nbsp; je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b> <button class="audio" type="button" data-say="Je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><table class="tab"><tr><th>Sujet</th><th>Terminaison</th><th>travailler</th></tr><tr><td>je</td><td><b>-e</b></td><td>je travaill<b>e</b></td></tr><tr><td>tu</td><td><b>-es</b></td><td>tu travaill<b>es</b></td></tr><tr><td>il / elle / on</td><td><b>-e</b></td><td>il travaill<b>e</b></td></tr><tr><td>nous</td><td><b>-ons</b></td><td>nous travaill<b>ons</b></td></tr><tr><td>vous</td><td><b>-ez</b></td><td>vous travaill<b>ez</b></td></tr><tr><td>ils / elles</td><td><b>-ent</b></td><td>ils travaill<b>ent</b></td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="je travaille, tu travailles, il travaille, nous travaillons, vous travaillez, ils travaillent" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter la conjugaison</button></div></div><div class="regle"><b>2. À l'oreille&nbsp;: quatre formes sur six se prononcent pareil</b>Les terminaisons <b>-e, -es, -e, -ent</b> sont <u>muettes</u>&nbsp;: on n'entend que le radical. Seuls <b>nous</b> (-ons) et <b>vous</b> (-ez) s'entendent.<i><em>je parle &middot; tu parles &middot; il parle &middot; ils parlent</em> &rarr; tous [paʁl]<br><em>nous parlons</em> [paʁlɔ̃] &middot; <em>vous parlez</em> [paʁle] <button class="audio" type="button" data-say="Je parle, tu parles, il parle, ils parlent. Nous parlons. Vous parlez.">&#128264;</button></i></div><div class="regle"><b>3. «&nbsp;je&nbsp;» devient «&nbsp;j'&nbsp;» devant une voyelle ou un h muet</b>Et les verbes en <b>-ier</b> gardent leur <b>i</b>&nbsp;: <em>étudier &rarr; j'étudi<b>e</b></em>.<i><em>arriver &rarr; <b>j'</b>arrive</em> &middot; <em>habiter &rarr; <b>j'</b>habite</em> &middot; <em>étudier &rarr; <b>j'</b>étudie</em> &middot; <em>apprécier &rarr; <b>j'</b>apprécie</em> <button class="audio" type="button" data-say="J&#x27;arrive. J&#x27;habite. J&#x27;étudie. J&#x27;apprécie.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><h3>&#9999;&#65039; Quatre familles qui changent d'orthographe</h3><table class="tab"><tr><th>Famille</th><th>Attention</th></tr><tr><td>-cer / -ger</td><td>nous commen<b>ç</b>ons &middot; nous mang<b>e</b>ons &middot; nous voyag<b>e</b>ons</td></tr><tr><td>é + consonne + er</td><td>j'esp<b>è</b>re / nous esp<b>é</b>rons &middot; je préf<b>è</b>re / nous préf<b>é</b>rons</td></tr><tr><td>-eler / -eter</td><td>j'appe<b>ll</b>e / nous appelons &middot; je je<b>tt</b>e / nous jetons</td></tr><tr><td>-yer</td><td>j'envo<b>i</b>e / nous envo<b>y</b>ons &middot; je pa<b>i</b>e / nous pa<b>y</b>ons</td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="nous commençons, nous mangeons, nous voyageons. J'espère, nous espérons. J'appelle, nous appelons. Je jette, nous jetons. J'envoie, nous envoyons." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter les exceptions</button></div></div><div class="regle"><b>4. À la forme négative&nbsp;: le verbe se place entre ne et pas</b>Rien de nouveau&nbsp;: <b>ne</b> + verbe conjugué + <b>pas</b>.<i><em>Je <b>ne</b> parle <b>pas</b> italien.</em> &middot; <em>Vous <b>ne</b> travaillez <b>pas</b> le samedi.</em> &middot; <em>Il <b>n'</b>habite <b>pas</b> ici.</em> <button class="audio" type="button" data-say="Je ne parle pas italien. Vous ne travaillez pas le samedi. Il n&#x27;habite pas ici.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize verbes du premier groupe</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#10145;&#65039; Les verbes en -er <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="parler"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">parler</span><span class="en">to speak</span></span></div>
+<div class="mot" data-say-host="habiter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">habiter</span><span class="en">to live</span></span></div>
+<div class="mot" data-say-host="travailler"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">travailler</span><span class="en">to work</span></span></div>
+<div class="mot" data-say-host="étudier"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">étudier</span><span class="en">to study</span></span></div>
+<div class="mot" data-say-host="écouter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">écouter</span><span class="en">to listen</span></span></div>
+<div class="mot" data-say-host="regarder"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">regarder</span><span class="en">to watch</span></span></div>
+<div class="mot" data-say-host="aimer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">aimer</span><span class="en">to like, to love</span></span></div>
+<div class="mot" data-say-host="déjeuner &amp;middot; dîner"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">déjeuner &middot; dîner</span><span class="en">to have lunch · to have dinner</span></span></div>
+<div class="mot" data-say-host="commencer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">commencer</span><span class="en">to begin</span></span></div>
+<div class="mot" data-say-host="manger"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">manger</span><span class="en">to eat</span></span></div>
+<div class="mot" data-say-host="voyager"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">voyager</span><span class="en">to travel</span></span></div>
+<div class="mot" data-say-host="acheter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">acheter</span><span class="en">to buy</span></span></div>
+<div class="mot" data-say-host="inviter"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">inviter</span><span class="en">to invite</span></span></div>
+<div class="mot" data-say-host="préférer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">préférer</span><span class="en">to prefer</span></span></div>
+<div class="mot" data-say-host="appeler"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">appeler</span><span class="en">to call</span></span></div>
+<div class="mot" data-say-host="envoyer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">envoyer</span><span class="en">to send</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["parler", "to speak"], ["habiter", "to live"], ["travailler", "to work"], ["étudier", "to study"], ["écouter", "to listen"], ["regarder", "to watch"], ["aimer", "to like, to love"], ["déjeuner &middot; dîner", "to have lunch · to have dinner"], ["commencer", "to begin"], ["manger", "to eat"], ["voyager", "to travel"], ["acheter", "to buy"], ["inviter", "to invite"], ["préférer", "to prefer"], ["appeler", "to call"], ["envoyer", "to send"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">huit exercices autocorrigés &middot; 52 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Infinitif &#8596; forme «&nbsp;nous&nbsp;»</h2>
+<p class="lead">8 points &middot; Attention aux changements d'orthographe.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["commencer", "nous commençons"], ["manger", "nous mangeons"], ["voyager", "nous voyageons"], ["espérer", "nous espérons"], ["appeler", "nous appelons"], ["envoyer", "nous envoyons"], ["étudier", "nous étudions"], ["travailler", "nous travaillons"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Complète la conjugaison &middot; <em>travailler</em></h2>
+<p class="lead">6 points &middot; Écris le verbe à toutes les personnes.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travaille</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travaillent</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travailles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travaillez</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travaillons</span></div><div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-note="je + -e">je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaille" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="tu + -es">tu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travailles" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="il + -e">il / elle / on <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaille" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="nous + -ons">nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaillons" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="vous + -ez">vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaillez" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="ils + -ent">ils / elles <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaillent" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Muette ou sonore&nbsp;?</h2>
+<p class="lead">6 points &middot; Est-ce qu'on <em>entend</em> la terminaison&nbsp;?</p>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-answer="sonore" data-note="-ons s&#x27;entend"><span>nous regardons</span><div class="opts"><button class="opt" type="button">sonore</button><button class="opt" type="button">muette</button></div><div class="vd"></div></div>
+<div class="q" data-answer="muette" data-note="-ent ne s&#x27;entend pas"><span>ils regardent</span><div class="opts"><button class="opt" type="button">muette</button><button class="opt" type="button">sonore</button></div><div class="vd"></div></div>
+<div class="q" data-answer="muette" data-note="-e ne s&#x27;entend pas"><span>je travaille</span><div class="opts"><button class="opt" type="button">muette</button><button class="opt" type="button">sonore</button></div><div class="vd"></div></div>
+<div class="q" data-answer="sonore" data-note="-ez s&#x27;entend"><span>vous étudiez</span><div class="opts"><button class="opt" type="button">sonore</button><button class="opt" type="button">muette</button></div><div class="vd"></div></div>
+<div class="q" data-answer="muette" data-note="-es ne s&#x27;entend pas"><span>tu chantes</span><div class="opts"><button class="opt" type="button">muette</button><button class="opt" type="button">sonore</button></div><div class="vd"></div></div>
+<div class="q" data-answer="muette" data-note="-ent ne s&#x27;entend pas"><span>elles arrivent</span><div class="opts"><button class="opt" type="button">muette</button><button class="opt" type="button">sonore</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> «&nbsp;Je&nbsp;» ou «&nbsp;j'&nbsp;»&nbsp;?</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>Je</span><span>J'</span></div>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-note="arrive&amp;nbsp;: voyelle &amp;rarr; j&#x27;"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="J&#x27;" size="3" autocomplete="off" spellcheck="false"></span>arrive toujours en retard. <i>(arriver)</i><div class="vd"></div></div>
+<div class="q" data-note="parle&amp;nbsp;: consonne &amp;rarr; je"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Je" size="3" autocomplete="off" spellcheck="false"></span> parle espagnol et français. <i>(parler)</i><div class="vd"></div></div>
+<div class="q" data-note="étudie&amp;nbsp;: voyelle &amp;rarr; j&#x27;"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="J&#x27;" size="3" autocomplete="off" spellcheck="false"></span>étudie le soir, après le dîner. <i>(étudier)</i><div class="vd"></div></div>
+<div class="q" data-note="h muet &amp;rarr; j&#x27;"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="J&#x27;" size="3" autocomplete="off" spellcheck="false"></span>habite dans le centre-ville. <i>(habiter)</i><div class="vd"></div></div>
+<div class="q" data-note="apprécie&amp;nbsp;: voyelle &amp;rarr; j&#x27;"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="J&#x27;" size="3" autocomplete="off" spellcheck="false"></span>apprécie beaucoup ce quartier. <i>(apprécier)</i><div class="vd"></div></div>
+<div class="q" data-note="déjeune&amp;nbsp;: consonne &amp;rarr; je"><span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Je" size="3" autocomplete="off" spellcheck="false"></span> déjeune à la cantine à midi. <i>(déjeuner)</i><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Posez la question avec <em>vous</em></h2>
+<p class="lead">6 points &middot; Choisis la forme correcte.</p>
+<div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-answer="travaillez" data-note="vous + -ez"><span>Je travaille le samedi. &rarr; Et vous, vous … le samedi&nbsp;?</span><div class="opts"><button class="opt" type="button">travaillez</button><button class="opt" type="button">travaillons</button><button class="opt" type="button">travaillent</button></div><div class="vd"></div></div>
+<div class="q" data-answer="dînez" data-note="vous + -ez"><span>Je dîne très tard. &rarr; Et vous, vous … à quelle heure&nbsp;?</span><div class="opts"><button class="opt" type="button">dînez</button><button class="opt" type="button">dînons</button><button class="opt" type="button">dînent</button></div><div class="vd"></div></div>
+<div class="q" data-answer="voyagez" data-note="vous + -ez"><span>Je voyage souvent en train. &rarr; Et vous, vous … souvent en train&nbsp;?</span><div class="opts"><button class="opt" type="button">voyagez</button><button class="opt" type="button">voyageons</button><button class="opt" type="button">voyagent</button></div><div class="vd"></div></div>
+<div class="q" data-answer="étudiez" data-note="vous + -ez"><span>J'étudie le soir. &rarr; Et vous, vous … le soir aussi&nbsp;?</span><div class="opts"><button class="opt" type="button">étudiez</button><button class="opt" type="button">étudions</button><button class="opt" type="button">étudient</button></div><div class="vd"></div></div>
+<div class="q" data-answer="mangez" data-note="vous + -ez"><span>Je mange à la cantine. &rarr; Et vous, vous … où, à midi&nbsp;?</span><div class="opts"><button class="opt" type="button">mangez</button><button class="opt" type="button">mangeons</button><button class="opt" type="button">mangent</button></div><div class="vd"></div></div>
+<div class="q" data-answer="commencez" data-note="vous + -ez"><span>Je commence à huit heures. &rarr; Et vous, vous … à quelle heure&nbsp;?</span><div class="opts"><button class="opt" type="button">commencez</button><button class="opt" type="button">commençons</button><button class="opt" type="button">commencent</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exF"><span class="n">6</span> C'est vrai ou c'est faux&nbsp;?</h2>
+<p class="lead">6 points &middot; Lis bien la phrase.</p>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-answer="c&#x27;est vrai" data-note="C&#x27;est vrai. Ils parlent espagnol."><span>Les Mexicains parlent espagnol.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="C&#x27;est faux. Elle ne traverse pas Lyon, elle traverse Paris."><span>La Seine traverse Lyon.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est vrai" data-note="C&#x27;est vrai. Il commence le 21 juin."><span>L'été commence le 21 juin.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="C&#x27;est faux. Ils dînent vers vingt heures."><span>Les Français dînent à six heures.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est vrai" data-note="C&#x27;est vrai. On parle français au Sénégal."><span>On parle français au Sénégal.</span><div class="opts"><button class="opt" type="button">c'est vrai</button><button class="opt" type="button">c'est faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="c&#x27;est faux" data-note="C&#x27;est faux. Ils marchent vers un an."><span>Les bébés marchent à trois mois.</span><div class="opts"><button class="opt" type="button">c'est faux</button><button class="opt" type="button">c'est vrai</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exG"><span class="n">7</span> Mets le texte au pluriel</h2>
+<p class="lead">6 points &middot; «&nbsp;Mon voisin&nbsp;» devient «&nbsp;Mes voisins&nbsp;».</p>
+<div class="pastille"><span>aiment</span><span>achètent</span><span>travaillent</span><span>écoutent</span><span>dînent</span><span>invitent</span></div>
+<div class="card" id="bG" data-bloc>
+<div class="liste">
+<div class="q" data-note="aimer &amp;rarr; ils aiment">Mes voisins <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="aiment" size="8" autocomplete="off" spellcheck="false"></span> beaucoup le jardinage.<div class="vd"></div></div>
+<div class="q" data-note="acheter &amp;rarr; ils achètent (è)">Ils <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="achètent" size="9" autocomplete="off" spellcheck="false"></span> des plantes au marché le dimanche.<div class="vd"></div></div>
+<div class="q" data-note="travailler &amp;rarr; ils travaillent">Ils <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaillent" size="12" autocomplete="off" spellcheck="false"></span> dans le jardin tout l'après-midi.<div class="vd"></div></div>
+<div class="q" data-note="écouter &amp;rarr; ils écoutent">Ils <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="écoutent" size="9" autocomplete="off" spellcheck="false"></span> la radio en même temps.<div class="vd"></div></div>
+<div class="q" data-note="dîner &amp;rarr; ils dînent">Le soir, ils <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dînent" size="8" autocomplete="off" spellcheck="false"></span> sur la terrasse.<div class="vd"></div></div>
+<div class="q" data-note="inviter &amp;rarr; ils invitent">Et ils <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="invitent" size="9" autocomplete="off" spellcheck="false"></span> souvent leurs amis.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exH"><span class="n">8</span> Je &#8596; nous&nbsp;: attention à l'orthographe</h2>
+<p class="lead">8 points &middot; Les accents comptent.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">appelle</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">changeons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">commençons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">envoie</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">espère</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">jette</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">partageons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">voyageons</span></div><div class="card" id="bH" data-bloc>
+<div class="liste">
+<div class="q" data-note="-cer &amp;rarr; nous commençons">Je commence le travail à neuf heures. &rarr; Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="commençons" size="11" autocomplete="off" spellcheck="false"></span> le travail à neuf heures.<div class="vd"></div></div>
+<div class="q" data-note="-ger &amp;rarr; nous voyageons">Je voyage souvent en Europe. &rarr; Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="voyageons" size="10" autocomplete="off" spellcheck="false"></span> souvent en Europe.<div class="vd"></div></div>
+<div class="q" data-note="-ger &amp;rarr; nous changeons">Je change d'adresse en septembre. &rarr; Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="changeons" size="10" autocomplete="off" spellcheck="false"></span> d'adresse en septembre.<div class="vd"></div></div>
+<div class="q" data-note="-ger &amp;rarr; nous partageons">Je partage un appartement. &rarr; Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="partageons" size="11" autocomplete="off" spellcheck="false"></span> un appartement.<div class="vd"></div></div>
+<div class="q" data-note="é &amp;rarr; è&amp;nbsp;: j&#x27;espère">Nous espérons partir tôt. &rarr; J'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="espère" size="7" autocomplete="off" spellcheck="false"></span> partir tôt.<div class="vd"></div></div>
+<div class="q" data-note="-eler &amp;rarr; j&#x27;appelle">Nous appelons le médecin. &rarr; J'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="appelle" size="8" autocomplete="off" spellcheck="false"></span> le médecin.<div class="vd"></div></div>
+<div class="q" data-note="-eter &amp;rarr; je jette">Nous jetons les vieux papiers. &rarr; Je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="jette" size="6" autocomplete="off" spellcheck="false"></span> les vieux papiers.<div class="vd"></div></div>
+<div class="q" data-note="-yer &amp;rarr; j&#x27;envoie">Nous envoyons une carte postale. &rarr; J'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="envoie" size="7" autocomplete="off" spellcheck="false"></span> une carte postale.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bH" type="button">Vérifier</button><button class="btn" data-reset="bH" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exI"><span class="n">9</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">6 points &middot; Écris le verbe conjugué que tu entends.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">commençons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">écoutent</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">étudie</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">habite</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">mangeons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">travaillez</span></div><div class="card" id="bI" data-bloc>
+<div class="liste">
+<div class="q" data-note="nous commençons"><button class="audio" type="button" data-say="Nous commençons à neuf heures." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="commençons" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="vous travaillez"><button class="audio" type="button" data-say="Vous travaillez le samedi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travaillez" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="ils écoutent"><button class="audio" type="button" data-say="Ils écoutent la radio." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="écoutent" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="j&#x27;habite"><button class="audio" type="button" data-say="J&#x27;habite dans le centre." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="habite" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="nous mangeons"><button class="audio" type="button" data-say="Nous mangeons à la cantine." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mangeons" size="9" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="elle n&#x27;étudie pas"><button class="audio" type="button" data-say="Elle n&#x27;étudie pas l&#x27;italien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="étudie" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bI" type="button">Vérifier</button><button class="btn" data-reset="bI" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ma vie quotidienne (40-50 mots)</h3>
+  <p class="consigne">Réponds à ces questions en phrases complètes&nbsp;: où habites-tu&nbsp;? tu travailles ou tu étudies&nbsp;? quelle langue parles-tu en classe&nbsp;? où déjeunes-tu&nbsp;? Utilise au moins six verbes en <b>-er</b>, dont un avec <em>nous</em>.</p>
+  <div class="tags"><span class="tag">J'habite à…</span><span class="tag">Je travaille / j'étudie…</span><span class="tag">En classe, nous parlons…</span><span class="tag">Je déjeune…</span><span class="tag">Je ne… pas…</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="J&#x27;habite à Guadalajara, dans le centre. J&#x27;étudie le français et je travaille le week-end dans une librairie. En classe, nous parlons français et nous écoutons beaucoup de dialogues. Je déjeune à la cafétéria avec mes collègues, vers une heure. Le soir, je regarde une série, mais je ne travaille pas !">&#128264;</button><br><em>J'habite à Guadalajara, dans le centre. J'étudie le français et je travaille le week-end dans une librairie. En classe, nous parlons français et nous écoutons beaucoup de dialogues. Je déjeune à la cafétéria avec mes collègues, vers une heure. Le soir, je regarde une série, mais je ne travaille pas&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="J&#x27;habite à Séoul, dans le centre. J&#x27;étudie le français et je travaille le week-end."><strong>1.</strong> Où habites-tu&nbsp;? Tu travailles ou tu étudies&nbsp;? <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Nous passons nos vacances à la campagne, chez mes grands-parents."><strong>2.</strong> Où passes-tu tes vacances, d'habitude&nbsp;? <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Je voyage, tu voyages, il voyage, nous voyageons, vous voyagez, ils voyagent."><strong>3.</strong> Conjugue <em>voyager</em> à voix haute, des six personnes. <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.2</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 63;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  function stripAccents(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,""); }
-  function base(s){ return (s||"").toLowerCase().trim().replace(/’/g,"'").replace(/\s+/g," "); }
-  function loose(s){ return stripAccents(base(s)); }
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  /* ============ conjugueur ============ */
-  var VERBES = {
-    parler:   { rad:"parl",   elide:false, forms:["parle","parles","parle","parlons","parlez","parlent"] },
-    regarder: { rad:"regard", elide:false, forms:["regarde","regardes","regarde","regardons","regardez","regardent"] },
-    jouer:    { rad:"jou",    elide:false, forms:["joue","joues","joue","jouons","jouez","jouent"] },
-    ecouter:  { rad:"écout",  elide:true,  label:"écouter", forms:["écoute","écoutes","écoute","écoutons","écoutez","écoutent"] },
-    demander: { rad:"demand", elide:false, forms:["demande","demandes","demande","demandons","demandez","demandent"] },
-    poser:    { rad:"pos",    elide:false, forms:["pose","poses","pose","posons","posez","posent"] },
-    manger:   { rad:"mang",   elide:false, forms:["mange","manges","mange","mangeons","mangez","mangent"] }
-  };
-  var PRON = ["je","tu","il / elle / on","nous","vous","ils / elles"];
-  var NOTES = {
-    manger: [["Attention","Avec <em>nous</em>, on garde le <strong>e</strong> : <strong>nous mangeons</strong>. Sans lui, on lirait « mangons » avec le son [g]."]],
-    ecouter: [["Élision","Le verbe commence par une voyelle : <strong>j'écoute</strong>, et non « je écoute »."],
-              ["Liaison","On entend le <strong>z</strong> : <em>nous_écoutons</em>, <em>vous_écoutez</em>, <em>ils_écoutent</em>."]]
-  };
-  var NOTE_COMMUNE = ["Prononciation","<strong>je parle · tu parles · il parle · ils parlent</strong> se prononcent exactement pareil. Les terminaisons <em>-e</em>, <em>-es</em> et <em>-ent</em> ne s'entendent pas."];
-
-  var chipsEl = document.getElementById("chips");
-  var conjEl  = document.getElementById("conj");
-  var notesEl = document.getElementById("notes");
-  var ORDRE = ["parler","regarder","jouer","ecouter","demander","poser","manger"];
-
-  function render(key){
-    var v = VERBES[key];
-    conjEl.innerHTML = "";
-    for(var i=0;i<6;i++){
-      var form = v.forms[i];
-      var rest = form.slice(v.rad.length);
-      var row = document.createElement("div");
-      if(i===0 && v.elide){
-        row.className = "conj-row elide";
-        row.innerHTML = '<span class="pn">j’</span><span class="vb">'+v.rad+'<b>'+rest+'</b></span>';
-      } else {
-        row.className = "conj-row";
-        row.innerHTML = '<span class="pn">'+PRON[i]+'</span><span class="vb">'+v.rad+'<b>'+rest+'</b></span>';
-      }
-      conjEl.appendChild(row);
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
     }
-    notesEl.innerHTML = "";
-    (NOTES[key] || []).concat([NOTE_COMMUNE]).forEach(function(n){
-      var d = document.createElement("div");
-      d.className = "note";
-      d.innerHTML = '<span class="tag">'+n[0]+'</span><span>'+n[1]+'</span>';
-      notesEl.appendChild(d);
-    });
-    Array.prototype.forEach.call(chipsEl.children, function(b){
-      b.setAttribute("aria-pressed", b.dataset.k === key ? "true" : "false");
-    });
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
 
-  ORDRE.forEach(function(k, idx){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.dataset.k = k;
-    b.textContent = VERBES[k].label || k;
-    b.setAttribute("aria-pressed", idx===0 ? "true" : "false");
-    b.addEventListener("click", function(){ render(k); });
-    chipsEl.appendChild(b);
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
+
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
   });
-  render("parler");
+}
 
-  /* ============ ex1 : terminaisons ============ */
-  var EX1 = [
-    ["Nous","manger","mang","eons"], ["Tu","regarder","regard","es"],
-    ["Ils","jouer","jou","ent"],     ["Vous","parler","parl","ez"],
-    ["Elle","poser","pos","e"],      ["J'","écouter","écout","e"],
-    ["Nous","demander","demand","ons"], ["Elles","regarder","regard","ent"],
-    ["Je","parler","parl","e"],      ["Vous","jouer","jou","ez"]
-  ];
-  (function(){
-    var root = document.getElementById("ex1");
-    EX1.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[3];
-      li.innerHTML = '<span>'+it[0]+'</span><span>'+it[2]+'</span>'+
-        '<input class="gap short" type="text" autocomplete="off" spellcheck="false" aria-label="terminaison '+(i+1)+'">'+
-        '<span class="inf">('+it[1]+')</span><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
 
-  /* ============ ex2 : conjugaison complète ============ */
-  var EX2 = [
-    ["je","travaille"], ["tu","travailles"], ["il / elle / on","travaille"],
-    ["nous","travaillons"], ["vous","travaillez"], ["ils / elles","travaillent"]
-  ];
-  (function(){
-    var root = document.getElementById("ex2");
-    EX2.forEach(function(it){
-      var d = document.createElement("div");
-      d.className = "conj-row"; d.dataset.answer = it[1];
-      d.innerHTML = '<span class="pn">'+it[0]+'</span>'+
-        '<input class="gap wide" type="text" autocomplete="off" spellcheck="false" aria-label="'+it[0]+'">'+
-        '<span class="verdict"></span>';
-      root.appendChild(d);
-    });
-  })();
-
-  /* ============ ex3 : QCM ============ */
-  var EX3 = [
-    ["Vous ___ la télévision le soir.", ["regarde","regardez","regardent"], "regardez"],
-    ["Nous ___ au football le samedi.", ["jouons","jouez","joue"], "jouons"],
-    ["Ils ___ de la musique.", ["écoute","écoutons","écoutent"], "écoutent"],
-    ["Je ___ français et espagnol.", ["parle","parles","parlons"], "parle"],
-    ["Tu ___ une question au professeur.", ["pose","poses","posez"], "poses"],
-    ["On ___ à midi.", ["mange","mangeons","mangent"], "mange"],
-    ["Elles ___ l'adresse.", ["demande","demandes","demandent"], "demandent"],
-    ["Nous ___ une pizza.", ["mangez","mangeons","mangent"], "mangeons"]
-  ];
-  (function(){
-    var root = document.getElementById("ex3");
-    EX3.forEach(function(it,i){
-      var parts = it[0].split("___");
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[2];
-      li.innerHTML = '<span>'+parts[0]+'</span>'+
-        '<select class="pick" aria-label="question '+(i+1)+'"><option value="">— choisis —</option>'+
-        it[1].map(function(o){ return '<option value="'+o+'">'+o+'</option>'; }).join("")+
-        '</select><span>'+parts[1]+'</span><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex4 : prononciation ============ */
-  var EX4 = [
-    ["nous regardons","sonore"], ["ils regardent","muette"], ["je travaille","muette"],
-    ["vous étudiez","sonore"],   ["tu chantes","muette"],    ["elles arrivent","muette"]
-  ];
-  (function(){
-    var root = document.getElementById("ex4");
-    EX4.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[1];
-      li.innerHTML = '<span><strong>'+it[0]+'</strong></span>'+
-        '<select class="pick" aria-label="question '+(i+1)+'">'+
-        '<option value="">— choisis —</option>'+
-        '<option value="muette">terminaison muette</option>'+
-        '<option value="sonore">on entend la terminaison</option>'+
-        '</select><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex5 : je / j' ============ */
-  var EX5 = [
-    ["arriver","toujours en retard.","J'arrive"],
-    ["parler","espagnol et français.","Je parle"],
-    ["étudier","le soir, après le dîner.","J'étudie"],
-    ["habiter","dans le centre-ville.","J'habite"],
-    ["apprécier","beaucoup ce quartier.","J'apprécie"],
-    ["déjeuner","à la cantine à midi.","Je déjeune"]
-  ];
-  (function(){
-    var root = document.getElementById("ex5");
-    EX5.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[2];
-      li.innerHTML = '<input class="gap wide" type="text" autocomplete="off" spellcheck="false" aria-label="phrase '+(i+1)+'">'+
-        '<span>'+it[1]+'</span><span class="inf">('+it[0]+')</span><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex6 : posez la question ============ */
-  var EX6 = [
-    ["Je travaille le samedi.","le samedi ?","travaillez"],
-    ["Je dîne très tard.","à quelle heure ?","dînez"],
-    ["Je voyage souvent en train.","souvent en train ?","voyagez"],
-    ["J'étudie le soir.","le soir aussi ?","étudiez"],
-    ["Je mange à la cantine.","où, à midi ?","mangez"],
-    ["Je commence à huit heures.","à quelle heure ?","commencez"]
-  ];
-  (function(){
-    var root = document.getElementById("ex6");
-    EX6.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[2];
-      li.innerHTML = '<span class="full">'+it[0]+'</span><span>Et vous, vous</span>'+
-        '<input class="gap" type="text" autocomplete="off" spellcheck="false" aria-label="question '+(i+1)+'">'+
-        '<span>'+it[1]+'</span><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex7 : vrai / faux ============ */
-  var EX7 = [
-    ["Les Mexicains parlent espagnol.","vrai","C'est vrai. Ils parlent espagnol."],
-    ["La Seine traverse Lyon.","faux","C'est faux. Elle ne traverse pas Lyon, elle traverse Paris."],
-    ["L'été commence le 21 juin.","vrai","C'est vrai. Il commence le 21 juin."],
-    ["Les Français dînent à six heures.","faux","C'est faux. Ils ne dînent pas à six heures, ils dînent vers vingt heures."],
-    ["On parle français au Sénégal.","vrai","C'est vrai. On parle français au Sénégal."],
-    ["Les bébés marchent à trois mois.","faux","C'est faux. Ils ne marchent pas à trois mois, ils marchent vers un an."]
-  ];
-  (function(){
-    var root = document.getElementById("ex7");
-    EX7.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[1]; li.dataset.model = it[2];
-      li.innerHTML = '<span>'+it[0]+'</span>'+
-        '<select class="pick" aria-label="question '+(i+1)+'">'+
-        '<option value="">— choisis —</option>'+
-        '<option value="vrai">C\'est vrai</option>'+
-        '<option value="faux">C\'est faux</option>'+
-        '</select><span class="verdict"></span><span class="commentaire"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex8 : texte de Léa ============ */
-  var EX8 = [["écouter","écoute"],["parler","parle"],["manger","mangeons"],["demander","demande"],
-             ["poser","pose"],["jouer","jouons"],["regarder","regardons"],["parler","parlent"]];
-  var TXT8 = [
-    "Le matin, j'", " la radio dans la cuisine. Ma sœur ",
-    " beaucoup, alors nous ", " vite. À l'école, le professeur ",
-    " le silence et il ", " une question à chaque élève. L'après-midi, mes amis et moi, nous ",
-    " au basket, puis nous ", " une série. Le soir, mes parents ", " de leur journée."
-  ];
-
-  /* ============ ex9 : au pluriel ============ */
-  var EX9 = [["aimer","aiment"],["acheter","achètent"],["travailler","travaillent"],
-             ["écouter","écoutent"],["dîner","dînent"],["inviter","invitent"]];
-  var TXT9 = [
-    "Mes voisins ", " beaucoup le jardinage. Ils ",
-    " des plantes au marché le dimanche. Ils ", " dans le jardin tout l'après-midi et ils ",
-    " la radio en même temps. Le soir, ils ", " sur la terrasse et ils ", " souvent leurs amis."
-  ];
-
-  function buildCloze(rootId, data, txt){
-    var root = document.getElementById(rootId);
-    var html = "";
-    for(var i=0;i<data.length;i++){
-      html += '<span>'+txt[i]+'</span>'+
-        '<span class="blank" data-answer="'+data[i][1]+'">'+
-        '<input class="gap" type="text" autocomplete="off" spellcheck="false" aria-label="trou '+(i+1)+'">'+
-        '<span class="inf">('+data[i][0]+')</span><span class="verdict"></span></span>';
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
     }
-    html += '<span>'+txt[data.length]+'</span>';
-    root.innerHTML = html;
-  }
-  buildCloze("ex8", EX8, TXT8);
-  buildCloze("ex9", EX9, TXT9);
-
-  /* ============ ex10 : orthographe ============ */
-  var EX10 = [
-    ["Je commence le travail à neuf heures.","Nous","le travail à neuf heures.","commençons"],
-    ["Je voyage souvent en Europe.","Nous","souvent en Europe.","voyageons"],
-    ["Je change d'adresse en septembre.","Nous","d'adresse en septembre.","changeons"],
-    ["Je partage un appartement.","Nous","un appartement.","partageons"],
-    ["Nous espérons partir tôt.","J'","partir tôt.","espère"],
-    ["Nous appelons le médecin.","J'","le médecin.","appelle"],
-    ["Nous jetons les vieux papiers.","Je","les vieux papiers.","jette"],
-    ["Nous envoyons une carte postale.","J'","une carte postale.","envoie"]
-  ];
-  (function(){
-    var root = document.getElementById("ex10");
-    EX10.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q"; li.dataset.answer = it[3]; li.dataset.strict = "1";
-      li.innerHTML = '<span class="full">'+it[0]+'</span><span>'+it[1]+'</span>'+
-        '<input class="gap wide" type="text" autocomplete="off" spellcheck="false" aria-label="phrase '+(i+1)+'">'+
-        '<span>'+it[2]+'</span><span class="verdict"></span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ ex11 : expression libre ============ */
-  var EX11 = [
-    ["Où habitez-vous actuellement ?","J'habite à Séoul, dans le centre."],
-    ["Vous travaillez ou vous étudiez ?","J'étudie le français et je travaille le week-end."],
-    ["Quelle langue parlez-vous en classe ?","En classe, nous parlons français."],
-    ["Où déjeunez-vous à midi ?","Je déjeune à la cafétéria avec mes collègues."],
-    ["Où passez-vous vos vacances habituellement ?","Nous passons nos vacances à la campagne."],
-    ["Vous étudiez d'autres langues étrangères ?","Oui, j'étudie aussi l'anglais."]
-  ];
-  (function(){
-    var root = document.getElementById("ex11");
-    EX11.forEach(function(it,i){
-      var li = document.createElement("li");
-      li.className = "q";
-      li.innerHTML = '<span class="full">'+it[0]+'</span>'+
-        '<textarea class="free" aria-label="réponse '+(i+1)+'"></textarea>'+
-        '<span class="commentaire" style="display:none;">Modèle : '+it[1]+'</span>';
-      root.appendChild(li);
-    });
-  })();
-
-  /* ============ moteur ============ */
-  var TOTALS = { ex1:10, ex2:6, ex3:8, ex4:6, ex5:6, ex6:6, ex7:6, ex8:8, ex9:6, ex10:8 };
-  var MAX = 70;
-  var results = {};
-  Object.keys(TOTALS).forEach(function(k){ results[k] = null; });
-
-  function itemsOf(id){
-    return Array.prototype.slice.call(
-      document.getElementById(id).querySelectorAll(".q, .blank, .conj-row")
-    );
-  }
-
-  function check(id){
-    var good = 0;
-    itemsOf(id).forEach(function(item){
-      var field = item.querySelector("input, select");
-      if(!field || !item.dataset.answer) return;
-      var expected = item.dataset.answer.split("|");
-      var given = field.value;
-      var v = item.querySelector(".verdict");
-      var com = item.querySelector(".commentaire");
-      item.classList.remove("good","bad");
-
-      var exact  = expected.some(function(a){ return base(given) === base(a); });
-      var near   = expected.some(function(a){ return loose(given) === loose(a); });
-      var strict = item.dataset.strict === "1";
-
-      if(base(given) === ""){
-        item.classList.add("bad"); v.textContent = "→ " + expected[0];
-      } else if(exact || (near && !strict)){
-        item.classList.add("good"); v.textContent = "✓"; good++;
-      } else if(near && strict){
-        item.classList.add("bad"); v.textContent = "→ " + expected[0] + " (orthographe)";
-      } else {
-        item.classList.add("bad"); v.textContent = "→ " + expected[0];
-      }
-      if(com && item.dataset.model) com.textContent = item.dataset.model;
-    });
-    results[id] = good;
-    document.getElementById("sc-"+id).textContent = good + " / " + TOTALS[id];
-    updateTotal();
-  }
-
-  function reset(id){
-    itemsOf(id).forEach(function(item){
-      var field = item.querySelector("input, select");
-      if(!field) return;
-      item.classList.remove("good","bad");
-      item.querySelector(".verdict").textContent = "";
-      var com = item.querySelector(".commentaire");
-      if(com) com.textContent = "";
-      field.value = "";
-    });
-    results[id] = null;
-    document.getElementById("sc-"+id).textContent = "— / " + TOTALS[id];
-    updateTotal();
-  }
-
-  function updateTotal(){
-    var sum = 0;
-    Object.keys(results).forEach(function(k){ if(results[k] !== null) sum += results[k]; });
-    document.getElementById("total").textContent = sum + " / " + MAX;
-    document.getElementById("bar").style.width = Math.round(sum/MAX*100) + "%";
-  }
-
-  document.addEventListener("click", function(e){
-    var t = e.target;
-    if(t.dataset && t.dataset.check) check(t.dataset.check);
-    if(t.dataset && t.dataset.reset) reset(t.dataset.reset);
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
   });
+  return {bons:bons, total:total};
+}
 
-  document.getElementById("showModels").addEventListener("click", function(){
-    var open = this.dataset.open === "1";
-    Array.prototype.forEach.call(document.querySelectorAll("#ex11 .commentaire"), function(c){
-      c.style.display = open ? "none" : "block";
-    });
-    this.dataset.open = open ? "0" : "1";
-    this.textContent = open ? "Voir les modèles" : "Cacher les modèles";
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
   });
+});
 
-  document.getElementById("resetAll").addEventListener("click", function(){
-    Object.keys(TOTALS).forEach(reset);
-    window.scrollTo({ top:0, behavior:"smooth" });
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
   });
+});
 
-  updateTotal();
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
+
+maj();
 })();
 </script>
-
-<script data-gt-datacheck-instrumentation="1">
+<script>
 (function(){
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.dataset || !t.dataset.check) return;
-    var id = t.dataset.check;
-    var container = document.getElementById(id);
-    if(!container) return;
-    var wrongList = [];
-    container.querySelectorAll('.no, .bad').forEach(function(el){
-      var row = el;
-      if(el.tagName === 'INPUT' || el.tagName === 'SELECT'){
-        row = el.closest('.fill-line, .sel-line') || el.parentElement || el;
+"use strict";
+
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
       }
-      var txt = (row.textContent || '').replace(/\s+/g,' ').trim();
-      if(txt) wrongList.push(txt);
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
     });
-    if(window.__gtMark) window.__gtMark(id, wrongList);
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
+  }
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
+  });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
+
+})();
+</script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
   });
 })();
 </script>

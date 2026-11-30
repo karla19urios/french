@@ -1,203 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Sleeping Letters</title>
-<style>
-  
-  :root{
-    --paper:#ffffff;
-    --paper-raised:#ffffff;
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --indigo:#393B66;
-    --indigo-deep:#2B2D52;
-    --red:#A6362B;
-    --gold:#8A6A22;
-    --green:#2E7D4F;
-    --mist:#D5E3F8;
-    --mist-strong:#BCD3F5;
-    --shadow: 0 1px 2px rgba(57,59,102,.06), 0 8px 24px -12px rgba(57,59,102,.18);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#2A2C50;
-      --paper-raised:#31345E;
-      --ink:#F4F6FF;
-      --ink-soft:#B8B8B8;
-      --indigo:#7DB6FA;
-      --indigo-deep:#A9CFFB;
-      --red:#E58176;
-      --gold:#E3B563;
-      --green:#7FC494;
-      --mist:#353868;
-      --mist-strong:#454878;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.55);
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#2A2C50;
-    --paper-raised:#31345E;
-    --ink:#F4F6FF;
-    --ink-soft:#B8B8B8;
-    --indigo:#7DB6FA;
-    --indigo-deep:#A9CFFB;
-    --red:#E58176;
-    --gold:#E3B563;
-    --green:#7FC494;
-    --mist:#353868;
-    --mist-strong:#454878;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.55);
-  }
-
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Public Sans', system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{
-    font-family:'Fraunces', Georgia, 'Times New Roman', serif;
-    text-wrap:balance;
-    margin:0;
-  }
-  .mono{ font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace; }
-  ::selection{ background:var(--indigo); color:var(--paper-raised); }
-  a{ color:inherit; }
-  button{ font-family:inherit; }
-
-  .app{ max-width:1180px; margin:0 auto; padding:20px clamp(14px,3vw,32px) 60px; }
-
-  .topbar{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; padding-bottom:16px; }
-  .brand-eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px; }
-  .brand-title{ font-size:clamp(26px,3.4vw,38px); font-weight:600; letter-spacing:-.01em; color:var(--indigo); }
-  .brand-sub{ font-size:.875rem; color:var(--ink-soft); margin-top:6px; max-width:52ch; }
-
-  button:focus-visible, [tabindex]:focus-visible{ outline:2px solid var(--indigo); outline-offset:2px; }
-
-  .flag-rule{ height:3px; border-radius:2px; background: linear-gradient(90deg, var(--indigo) 0 32%, var(--mist) 32% 68%, var(--red) 68% 100%); margin:2px 0 22px; }
-
-  .progress-track{ height:6px; border-radius:4px; background:var(--mist); overflow:hidden; margin-bottom:26px; }
-  .progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--indigo), var(--red)); transition:width .4s ease; }
-  @media (prefers-reduced-motion: reduce){ .progress-fill{ transition:none; } }
-
-  .layout{ display:grid; grid-template-columns: 250px 1fr; gap:24px; align-items:start; }
-  .rail{ display:flex; flex-direction:column; gap:6px; position:sticky; top:16px; }
-  .rail-item{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; border:1px solid transparent; background:transparent; cursor:pointer; text-align:left; color:var(--ink-soft); }
-  .rail-item:hover{ background:var(--paper-raised); border-color:var(--mist); }
-  .rail-item.active{ background:var(--paper-raised); border-color:var(--mist-strong); box-shadow:var(--shadow); color:var(--ink); }
-  .rail-num{ font-family:'IBM Plex Mono', monospace; font-size:.6875rem; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--mist); color:var(--ink-soft); flex:0 0 auto; }
-  .rail-item.active .rail-num{ background:var(--indigo); color:var(--paper-raised); }
-  .rail-item.done .rail-num{ background:var(--indigo-deep); color:var(--paper-raised); }
-  .rail-text{ display:flex; flex-direction:column; gap:1px; min-width:0; }
-  .rail-title{ font-size:.8125rem; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
-  .rail-time{ font-family:'IBM Plex Mono', monospace; font-size:.6562rem; color:var(--ink-soft); }
-
-  @media (max-width: 860px){
-    .layout{ grid-template-columns:1fr; }
-    .rail{ order:2; display:flex; flex-direction:row; overflow-x:auto; gap:8px; padding-bottom:6px; position:static; }
-    .rail-item{ min-width:168px; flex:0 0 auto; }
-    .stage{ order:1; }
-  }
-
-  .stage{ background:var(--paper-raised); border:1px solid var(--mist); border-radius:14px; box-shadow:var(--shadow); padding:clamp(20px,3.4vw,40px); min-height:480px; }
-  .kicker{ font-family:'IBM Plex Mono', monospace; font-size:.75rem; letter-spacing:.06em; color:var(--red); margin-bottom:8px; }
-  .badge-time{ display:inline-block; margin-left:10px; font-family:'IBM Plex Mono', monospace; font-size:.6875rem; color:var(--ink-soft); border:1px solid var(--mist-strong); border-radius:999px; padding:1px 9px; }
-  .stage h2{ font-size:clamp(24px,3vw,34px); color:var(--ink); line-height:1.15; }
-  .stage-lede{ margin-top:12px; color:var(--ink-soft); font-size:.9688rem; line-height:1.6; max-width:72ch; }
-  .section-block{ margin-top:28px; }
-  .section-label{ font-size:.6875rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:10px; font-weight:600; }
-
-  /* chips */
-  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
-  .chip{ display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--mist-strong); border-radius:999px; padding:8px 14px 8px 10px; cursor:pointer; color:var(--ink); }
-  .chip:hover{ border-color:var(--indigo); }
-  .chip:active{ transform:translateY(1px); }
-  .chip-icon{ width:22px; height:22px; border-radius:50%; background:var(--indigo); color:var(--paper-raised); display:grid; place-items:center; flex:0 0 auto; }
-  .chip-word{ font-weight:600; font-size:.9062rem; }
-  .chip-ipa{ font-family:'IBM Plex Mono', monospace; font-size:.7812rem; color:var(--ink-soft); }
-
-  /* sleeping letters row */
-  .sleep-row{ display:flex; flex-wrap:wrap; gap:14px; }
-  .sleep-tile{ background:var(--paper); border:1px solid var(--mist); border-radius:12px; padding:14px 16px; width:150px; text-align:center; }
-  .sleep-tile .letter{ font-family:'IBM Plex Mono', monospace; font-size:1.375rem; font-weight:600; color:var(--ink-soft); opacity:.55; }
-  .sleep-tile .letter::before{ content:"–"; }
-  .sleep-tile .dots{ font-family:'IBM Plex Mono', monospace; font-size:.6875rem; letter-spacing:.2em; color:var(--mist-strong); margin:2px 0 8px; }
-  .sleep-tile .ex{ margin-top:6px; }
-
-  /* warm-up word cards */
-  .word-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
-  .word-card{ background:var(--paper); border:1px solid var(--mist); border-radius:12px; padding:14px; text-align:center; }
-  .word-card .w{ font-family:'Fraunces',serif; font-size:1.1875rem; font-weight:600; }
-  .word-card .w .silent{ opacity:.3; text-decoration:line-through; text-decoration-thickness:1.5px; }
-  .word-card .reveal-btn{ margin-top:8px; font-size:.7188rem; border:1px solid var(--mist-strong); background:var(--paper-raised); color:var(--ink-soft); border-radius:999px; padding:4px 10px; cursor:pointer; }
-  .word-card .reveal-btn:hover{ border-color:var(--indigo); color:var(--indigo); }
-  .word-card .play-btn{ margin-top:6px; margin-left:6px; font-size:.7188rem; border:1px solid var(--mist-strong); background:var(--paper-raised); color:var(--ink-soft); border-radius:999px; padding:4px 10px; cursor:pointer; }
-  .word-card .play-btn:hover{ border-color:var(--indigo); color:var(--indigo); }
-
-  /* liaison demo */
-  .liaison-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
-  .liaison-card{ background:var(--paper); border:1px solid var(--mist); border-radius:12px; padding:16px; }
-  .liaison-words{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-family:'Fraunces',serif; font-size:1.1875rem; }
-  .liaison-words .w1-end{ color:var(--ink-soft); opacity:.4; text-decoration:line-through; text-decoration-thickness:1.5px; }
-  .liaison-arrow{ color:var(--ink-soft); font-size:.8125rem; margin:0 6px; }
-  .liaison-result{ font-family:'Fraunces',serif; font-size:1.1875rem; margin-top:4px; }
-  .liaison-result .woke{ color:var(--red); font-weight:700; }
-  .liaison-sound{ font-family:'IBM Plex Mono', monospace; font-size:.8125rem; color:var(--indigo); margin-top:6px; }
-  .liaison-card .play-line{ display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:.7812rem; color:var(--ink-soft); border:1px solid var(--mist-strong); border-radius:999px; padding:5px 12px 5px 8px; cursor:pointer; background:var(--paper-raised); }
-  .liaison-card .play-line:hover{ border-color:var(--indigo); }
-
-  /* vocab */
-  .vocab-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
-  .vocab-item{ display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:8px 4px; border-bottom:1px dashed var(--mist-strong); }
-  .vocab-fr{ font-weight:600; font-size:.9062rem; }
-  .vocab-en{ color:var(--ink-soft); font-size:.8438rem; text-align:right; }
-  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  @media (max-width:700px){ .two-col{ grid-template-columns:1fr; } }
-
-  /* quiz */
-  .quiz-card{ border:1px solid var(--mist); border-radius:10px; padding:16px; background:var(--paper); margin-top:12px; }
-  .quiz-q{ font-weight:600; margin-bottom:10px; font-size:.9062rem; }
-  .quiz-opts{ display:flex; flex-wrap:wrap; gap:8px; }
-  .quiz-opt{ border:1px solid var(--mist-strong); background:var(--paper-raised); color:var(--ink); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:.875rem; }
-  .quiz-opt:hover{ border-color:var(--indigo); }
-  .quiz-opt.correct{ background:var(--green); border-color:var(--green); color:#fff; }
-  .quiz-opt.wrong{ background:var(--red); border-color:var(--red); color:#fff; }
-  .quiz-opt[disabled]{ cursor:default; }
-  .quiz-feedback{ margin-top:8px; font-size:.8125rem; color:var(--ink-soft); min-height:16px; }
-
-  .callout{ border-left:3px solid var(--gold); background:var(--paper); padding:12px 16px; border-radius:0 8px 8px 0; font-size:.875rem; color:var(--ink-soft); line-height:1.55; }
-
-  .passage{ font-family:'Fraunces', serif; font-size:1.125rem; line-height:1.9; color:var(--ink); background:var(--paper); border:1px solid var(--mist); border-radius:10px; padding:20px 22px; }
-  .m-sleep{ opacity:.4; text-decoration:line-through; text-decoration-thickness:1.5px; }
-  .m-liaison{ color:var(--red); font-weight:700; text-decoration:underline; text-decoration-color:var(--red); text-decoration-thickness:2px; text-underline-offset:3px; }
-  .legend-line{ display:flex; flex-wrap:wrap; gap:18px; margin-top:10px; font-size:.8125rem; color:var(--ink-soft); }
-  .legend-swatch{ display:inline-flex; align-items:center; gap:6px; }
-  .legend-swatch .sample{ font-family:'Fraunces',serif; font-size:.9375rem; }
-  .passage-src{ font-size:.7188rem; color:var(--ink-soft); margin-top:8px; font-style:italic; }
-  .listen-line{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--mist-strong); border-radius:999px; padding:6px 14px 6px 8px; cursor:pointer; margin-top:10px; font-size:.8438rem; background:var(--paper-raised); }
-  .listen-line:hover{ border-color:var(--indigo); }
-
-  .stage-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:32px; padding-top:18px; border-top:1px solid var(--mist); }
-  .nav-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--indigo); color:var(--paper-raised); border:none; border-radius:8px; padding:11px 18px; font-weight:600; font-size:.875rem; cursor:pointer; }
-  .nav-btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--mist-strong); }
-  .nav-btn:disabled{ opacity:.35; cursor:default; }
-  .nav-btn:hover:not(:disabled){ background:var(--indigo-deep); }
-  .nav-btn.ghost:hover:not(:disabled){ border-color:var(--indigo); color:var(--indigo); }
-
-  .score-pill{ font-family:'IBM Plex Mono', monospace; font-size:.7188rem; color:var(--ink-soft); border:1px solid var(--mist-strong); border-radius:999px; padding:4px 12px; white-space:nowrap; }
-
-  .obj-list{ margin:14px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
-  .obj-list li{ display:flex; gap:10px; font-size:.9062rem; color:var(--ink); align-items:flex-start; }
-  .obj-list li::before{ content:"«" attr(data-n) "»"; font-family:'IBM Plex Mono',monospace; color:var(--red); font-size:.75rem; flex:0 0 auto; margin-top:3px; }
-
-  .final-score{ display:flex; align-items:baseline; gap:10px; font-family:'IBM Plex Mono', monospace; }
-  .final-score .num{ font-size:2.5rem; font-weight:600; color:var(--indigo); }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La liaison &middot; A1.1</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
@@ -314,415 +121,1109 @@
   }
 })();
 </script>
-<div class="app">
-  <div class="topbar">
-    <div>
-      <p class="brand-eyebrow">A1 · French Liaison Workshop</p>
-      <h1 class="brand-title">The Sleeping Letters</h1>
-      <p class="brand-sub">Why "les amis" sounds like "lez-ami" — a 50-minute lesson on liaison, built around a wintery story, taught by Karla, in English.</p>
-    </div>
-  </div>
-  <div class="flag-rule"></div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-  <div class="layout">
-    <nav class="rail" id="rail" aria-label="Lesson stops"></nav>
-    <main class="stage" id="stage"></main>
-  </div>
+<style>
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
+</style>
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
+<div class="stripe"></div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 45</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">A1.1 &middot; La liaison</div>
+  <h1>La liaison&nbsp;:<br>les lettres qui dorment</h1>
+  <p class="sub">Pourquoi «&nbsp;deux amis&nbsp;» et «&nbsp;deux livres&nbsp;» ne se disent pas pareil&nbsp;&mdash; la règle, l'audio, six exercices et trente secondes d'oral.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> On lit d'abord <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> La liaison <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>16 mots</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Mot &#8596; définition <span>8 pts</span></a><a href="#exB"><span>2</span> Liaison ou pas ? <span>8 pts</span></a><a href="#exC"><span>3</span> « z » ou « t » ? <span>6 pts</span></a><a href="#exD"><span>4</span> Liaison interdite <span>6 pts</span></a><a href="#exE"><span>5</span> Écoute et complète <span>6 pts</span></a><a href="#exF"><span>6</span> Dialogue à trous <span>6 pts</span></a><a href="#prod"><span>&#128483;&#65039;</span> À l'oral <span>3 consignes</span></a></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">On lit d'abord</span><span class="psous">une petite scène, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> Sept heures, chez les Nguyen</h2>
+<p class="lead">Le signe &#8255; montre les deux mots qu'on attache. Lis, puis écoute.</p>
+<div class="texte">
+<p>Il est sept<span class="li">&#8255;</span>heures. Chez les Nguyen, tout le monde s'habille&nbsp;: ce soir, il y a trois<span class="li">&#8255;</span>invités.</p>
+<p><span class="qui">Madame Nguyen</span> &mdash; Vous<span class="li">&#8255;</span>êtes prêts&nbsp;? Nous<span class="li">&#8255;</span>attendons deux<span class="li">&#8255;</span>amis et une collègue&nbsp;!</p>
+<p><span class="qui">Tiên</span> &mdash; Oui, maman. C'est<span class="li">&#8255;</span>un petit<span class="li">&#8255;</span>appartement, mais il y a de la place.</p>
+<p><span class="qui">Madame Nguyen</span> &mdash; Quand<span class="li">&#8255;</span>ils arrivent, tu dis bonjour, d'accord&nbsp;?</p>
+<p><span class="qui">Tiên</span> &mdash; D'accord. Mais pourquoi on dit «&nbsp;deux<span class="li">&#8255;</span>amis&nbsp;» et «&nbsp;deux&nbsp;|&nbsp;livres&nbsp;»&nbsp;?</p>
+<p><span class="qui">Madame Nguyen</span> &mdash; Parce que le «&nbsp;x&nbsp;» de «&nbsp;deux&nbsp;» dort. Devant une voyelle, il se réveille&nbsp;!</p>
+<p><span class="qui">Tiên</span> &mdash; Alors les lettres dorment&hellip; et le soir, elles se réveillent&nbsp;?</p>
+<p><span class="qui">Madame Nguyen</span> &mdash; Presque&nbsp;: elles se réveillent devant <b>a, e, i, o, u</b> &mdash; et devant le <b>h</b> muet.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="Il est sept heures. Chez les Nguyen, tout le monde s&#x27;habille : ce soir, il y a trois invités. Vous êtes prêts ? Nous attendons deux amis et une collègue ! Oui, maman. C&#x27;est un petit appartement, mais il y a de la place. Quand ils arrivent, tu dis bonjour, d&#x27;accord ? D&#x27;accord. Mais pourquoi on dit deux amis, et deux ... livres ? Parce que le x de deux dort. Devant une voyelle, il se réveille ! Alors les lettres dorment, et le soir elles se réveillent ? Presque : elles se réveillent devant a, e, i, o, u, et devant le h muet." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<p class="lead" style="margin-top:-6px">Texte original écrit pour ce cours.</p>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="sept heures" data-note="«&amp;nbsp;Il est sept&amp;#8255;heures.&amp;nbsp;»"><span>Quelle heure est-il&nbsp;?</span><div class="opts"><button class="opt" type="button">sept heures</button><button class="opt" type="button">deux heures</button><button class="opt" type="button">dix heures</button></div><div class="vd"></div></div>
+<div class="q" data-answer="trois" data-note="«&amp;nbsp;il y a trois&amp;#8255;invités&amp;nbsp;» &amp;mdash; deux amis et une collègue."><span>Combien d'invités arrivent ce soir&nbsp;?</span><div class="opts"><button class="opt" type="button">trois</button><button class="opt" type="button">deux</button><button class="opt" type="button">un</button></div><div class="vd"></div></div>
+<div class="q" data-answer="se prononce" data-note="Devant une voyelle, la lettre se réveille&amp;nbsp;: deux&amp;#8255;amis."><span>Dans «&nbsp;deux amis&nbsp;», le «&nbsp;x&nbsp;»…</span><div class="opts"><button class="opt" type="button">se prononce</button><button class="opt" type="button">ne se prononce pas</button><button class="opt" type="button">disparaît</button></div><div class="vd"></div></div>
+<div class="q" data-answer="ne se prononce pas" data-note="Devant une consonne, la lettre dort."><span>Dans «&nbsp;deux livres&nbsp;», le «&nbsp;x&nbsp;»…</span><div class="opts"><button class="opt" type="button">ne se prononce pas</button><button class="opt" type="button">se prononce « z »</button><button class="opt" type="button">se prononce « ks »</button></div><div class="vd"></div></div>
+<div class="q" data-answer="une voyelle" data-note="a, e, i, o, u &amp;mdash; et le h muet."><span>Les lettres se réveillent devant…</span><div class="opts"><button class="opt" type="button">une voyelle</button><button class="opt" type="button">une consonne</button><button class="opt" type="button">un point</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">quand la lettre dort, quand elle se réveille</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> La liaison</h2>
+<p class="lead">Écoute chaque encadré avec &#128264;, puis répète à voix haute.</p>
+<div class="card"><div class="regle"><b>1. Les lettres qui dorment</b>À la fin d'un mot, on n'entend presque jamais <b>-e, -s, -t, -d, -x, -z, -p</b>.<i><em>Pari<b>s</b>, peti<b>t</b>, gran<b>d</b>, deu<b>x</b>, che<b>z</b>, beaucou<b>p</b>, une tabl<b>e</b></em> <button class="audio" type="button" data-say="Paris, petit, grand, deux, chez, beaucoup, une table.">&#128264;</button></i></div><div class="regle"><b>2. Devant une voyelle, elles se réveillent</b>C'est ça, la <b>liaison</b>&nbsp;: on attache la lettre finale au mot suivant, et on prononce les deux mots ensemble.<i><em>deux | livres</em> (rien) &rarr; <em>deux&#8255;amis</em> (on entend «&nbsp;z&nbsp;») <button class="audio" type="button" data-say="Deux livres. Deux amis.">&#128264;</button></i></div><div class="regle"><b>3. -s, -x, -z se réveillent en « z »</b>C'est la liaison la plus fréquente&nbsp;: les articles, les nombres, les pronoms.<i><em>le<b>s</b>&#8255;amis, de<b>s</b>&#8255;enfants, nou<b>s</b>&#8255;avons, vou<b>s</b>&#8255;êtes, deu<b>x</b>&#8255;heures, che<b>z</b>&#8255;elle</em> <button class="audio" type="button" data-say="Les amis, des enfants, nous avons, vous êtes, deux heures, chez elle.">&#128264;</button></i></div><div class="regle"><b>4. -d et -t se réveillent en « t »</b>Le <b>d</b> devient un <b>t</b>&nbsp;: c'est le même son.<i><em>un gran<b>d</b>&#8255;appartement, quan<b>d</b>&#8255;il arrive, c'es<b>t</b>&#8255;un ami, un peti<b>t</b>&#8255;enfant</em> <button class="audio" type="button" data-say="Un grand appartement, quand il arrive, c&#x27;est un ami, un petit enfant.">&#128264;</button></i></div><div class="regle"><b>5. -n&nbsp;: la nasale s'ouvre</b>Après <b>un, mon, ton, son, en, on, bien</b>, le <b>n</b> se prononce avec le mot suivant.<i><em>u<b>n</b>&#8255;ami, mo<b>n</b>&#8255;école, o<b>n</b>&#8255;arrive, e<b>n</b>&#8255;hiver</em> <button class="audio" type="button" data-say="Un ami, mon école, on arrive, en hiver.">&#128264;</button></i></div><div class="regle"><b>6. Trois liaisons interdites</b>Parfois, la lettre reste endormie&nbsp;: c'est obligatoire.<i>jamais après <em>et</em>&nbsp;: un homme et | une femme &middot; jamais devant un <em>h aspiré</em>&nbsp;: les | haricots &middot; jamais après un nom au singulier&nbsp;: un étudiant | intelligent <button class="audio" type="button" data-say="Un homme et une femme. Les haricots. Un étudiant intelligent.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">seize mots et formules pour parler de la liaison</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#128164; Les lettres qui dorment <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="une liaison"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une liaison</span><span class="en">a liaison, a linking sound</span></span></div>
+<div class="mot" data-say-host="une lettre muette"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une lettre muette</span><span class="en">a silent letter</span><span class="ex">le s de « Paris »</span></span></div>
+<div class="mot" data-say-host="une voyelle"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une voyelle</span><span class="en">a vowel</span><span class="ex">a, e, i, o, u</span></span></div>
+<div class="mot" data-say-host="une consonne"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une consonne</span><span class="en">a consonant</span></span></div>
+<div class="mot" data-say-host="attacher , relier"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">attacher · relier</span><span class="en">to link two words</span></span></div>
+<div class="mot" data-say-host="se réveiller"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">se réveiller</span><span class="en">to wake up</span><span class="ex">La lettre se réveille.</span></span></div>
+<div class="mot" data-say-host="dormir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">dormir</span><span class="en">to sleep</span><span class="ex">Le « t » dort.</span></span></div>
+<div class="mot" data-say-host="un h muet"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un h muet</span><span class="en">a mute h</span><span class="ex">l'hôtel, un homme</span></span></div>
+<div class="mot" data-say-host="un h aspiré"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un h aspiré</span><span class="en">an aspirated h</span><span class="ex">les | haricots, le | héros</span></span></div>
+<div class="mot" data-say-host="obligatoire"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">obligatoire</span><span class="en">compulsory</span></span></div>
+<div class="mot" data-say-host="interdit , interdite"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">interdit · interdite</span><span class="en">forbidden</span></span></div>
+<div class="mot" data-say-host="Nous avons…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Nous avons…</span><span class="en">We have…</span><span class="ex">nous‿avons</span></span></div>
+<div class="mot" data-say-host="Vous êtes…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Vous êtes…</span><span class="en">You are…</span><span class="ex">vous‿êtes</span></span></div>
+<div class="mot" data-say-host="Ils ont…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Ils ont…</span><span class="en">They have…</span><span class="ex">ils‿ont</span></span></div>
+<div class="mot" data-say-host="C&#x27;est un…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">C'est un…</span><span class="en">It's a…</span><span class="ex">c'est‿un ami</span></span></div>
+<div class="mot" data-say-host="Quand il arrive…"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">Quand il arrive…</span><span class="en">When he arrives…</span><span class="ex">quand‿il</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans « je sais » ou « à revoir ».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["une liaison", "a liaison, a linking sound"], ["une lettre muette", "a silent letter"], ["une voyelle", "a vowel"], ["une consonne", "a consonant"], ["attacher · relier", "to link two words"], ["se réveiller", "to wake up"], ["dormir", "to sleep"], ["un h muet", "a mute h"], ["un h aspiré", "an aspirated h"], ["obligatoire", "compulsory"], ["interdit · interdite", "forbidden"], ["Nous avons…", "We have…"], ["Vous êtes…", "You are…"], ["Ils ont…", "They have…"], ["C'est un…", "It's a…"], ["Quand il arrive…", "When he arrives…"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">six exercices autocorrigés &middot; 40 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Mot &#8596; définition</h2>
+<p class="lead">8 points &middot; Clique un mot à gauche, puis sa définition à droite.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["une liaison", "on attache la fin d'un mot au mot suivant"], ["une lettre muette", "on l'écrit mais on ne l'entend pas"], ["une voyelle", "a, e, i, o, u"], ["un h muet", "on fait la liaison : les‿hôtels"], ["un h aspiré", "pas de liaison : les | haricots"], ["obligatoire", "il faut le faire, toujours"], ["interdit", "il ne faut jamais le faire"], ["se réveiller", "la lettre se met à se prononcer"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Liaison ou pas&nbsp;?</h2>
+<p class="lead">8 points &middot; Écoute le groupe de mots et choisis.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="liaison" data-note="les‿amis : « z »."><span><button class="audio" type="button" data-say="les amis" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> les amis</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="pas de liaison" data-note="Devant une consonne, le s dort."><span><button class="audio" type="button" data-say="les livres" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> les livres</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="liaison" data-note="vous‿êtes : « z »."><span><button class="audio" type="button" data-say="vous êtes" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> vous êtes</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="pas de liaison" data-note="« p » n&#x27;est pas une voyelle."><span><button class="audio" type="button" data-say="vous parlez" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> vous parlez</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="liaison" data-note="grand‿appartement : « t »."><span><button class="audio" type="button" data-say="un grand appartement" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> un grand appartement</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="pas de liaison" data-note="Devant « g », le d dort."><span><button class="audio" type="button" data-say="un grand garçon" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> un grand garçon</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="liaison" data-note="mon‿école : le n se prononce."><span><button class="audio" type="button" data-say="mon école" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> mon école</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+<div class="q" data-answer="pas de liaison" data-note="Devant « f », rien."><span><button class="audio" type="button" data-say="mon frère" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> mon frère</span><div class="opts"><button class="opt" type="button">liaison</button><button class="opt" type="button">pas de liaison</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Quel son entends-tu&nbsp;?</h2>
+<p class="lead">6 points &middot; La lettre réveillée se dit « z » ou « t »&nbsp;?</p>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-answer="z" data-note="deu&lt;b&gt;x&lt;/b&gt;‿amis : x &amp;rarr; z."><span><button class="audio" type="button" data-say="deux amis" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> deux amis</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+<div class="q" data-answer="t" data-note="peti&lt;b&gt;t&lt;/b&gt;‿enfant : t &amp;rarr; t."><span><button class="audio" type="button" data-say="un petit enfant" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> un petit enfant</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+<div class="q" data-answer="z" data-note="nou&lt;b&gt;s&lt;/b&gt;‿avons : s &amp;rarr; z."><span><button class="audio" type="button" data-say="nous avons" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> nous avons</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+<div class="q" data-answer="t" data-note="quan&lt;b&gt;d&lt;/b&gt;‿il : d &amp;rarr; t."><span><button class="audio" type="button" data-say="quand il arrive" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> quand il arrive</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+<div class="q" data-answer="z" data-note="che&lt;b&gt;z&lt;/b&gt;‿elle : z &amp;rarr; z."><span><button class="audio" type="button" data-say="chez elle" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> chez elle</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+<div class="q" data-answer="t" data-note="c&#x27;es&lt;b&gt;t&lt;/b&gt;‿une : t &amp;rarr; t."><span><button class="audio" type="button" data-say="c'est une amie" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> c'est une amie</span><div class="opts"><button class="opt" type="button">z</button><button class="opt" type="button">t</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> Liaison interdite</h2>
+<p class="lead">6 points &middot; Dans quel groupe la liaison est-elle <b>interdite</b>&nbsp;?</p>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="un homme et une femme" data-note="Jamais de liaison après « et »."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">un homme et une femme</button><button class="opt" type="button">les hôtels</button><button class="opt" type="button">nous avons</button></div><div class="vd"></div></div>
+<div class="q" data-answer="les haricots" data-note="« haricot » commence par un h aspiré."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">les haricots</button><button class="opt" type="button">les enfants</button><button class="opt" type="button">des amis</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un étudiant intelligent" data-note="Pas de liaison après un nom au singulier."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">un étudiant intelligent</button><button class="opt" type="button">un grand ami</button><button class="opt" type="button">mon école</button></div><div class="vd"></div></div>
+<div class="q" data-answer="le héros arrive" data-note="« héros » : h aspiré."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">le héros arrive</button><button class="opt" type="button">les hommes arrivent</button><button class="opt" type="button">vous êtes là</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Paris et Avignon" data-note="Après « et », jamais."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">Paris et Avignon</button><button class="opt" type="button">Paris est grand</button><button class="opt" type="button">deux heures</button></div><div class="vd"></div></div>
+<div class="q" data-answer="un garçon intelligent" data-note="Nom singulier + adjectif : pas de liaison."><span>Lequel&nbsp;?</span><div class="opts"><button class="opt" type="button">un garçon intelligent</button><button class="opt" type="button">un petit enfant</button><button class="opt" type="button">ils ont</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Écoute et complète</h2>
+<p class="lead">6 points &middot; Écris le mot qui manque. Tu peux réécouter.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">arrive</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">avons</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">êtes</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">heures</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ont</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">un</span></div><div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-note="Nous‿avons."><button class="audio" type="button" data-say="Nous avons deux amis." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="avons" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="Vous‿êtes."><button class="audio" type="button" data-say="Vous êtes prêts ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="êtes|etes" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="Ils‿ont."><button class="audio" type="button" data-say="Ils ont un grand appartement." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ont" size="6" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="C&#x27;est‿un ami."><button class="audio" type="button" data-say="C&#x27;est un ami." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un" size="5" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="Quand‿il arrive."><button class="audio" type="button" data-say="Quand il arrive, on mange." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="arrive" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="six‿heures."><button class="audio" type="button" data-say="Il est six heures." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="heures" size="8" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<h2 class="sec" id="exF"><span class="n">6</span> À la porte &middot; dialogue à trous</h2>
+<p class="lead">6 points &middot; Complète avec les mots de l'encadré.</p>
+<div class="pastille"><span>êtes</span><span>avons</span><span>ont</span><span>heures</span><span>amis</span><span>un</span></div>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="Vous‿êtes : liaison en « z ».">— Bonjour&nbsp;! Vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="êtes|etes" size="7" autocomplete="off" spellcheck="false"></span> les parents de Tiên&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="Nous‿avons.">— Oui&nbsp;! Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="avons" size="7" autocomplete="off" spellcheck="false"></span> une table pour tout le monde.<div class="vd"></div></div>
+<div class="q" data-note="Vos‿amis.">— Vos <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="amis" size="6" autocomplete="off" spellcheck="false"></span> arrivent à quelle heure&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="six‿heures : le x se réveille.">— À six <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="heures" size="7" autocomplete="off" spellcheck="false"></span>, comme d'habitude.<div class="vd"></div></div>
+<div class="q" data-note="Ils‿ont, les voisins‿ont.">— Les voisins <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ont" size="5" autocomplete="off" spellcheck="false"></span> déjà sonné&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="C&#x27;est‿un.">— Non. C'est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un" size="4" autocomplete="off" spellcheck="false"></span> grand immeuble, ils montent encore&nbsp;!<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">trente secondes à voix haute &middot; pas d'écrit dans cette leçon</span></div>
+<h2 class="sec" id="prod"><span class="n">&#128483;&#65039;</span> À l'oral</h2>
+<p class="lead">Trois consignes. Écoute le modèle, puis dis-le toi-même à voix haute.</p>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Les amis. Deux heures. Nous avons. Vous êtes."><strong>1.</strong> Dis ces groupes avec la liaison&nbsp;: les&#8255;amis, deux&#8255;heures, nous&#8255;avons, vous&#8255;êtes. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Deux amis. Deux livres. Mon école. Mon frère."><strong>2.</strong> Compare à voix haute&nbsp;: «&nbsp;deux&#8255;amis&nbsp;» et «&nbsp;deux | livres&nbsp;», «&nbsp;mon&#8255;école&nbsp;» et «&nbsp;mon | frère&nbsp;». <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Nous avons une grande famille. Ils ont deux enfants. C&#x27;est un cousin."><strong>3.</strong> Présente ta famille en trois phrases avec «&nbsp;nous&#8255;avons&nbsp;», «&nbsp;ils&#8255;ont&nbsp;» et «&nbsp;c'est&#8255;un&nbsp;». <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.1</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 45;</script>
 <script>
 (function(){
+"use strict";
 
-  /* ---------------- Speech ---------------- */
-  var frVoice = null;
-  function loadVoices(){
-    if(!('speechSynthesis' in window)) return;
-    var voices = window.speechSynthesis.getVoices();
-    frVoice = voices.find(function(v){ return v.lang === 'fr-FR'; }) ||
-              voices.find(function(v){ return v.lang && v.lang.indexOf('fr') === 0; }) || null;
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
+
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
+        });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
+    }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
   }
-  if('speechSynthesis' in window){
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
+
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
   }
-  function speak(text){
-    if(!('speechSynthesis' in window)){
-      alert('Text-to-speech is not available in this browser. Try Chrome or Edge.');
+  return "non";
+}
+window.juge = juge;
+
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
+  });
+}
+
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
+
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
+
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
+
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
+      }
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
       return;
     }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'fr-FR';
-    if(frVoice) u.voice = frVoice;
-    u.rate = 0.85;
-    window.speechSynthesis.speak(u);
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
   }
-  window.speak = speak;
-
-  function esc(s){ return s.replace(/'/g,"\\'"); }
-
-  function speakerSvg(){
-    return '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M1 4.5H3L6 2V10L3 7.5H1V4.5Z" fill="currentColor"/><path d="M8 4.2C8.6 4.7 9 5.3 9 6C9 6.7 8.6 7.3 8 7.8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>';
-  }
-
-  function chip(word, ipa){
-    return '<button class="chip" onclick="speak(\''+esc(word)+'\')" title="Play pronunciation">' +
-      '<span class="chip-icon">'+speakerSvg()+'</span>' +
-      '<span class="chip-word">'+word+'</span>' +
-      (ipa ? '<span class="chip-ipa">['+ipa+']</span>' : '') +
-      '</button>';
-  }
-
-  function sleepTile(letter, example, note){
-    return '<div class="sleep-tile">' +
-      '<div class="letter">'+letter+'</div>' +
-      '<div class="dots">z z z</div>' +
-      '<div class="ex">'+chip(example)+'</div>' +
-      (note ? '<div style="font-size:.6875rem;color:var(--ink-soft);margin-top:6px;">'+note+'</div>' : '') +
-      '</div>';
-  }
-
-  function wordCard(word, displayHtml, ipa){
-    var id = 'wc'+(Math.random()+'').slice(2,9);
-    return '<div class="word-card">' +
-      '<div class="w" id="'+id+'">'+word+'</div>' +
-      '<div>' +
-      '<button class="reveal-btn" onclick="revealWord(\''+id+'\',\''+esc(displayHtml)+'\')">Reveal silent letter</button>' +
-      '<button class="play-btn" onclick="speak(\''+esc(word)+'\')">'+speakerSvg()+' Play</button>' +
-      '</div>' +
-      (ipa ? '<div class="chip-ipa" style="margin-top:6px;">['+ipa+']</div>' : '') +
-      '</div>';
-  }
-  window.revealWord = function(id, html){
-    document.getElementById(id).innerHTML = html;
-  };
-
-  function liaisonDemo(w1Rest, w1Sleep, w2, sound, full){
-    // w1Rest = part of word1 before the sleeping letter, w1Sleep = the sleeping letter(s)
-    return '<div class="liaison-card">' +
-      '<div class="liaison-words">' + w1Rest + '<span class="w1-end">'+w1Sleep+'</span>&nbsp;'+w2+'</div>' +
-      '<div class="liaison-arrow">wakes up as&hellip;</div>' +
-      '<div class="liaison-result">' + w1Rest + '<span class="woke">'+sound+'</span>&#8209;'+w2+'</div>' +
-      '<div class="liaison-sound">liaison sound: ['+sound+']</div>' +
-      '<div class="play-line" onclick="speak(\''+esc(full)+'\')">'+speakerSvg()+' Hear it linked</div>' +
-      '</div>';
-  }
-
-  function vocabList(pairs){
-    return '<ul class="vocab-list">' + pairs.map(function(p){
-      return '<li class="vocab-item"><span class="vocab-fr">'+chip(p[0])+'</span><span class="vocab-en">'+p[1]+'</span></li>';
-    }).join('') + '</ul>';
-  }
-
-  var qCounter = 0;
-  var score = { correct:0, answered:0 };
-  function quiz(question, options, correctIndex, opts){
-    opts = opts || {};
-    var qid = 'q'+(qCounter++);
-    var optsHtml = options.map(function(opt,i){
-      return '<button class="quiz-opt" data-qid="'+qid+'" data-correct="'+(i===correctIndex)+'" onclick="answerQuiz(this)">'+opt+'</button>';
-    }).join('');
-    var audioBtn = opts.audio ?
-      '<span class="listen-line" onclick="speak(\''+esc(opts.audio)+'\')">'+speakerSvg()+' Listen</span><br>' : '';
-    return '<div class="quiz-card" id="'+qid+'-wrap">' +
-      audioBtn +
-      '<div class="quiz-q">'+question+'</div>' +
-      '<div class="quiz-opts" id="'+qid+'">'+optsHtml+'</div>' +
-      '<div class="quiz-feedback" id="'+qid+'-fb"></div>' +
-      '</div>';
-  }
-  window.answerQuiz = function(btn){
-    var group = btn.parentElement;
-    if(group.dataset.answered) return;
-    group.dataset.answered = '1';
-    var isCorrect = btn.dataset.correct === 'true';
-    Array.prototype.forEach.call(group.children, function(b){
-      b.disabled = true;
-      if(b.dataset.correct === 'true') b.classList.add('correct');
-    });
-    if(!isCorrect) btn.classList.add('wrong');
-    var fb = document.getElementById(group.id+'-fb');
-    fb.textContent = isCorrect ? 'Correct!' : 'Not quite — the right answer is highlighted in green.';
-    score.answered++;
-    if(isCorrect) score.correct++;
-    updateScorePill();
-  
-    if(window.__gtMark){
-      var __gtQuizWrap = document.getElementById(group.id + '-wrap');
-      var __gtQtext = '';
-      if(__gtQuizWrap){ var __gtQEl = __gtQuizWrap.querySelector('.quiz-q'); if(__gtQEl) __gtQtext = __gtQEl.textContent; }
-      window.__gtMark(group.id, isCorrect ? [] : [__gtQtext]);
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
     }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
 };
-  function updateScorePill(){
-    var el = document.getElementById('scorePill');
-    if(el) el.textContent = 'Practice score: ' + score.correct + '/' + score.answered;
-    var fs = document.getElementById('finalScoreNum');
-    if(fs) fs.textContent = score.correct + '/' + score.answered;
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
+    });
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
+    });
   }
-
-  /* ---------------- Content data ---------------- */
-  var S = [];
-
-  // 0 — Welcome
-  S.push({
-    tag:'Welcome', minutes:3, kicker:'ORIENTATION',
-    title:'The letters that sleep — and the ones that wake up',
-    lede:'Today\'s lesson uses the story of a very grumpy wolf who hates Noël to teach one of French\'s most musical habits: liaison — the moment a normally silent final letter "wakes up" and links smoothly into the next word.',
-    body:function(){
-      return '<div class="section-block">'+
-        '<div class="section-label">Today\'s stops</div>'+
-        '<ul class="obj-list">'+
-          '<li data-n="1">Spot the "sleeping" final letters: «-s -x -t -d -e -p -z» that go silent at the end of a word.</li>'+
-          '<li data-n="2">Learn the two liaison rules: «-s/-x/-z» + vowel &rarr; [z], and «-d/-t» + vowel &rarr; [t].</li>'+
-          '<li data-n="3">Read two passages from <em>Le loup qui n\'aimait pas Noël</em> — first spotting sleeping letters, then spotting liaisons.</li>'+
-          '<li data-n="4">Practice hearing and producing liaison out loud, together.</li>'+
-        '</ul>'+
-        '</div>'+
-        '<div class="callout" style="margin-top:22px;">Click any word chip throughout this lesson to hear it spoken aloud.</div>';
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
+    }
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
     }
   });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
 
-  // 1 — Warm-up: silent final letters
-  S.push({
-    tag:'Stop 1', minutes:6, kicker:'WARM-UP · SILENT LETTERS',
-    title:'Say it without the last letter',
-    lede:'Lots of French words end in a letter that is never pronounced. Before we can talk about liaison, we need to be able to spot these "sleeping" letters. Look at each word — can you guess which final letter goes silent? Click to check, then click play to hear it confirmed.',
-    body:function(){
-      return '<div class="section-block"><div class="word-grid">'+
-        wordCard('Paris', 'Pari<span class=\'silent\'>s</span>')+
-        wordCard('froid', 'froi<span class=\'silent\'>d</span>')+
-        wordCard('Bordeaux', 'Bordea<span class=\'silent\'>ux</span>')+
-        wordCard('trop', 'tro<span class=\'silent\'>p</span>')+
-        wordCard('Étretat', 'Étreta<span class=\'silent\'>t</span>')+
-        wordCard('bienvenue', 'bienvenu<span class=\'silent\'>e</span>')+
-        wordCard('poste', 'post<span class=\'silent\'>e</span>')+
-        wordCard('trois', 'troi<span class=\'silent\'>s</span>')+
-        wordCard('chaud', 'chau<span class=\'silent\'>d</span>')+
-        wordCard('restaurant', 'restauran<span class=\'silent\'>t</span>')+
-        wordCard('beaucoup', 'beaucou<span class=\'silent\'>p</span>')+
-        '</div></div>'+
-        '<div class="callout">Notice a pattern? Every silent letter you just found is one of just a handful of repeat offenders — that\'s exactly what we look at next.</div>';
-    }
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
   });
-
-  // 2 — Concept: les lettres qui dorment
-  S.push({
-    tag:'Stop 2', minutes:5, kicker:'CONCEPT · LES LETTRES QUI DORMENT',
-    title:'Seven letters that go silent at the end of a word',
-    lede:'In French, a short list of final letters "fall asleep" almost every time they land at the end of a word: «-s, -x, -t, -d, -e, -p, -z». Learn to recognize this short list and half of French pronunciation gets easier overnight.',
-    body:function(){
-      return '<div class="section-block"><div class="sleep-row">'+
-        sleepTile('s','Paris')+
-        sleepTile('x','deux')+
-        sleepTile('t','petit')+
-        sleepTile('d','grand')+
-        sleepTile('e','porte')+
-        sleepTile('p','trop')+
-        sleepTile('z','chez')+
-        '</div></div>'+
-        '<div class="callout">Keep this list of seven in the back of your mind — every one of them is about to reappear as the letters that <em>can</em> wake up in the next few stops.</div>';
-    }
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
   });
-
-  // 3 — Story part 1 + vocab
-  S.push({
-    tag:'Stop 3', minutes:6, kicker:'STORY · PART 1',
-    title:'Le loup qui n’aimait pas Noël',
-    lede:'Our first reading, from a French children\'s book about a wolf who hates Christmas. Listen once with the passage covered, then follow along — the muted, crossed-out letters are the "sleeping" letters you just learned to spot.',
-    body:function(){
-      return '<div class="section-block">'+
-        '<div class="section-label">The wolf who didn\'t like Christmas</div>'+
-        '<div class="passage">Il éta<span class="m-sleep">t</span> une foi<span class="m-sleep">s</span> un gro<span class="m-sleep">s</span> loup noir qui n’aimai<span class="m-sleep">t</span> pas Noël. Il s’appelait Loup. À Noël, il y avai<span class="m-sleep">t</span> tro<span class="m-sleep">p</span> de lumière<span class="m-sleep">s</span>, tro<span class="m-sleep">p</span> de chanson<span class="m-sleep">s</span>, tro<span class="m-sleep">p</span> de décoration<span class="m-sleep">s</span>. Vraimen<span class="m-sleep">t</span>, cette fêt<span class="m-sleep">e</span> lui donnait mal à la têt<span class="m-sleep">e</span>. Et plus décembre approchai<span class="m-sleep">t</span>, plus Loup se renfrognai<span class="m-sleep">t</span>. Ce matin-là, quand Loup se réveilla, tou<span class="m-sleep">t</span> éta<span class="m-sleep">t</span> blanc dans la forêt. Enchanté, il s’habilla chaudemen<span class="m-sleep">t</span> et sortit se promener.'+
-        '<div class="listen-line" onclick="speak(\'Il était une fois un gros loup noir qui n\\\'aimait pas Noël. Il s\\\'appelait Loup. À Noël, il y avait trop de lumières, trop de chansons, trop de décorations. Vraiment, cette fête lui donnait mal à la tête. Et plus décembre approchait, plus Loup se renfrognait. Ce matin-là, quand Loup se réveilla, tout était blanc dans la forêt. Enchanté, il s\\\'habilla chaudement et sortit se promener.\')">'+speakerSvg()+' Listen to the full passage</div>'+
-        '<div class="legend-line"><span class="legend-swatch"><span class="sample">éta<span class="m-sleep">t</span></span> — sleeping letter, not pronounced</span></div>'+
-        '</div>'+
-        '</div>'+
-        '<div class="section-block two-col">'+
-          '<div><div class="section-label">Vocabulary</div>'+
-            vocabList([['trop','too much'],['beaucoup','many, a lot'],['la forêt','forest'],['la fête','celebration']])+
-          '</div>'+
-          '<div><div class="section-label">&nbsp;</div>'+
-            vocabList([['le matin','morning'],['mal à la tête','headache'],['vraiment','really'],['approcher','to get close to']])+
-          '</div>'+
-        '</div>'+
-        '<div class="section-block">'+
-          vocabList([['il y a','there is / there are'],['se renfrogner','to scowl'],['se réveiller','to wake up'],['s’habiller','to get dressed'],['chaud','hot']])+
-        '</div>';
-    }
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
   });
-
-  // 4 — Liaison concept
-  S.push({
-    tag:'Stop 4', minutes:5, kicker:'CONCEPT · LA LIAISON',
-    title:'Sleeping letters can wake up',
-    lede:'Here is the twist: when a word ending in one of those sleeping letters is followed by a word that starts with a vowel sound, the sleeping letter often wakes up — and links the two words into one smooth sound. This is called liaison.',
-    body:function(){
-      return '<div class="section-block">'+
-        liaisonDemo('le', 's', 'opéras', 'z', 'les opéras')+
-        '</div>'+
-        '<div class="callout"><strong style="color:var(--ink);">les</strong> ends in a sleeping «s». <strong style="color:var(--ink);">opéras</strong> starts with the vowel «o». Put them next to each other and the «s» wakes up as a [z] sound: <span class="mono">le&#8209;z&#8209;opéras</span>.</div>'+
-        '<div class="section-block">'+
-        quiz('Liaison happens when a word ending in a sleeping letter meets a word that starts with&hellip;', ['another consonant','a vowel sound','a silent letter'], 1)+
-        '</div>';
-    }
-  });
-
-  // 5 — Rule 1: s/x/z -> z
-  S.push({
-    tag:'Stop 5', minutes:6, kicker:'RULE 1 · «-s», «-x», «-z» + VOYELLE',
-    title:'Three spellings, one wake-up sound: [z]',
-    lede:'When a word ending in -s, -x, or -z meets a vowel sound, it wakes up as [z] — no matter which of the three letters it started as.',
-    body:function(){
-      return '<div class="section-block"><div class="liaison-grid">'+
-        liaisonDemo('le', 's', 'amis', 'z', 'les amis')+
-        liaisonDemo('deu', 'x', 'amis', 'z', 'deux amis')+
-        liaisonDemo('di', 'x', 'ans', 'z', 'dix ans')+
-        '</div></div>'+
-        '<div class="section-block">'+
-        quiz('What sound does the liaison in "les amis" produce?', ['[s]','[z]','[t]'], 1, {audio:'les amis'})+
-        quiz('"dix ans" (ten years) links its final «x» into which sound?', ['[t]','[s]','[z]'], 2, {audio:'dix ans'})+
-        '</div>';
-    }
-  });
-
-  // 6 — Rule 2: d/t -> t
-  S.push({
-    tag:'Stop 6', minutes:6, kicker:'RULE 2 · «-d», «-t» + VOYELLE',
-    title:'Two spellings, one wake-up sound: [t]',
-    lede:'The same idea applies to -d and -t: in front of a vowel sound, both wake up as the same [t] sound.',
-    body:function(){
-      return '<div class="section-block"><div class="liaison-grid">'+
-        liaisonDemo('peti', 't', 'ami', 't', 'petit ami')+
-        liaisonDemo('gran', 'd', 'ami', 't', 'grand ami')+
-        liaisonDemo('tou', 't', 'est bon', 't', 'tout est bon')+
-        '</div></div>'+
-        '<div class="callout">Notice: «grand» ends in the letter «d», but the liaison sound is still [t], not [d] — the ear always hears [t] for both -d and -t liaisons.</div>'+
-        '<div class="section-block">'+
-        quiz('"grand ami" links its final «d» into which sound?', ['[d]','[t]','[z]'], 1, {audio:'grand ami'})+
-        quiz('Which pair of letters both wake up as the SAME [t] sound?', ['-s and -x','-d and -t','-e and -p'], 1)+
-        '</div>';
-    }
-  });
-
-  // 7 — Story part 2 + vocab, liaisons marked
-  S.push({
-    tag:'Stop 7', minutes:6, kicker:'STORY · PART 2',
-    title:'Le loup qui n’aimait pas Noël — the wolf meets his friends',
-    lede:'The story continues — and this time, listen for the liaisons. Every underlined red link below is a sleeping letter that woke up.',
-    body:function(){
-      return '<div class="section-block">'+
-        '<div class="section-label">Continued&hellip;</div>'+
-        '<div class="passage">&laquo; You-hou&nbsp;! Lou-oup&nbsp;! &raquo; &mdash; Salu<span class="m-sleep">t</span> <span class="m-liaison">les_ami</span><span class="m-sleep">s</span>&nbsp;! fi<span class="m-sleep">t</span> Loup en découvran<span class="m-sleep">t</span> Maîtr<span class="m-sleep">e</span> Hibou e<span class="m-sleep">t</span> Valentin perché<span class="m-sleep">s</span> <span class="m-liaison">tout_en</span> hau<span class="m-sleep">t</span> d’un sapin. Voule<span class="m-sleep">z</span>-vou<span class="m-sleep">s</span> fair<span class="m-sleep">e</span> un<span class="m-sleep">e</span> bataill<span class="m-sleep">e</span> de boule<span class="m-sleep">s</span> de neig<span class="m-sleep">e</span> avec moi&nbsp;? &mdash; Désolé, Lou<span class="m-sleep">p</span>, mai<span class="m-sleep">s</span> <span class="m-liaison">nous_installon</span><span class="m-sleep">s</span> le<span class="m-sleep">s</span> guirlande<span class="m-sleep">s</span> lumineuse<span class="m-sleep">s</span> pour Noël. Tu vien<span class="m-sleep">s</span> <span class="m-liaison">nous_aider</span>&nbsp;? &mdash; Certainemen<span class="m-sleep">t</span> pa<span class="m-sleep">s</span>&nbsp;! répondi<span class="m-sleep">t</span> Lou<span class="m-sleep">p</span>. Je détest<span class="m-sleep">e</span> Noël. &raquo;'+
-        '<div class="listen-line" onclick="speak(\'Salut les amis ! fit Loup en découvrant Maître Hibou et Valentin perchés tout en haut d\\\'un sapin. Voulez-vous faire une bataille de boules de neige avec moi ? Désolé, Loup, mais nous installons les guirlandes lumineuses pour Noël. Tu viens nous aider ? Certainement pas ! répondit Loup. Je déteste Noël.\')">'+speakerSvg()+' Listen to the full passage</div>'+
-        '<div class="legend-line"><span class="legend-swatch"><span class="sample">le<span class="m-sleep">s</span></span> sleeping letter, not pronounced</span><span class="legend-swatch"><span class="sample m-liaison">les_amis</span> a liaison — two words linked into one sound</span></div>'+
-        '</div>'+
-        '</div>'+
-        '<div class="section-block">'+
-          '<div class="section-label">Vocabulary</div>'+
-          vocabList([['un sapin','a Christmas tree'],['une bataille de boules de neige','a snowball fight'],['des guirlandes lumineuses','Christmas lights'],['désolé','sorry'],['l’arbre','tree']])+
-        '</div>'+
-        '<div class="section-block">'+
-        quiz('"les amis" in this passage links with which sound?', ['[t]','[z]','[s]'], 1)+
-        '</div>';
-    }
-  });
-
-  // 8 — Read aloud practice
-  S.push({
-    tag:'Stop 8', minutes:6, kicker:'READ ALOUD',
-    title:'Now you find the liaisons',
-    lede:'Same passage, links removed. Read it aloud as a class first, then in pairs — see if you can hear (and produce) the four liaisons yourselves before checking the answer below.',
-    body:function(){
-      return '<div class="section-block">'+
-        '<div class="passage">&laquo; You-hou&nbsp;! Lou-oup&nbsp;! &raquo; &mdash; Salut les amis&nbsp;! fit Loup en découvrant Maître Hibou et Valentin perchés tout en haut d’un sapin. Voulez-vous faire une bataille de boules de neige avec moi&nbsp;? &mdash; Désolé, Loup, mais nous installons les guirlandes lumineuses pour Noël. Tu viens nous aider&nbsp;? &mdash; Certainement pas&nbsp;! répondit Loup. Je déteste Noël. &raquo;'+
-        '<div class="listen-line" onclick="speak(\'Salut les amis ! fit Loup en découvrant Maître Hibou et Valentin perchés tout en haut d\\\'un sapin. Voulez-vous faire une bataille de boules de neige avec moi ? Désolé, Loup, mais nous installons les guirlandes lumineuses pour Noël. Tu viens nous aider ? Certainement pas ! répondit Loup. Je déteste Noël.\')">'+speakerSvg()+' Listen again</div>'+
-        '</div>'+
-        '</div>'+
-        '<div class="section-block">'+
-        '<button class="nav-btn ghost" id="revealAnswerBtn" onclick="document.getElementById(\'answerPassage\').style.display=\'block\'; this.style.display=\'none\';">Reveal the four liaisons</button>'+
-        '<div id="answerPassage" class="passage" style="display:none; margin-top:14px;">&laquo; You-hou&nbsp;! Lou-oup&nbsp;! &raquo; &mdash; Salut <span class="m-liaison">les_amis</span>&nbsp;! fit Loup en découvrant Maître Hibou et Valentin perchés <span class="m-liaison">tout_en</span> haut d’un sapin&hellip; mais <span class="m-liaison">nous_installons</span> les guirlandes&hellip; Tu viens <span class="m-liaison">nous_aider</span>&nbsp;?</div>'+
-        '</div>'+
-        '<div class="callout">Classroom routine: one volunteer reads with liaisons deliberately exaggerated, then the whole class reads together at natural speed.</div>';
-    }
-  });
-
-  // 9 — wrap up
-  S.push({
-    tag:'Stop 9', minutes:6, kicker:'WRAP-UP',
-    title:'One last check before we go',
-    lede:'A final mixed round, then a look at what\'s next.',
-    body:function(){
-      return '<div class="section-block">'+
-        quiz('Which seven letters are the "sleeping letters" at the end of a French word?', ['-s -x -t -d -e -p -z','-a -i -o -u -y','-r -l -m -n'], 0)+
-        quiz('"deux amis" — what sound does the liaison make?', ['[t]','[z]','[d]'], 1, {audio:'deux amis'})+
-        quiz('"petit ami" — what sound does the liaison make?', ['[t]','[d]','[z]'], 0, {audio:'petit ami'})+
-        '</div>'+
-        '<div class="section-block" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">'+
-        '<div class="final-score"><span class="num" id="finalScoreNum">0/0</span><span style="color:var(--ink-soft); font-size:.8125rem;">practice questions correct today</span></div>'+
-        '</div>'+
-        '<div class="section-block callout" style="border-color:var(--indigo); border-left-color:var(--indigo);">'+
-        '<strong style="color:var(--indigo); font-family:\'Fraunces\',serif; font-size:1rem;">Next lesson: Se présenter</strong><br>'+
-        'We\'ll put our new sounds to work introducing ourselves in French.'+
-        '</div>';
-    }
-  });
-
-  /* ---------------- Render ---------------- */
-  var current = 0;
-  var rail = document.getElementById('rail');
-  var stage = document.getElementById('stage');
-  var cum = [];
-  (function(){ var t=0; S.forEach(function(s){ cum.push(t); t+=s.minutes; }); })();
-
-  function mm(n){ return (n<10?'0':'')+n+':00'; }
-
-  function renderRail(){
-    rail.innerHTML = S.map(function(s,i){
-      var cls = 'rail-item' + (i===current?' active':'') + (i<current?' done':'');
-      return '<button class="'+cls+'" onclick="goTo('+i+')">'+
-        '<span class="rail-num">'+(i+1)+'</span>'+
-        '<span class="rail-text"><span class="rail-title">'+s.kicker.replace(/«|»/g,'')+'</span>'+
-        '<span class="rail-time">'+mm(cum[i])+'&ndash;'+mm(cum[i]+s.minutes)+'</span></span>'+
-        '</button>';
-    }).join('');
-  }
-
-  function renderStage(){
-    var s = S[current];
-    stage.innerHTML =
-      '<div class="kicker">'+s.tag.toUpperCase()+' &nbsp;·&nbsp; '+s.kicker+'<span class="badge-time">'+s.minutes+' min</span></div>'+
-      '<h2>'+s.title+'</h2>'+
-      '<p class="stage-lede">'+s.lede+'</p>'+
-      s.body()+
-      '<div class="stage-nav">'+
-        '<button class="nav-btn ghost" onclick="goTo('+(current-1)+')" '+(current===0?'disabled':'')+'>&larr; Back</button>'+
-        '<span class="score-pill" id="scorePill">Practice score: '+score.correct+'/'+score.answered+'</span>'+
-        (current===S.length-1 ?
-          '<button class="nav-btn" onclick="goTo(0)">Restart lesson &#8635;</button>' :
-          '<button class="nav-btn" onclick="goTo('+(current+1)+')">Next stop &rarr;</button>')+
-      '</div>';
-    var fs = document.getElementById('finalScoreNum');
-    if(fs) fs.textContent = score.correct+'/'+score.answered;
-    var fillEl = document.getElementById('progressFill');
-    if(fillEl) fillEl.style.width = (((current+1)/S.length)*100)+'%';
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  window.goTo = function(i){
-    if(i<0 || i>=S.length) return;
-    current = i;
-    renderRail();
-    renderStage();
-  };
-
-  renderRail();
-  renderStage();
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
 
 })();
 </script>
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
+(function(){
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
 
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
+  });
+})();
+</script>
 <script src="../../assets/i18n.js?v=3"></script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>

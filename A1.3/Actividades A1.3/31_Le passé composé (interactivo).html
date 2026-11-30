@@ -1,8 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:.875rem -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le passé composé &middot; A1.3</title>
+<style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css">
-</head><body>
+<script src="../../assets/tts.js?v=3"></script>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -112,825 +121,1186 @@
   }
 })();
 </script>
-<title>Le Passé Composé</title>
+
 <style>
-  
-  :root{
-    --bg:#EAF2FE;
-    --paper:#ffffff;
-    --paper-2:#F5F9FF;
-    --ink:#393B66;
-    --ink-soft:#646363;
-    --line:#D5E3F8;
-    --bleu:#393B66;
-    --rouge:#378EF6;
-    --accent:#393B66;
-    --accent-ink:#393B66;
-    --green:#3f8f6d;
-    --green-bg:#e7f3ed;
-    --red:#ED2939;
-    --red-bg:#fdecec;
-    --shadow: 0 1px 2px rgba(57,59,102,.06), 0 8px 24px -12px rgba(57,59,102,.18);
+:root{
+  --bleu:#002395; --blanc:#ffffff; --rouge:#ED2939;
+  --bg:#f4f5f7; --card:#ffffff; --card-2:#fafbfc;
+  --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb;
+  --ok:#0f9d58; --okbg:#e8f5ee; --ko:#d93025; --kobg:#fdecea;
+  --radius:14px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+    --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+    --bleu:#5b7cff; --rouge:#ff6b78;
+    --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1D1F3A;
-      --paper:#2A2C50;
-      --paper-2:#31345E;
-      --ink:#F4F6FF;
-      --ink-soft:#B8B8B8;
-      --line:#3F4278;
-      --bleu:#378EF6;
-      --rouge:#7DB6FA;
-      --accent:#7DB6FA;
-      --accent-ink:#7DB6FA;
-      --green:#63c299;
-      --green-bg:#173226;
-      --red:#ED2939;
-      --red-bg:#3a1418;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1D1F3A;
-    --paper:#2A2C50;
-    --paper-2:#31345E;
-    --ink:#F4F6FF;
-    --ink-soft:#B8B8B8;
-    --line:#3F4278;
-    --bleu:#378EF6;
-    --rouge:#7DB6FA;
-    --accent:#7DB6FA;
-    --accent-ink:#7DB6FA;
-    --green:#63c299;
-    --green-bg:#173226;
-    --red:#ED2939;
-    --red-bg:#3a1418;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px 90px;}
-  h1,h2,h3{font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; color:var(--ink);}
-  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:.7188rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); font-weight:600;}
-  code, .mono{font-family:'IBM Plex Mono', monospace;}
-
-  .stripe{height:8px; background:linear-gradient(90deg, var(--bleu) 33%, #ffffff 33%, #ffffff 66%, var(--rouge) 66%);}
-
-  .hero{
-    background: linear-gradient(180deg, var(--bleu) 0%, #000f42 100%);
-    color:#f3f5ff; padding:40px 20px 40px;
-  }
-  .hero-inner{max-width:900px; margin:0 auto;}
-  .hero h1{font-size:clamp(30px,4.4vw,44px); font-weight:600; color:#ffffff; letter-spacing:-.01em;}
-  .hero-meta{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap;}
-  .hero-meta div{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:#a9b6e8;}
-  .hero-meta b{display:block; color:#f3f5ff; font-size:.875rem; font-family:'Work Sans',sans-serif; font-weight:600; margin-top:2px;}
-
-  section{margin-top:46px;}
-  .wrap > section:first-of-type{margin-top:36px;}
-  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px;}
-  .sec-num{font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--accent-ink); font-weight:600;}
-  section h2{font-size:1.5625rem; font-weight:600;}
-  .sec-intro{color:var(--ink-soft); font-size:.9375rem; max-width:66ch; margin-top:6px;}
-  .sec-tag{font-family:'IBM Plex Mono',monospace; font-size:.6562rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); background:var(--paper-2); border:1px solid var(--line); border-radius:20px; padding:3px 11px; margin-left:2px;}
-
-  .card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:var(--shadow);}
-  .card + .card{margin-top:14px;}
-
-  table.poss{width:100%; border-collapse:collapse; margin-top:12px; font-size:.9062rem;}
-  table.poss th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.6562rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); padding:6px 10px; border-bottom:2px solid var(--line);}
-  table.poss td{padding:8px 10px; border-bottom:1px solid var(--line);}
-  table.poss tr:last-child td{border-bottom:none;}
-  table.poss .pron{color:var(--ink-soft); width:150px;}
-  table.poss .pos{font-weight:700; color:var(--accent-ink);}
-
-  .instr-box{border-left:3px solid var(--accent); background:var(--paper-2); border-radius:0 10px 10px 0; padding:14px 18px; margin:16px 0; font-size:.9062rem;}
-  .instr-box b{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
-  .instr-box s{color:var(--ink-soft);}
-
-  .note-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
-  @media (max-width:640px){.note-grid{grid-template-columns:1fr;}}
-  .note{background:var(--paper-2); border-radius:10px; padding:14px 16px; font-size:.8625rem;}
-  .note b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:6px;}
-  .note .fr{font-style:italic; color:var(--ink); display:block; margin-top:4px;}
-  .note .ex{padding:2px 0; font-size:.8438rem;}
-  .note .ex b{display:inline; font-family:'Work Sans',sans-serif; text-transform:none; letter-spacing:0; color:var(--ink); font-size:.8438rem;}
-
-  .maison{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
-  .maison-pair{background:var(--paper-2); border-radius:10px; padding:10px 14px; font-size:.8438rem; min-width:130px; text-align:center;}
-  .maison-pair .up{color:var(--accent-ink); font-weight:600;}
-  .maison-pair .down{color:var(--rouge); font-weight:600;}
-  .maison-pair .arrow{color:var(--ink-soft); font-size:.6875rem; margin:2px 0;}
-
-  .ex-block{margin-top:16px;}
-  .ex-tag{
-    display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
-    background:var(--bleu); color:#ffffff; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.8125rem;
-    margin-right:8px; flex:0 0 auto;
-  }
-  .ex-title{font-weight:600; font-size:.9688rem; display:flex; align-items:center; margin-bottom:4px;}
-  .ex-sub{color:var(--ink-soft); font-size:.8313rem; margin:2px 0 14px 34px;}
-  .ex-part{font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; margin:16px 0 6px;}
-  .ex-part:first-of-type{margin-top:4px;}
-  .card.ex-block:first-of-type{margin-top:0;}
-  .prod-q{font-weight:600; font-size:.9062rem; color:var(--ink); margin:16px 0 6px;}
-  .prod-q:first-of-type{margin-top:6px;}
-
-  .fill-line{
-    display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 4px; padding:9px 0; font-size:.9375rem; border-bottom:1px dashed var(--line);
-  }
-  .fill-line:last-child{border-bottom:none;}
-  .fill-line .qn{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:.7812rem; width:16px;}
-  .blank{
-    padding:5px 8px; border-radius:6px; border:1px solid var(--line); background:var(--paper-2);
-    color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem;
-  }
-  .blank.w-full{width:100%; margin-top:4px;}
-  .blank.w-med{width:170px;}
-  .blank.w-sm{width:90px; text-align:center;}
-  .blank.tiny{width:60px; text-align:center;}
-  .blank:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .blank.ok{border-color:var(--green); background:var(--green-bg);}
-  .blank.no{border-color:var(--red); background:var(--red-bg);}
-  .given{font-weight:600; color:var(--accent-ink);}
-
-  .para-fill{font-size:.9688rem; line-height:2.4;}
-  .para-fill .blank{width:110px;}
-
-  .hint-chip{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.7188rem; font-weight:600; color:var(--accent-ink); background:var(--paper-2); border:1px solid var(--line); border-radius:6px; padding:2px 7px; margin-right:6px; white-space:nowrap;}
-
-  .btn{font-family:'Work Sans',sans-serif; font-weight:600; font-size:.875rem; padding:10px 18px; border-radius:9px; border:none; cursor:pointer; background:var(--bleu); color:#ffffff;}
-  .btn:hover{background:var(--rouge);}
-  .btn.secondary{background:transparent; color:var(--ink); border:1px solid var(--line);}
-  .btn.secondary:hover{border-color:var(--accent); color:var(--accent-ink);}
-  .btn-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
-
-  .phrase-bank{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;}
-  .phrase{font-family:'IBM Plex Mono',monospace; font-size:.7812rem; background:var(--paper-2); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer;}
-  .phrase:hover{border-color:var(--accent);}
-  .phrase .g{color:var(--ink-soft); margin-left:3px;}
-  textarea, input[type="text"].free{width:100%; min-height:44px; border-radius:10px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font-family:'Work Sans',sans-serif; font-size:.9062rem; padding:11px 13px; resize:vertical;}
-  textarea:focus, input[type="text"].free:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .model-answer{display:none; margin-top:10px; background:var(--green-bg); border-radius:10px; padding:13px 16px; font-size:.875rem;}
-  .model-answer.show{display:block;}
-  .model-answer b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.07em; color:var(--green); margin-bottom:7px;}
-  .model-answer p{margin:3px 0;}
-
-  .sel-line{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; font-size:.9375rem; padding:8px 0; border-bottom:1px dashed var(--line);}
-  .sel-line:last-child{border-bottom:none;}
-  select.blank{appearance:auto; cursor:pointer;}
-
-  .score-banner{margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--paper-2); border:1px solid var(--line); display:none; align-items:center; gap:14px;}
-  .score-banner.show{display:flex;}
-  .score-num{font-family:'Fraunces',serif; font-size:1.875rem; font-weight:600; color:var(--accent-ink);}
-
-  footer{max-width:900px; margin:60px auto 0; padding:20px; text-align:center; color:var(--ink-soft); font-size:.7812rem; font-family:'IBM Plex Mono',monospace;}
+}
+:root[data-theme="dark"]{
+  --bg:#12141c; --card:#1b1e2b; --card-2:#202433;
+  --text:#f1f2f6; --muted:#9aa0b4; --border:#2a2e40;
+  --bleu:#5b7cff; --rouge:#ff6b78;
+  --okbg:#13301f; --kobg:#331517; --ok:#4ade80; --ko:#ff7a73;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.stripe{height:5px;background:linear-gradient(90deg,#002395 33%,#ffffff 33%,#ffffff 66%,#ED2939 66%)}
+header.hero{padding:34px 0 18px;text-align:center}
+header.hero .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero h1{font-family:var(--serif);font-size:2.3rem;line-height:1.15;margin:.3em 0 .15em;font-weight:600}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 auto;max-width:34em}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);
+     display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.bar .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .track{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--bleu),var(--rouge));transition:width .45s ease}
+.btn{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border-radius:99px;padding:7px 15px;
+     border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--bleu);color:var(--bleu)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:18px 0;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:34px 0 4px;display:flex;align-items:center;gap:.45em;scroll-margin-top:60px}
+h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;
+          background:var(--bleu);color:#fff;font-size:.72rem;font-family:var(--sans);font-weight:700;flex:none}
+.lead{color:var(--muted);margin:.2em 0 0;font-size:.96rem}
+h3{font-size:1.06rem;margin:0 0 .5em;display:flex;align-items:center;gap:.4em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px;margin-top:14px}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);background:var(--card-2);
+       border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:.9rem;transition:.15s}
+.toc a:hover{border-color:var(--bleu);color:var(--bleu)}
+.toc a span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.consigne{font-weight:600;margin:0 0 .3em}
+.aide{color:var(--muted);font-size:.87rem;margin:.1em 0 .9em}
+input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);min-width:9em;transition:.15s}
+input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--ko);background:var(--kobg)}
+.q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
+.q:last-child,.blank:last-child{border-bottom:none}
+.q{counter-increment:qq;position:relative;padding-left:2.1em}
+.q::before{content:counter(qq) ".";position:absolute;left:0;top:11px;color:var(--muted);font-weight:700;font-size:.9rem}
+.liste{counter-reset:qq}
+.vd{font-size:.86rem;color:var(--ok);margin-top:.25em;display:none}
+.vd.show{display:block}
+.vd.bad{color:var(--ko)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:.45em}
+.opt{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+     border-radius:99px;padding:5px 13px;transition:.15s}
+.opt:hover{border-color:var(--bleu)}
+.opt.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.audio{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);color:var(--muted);
+       border-radius:50%;width:1.9em;height:1.9em;line-height:1;padding:0;flex:none;transition:.15s;font-size:.88rem}
+.audio:hover{border-color:var(--bleu);color:var(--bleu)}
+.audio.on{border-color:var(--rouge);color:var(--rouge)}
+.alerte{background:var(--card-2);border-left:3px solid var(--rouge);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+.astuce{background:var(--card-2);border-left:3px solid var(--bleu);border-radius:0 10px 10px 0;padding:11px 15px;margin:14px 0;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px;border-top:1px solid var(--border);margin-top:40px}
+footer a{color:var(--bleu)}
+@media(max-width:600px){header.hero h1{font-size:1.75rem}.card{padding:16px}}
+</style><style>
+.partsep{margin:34px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,35,149,.07),rgba(237,41,57,.07));display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.partsep .pnum{font:800 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rouge);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 10px}
+.partsep .ptit{font:800 1.12rem/1.3 ui-sans-serif,system-ui;color:var(--text)}
+.partsep .psous{font-size:.86rem;color:var(--muted)}
+.texte{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:14px 0}
+.texte p{margin:0 0 .85em;font-size:1.05rem;line-height:1.85}
+.texte p:last-of-type{margin-bottom:0}
+.texte .qui{font-weight:700;color:var(--bleu)}
+.texte mark{background:rgba(237,41,57,.14);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.regle{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bleu);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0}
+.regle b{display:block;font-size:1.02rem;margin-bottom:.25em}
+.regle i{display:block;font-style:italic;color:var(--muted);margin-top:.3em}
+.regle i em{font-style:normal;font-weight:700;color:var(--text)}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+.tab th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--border);padding:7px 10px}
+.tab td{border-bottom:1px solid var(--border);padding:9px 10px;vertical-align:top}
+.tab td b{color:var(--bleu)}
+.pastille{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pastille span{border:1px solid var(--border);background:var(--card-2);border-radius:99px;
+  padding:6px 13px;font-weight:600}
+.dictee .q{align-items:center}
 </style>
-
+<style>
+/* ----- lexique ----- */
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.mot{display:flex;align-items:flex-start;gap:9px;background:var(--card-2);border:1px solid var(--border);
+     border-radius:11px;padding:9px 12px}
+.mot .txt{flex:1;min-width:0}
+.mot .fr{font-weight:600}
+.mot .en{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
+.mot .ex{display:block;color:var(--muted);font-size:.84rem;margin-top:.2em}
+body.no-en .en{display:none}
+.groupe-titre{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);
+     margin:20px 0 2px}
+.groupe-titre:first-of-type{margin-top:6px}
+/* ----- cartes mémoire ----- */
+.flash{text-align:center}
+.carte{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+   background:var(--card-2);border:2px dashed var(--border);border-radius:14px;padding:20px;cursor:pointer;
+   user-select:none;transition:.15s}
+.carte:hover{border-color:var(--bleu)}
+.carte .recto{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.carte .recto.petit{font-size:1.1rem;color:var(--muted)}
+.carte .verso{font-size:1.3rem;color:var(--bleu);font-weight:600}
+.carte .flip-aide{font-size:.8rem;color:var(--muted)}
+.flash-cmd{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.cpt{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:4em}
+/* ----- associer ----- */
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.assoc .col{display:flex;flex-direction:column;gap:7px}
+.jeton{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);border-radius:9px;padding:8px 12px;transition:.15s}
+.jeton:hover{border-color:var(--bleu)}
+.jeton.sel{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.jeton.pris{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default;opacity:.75}
+.jeton.rate{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.assoc-msg{margin-top:10px;font-size:.88rem;color:var(--muted);min-height:1.3em}
+/* ----- dialogue ----- */
+.dial{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.dial .lieu{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:.5em}
+.rep{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.rep .qui{font-weight:700;color:var(--bleu);flex:none;min-width:5.2em;font-size:.92rem}
+.rep .dit{flex:1;min-width:0}
+/* ----- production ----- */
+textarea{font:inherit;font-size:.95rem;width:100%;min-height:90px;padding:10px 12px;border-radius:10px;
+   border:1px solid var(--border);background:var(--card-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
+.modele{display:none;margin-top:10px;background:var(--card-2);border-left:3px solid var(--ok);
+   border-radius:0 10px 10px 0;padding:11px 15px;font-size:.93rem}
+.modele.show{display:block}
+.compteur{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.2em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 .2em}
+.tag{font-size:.8rem;background:var(--card-2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bloc-score{font-weight:700;color:var(--bleu);font-variant-numeric:tabular-nums;font-size:.9rem}
+@media(max-width:560px){.assoc{grid-template-columns:1fr}.rep{flex-direction:column;gap:2px}.rep .qui{min-width:0}}
+</style>
 <div class="stripe"></div>
-<div class="hero">
-  <div class="hero-inner">
-    <h1>Le Passé Composé</h1>
-    <div class="hero-meta">
-      <div>Language<b>French · A1</b></div>
-      <div>Focus<b>Avoir / être &amp; pronominal verbs</b></div>
-      <div>Time<b>~35 minutes</b></div>
-    </div>
-  </div>
+<div class="bar">
+  <span class="score">Score&nbsp;: <span id="sc">0 / 81</span></span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <button class="btn" id="en">EN on/off</button>
+  <button class="btn" id="theme">&#9681;</button>
 </div>
-
 <div class="wrap">
-
-  <section id="sec-intro">
-    <div class="sec-head"><span class="sec-num">01</span><h2>How this lesson works</h2></div>
-    <p class="sec-intro">The passé composé always has two parts: an <b style="color:var(--ink)">auxiliary</b> (avoir or être) in the present tense, plus a <b style="color:var(--ink)">participe passé</b>. We'll build it up piece by piece — a bit of theory, then practice, then the next piece.</p>
-  </section>
-
-  <!-- ============ BLOCK 1: VERBES EN -ER ============ -->
-
-  <section id="sec-er-theorie">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Théorie — les verbes en « -er » <span class="sec-tag">avec avoir</span></h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">Most verbs — starting with every single <em>-er</em> verb — take <b style="color:var(--ink)">avoir</b> as their auxiliary, conjugated in the present, plus a participe passé ending in <b style="color:var(--ink)">-é</b>.</p>
-      <table class="poss">
-        <tr><th></th><th>manger</th></tr>
-        <tr><td class="pron">J'</td><td class="pos">ai</td><td>mangé un croissant.</td></tr>
-        <tr><td class="pron">Tu</td><td class="pos">as</td><td>mangé un croissant.</td></tr>
-        <tr><td class="pron">Il / Elle / On</td><td class="pos">a</td><td>mangé un croissant.</td></tr>
-        <tr><td class="pron">Nous</td><td class="pos">avons</td><td>mangé un croissant.</td></tr>
-        <tr><td class="pron">Vous</td><td class="pos">avez</td><td>mangé un croissant.</td></tr>
-        <tr><td class="pron">Ils / Elles</td><td class="pos">ont</td><td>mangé un croissant.</td></tr>
-      </table>
-      <div class="instr-box">
-        <b>La règle</b>
-        <em>Tous les verbes en -er</em> → participe passé en <b style="color:var(--ink)">-é</b>. J'ai <b style="color:var(--ink)">mangé</b>. J'ai <b style="color:var(--ink)">regardé</b>. J'ai <b style="color:var(--ink)">visité</b>.
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-er-practice">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Practice — les verbes en « -er »</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Vacances en Espagne. Répondez selon le modèle.</div>
-      <div class="ex-sub"><span class="given">Vous avez passé vos vacances en Espagne ? → Oui, j'ai passé mes vacances en Espagne.</span></div>
-      <div id="er-ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="er-ex1">Check my answers</button><button class="btn secondary" data-reveal="er-ex1">Show answers</button></div>
-      <div class="score-banner" id="er-ex1-score"><div class="score-num" id="er-ex1-score-num">0/6</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">2</span>Mettez au futur proche, puis au passé composé.</div>
-      <div class="ex-sub"><span class="given">Aujourd'hui, j'achète de la viande. → Demain, je vais acheter du poisson. Hier, j'ai acheté du poulet.</span></div>
-      <div id="er-ex2"></div>
-      <div class="btn-row"><button class="btn" data-check="er-ex2">Check my answers</button><button class="btn secondary" data-reveal="er-ex2">Show answers</button></div>
-      <div class="score-banner" id="er-ex2-score"><div class="score-num" id="er-ex2-score-num">0/10</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- ============ BLOCK 2: LE PARTICIPE PASSÉ (AUTRES FAMILLES) ============ -->
-
-  <section id="sec-part-theorie">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Théorie — le participe passé <span class="sec-tag">autres familles</span></h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">Outside the <em>-é</em> family you just practiced, most other participles fall into three more groups.</p>
-      <div class="note-grid">
-        <div class="note"><b>Participes en « i »</b>Les verbes en <em>-ir</em> (type finir) + quelques -re.<div class="ex"><b>finir</b> → fini &middot; <b>grandir</b> → grandi &middot; <b>choisir</b> → choisi &middot; <b>prendre</b> → pris &middot; <b>apprendre</b> → appris &middot; <b>comprendre</b> → compris &middot; <b>mettre</b> → mis &middot; <b>dire</b> → dit &middot; <b>écrire</b> → écrit &middot; <b>conduire</b> → conduit</div></div>
-        <div class="note"><b>Participes en « u »</b>Beaucoup de verbes en -re, -oir.<div class="ex"><b>lire</b> → lu &middot; <b>voir</b> → vu &middot; <b>boire</b> → bu &middot; <b>entendre</b> → entendu &middot; <b>attendre</b> → attendu &middot; <b>répondre</b> → répondu &middot; <b>perdre</b> → perdu &middot; <b>vouloir</b> → voulu &middot; <b>devoir</b> → dû &middot; <b>pouvoir</b> → pu &middot; <b>savoir</b> → su &middot; <b>croire</b> → cru &middot; <b>connaître</b> → connu &middot; <b>recevoir</b> → reçu &middot; <b>venir</b> → venu &middot; <b>vivre</b> → vécu</div></div>
-        <div class="note" style="grid-column:1 / -1;"><b>Autres cas — à apprendre par cœur</b><div class="ex"><b>être</b> → été &middot; <b>avoir</b> → eu &middot; <b>faire</b> → fait &middot; <b>ouvrir</b> → ouvert &middot; <b>découvrir</b> → découvert &middot; <b>offrir</b> → offert &middot; <b>souffrir</b> → souffert &middot; <b>peindre</b> → peint &middot; <b>craindre</b> → craint</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-part-practice">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Practice — le participe passé</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Trouvez le participe passé.</div>
-      <div id="part-ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="part-ex1">Check my answers</button><button class="btn secondary" data-reveal="part-ex1">Show answers</button></div>
-      <div class="score-banner" id="part-ex1-score"><div class="score-num" id="part-ex1-score-num">0/11</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">2</span>Complétez les phrases avec les verbes manquants au passé composé.</div>
-      <div class="ex-sub">grandir &middot; traduire &middot; découvrir &middot; choisir &middot; pleuvoir</div>
-      <div id="part-ex2"></div>
-      <div class="btn-row"><button class="btn" data-check="part-ex2">Check my answers</button><button class="btn secondary" data-reveal="part-ex2">Show answers</button></div>
-      <div class="score-banner" id="part-ex2-score"><div class="score-num" id="part-ex2-score-num">0/5</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">3</span>Mettez les phrases au passé composé.</div>
-      <div class="ex-sub"><span class="given">Je mange un croissant et je bois un café. → J'ai mangé un croissant et j'ai bu un café.</span></div>
-      <div id="part-ex3"></div>
-      <div class="btn-row"><button class="btn" data-check="part-ex3">Check my answers</button><button class="btn secondary" data-reveal="part-ex3">Show answers</button></div>
-      <div class="score-banner" id="part-ex3-score"><div class="score-num" id="part-ex3-score-num">0/16</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- ============ BLOCK 3: ÊTRE (MOUVEMENT) ============ -->
-
-  <section id="sec-etre-theorie">
-    <div class="sec-head"><span class="sec-num">06</span><h2>Théorie — le passé composé avec « être » <span class="sec-tag">verbes de déplacement</span></h2></div>
-    <div class="card">
-      <table class="poss">
-        <tr><th></th><th>arriver / partir</th></tr>
-        <tr><td class="pron">Je</td><td class="pos">suis</td><td>parti(e) tard.</td></tr>
-        <tr><td class="pron">Tu</td><td class="pos">es</td><td>arrivé(e) tôt.</td></tr>
-        <tr><td class="pron">Il / Elle / On</td><td class="pos">est</td><td>venu(e)(s) à cinq heures.</td></tr>
-        <tr><td class="pron">Nous</td><td class="pos">sommes</td><td>monté(e)s au troisième étage.</td></tr>
-        <tr><td class="pron">Vous</td><td class="pos">êtes</td><td>descendu(e)(s) au sous-sol.</td></tr>
-        <tr><td class="pron">Ils / Elles</td><td class="pos">sont</td><td>allé(e)s au cinéma.</td></tr>
-      </table>
-      <div class="instr-box">
-        <b>La « maison d'être »</b>
-        A fixed list of movement verbs pairs up by direction — memorize them as pairs, plus three loners.
-      </div>
-      <div class="maison">
-        <div class="maison-pair"><div class="up">entrer</div><div class="arrow">↕</div><div class="down">sortir</div></div>
-        <div class="maison-pair"><div class="up">arriver</div><div class="arrow">↕</div><div class="down">partir</div></div>
-        <div class="maison-pair"><div class="up">monter</div><div class="arrow">↕</div><div class="down">descendre</div></div>
-        <div class="maison-pair"><div class="up">naître</div><div class="arrow">↕</div><div class="down">mourir</div></div>
-        <div class="maison-pair"><div class="up">venir</div><div class="arrow">↕</div><div class="down">aller</div></div>
-        <div class="maison-pair"><div class="up">rester</div></div>
-        <div class="maison-pair"><div class="up">tomber</div></div>
-        <div class="maison-pair"><div class="up">passer</div></div>
-      </div>
-      <p class="sec-intro" style="margin-top:12px;">Et aussi : <em>retourner</em>. The participle agrees with the subject like an adjective: <b style="color:var(--ink)">e</b> for feminine, <b style="color:var(--ink)">s</b> for plural.</p>
-    </div>
-  </section>
-
-  <section id="sec-etre-practice">
-    <div class="sec-head"><span class="sec-num">07</span><h2>Practice — le passé composé avec « être »</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Faits divers. Racontez au passé composé.</div>
-      <div class="ex-sub"><span class="given">Un avion arrive à Orly. → Un avion est arrivé à Orly.</span></div>
-      <div id="etre-ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="etre-ex1">Check my answers</button><button class="btn secondary" data-reveal="etre-ex1">Show answers</button></div>
-      <div class="score-banner" id="etre-ex1-score"><div class="score-num" id="etre-ex1-score-num">0/10</div><div>correct</div></div>
-    </div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">2</span>Mon grand-père. Complétez avec les verbes manquants.</div>
-      <div class="ex-sub">naître (déjà utilisé) &middot; rester &middot; mourir &middot; devenir &middot; intervenir &middot; mourir &middot; devenir &middot; rester &middot; sortir &middot; venir &middot; aller &middot; naître &middot; aller &middot; monter &middot; redescendre &middot; sortir &middot; aller</div>
-      <p class="para-fill" id="etre-ex2"></p>
-      <div class="btn-row"><button class="btn" data-check="etre-ex2">Check my answers</button><button class="btn secondary" data-reveal="etre-ex2">Show answers</button></div>
-      <div class="score-banner" id="etre-ex2-score"><div class="score-num" id="etre-ex2-score-num">0/16</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- ============ BLOCK 4: ÊTRE OU AVOIR ============ -->
-
-  <section id="sec-cod-theorie">
-    <div class="sec-head"><span class="sec-num">08</span><h2>Théorie — « être » ou « avoir » ?</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">A few "maison d'être" verbs — <em>sortir, monter, descendre, rentrer, passer, retourner</em> — switch to <b style="color:var(--ink)">avoir</b> when they take a direct object.</p>
-      <div class="note-grid">
-        <div class="note"><b>Sans COD → être</b>
-          <div class="ex">Il <b>est</b> sorti dans la rue.</div>
-          <div class="ex">Nous <b>sommes</b> rentrés tôt.</div>
-          <div class="ex">Elle <b>est</b> descendue à la cave.</div>
-          <div class="ex">Je <b>suis</b> monté à pied.</div>
-        </div>
-        <div class="note"><b>Avec COD → avoir</b>
-          <div class="ex">Il <b>a</b> sorti le chien.</div>
-          <div class="ex">Nous <b>avons</b> rentré la voiture.</div>
-          <div class="ex">Elle <b>a</b> descendu la poubelle.</div>
-          <div class="ex">J'<b>ai</b> monté l'escalier.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-cod-practice">
-    <div class="sec-head"><span class="sec-num">09</span><h2>Practice — être ou avoir ?</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Complétez avec l'auxiliaire correct.</div>
-      <div class="ex-sub">Watch for a direct object — it flips the auxiliary from être to avoir.</div>
-      <div id="cod-ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="cod-ex1">Check my answers</button><button class="btn secondary" data-reveal="cod-ex1">Show answers</button></div>
-      <div class="score-banner" id="cod-ex1-score"><div class="score-num" id="cod-ex1-score-num">0/8</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- ============ BLOCK 5: PRONOMINAUX ============ -->
-
-  <section id="sec-pronom-theorie">
-    <div class="sec-head"><span class="sec-num">10</span><h2>Théorie — les verbes pronominaux</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">Elle <b style="color:var(--ink)">s'est levée</b> tôt. Il <b style="color:var(--ink)">s'est dépêché</b>. Ils <b style="color:var(--ink)">se sont rencontrés</b> dans l'ascenseur. Every reflexive or reciprocal verb takes <em>être</em>, no exceptions.</p>
-      <table class="poss">
-        <tr><th></th><th>se lever</th></tr>
-        <tr><td class="pron">Je</td><td class="pos">me suis</td><td>levé(e) tôt.</td></tr>
-        <tr><td class="pron">Tu</td><td class="pos">t'es</td><td>couché(e) tard.</td></tr>
-        <tr><td class="pron">Il / Elle / On</td><td class="pos">s'est</td><td>douché(e)(s).</td></tr>
-        <tr><td class="pron">Nous</td><td class="pos">nous sommes</td><td>promené(e)s.</td></tr>
-        <tr><td class="pron">Vous</td><td class="pos">vous êtes</td><td>assis(e)(s).</td></tr>
-        <tr><td class="pron">Ils / Elles</td><td class="pos">se sont</td><td>embrassé(e)s.</td></tr>
-      </table>
-      <div class="instr-box">
-        <b>L'accord</b>
-        Le participe passé s'accorde, comme un adjectif, avec le sujet : <b style="color:var(--ink)">Il</b> s'est couch<b style="color:var(--ink)">é</b> tôt. <b style="color:var(--ink)">Elle</b> s'est couch<b style="color:var(--ink)">ée</b> tard. <b style="color:var(--ink)">Ils</b> se sont endorm<b style="color:var(--ink)">is</b> tout de suite.
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-pronom-practice">
-    <div class="sec-head"><span class="sec-num">11</span><h2>Practice — les verbes pronominaux</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">1</span>Complétez le dialogue, selon le modèle.</div>
-      <div class="ex-sub"><span class="given">Ma fille s'est levée à midi. — Nos enfants se sont levés à midi, eux aussi !</span></div>
-      <div id="pronom-ex1"></div>
-      <div class="btn-row"><button class="btn" data-check="pronom-ex1">Check my answers</button><button class="btn secondary" data-reveal="pronom-ex1">Show answers</button></div>
-      <div class="score-banner" id="pronom-ex1-score"><div class="score-num" id="pronom-ex1-score-num">0/3</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- QUICK DRILL (consolidation) -->
-  <section id="sec-drill">
-    <div class="sec-head"><span class="sec-num">12</span><h2>Quick drill — avoir ou être ?</h2></div>
-    <div class="card">
-      <p class="sec-intro" style="margin-top:0;">A mixed review: choose the auxiliary each verb uses in the passé composé.</p>
-      <div id="drill"></div>
-      <div class="btn-row" style="align-items:center;">
-        <button class="btn" data-check="drill">Check my answers</button>
-        <button class="btn secondary" data-reveal="drill">Show answers</button>
-        <button class="btn secondary" id="drill-continue">Next page →</button>
-        <span id="drill-page" class="hint-chip" style="margin-left:auto;">Page 1 of 2</span>
-      </div>
-      <div class="score-banner" id="drill-score"><div class="score-num" id="drill-score-num">0/8</div><div>correct</div></div>
-    </div>
-  </section>
-
-  <!-- PRODUCTION LIBRE -->
-  <section id="sec-production">
-    <div class="sec-head"><span class="sec-num">13</span><h2>Production libre</h2></div>
-
-    <div class="card ex-block">
-      <div class="ex-title"><span class="ex-tag">✎</span>Racontez !</div>
-      <div class="ex-sub">Open practice — click a word to insert it, then write full sentences in the passé composé.</div>
-      <div class="phrase-bank" id="bank-prod"></div>
-
-      <div class="prod-q">Racontez votre dernier week-end (où êtes-vous allé(e) ? qu'est-ce que vous avez fait ?).</div>
-      <textarea id="produce-weekend" placeholder="Je suis allé(e)… J'ai visité… Je me suis promené(e)…"></textarea>
-
-      <div class="prod-q">M. Pascal a quitté son travail et sa famille sans explication. Écrivez le rapport d'enquête du policier (à 8 h, il embrasse sa femme… à 8 h 30, il retire un sac du pressing… à 9 h, il achète le journal… puis il traverse la rue sans regarder).</div>
-      <textarea id="produce-pascal" placeholder="Hier matin, à 8 heures, M. Pascal…"></textarea>
-
-      <div class="prod-q">Week-end à Rome. Mettez ce récit au passé composé : « Je pars de Paris le samedi à 11 heures et j'arrive à Rome vers 13 heures. Je passe à l'hôtel Arenula pour laisser mes bagages et je vais au Capitole. Je reste sur les escaliers de la place Michel-Ange jusqu'à 16 heures. Ensuite, je vais sur l'île Tibérine : je passe par le « ghetto », puis je monte sur le Janicule pour voir le coucher de soleil. Le soir, je retourne à l'hôtel pour me changer, puis je sors pour aller dîner dans le quartier du Panthéon. Ensuite, je vais manger une glace sur la place Navona. Je rentre à l'hôtel vers minuit. Le dimanche, je reste toute la journée au soleil à la Villa Borghese. Je rentre à pied à l'hôtel. Je pars de Rome à 18 heures et j'arrive à Paris à 20 heures. »</div>
-      <textarea id="produce-rome" placeholder="Je suis parti(e) de Paris le samedi à 11 heures…"></textarea>
-
-      <div class="prod-q">Scène de ménage. De votre fenêtre, vous observez l'immeuble d'en face. Racontez au passé composé : « Un homme et une femme sortent d'une voiture blanche. Ils entrent dans l'immeuble d'en face. Ils montent au 5<sup>e</sup> en ascenseur. Ils vont quelques minutes dans le salon. Ensuite, ils vont dans la cuisine. L'homme se lave les mains, mais aïe, aïe, aïe ! il se trompe de robinet. Il se brûle. Il se met en colère. La femme se précipite, sa robe s'accroche à la table. La table se renverse. Les verres et les assiettes tombent par terre et se cassent. L'homme se fâche. La femme se met à pleurer. Ils se disputent. Ils se battent. Alors, furieux, l'homme part dans sa chambre. Il s'enferme. Il se déshabille. Il se met au lit. La femme reste longtemps à la fenêtre. Puis elle sort. Elle descend au 4<sup>e</sup>. Elle s'arrête devant une porte. Elle entre. Elle se jette dans les bras d'une femme plus âgée. Plus tard, elle se couche sur le divan du salon et elle s'endort. Le matin, elle sort, elle va au café du coin. Son mari et elle se rencontrent dans la rue. Ils se regardent et ils s'embrassent. »</div>
-      <textarea id="produce-menage" placeholder="Un homme et une femme sont sortis d'une voiture blanche…"></textarea>
-
-      <div class="btn-row"><button class="btn secondary" data-model="model-prod">Show the pattern</button></div>
-      <div class="model-answer" id="model-prod">
-        <b>Pattern — not the answer, just the shape</b>
-        <p><b>Je suis allé(e)</b> / <b>j'ai visité</b> / <b>je me suis promené(e)</b> — pick avoir, être or a reflexive pronoun depending on the verb, and don't forget agreement with être. The « Scène de ménage » story is almost all pronominal verbs — <b>il s'est trompé</b>, <b>elle s'est couchée</b> — so lean on the reflexive pattern there.</p>
-      </div>
-    </div>
-
-  </section>
-
+<header class="hero">
+  <div class="kicker">A1.3 &middot; Le passé composé</div>
+  <h1>Le passé<br>composé</h1>
+  <p class="sub">Auxiliaire + participe passé&nbsp;: les participes réguliers et irréguliers, la maison d'être et l'accord avec le sujet, la négation autour de l'auxiliaire &mdash; autour du journal d'une première semaine d'école.</p>
+</header>
+<div class="card">
+  <h3>&#127911; L'audio est à toi</h3>
+  <p class="lead">Chaque bouton &#128264; lit à voix haute — <strong>seulement quand tu cliques</strong>.</p>
+  <div class="toc"><a href="#lire"><span>&#128214;</span> Compréhension écrite <span>5 pts</span></a><a href="#regle"><span>&#9881;&#65039;</span> Fabriquer un passé composé <span>règle</span></a><a href="#lex"><span>&#128218;</span> Le lexique <span>20 entrées</span></a><a href="#mem"><span>&#127183;</span> Cartes mémoire <span>révision</span></a><a href="#exA"><span>1</span> Infinitif &#8596; participe <span>8 pts</span></a><a href="#exB"><span>2</span> Avoir ou être ? <span>8 pts</span></a><a href="#exC"><span>3</span> Le participe passé <span>10 pts</span></a><a href="#exD"><span>4</span> As-tu bien lu ? <span>8 pts</span></a><a href="#exE"><span>5</span> Quel jour ? <span>6 pts</span></a><a href="#exF"><span>6</span> Les verbes du texte <span>8 pts</span></a><a href="#exG"><span>7</span> L'accord avec être <span>6 pts</span></a><a href="#exH"><span>8</span> À la forme négative <span>6 pts</span></a><a href="#exI"><span>9</span> Être ou avoir ? <span>8 pts</span></a><a href="#exJ"><span>10</span> Dictée <span>8 pts</span></a><a href="#prod"><span>&#9997;&#65039;</span> Mini-production <span>écrit + oral</span></a></div>
 </div>
-
-<footer>Adapted from the uploaded worksheets &middot; Leçon 31 — Le passé composé</footer>
-
+<div class="partsep"><span class="pnum">Étape 1</span><span class="ptit">Compréhension écrite</span><span class="psous">le journal de la semaine, puis cinq questions &middot; 5 points</span></div>
+<h2 class="sec" id="lire"><span class="n">&#128214;</span> La première semaine de Nour</h2>
+<p class="lead">Un récit au passé. Les verbes au <b>passé composé</b> sont en couleur&nbsp;: repère l'auxiliaire et le participe.</p>
+<div class="texte">
+<p><b>Lundi.</b> Je <mark>suis arrivée</mark> à sept heures et demie, bien trop tôt. J'<mark>ai attendu</mark> vingt minutes devant la porte, toute seule. Je <mark>n'ai pas osé</mark> entrer.</p>
+<p><b>Mardi.</b> J'<mark>ai rencontré</mark> Inès à la cantine. Nous <mark>avons parlé</mark> pendant une heure. Le soir, nous <mark>sommes rentrées</mark> ensemble en bus.</p>
+<p><b>Mercredi.</b> Mauvaise journée&nbsp;: j'<mark>ai oublié</mark> mon cahier de maths et le professeur <mark>n'a pas rigolé</mark>. Je <mark>suis sortie</mark> de la classe un peu triste.</p>
+<p><b>Jeudi.</b> Tout <mark>a changé</mark>. J'<mark>ai lu</mark> mon exposé devant la classe et personne <mark>n'a ri</mark>. Au contraire&nbsp;: ils <mark>ont applaudi</mark>&nbsp;! Je <mark>me suis sentie</mark> fière.</p>
+<p><b>Vendredi.</b> Nous <mark>sommes allés</mark> au gymnase. Je <mark>suis tombée</mark> deux fois, j'<mark>ai perdu</mark> mes lunettes, mais j'<mark>ai</mark> beaucoup <mark>ri</mark>.</p>
+<p><b>Samedi</b> matin, je <mark>me suis réveillée</mark> tard et j'<mark>ai compris</mark> une chose&nbsp;: cette semaine <mark>est passée</mark> très vite.</p>
+<div style="margin-top:12px"><button class="audio" type="button" data-say="La première semaine de Nour. Lundi. Je suis arrivée à sept heures et demie, bien trop tôt. J&#x27;ai attendu vingt minutes devant la porte, toute seule. Je n&#x27;ai pas osé entrer. Mardi. J&#x27;ai rencontré Inès à la cantine. Nous avons parlé pendant une heure. Le soir, nous sommes rentrées ensemble en bus. Mercredi. Mauvaise journée : j&#x27;ai oublié mon cahier de maths et le professeur n&#x27;a pas rigolé. Je suis sortie de la classe un peu triste. Jeudi. Tout a changé. J&#x27;ai lu mon exposé devant la classe et personne n&#x27;a ri. Au contraire : ils ont applaudi ! Je me suis sentie fière. Vendredi. Nous sommes allés au gymnase. Je suis tombée deux fois, j&#x27;ai perdu mes lunettes, mais j&#x27;ai beaucoup ri. Samedi matin, je me suis réveillée tard et j&#x27;ai compris une chose : cette semaine est passée très vite." style="width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:.86rem">&#128264; Écouter le texte</button></div></div>
+<div class="card" id="bLire" data-bloc>
+<div class="liste">
+<div class="q" data-answer="à 7 h 30" data-note="«&amp;nbsp;Je suis arrivée à sept heures et demie&amp;nbsp;»"><span>À quelle heure Nour est-elle arrivée lundi&nbsp;?</span><div class="opts"><button class="opt" type="button">à 7 h 30</button><button class="opt" type="button">à 8 h 30</button><button class="opt" type="button">à 7 h</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Inès, à la cantine" data-note="«&amp;nbsp;J&#x27;ai rencontré Inès à la cantine.&amp;nbsp;»"><span>Qui a-t-elle rencontré mardi&nbsp;?</span><div class="opts"><button class="opt" type="button">Inès, à la cantine</button><button class="opt" type="button">le professeur de maths</button><button class="opt" type="button">personne</button></div><div class="vd"></div></div>
+<div class="q" data-answer="elle a oublié son cahier de maths" data-note="«&amp;nbsp;j&#x27;ai oublié mon cahier de maths&amp;nbsp;»"><span>Pourquoi mercredi a-t-il été une mauvaise journée&nbsp;?</span><div class="opts"><button class="opt" type="button">elle a oublié son cahier de maths</button><button class="opt" type="button">elle est tombée au gymnase</button><button class="opt" type="button">elle a perdu ses lunettes</button></div><div class="vd"></div></div>
+<div class="q" data-answer="la classe a applaudi son exposé" data-note="«&amp;nbsp;Au contraire&amp;nbsp;: ils ont applaudi&amp;nbsp;!&amp;nbsp;»"><span>Que s'est-il passé jeudi&nbsp;?</span><div class="opts"><button class="opt" type="button">la classe a applaudi son exposé</button><button class="opt" type="button">elle est sortie en pleurant</button><button class="opt" type="button">elle n'a pas parlé</button></div><div class="vd"></div></div>
+<div class="q" data-answer="ses lunettes" data-note="«&amp;nbsp;j&#x27;ai perdu mes lunettes&amp;nbsp;»"><span>Qu'est-ce qu'elle a perdu vendredi&nbsp;?</span><div class="opts"><button class="opt" type="button">ses lunettes</button><button class="opt" type="button">son cahier</button><button class="opt" type="button">son bus</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bLire" type="button">Vérifier</button><button class="btn" data-reset="bLire" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<div class="partsep"><span class="pnum">Étape 2</span><span class="ptit">La règle</span><span class="psous">auxiliaire + participe, la maison d'être, l'accord et la négation</span></div>
+<h2 class="sec" id="regle"><span class="n">&#9881;&#65039;</span> Comment on fabrique un passé composé</h2>
+<p class="lead">Écoute chaque exemple, puis répète.</p>
+<div class="card"><div class="regle"><b>1. La formule&nbsp;: <b>auxiliaire</b> au présent + <b>participe passé</b></b>Deux morceaux, toujours. L'auxiliaire est <em>avoir</em> ou <em>être</em>.<i>j'<b>ai</b> mangé &middot; tu <b>as</b> fini &middot; il <b>a</b> répondu<br>je <b>suis</b> allée &middot; nous <b>sommes</b> partis &middot; elles <b>sont</b> rentrées <button class="audio" type="button" data-say="J&#x27;ai mangé. Tu as fini. Il a répondu. Je suis allée. Nous sommes partis. Elles sont rentrées.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><h3>&#128221; Avec avoir, avec être</h3><table class="tab"><tr><th></th><th>manger (avoir)</th><th>aller (être)</th></tr><tr><td>je / j'</td><td><b>ai mangé</b></td><td><b>suis allé(e)</b></td></tr><tr><td>tu</td><td><b>as mangé</b></td><td><b>es allé(e)</b></td></tr><tr><td>il / elle / on</td><td><b>a mangé</b></td><td><b>est allé(e)</b></td></tr><tr><td>nous</td><td><b>avons mangé</b></td><td><b>sommes allé(e)s</b></td></tr><tr><td>vous</td><td><b>avez mangé</b></td><td><b>êtes allé(e)s</b></td></tr><tr><td>ils / elles</td><td><b>ont mangé</b></td><td><b>sont allé(e)s</b></td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="manger (avoir): j&#x27;ai mangé, tu as mangé, il / elle / on a mangé, nous avons mangé, vous avez mangé, ils / elles ont mangé. aller (être): je suis allé(e), tu es allé(e), il / elle / on est allé(e), nous sommes allé(e)s, vous êtes allé(e)s, ils / elles sont allé(e)s" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter les conjugaisons</button></div></div><div class="regle"><b>2. Les participes réguliers</b>Trois familles, trois terminaisons.<i>verbes en <b>-er</b> &rarr; <b>-é</b>&nbsp;: mang<b>er</b> &rarr; mang<b>é</b>, regard<b>er</b> &rarr; regard<b>é</b><br>verbes en <b>-ir</b> (type finir) &rarr; <b>-i</b>&nbsp;: fin<b>ir</b> &rarr; fin<b>i</b>, chois<b>ir</b> &rarr; chois<b>i</b><br>beaucoup de verbes en <b>-re / -oir</b> &rarr; <b>-u</b>&nbsp;: répond<b>re</b> &rarr; répond<b>u</b>, attend<b>re</b> &rarr; attend<b>u</b> <button class="audio" type="button" data-say="Manger, mangé. Regarder, regardé. Finir, fini. Choisir, choisi. Répondre, répondu. Attendre, attendu.">&#128264;</button></i></div><div class="card" style="box-shadow:none;border-style:dashed"><h3>&#128221; Les participes irréguliers les plus fréquents</h3><table class="tab"><tr><th>Participe en -i / -is / -it</th><th>Participe en -u</th><th>À apprendre par cœur</th></tr><tr><td>prendre &rarr; <b>pris</b></td><td>lire &rarr; <b>lu</b></td><td>être &rarr; <b>été</b></td></tr><tr><td>apprendre &rarr; <b>appris</b></td><td>voir &rarr; <b>vu</b></td><td>avoir &rarr; <b>eu</b></td></tr><tr><td>comprendre &rarr; <b>compris</b></td><td>boire &rarr; <b>bu</b></td><td>faire &rarr; <b>fait</b></td></tr><tr><td>mettre &rarr; <b>mis</b></td><td>vouloir &rarr; <b>voulu</b></td><td>ouvrir &rarr; <b>ouvert</b></td></tr><tr><td>dire &rarr; <b>dit</b></td><td>pouvoir &rarr; <b>pu</b></td><td>offrir &rarr; <b>offert</b></td></tr><tr><td>écrire &rarr; <b>écrit</b></td><td>savoir &rarr; <b>su</b></td><td>découvrir &rarr; <b>découvert</b></td></tr><tr><td>conduire &rarr; <b>conduit</b></td><td>connaître &rarr; <b>connu</b></td><td>rire &rarr; <b>ri</b></td></tr><tr><td></td><td>venir &rarr; <b>venu</b> &middot; vivre &rarr; <b>vécu</b></td><td>recevoir &rarr; <b>reçu</b></td></tr></table><div style="margin:6px 0 0"><button class="audio" type="button" data-say="Prendre, pris. Apprendre, appris. Comprendre, compris. Mettre, mis. Dire, dit. Écrire, écrit. Lire, lu. Voir, vu. Boire, bu. Vouloir, voulu. Pouvoir, pu. Savoir, su. Connaître, connu. Venir, venu. Vivre, vécu. Être, été. Avoir, eu. Faire, fait. Ouvrir, ouvert. Offrir, offert. Découvrir, découvert. Rire, ri. Recevoir, reçu." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button></div></div><div class="regle"><b>3. La maison d'être&nbsp;: les verbes de déplacement</b>Une liste courte, à apprendre par paires.<i>entrer &#8597; sortir &middot; arriver &#8597; partir &middot; monter &#8597; descendre &middot; naître &#8597; mourir &middot; venir &#8597; aller<br>et les trois seuls&nbsp;: <b>rester</b>, <b>tomber</b>, <b>passer</b> &mdash; plus <b>rentrer</b> et <b>retourner</b>.<br>&#10024; <b>Tous les verbes pronominaux</b> prennent aussi <em>être</em>&nbsp;: <em>je me suis levé</em>, <em>elle s'est dépêchée</em>. <button class="audio" type="button" data-say="Entrer, sortir. Arriver, partir. Monter, descendre. Naître, mourir. Venir, aller. Rester, tomber, passer, rentrer, retourner. Je me suis levé. Elle s&#x27;est dépêchée.">&#128264;</button></i></div><div class="regle"><b>4. L'accord avec <em>être</em></b>Le participe s'accorde avec le <b>sujet</b>, comme un adjectif. Avec <em>avoir</em>, pas d'accord avec le sujet.<i>il est all<b>é</b> &middot; elle est all<b>ée</b> &middot; ils sont all<b>és</b> &middot; elles sont all<b>ées</b><br>mais&nbsp;: <em>elle a mang<b>é</b></em> (pas de «&nbsp;mangée&nbsp;»). <button class="audio" type="button" data-say="Il est allé. Elle est allée. Ils sont allés. Elles sont allées. Elle a mangé.">&#128264;</button></i></div><div class="regle"><b>5. La négation entoure l'auxiliaire</b><em>ne</em> et <em>pas</em> encadrent l'<b>auxiliaire</b>, jamais le participe.<i>je <b>n'</b>ai <b>pas</b> dormi &middot; elle <b>n'</b>est <b>pas</b> sortie &middot; nous <b>ne</b> sommes <b>pas</b> partis<br>&#10060; <s>je n'ai dormi pas</s> &middot; <s>elle n'est sortie pas</s> <button class="audio" type="button" data-say="Je n&#x27;ai pas dormi. Elle n&#x27;est pas sortie. Nous ne sommes pas partis.">&#128264;</button></i></div><div class="regle"><b>6. <em>Sortir, monter, descendre, passer</em>&hellip; peuvent changer d'auxiliaire</b>Avec un <b>complément d'objet direct</b>, ces verbes passent à <em>avoir</em>.<i>Sans objet &rarr; <b>être</b>&nbsp;: <em>Il <b>est</b> sorti dans la rue.</em> &middot; <em>Elle <b>est</b> descendue à la cave.</em><br>Avec un objet &rarr; <b>avoir</b>&nbsp;: <em>Il <b>a</b> sorti le chien.</em> &middot; <em>Elle <b>a</b> descendu la poubelle.</em> &middot; <em>J'<b>ai</b> monté l'escalier.</em> <button class="audio" type="button" data-say="Il est sorti dans la rue. Elle est descendue à la cave. Il a sorti le chien. Elle a descendu la poubelle. J&#x27;ai monté l&#x27;escalier.">&#128264;</button></i></div></div>
+<div class="partsep"><span class="pnum">Étape 3</span><span class="ptit">Le lexique</span><span class="psous">vingt entrées en trois familles</span></div>
+<h2 class="sec" id="lex"><span class="n">&#128218;</span> Les mots de la leçon</h2>
+<p class="lead">Clique sur &#128264; pour écouter. <strong>EN on/off</strong> cache les traductions.</p>
+<div class="card"><div class="niv-bar"><span class="lab">Niveau&nbsp;:</span><button class="niv-f on" type="button" data-niv="0">Tout</button><button class="niv-f" type="button" data-niv="1">A1-A2</button><button class="niv-f" type="button" data-niv="2">B1</button><button class="niv-f" type="button" data-niv="3">B2+</button><span class="expl"><strong>A1-A2</strong>&nbsp;: le mot de base, utile tout de suite. <strong>B1</strong>&nbsp;: le vocabulaire propre au chapitre. <strong>B2+</strong>&nbsp;: expressions imagées, registre familier, nuances fines.</span></div><div class="groupe-titre">&#128221; Les participes passés <span class="niv n1">A1-A2</span></div>
+<div class="lex" data-niv="1">
+<div class="mot" data-say-host="mangé , regardé"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">mangé &middot; regardé</span><span class="en">eaten · watched</span></span></div>
+<div class="mot" data-say-host="fini , choisi"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">fini &middot; choisi</span><span class="en">finished · chosen</span></span></div>
+<div class="mot" data-say-host="répondu , attendu"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">répondu &middot; attendu</span><span class="en">answered · waited</span></span></div>
+<div class="mot" data-say-host="pris , compris"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">pris &middot; compris</span><span class="en">taken · understood</span></span></div>
+<div class="mot" data-say-host="mis , dit , écrit"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">mis &middot; dit &middot; écrit</span><span class="en">put · said · written</span></span></div>
+<div class="mot" data-say-host="lu , vu , bu"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">lu &middot; vu &middot; bu</span><span class="en">read · seen · drunk</span></span></div>
+<div class="mot" data-say-host="été , eu , fait"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">été &middot; eu &middot; fait</span><span class="en">been · had · done</span></span></div>
+<div class="mot" data-say-host="ouvert , offert"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">ouvert &middot; offert</span><span class="en">opened · offered</span></span></div>
+</div><div class="groupe-titre">&#127968; La maison d'être <span class="niv n2">B1</span></div>
+<div class="lex" data-niv="2">
+<div class="mot" data-say-host="entrer sortir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">entrer &#8597; sortir</span><span class="en">to go in ↔ to go out</span></span></div>
+<div class="mot" data-say-host="arriver partir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">arriver &#8597; partir</span><span class="en">to arrive ↔ to leave</span></span></div>
+<div class="mot" data-say-host="monter descendre"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">monter &#8597; descendre</span><span class="en">to go up ↔ to go down</span></span></div>
+<div class="mot" data-say-host="naître mourir"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">naître &#8597; mourir</span><span class="en">to be born ↔ to die</span></span></div>
+<div class="mot" data-say-host="rester , tomber , passer"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">rester &middot; tomber &middot; passer</span><span class="en">to stay · to fall · to go by</span></span></div>
+<div class="mot" data-say-host="rentrer , retourner"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">rentrer &middot; retourner</span><span class="en">to go home · to go back</span></span></div>
+</div><div class="groupe-titre">&#128336; Raconter <span class="niv n3">B2+</span></div>
+<div class="lex" data-niv="3">
+<div class="mot" data-say-host="hier , avant-hier"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">hier &middot; avant-hier</span><span class="en">yesterday · the day before yesterday</span></span></div>
+<div class="mot" data-say-host="la semaine dernière"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">la semaine dernière</span><span class="en">last week</span></span></div>
+<div class="mot" data-say-host="d&#x27;abord , ensuite , puis"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">d'abord &middot; ensuite &middot; puis</span><span class="en">first · then · next</span></span></div>
+<div class="mot" data-say-host="au contraire"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">au contraire</span><span class="en">on the contrary</span></span></div>
+<div class="mot" data-say-host="une mauvaise journée"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">une mauvaise journée</span><span class="en">a bad day</span></span></div>
+<div class="mot" data-say-host="un exposé , la cantine"><button class="audio" type="button">&#128264;</button><span class="txt"><span class="fr">un exposé &middot; la cantine</span><span class="en">a presentation · the canteen</span></span></div>
+</div></div>
+<h2 class="sec" id="mem"><span class="n">&#127183;</span> Cartes mémoire</h2>
+<p class="lead">Retourne la carte, puis range-la dans «&nbsp;je sais&nbsp;» ou «&nbsp;à revoir&nbsp;».</p>
+<div class="card flash" id="fl1">
+<div class="carte"></div>
+<div class="flash-cmd"><button class="btn ecoute" type="button">&#128264; Écouter</button><button class="btn sais" type="button">&#9989; Je sais</button><button class="btn revoir" type="button">&#128257; À revoir</button><span class="cpt"></span><button class="btn rejouer" type="button">&#8634;</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["cartes","fl1",[["mangé &middot; regardé", "eaten · watched"], ["fini &middot; choisi", "finished · chosen"], ["répondu &middot; attendu", "answered · waited"], ["pris &middot; compris", "taken · understood"], ["mis &middot; dit &middot; écrit", "put · said · written"], ["lu &middot; vu &middot; bu", "read · seen · drunk"], ["été &middot; eu &middot; fait", "been · had · done"], ["ouvert &middot; offert", "opened · offered"], ["entrer &#8597; sortir", "to go in ↔ to go out"], ["arriver &#8597; partir", "to arrive ↔ to leave"], ["monter &#8597; descendre", "to go up ↔ to go down"], ["naître &#8597; mourir", "to be born ↔ to die"], ["rester &middot; tomber &middot; passer", "to stay · to fall · to go by"], ["rentrer &middot; retourner", "to go home · to go back"], ["hier &middot; avant-hier", "yesterday · the day before yesterday"], ["la semaine dernière", "last week"], ["d'abord &middot; ensuite &middot; puis", "first · then · next"], ["au contraire", "on the contrary"], ["une mauvaise journée", "a bad day"], ["un exposé &middot; la cantine", "a presentation · the canteen"]]]);</script>
+<div class="partsep"><span class="pnum">Étape 4</span><span class="ptit">On s'entraîne</span><span class="psous">dix exercices autocorrigés &middot; 76 points</span></div>
+<h2 class="sec" id="exA"><span class="n">1</span> Infinitif &#8596; participe passé</h2>
+<p class="lead">8 points &middot; Associe.</p>
+<div class="card" id="as1">
+<div class="assoc"><div class="col colG"></div><div class="col colD"></div></div>
+<div class="assoc-msg"></div>
+<div class="cmd"><button class="btn rejouer" type="button">&#8634; Recommencer</button></div>
+</div>
+<script>(window.__INIT=window.__INIT||[]).push(["assoc","as1",[["prendre", "pris"], ["lire", "lu"], ["faire", "fait"], ["écrire", "écrit"], ["ouvrir", "ouvert"], ["boire", "bu"], ["comprendre", "compris"], ["avoir", "eu"]],8]);</script>
+<h2 class="sec" id="exB"><span class="n">2</span> Avoir ou être&nbsp;?</h2>
+<p class="lead">8 points &middot; Choisis l'auxiliaire.</p>
+<div class="card" id="bB" data-bloc>
+<div class="liste">
+<div class="q" data-answer="ai" data-note="manger &amp;rarr; avoir"><span>Je … mangé une pomme.</span><div class="opts"><button class="opt" type="button">ai</button><button class="opt" type="button">suis</button></div><div class="vd"></div></div>
+<div class="q" data-answer="est" data-note="aller &amp;rarr; maison d&#x27;être"><span>Elle … allée au cinéma.</span><div class="opts"><button class="opt" type="button">est</button><button class="opt" type="button">a</button></div><div class="vd"></div></div>
+<div class="q" data-answer="sommes" data-note="partir &amp;rarr; être"><span>Nous … partis à six heures.</span><div class="opts"><button class="opt" type="button">sommes</button><button class="opt" type="button">avons</button></div><div class="vd"></div></div>
+<div class="q" data-answer="ont" data-note="finir &amp;rarr; avoir"><span>Ils … fini leurs devoirs.</span><div class="opts"><button class="opt" type="button">ont</button><button class="opt" type="button">sont</button></div><div class="vd"></div></div>
+<div class="q" data-answer="es" data-note="tomber &amp;rarr; être"><span>Tu … tombé&nbsp;?</span><div class="opts"><button class="opt" type="button">es</button><button class="opt" type="button">as</button></div><div class="vd"></div></div>
+<div class="q" data-answer="avez" data-note="comprendre &amp;rarr; avoir"><span>Vous … compris la question&nbsp;?</span><div class="opts"><button class="opt" type="button">avez</button><button class="opt" type="button">êtes</button></div><div class="vd"></div></div>
+<div class="q" data-answer="est" data-note="rester &amp;rarr; être"><span>Elle … restée à la maison.</span><div class="opts"><button class="opt" type="button">est</button><button class="opt" type="button">a</button></div><div class="vd"></div></div>
+<div class="q" data-answer="me suis levé" data-note="pronominal &amp;rarr; toujours être"><span>Je … me suis levé tôt. &rarr; Je …</span><div class="opts"><button class="opt" type="button">me suis levé</button><button class="opt" type="button">m'ai levé</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exC"><span class="n">3</span> Le participe passé</h2>
+<p class="lead">10 points &middot; Écris le participe.</p>
+<div class="card" id="bC" data-bloc>
+<div class="liste">
+<div class="q" data-note="-er &amp;rarr; -é">(regarder) J'ai <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="regardé" size="9" autocomplete="off" spellcheck="false"></span> un film.<div class="vd"></div></div>
+<div class="q" data-note="-ir &amp;rarr; -i">(finir) Tu as <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fini" size="6" autocomplete="off" spellcheck="false"></span> ton travail.<div class="vd"></div></div>
+<div class="q" data-note="-re &amp;rarr; -u">(répondre) Il a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="répondu" size="9" autocomplete="off" spellcheck="false"></span> au message.<div class="vd"></div></div>
+<div class="q" data-note="prendre &amp;rarr; pris">(prendre) Nous avons <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pris" size="6" autocomplete="off" spellcheck="false"></span> le train.<div class="vd"></div></div>
+<div class="q" data-note="lire &amp;rarr; lu">(lire) Vous avez <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="lu" size="4" autocomplete="off" spellcheck="false"></span> ce livre&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="faire &amp;rarr; fait">(faire) Ils ont <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fait" size="6" autocomplete="off" spellcheck="false"></span> les courses.<div class="vd"></div></div>
+<div class="q" data-note="écrire &amp;rarr; écrit">(écrire) Elle a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="écrit" size="7" autocomplete="off" spellcheck="false"></span> une carte.<div class="vd"></div></div>
+<div class="q" data-note="ouvrir &amp;rarr; ouvert">(ouvrir) J'ai <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ouvert" size="8" autocomplete="off" spellcheck="false"></span> la fenêtre.<div class="vd"></div></div>
+<div class="q" data-note="boire &amp;rarr; bu">(boire) Tu as <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bu" size="4" autocomplete="off" spellcheck="false"></span> ton café&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="avoir &amp;rarr; eu">(avoir) Nous avons <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="eu" size="4" autocomplete="off" spellcheck="false"></span> de la chance.<div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exD"><span class="n">4</span> As-tu bien lu&nbsp;? Vrai ou faux</h2>
+<p class="lead">8 points &middot; D'après le journal de Nour. Relis le texte si nécessaire.</p>
+<div class="card" id="bD" data-bloc>
+<div class="liste">
+<div class="q" data-answer="faux" data-note="Elle est arrivée «&amp;nbsp;bien trop tôt&amp;nbsp;»."><span>Lundi, Nour est arrivée en retard.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;J&#x27;ai attendu vingt minutes devant la porte&amp;nbsp;»"><span>Lundi, elle a attendu vingt minutes devant la porte.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;à la cantine&amp;nbsp;»"><span>Mardi, elle a rencontré Inès à la cantine.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;nous sommes rentrées ensemble en bus&amp;nbsp;»"><span>Mardi soir, elles sont rentrées en bus.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="faux" data-note="«&amp;nbsp;le professeur n&#x27;a pas rigolé&amp;nbsp;»"><span>Mercredi, le professeur a rigolé.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="faux" data-note="«&amp;nbsp;personne n&#x27;a ri. Au contraire&amp;nbsp;: ils ont applaudi&amp;nbsp;!&amp;nbsp;»"><span>Jeudi, la classe s'est moquée d'elle.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vrai" data-note="«&amp;nbsp;Je suis tombée deux fois&amp;nbsp;»"><span>Vendredi, elle est tombée deux fois.</span><div class="opts"><button class="opt" type="button">vrai</button><button class="opt" type="button">faux</button></div><div class="vd"></div></div>
+<div class="q" data-answer="faux" data-note="«&amp;nbsp;je me suis réveillée tard&amp;nbsp;»"><span>Samedi, elle s'est réveillée tôt.</span><div class="opts"><button class="opt" type="button">faux</button><button class="opt" type="button">vrai</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exE"><span class="n">5</span> Quel jour&nbsp;?</h2>
+<p class="lead">6 points &middot; À quel moment est-ce arrivé&nbsp;?</p>
+<div class="card" id="bE" data-bloc>
+<div class="liste">
+<div class="q" data-answer="lundi" data-note="§&amp;nbsp;Lundi"><span>Elle a attendu devant la porte.</span><div class="opts"><button class="opt" type="button">lundi</button><button class="opt" type="button">mardi</button><button class="opt" type="button">jeudi</button></div><div class="vd"></div></div>
+<div class="q" data-answer="mardi" data-note="§&amp;nbsp;Mardi"><span>Elle a parlé une heure avec Inès.</span><div class="opts"><button class="opt" type="button">mardi</button><button class="opt" type="button">mercredi</button><button class="opt" type="button">vendredi</button></div><div class="vd"></div></div>
+<div class="q" data-answer="mercredi" data-note="§&amp;nbsp;Mercredi"><span>Elle a oublié son cahier de maths.</span><div class="opts"><button class="opt" type="button">mercredi</button><button class="opt" type="button">lundi</button><button class="opt" type="button">samedi</button></div><div class="vd"></div></div>
+<div class="q" data-answer="jeudi" data-note="§&amp;nbsp;Jeudi"><span>Elle a lu son exposé devant la classe.</span><div class="opts"><button class="opt" type="button">jeudi</button><button class="opt" type="button">mardi</button><button class="opt" type="button">vendredi</button></div><div class="vd"></div></div>
+<div class="q" data-answer="vendredi" data-note="§&amp;nbsp;Vendredi"><span>Elle a perdu ses lunettes.</span><div class="opts"><button class="opt" type="button">vendredi</button><button class="opt" type="button">mercredi</button><button class="opt" type="button">lundi</button></div><div class="vd"></div></div>
+<div class="q" data-answer="samedi" data-note="§&amp;nbsp;Samedi"><span>Elle s'est réveillée tard.</span><div class="opts"><button class="opt" type="button">samedi</button><button class="opt" type="button">jeudi</button><button class="opt" type="button">mardi</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exF"><span class="n">6</span> Les verbes du texte</h2>
+<p class="lead">8 points &middot; Écris le verbe au passé composé, auxiliaire compris.</p>
+<div class="card" id="bF" data-bloc>
+<div class="liste">
+<div class="q" data-note="être + accord féminin&amp;nbsp;: est arrivée">Lundi, Nour <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="est arrivée" size="13" autocomplete="off" spellcheck="false"></span> à 7 h 30. <i>(arriver)</i><div class="vd"></div></div>
+<div class="q" data-note="avoir + attendu">Elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a attendu" size="11" autocomplete="off" spellcheck="false"></span> vingt minutes. <i>(attendre)</i><div class="vd"></div></div>
+<div class="q" data-note="avoir + rencontré">Mardi, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a rencontré" size="13" autocomplete="off" spellcheck="false"></span> Inès. <i>(rencontrer)</i><div class="vd"></div></div>
+<div class="q" data-note="être + accord féminin pluriel">Le soir, elles <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sont rentrées" size="15" autocomplete="off" spellcheck="false"></span> en bus. <i>(rentrer)</i><div class="vd"></div></div>
+<div class="q" data-note="avoir + oublié">Mercredi, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a oublié" size="10" autocomplete="off" spellcheck="false"></span> son cahier. <i>(oublier)</i><div class="vd"></div></div>
+<div class="q" data-note="lire &amp;rarr; lu">Jeudi, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a lu" size="6" autocomplete="off" spellcheck="false"></span> son exposé. <i>(lire)</i><div class="vd"></div></div>
+<div class="q" data-note="tomber &amp;rarr; être + accord">Vendredi, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="est tombée" size="12" autocomplete="off" spellcheck="false"></span> deux fois. <i>(tomber)</i><div class="vd"></div></div>
+<div class="q" data-note="comprendre &amp;rarr; compris">Samedi, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a compris" size="11" autocomplete="off" spellcheck="false"></span> une chose. <i>(comprendre)</i><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exG"><span class="n">7</span> L'accord avec <em>être</em></h2>
+<p class="lead">6 points &middot; Complète le participe.</p>
+<div class="card" id="bG" data-bloc>
+<div class="liste">
+<div class="q" data-answer="allé" data-note="Paul &amp;rarr; masculin singulier"><span>Paul est all… au marché.</span><div class="opts"><button class="opt" type="button">allé</button><button class="opt" type="button">allée</button><button class="opt" type="button">allés</button></div><div class="vd"></div></div>
+<div class="q" data-answer="partie" data-note="Marie &amp;rarr; féminin singulier"><span>Marie est part… à midi.</span><div class="opts"><button class="opt" type="button">partie</button><button class="opt" type="button">parti</button><button class="opt" type="button">parties</button></div><div class="vd"></div></div>
+<div class="q" data-answer="restés" data-note="masculin pluriel"><span>Les garçons sont rest… à la maison.</span><div class="opts"><button class="opt" type="button">restés</button><button class="opt" type="button">resté</button><button class="opt" type="button">restées</button></div><div class="vd"></div></div>
+<div class="q" data-answer="venues" data-note="féminin pluriel"><span>Mes sœurs sont ven… hier.</span><div class="opts"><button class="opt" type="button">venues</button><button class="opt" type="button">venus</button><button class="opt" type="button">venue</button></div><div class="vd"></div></div>
+<div class="q" data-answer="levée" data-note="pronominal&amp;nbsp;: accord avec le sujet"><span>Elle s'est lev… tôt.</span><div class="opts"><button class="opt" type="button">levée</button><button class="opt" type="button">levé</button><button class="opt" type="button">levées</button></div><div class="vd"></div></div>
+<div class="q" data-answer="mangé" data-note="avec &lt;em&gt;avoir&lt;/em&gt;&amp;nbsp;: pas d&#x27;accord avec le sujet"><span>Elle a mang… une pomme.</span><div class="opts"><button class="opt" type="button">mangé</button><button class="opt" type="button">mangée</button><button class="opt" type="button">mangées</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exH"><span class="n">8</span> À la forme négative</h2>
+<p class="lead">6 points &middot; <em>ne&hellip;pas</em> autour de l'auxiliaire.</p>
+<div class="card" id="bH" data-bloc>
+<div class="liste">
+<div class="q" data-answer="Je n&#x27;ai pas dormi."><span>J'ai dormi. &rarr;</span><div class="opts"><button class="opt" type="button">Je n'ai pas dormi.</button><button class="opt" type="button">Je n'ai dormi pas.</button><button class="opt" type="button">Je ne dormi pas ai.</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Elle n&#x27;est pas sortie."><span>Elle est sortie. &rarr;</span><div class="opts"><button class="opt" type="button">Elle n'est pas sortie.</button><button class="opt" type="button">Elle n'est sortie pas.</button><button class="opt" type="button">Elle est ne pas sortie.</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Nous n&#x27;avons pas compris."><span>Nous avons compris. &rarr;</span><div class="opts"><button class="opt" type="button">Nous n'avons pas compris.</button><button class="opt" type="button">Nous n'avons compris pas.</button><button class="opt" type="button">Nous ne compris pas avons.</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Ils ne sont pas partis."><span>Ils sont partis. &rarr;</span><div class="opts"><button class="opt" type="button">Ils ne sont pas partis.</button><button class="opt" type="button">Ils ne partis sont pas.</button><button class="opt" type="button">Ils sont partis pas.</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Tu n&#x27;as pas vu le film."><span>Tu as vu le film. &rarr;</span><div class="opts"><button class="opt" type="button">Tu n'as pas vu le film.</button><button class="opt" type="button">Tu n'as vu pas le film.</button><button class="opt" type="button">Tu as pas vu le film.</button></div><div class="vd"></div></div>
+<div class="q" data-answer="Je ne me suis pas levé tôt."><span>Je me suis levé tôt. &rarr;</span><div class="opts"><button class="opt" type="button">Je ne me suis pas levé tôt.</button><button class="opt" type="button">Je me suis pas levé tôt.</button><button class="opt" type="button">Je ne me suis levé pas tôt.</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bH" type="button">Vérifier</button><button class="btn" data-reset="bH" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exI"><span class="n">9</span> Avec ou sans complément&nbsp;? L'auxiliaire change</h2>
+<p class="lead">8 points &middot; <em>sortir, monter, descendre, rentrer</em>&nbsp;: sans objet &rarr; <b>être</b>, avec un objet &rarr; <b>avoir</b>.</p>
+<div class="card" id="bI2" data-bloc>
+<div class="liste">
+<div class="q" data-answer="est" data-note="pas d&#x27;objet &amp;rarr; être"><span>Il … sorti dans la rue. <i>(sans objet)</i></span><div class="opts"><button class="opt" type="button">est</button><button class="opt" type="button">a</button></div><div class="vd"></div></div>
+<div class="q" data-answer="a" data-note="un objet direct &amp;rarr; avoir"><span>Il … sorti le chien. <i>(objet&nbsp;: le chien)</i></span><div class="opts"><button class="opt" type="button">a</button><button class="opt" type="button">est</button></div><div class="vd"></div></div>
+<div class="q" data-answer="sommes" data-note="pas d&#x27;objet &amp;rarr; être"><span>Nous … rentrés tôt. <i>(sans objet)</i></span><div class="opts"><button class="opt" type="button">sommes</button><button class="opt" type="button">avons</button></div><div class="vd"></div></div>
+<div class="q" data-answer="avons" data-note="un objet direct &amp;rarr; avoir"><span>Nous … rentré la voiture. <i>(objet&nbsp;: la voiture)</i></span><div class="opts"><button class="opt" type="button">avons</button><button class="opt" type="button">sommes</button></div><div class="vd"></div></div>
+<div class="q" data-answer="est" data-note="pas d&#x27;objet &amp;rarr; être"><span>Elle … descendue à la cave. <i>(sans objet)</i></span><div class="opts"><button class="opt" type="button">est</button><button class="opt" type="button">a</button></div><div class="vd"></div></div>
+<div class="q" data-answer="a" data-note="un objet direct &amp;rarr; avoir"><span>Elle … descendu la poubelle. <i>(objet&nbsp;: la poubelle)</i></span><div class="opts"><button class="opt" type="button">a</button><button class="opt" type="button">est</button></div><div class="vd"></div></div>
+<div class="q" data-answer="suis" data-note="pas d&#x27;objet &amp;rarr; être"><span>Je … monté à pied. <i>(sans objet)</i></span><div class="opts"><button class="opt" type="button">suis</button><button class="opt" type="button">ai</button></div><div class="vd"></div></div>
+<div class="q" data-answer="ai" data-note="un objet direct &amp;rarr; avoir"><span>J'… monté l'escalier. <i>(objet&nbsp;: l'escalier)</i></span><div class="opts"><button class="opt" type="button">ai</button><button class="opt" type="button">suis</button></div><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bI2" type="button">Vérifier</button><button class="btn" data-reset="bI2" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div>
+<h2 class="sec" id="exJ"><span class="n">10</span> Dictée &middot; écoute et écris</h2>
+<p class="lead">8 points &middot; Écris le passé composé complet&nbsp;: auxiliaire + participe.</p>
+<div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ai mangé</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">as lu</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">avez fait</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">avons pris</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">est allée</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">me suis levée</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">n'est pas venue</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sont partis</span></div><div class="card" id="bJ" data-bloc>
+<div class="liste">
+<div class="q" data-note="avoir + mangé"><button class="audio" type="button" data-say="J&#x27;ai mangé." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ai mangé" size="10" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="être + accord féminin"><button class="audio" type="button" data-say="Elle est allée au cinéma." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="est allée" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="prendre &amp;rarr; pris"><button class="audio" type="button" data-say="Nous avons pris le train." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="avons pris" size="12" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="partir &amp;rarr; être + s"><button class="audio" type="button" data-say="Ils sont partis tôt." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sont partis" size="13" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="lire &amp;rarr; lu"><button class="audio" type="button" data-say="Tu as lu ce livre ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="as lu" size="7" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="pronominal &amp;rarr; être + accord"><button class="audio" type="button" data-say="Je me suis levée tard." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="me suis levée" size="15" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="faire &amp;rarr; fait"><button class="audio" type="button" data-say="Vous avez fait les courses." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="avez fait" size="11" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+<div class="q" data-note="négation autour de l&#x27;auxiliaire"><button class="audio" type="button" data-say="Elle n&#x27;est pas venue." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle">&#128264; Écouter</button> &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="n&#x27;est pas venue" size="17" autocomplete="off" spellcheck="false"></span><div class="vd"></div></div>
+</div>
+<div class="cmd"><button class="btn primary" data-check="bJ" type="button">Vérifier</button><button class="btn" data-reset="bJ" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
+</div></div>
+<div class="partsep"><span class="pnum">Étape 5</span><span class="ptit">À toi</span><span class="psous">quelques lignes à l'écrit, puis trente secondes à l'oral</span></div>
+<h2 class="sec" id="prod"><span class="n">&#9997;&#65039;</span> Mini-production</h2>
+<p class="lead">Une tâche à l'écrit, une à l'oral.</p>
+<div class="card">
+  <h3>&#9997;&#65039; À l'écrit &middot; ma semaine, jour par jour (50-60 mots)</h3>
+  <p class="consigne">Raconte ta semaine dernière comme Nour, du lundi au samedi. Utilise au moins <b>huit verbes au passé composé</b>&nbsp;: au moins <b>trois avec être</b> (avec l'accord&nbsp;!), <b>un verbe pronominal</b> et <b>une phrase négative</b>.</p>
+  <div class="tags"><span class="tag">Lundi, je suis…</span><span class="tag">Mardi, j'ai…</span><span class="tag">Mercredi, je ne… pas…</span><span class="tag">Jeudi, nous sommes…</span><span class="tag">Vendredi, je me suis…</span><span class="tag">Samedi, tout a changé&nbsp;!</span></div>
+  <textarea data-compte placeholder="Écris ici…"></textarea>
+  <div class="compteur"><span>0</span> mot(s)</div>
+  <div class="cmd"><button class="btn" data-modele="m1" type="button">&#128065;&#65039; Voir un modèle</button></div>
+  <div class="modele" id="m1"><strong>Modèle</strong> <button class="audio" type="button" data-say="Lundi, je suis arrivé en retard au travail : j&#x27;ai raté mon bus. Mardi, j&#x27;ai fini un gros dossier et je suis rentré tard. Mercredi, je ne suis pas sorti : j&#x27;ai lu et j&#x27;ai dormi. Jeudi, nous sommes allés au théâtre avec Sofia. Vendredi, je me suis levé à cinq heures pour prendre le train. Samedi, j&#x27;ai enfin eu une vraie journée de repos !">&#128264;</button><br><em>Lundi, je suis arrivé en retard au travail&nbsp;: j'ai raté mon bus. Mardi, j'ai fini un gros dossier et je suis rentré tard. Mercredi, je ne suis pas sorti&nbsp;: j'ai lu et j'ai dormi. Jeudi, nous sommes allés au théâtre avec Sofia. Vendredi, je me suis levé à cinq heures pour prendre le train. Samedi, j'ai enfin eu une vraie journée de repos&nbsp;!</em></div>
+</div>
+<div class="card"><h3>&#128483;&#65039; À l'oral</h3><div class="liste">
+<div class="blank" data-say-host="Le week-end dernier, je suis allée chez mes parents. Nous avons cuisiné ensemble et nous sommes sortis au marché le dimanche matin."><strong>1.</strong> Qu'est-ce que tu as fait le week-end dernier&nbsp;? Où es-tu allé(e)&nbsp;? <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Un jour, je me suis réveillé en retard, j&#x27;ai raté le bus, j&#x27;ai perdu mes clés et je ne suis pas arrivé à l&#x27;heure. Mais j&#x27;ai beaucoup ri après !"><strong>2.</strong> Raconte une journée où tout est allé de travers. <button class="audio" type="button">&#128264;</button></div>
+<div class="blank" data-say-host="Je n&#x27;ai pas fait de sport et je ne suis pas allée au cinéma. Je n&#x27;ai pas eu le temps !"><strong>3.</strong> Qu'est-ce que tu n'as pas fait cette semaine et que tu voulais faire&nbsp;? <button class="audio" type="button">&#128264;</button></div>
+</div></div>
+<footer><a href="../grammaire.html">&larr; A1.3</a> &middot; Vocabulaire interactif &middot; <a href="https://karla19urios.github.io/french/">karla19urios.github.io/french</a></footer>
+</div>
+<script>window.MAX_POINTS = 81;</script>
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  function norm(s){
-    return (s||"").normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()
-      .replace(/\s+/g,' ').replace(/['’]/g,"'").replace(/[?!.]+$/g,'').trim();
-  }
-  function matches(val, answers){
-    var v = norm(val);
-    if(!v) return false;
-    return answers.some(function(a){ return norm(a) === v; });
-  }
+/* ---------- thème ---------- */
+var tb = document.getElementById("theme");
+if(tb) tb.addEventListener("click", function(){
+  var d = document.documentElement;
+  var cur = d.getAttribute("data-theme");
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
 
-  function buildFillExercise(containerId, items, opts){
-    opts = opts || {};
-    var container = document.getElementById(containerId);
-    items.forEach(function(item, i){
-      var line = document.createElement('div');
-      line.className = opts.paragraph ? '' : 'fill-line';
-      var html = '';
-      if(!opts.paragraph){ html += '<span class="qn">'+(i+1)+'.</span> '; }
-      html += item.hint ? '<span class="hint-chip">'+item.hint+'</span>' : '';
-      html += item.pre ? '<span>'+item.pre+'</span> ' : '';
-      if(item.given){
-        html += '<span class="given">'+item.given+'</span>';
-      } else {
-        html += '<input class="blank '+(opts.paragraph ? 'tiny' : (item.width||'w-med'))+'" type="text" autocomplete="off" data-idx="'+i+'">';
-      }
-      html += item.post ? ' <span>'+item.post+'</span>' : '';
-      line.innerHTML = html;
-      container.appendChild(line);
-    });
-    function allInputs(){ return container.querySelectorAll('input.blank'); }
-    document.querySelector('[data-check="'+containerId+'"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx, item = items[idx];
-        total++; input.classList.remove('ok','no');
-        if(matches(input.value, item.answers)){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      var sb = document.getElementById(containerId+'-score');
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = score+'/'+total; }
-    });
-    document.querySelector('[data-reveal="'+containerId+'"]').addEventListener('click', function(){
-      allInputs().forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = items[idx].answers[0];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      var sb = document.getElementById(containerId+'-score');
-      var totalBlanks = allInputs().length;
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = totalBlanks+'/'+totalBlanks; }
-    });
-  }
-
-  function buildMultiBlank(containerId, sentences){
-    var container = document.getElementById(containerId);
-    var answers = [];
-    sentences.forEach(function(s, i){
-      var line = document.createElement('div');
-      line.className = 'fill-line';
-      var html = '<span class="qn">'+(i+1)+'.</span> ';
-      if(s.hint) html += '<span class="hint-chip">'+s.hint+'</span>';
-      if(s.given){
-        html += '<span class="given">'+s.given+'</span>';
-      } else {
-        s.parts.forEach(function(part){
-          if(typeof part === 'string'){
-            html += '<span>'+part+'</span> ';
-          } else if(part.given){
-            html += '<span class="given">'+part.given+'</span> ';
-          } else {
-            html += '<input class="blank '+(part.width||'w-sm')+'" type="text" autocomplete="off" data-idx="'+answers.length+'"> ';
-            answers.push(part.answers);
-          }
+/* ---------- audio (seulement sur demande) ---------- */
+var synth = window.speechSynthesis;
+var vx = null;
+function pickVoice(){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  if(!fr.length) return null;
+  var pref = fr.filter(function(v){ return /fr-FR/i.test(v.lang); });
+  return (pref[0] || fr[0]);
+}
+if(synth){
+  vx = pickVoice();
+  synth.addEventListener && synth.addEventListener("voiceschanged", function(){ vx = pickVoice(); });
+}
+var curBtn = null;
+function netTxt(t){
+  var d = document.createElement("textarea");
+  d.innerHTML = String(t == null ? "" : t);
+  return d.value.replace(/[\u00b7\u2022\u2219]/g, ",")
+                .replace(/\s*,\s*,+/g, ",")
+                .replace(/\s+/g, " ").trim();
+}
+var ttsC;
+function ttsReady(){
+  if(ttsC !== undefined){ return Promise.resolve(ttsC); }
+  if(!(window.claude && window.claude.use)){ ttsC = null; return Promise.resolve(null); }
+  try{
+    return Promise.resolve(window.claude.use("tts")).then(function(t){
+      ttsC = (t && t.speak) ? t : null;
+      return ttsC;
+    }, function(){ ttsC = null; return null; });
+  }catch(e){ ttsC = null; return Promise.resolve(null); }
+}
+try{ ttsReady(); }catch(e){}
+function direNav(txt, btn, rate){
+  if(!synth){ if(btn) btn.classList.remove("on"); curBtn = null; return; }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "fr-FR"; u.rate = rate || 0.88; u.pitch = 1;
+  if(!vx) vx = pickVoice();
+  if(vx) u.voice = vx;
+  u.onend = u.onerror = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  synth.speak(u);
+}
+function dire(txt, btn, rate){
+  txt = netTxt(txt);
+  if(!txt){ return; }
+  if(curBtn && curBtn !== btn){ curBtn.classList.remove("on"); }
+  if(btn){ btn.classList.add("on"); curBtn = btn; }
+  var fin = function(){ if(btn) btn.classList.remove("on"); if(curBtn === btn) curBtn = null; };
+  var r = rate || 0.88; if(r < 0.7){ r = 0.7; } if(r > 1.5){ r = 1.5; }
+  ttsReady().then(function(t){
+    if(t){
+      try{
+        t.speak(txt.slice(0, 1900), { language: "fr-FR", rate: r }).then(fin, function(err){
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; direNav(txt, btn, rate); }
+          else { fin(); }
         });
+      }catch(e){ direNav(txt, btn, rate); }
+    } else {
+      direNav(txt, btn, rate);
+    }
+  }, function(){ direNav(txt, btn, rate); });
+}
+window.dire = dire;
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".audio") : null;
+  if(!b) return;
+  e.preventDefault();
+  var t = b.getAttribute("data-say");
+  if(!t){
+    var host = b.closest("[data-say-host]");
+    if(host) t = host.getAttribute("data-say-host");
+  }
+  if(t) dire(t, b, b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.88);
+});
+
+/* ---------- normalisation des réponses ---------- */
+function base(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?;:]+$/, "");
+}
+function loose(s){
+  return base(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[-']/g, " ").replace(/\s+/g," ").trim();
+}
+function juge(val, attendu){
+  if(!val || !val.trim()) return "vide";
+  var alts = String(attendu).split("|");
+  var v1 = base(val), v2 = loose(val);
+  for(var i=0;i<alts.length;i++){
+    var a = alts[i];
+    if(base(a) === v1) return "ok";
+    if(loose(a) === v2) return "ok";
+  }
+  return "non";
+}
+window.juge = juge;
+
+/* ---------- choix multiples ---------- */
+document.addEventListener("click", function(e){
+  var o = e.target.closest ? e.target.closest(".opt") : null;
+  if(!o || o.disabled) return;
+  var box = o.closest(".opts");
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+  o.classList.add("sel");
+  var it = o.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
+/* ---------- correction ---------- */
+function itemsOf(root){
+  return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
+    return !(el.classList.contains("blank") && el.parentNode.closest && el.parentNode.closest(".q"));
+  });
+}
+
+function corrigeBloc(root){
+  var bons = 0, total = 0;
+  Array.prototype.forEach.call(itemsOf(root), function(it){
+    var vd = it.querySelector(".vd");
+    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var opts = it.querySelector(".opts");
+    var msgs = [];
+    var tousBons = true, repondu = false;
+
+    if(champs.length){
+      Array.prototype.forEach.call(champs, function(inp){
+        total++;
+        var r = juge(inp.value, inp.getAttribute("data-a"));
+        inp.classList.remove("ok","bad");
+        if(r === "ok"){ bons++; inp.classList.add("ok"); msgs.push("✓"); repondu = true; }
+        else {
+          tousBons = false;
+          if(r !== "vide"){ inp.classList.add("bad"); repondu = true; }
+          msgs.push(inp.getAttribute("data-a").split("|")[0]);
+        }
+      });
+    }
+    if(opts){
+      total++;
+      var att = it.getAttribute("data-answer");
+      var sel = opts.querySelector(".opt.sel");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){
+        b.classList.remove("ok","bad");
+        if(base(b.textContent) === base(att)) b.classList.add("ok");
+      });
+      if(sel){
+        repondu = true;
+        if(base(sel.textContent) === base(att)){ bons++; }
+        else { sel.classList.add("bad"); tousBons = false; msgs.push(att); }
+      } else { tousBons = false; msgs.push(att); }
+    }
+    if(vd){
+      var ex = it.getAttribute("data-note");
+      if(tousBons && repondu){ vd.textContent = "✓ " + (ex ? ex : "Correct"); vd.classList.remove("bad"); }
+      else { vd.textContent = "→ " + msgs.join(" · ") + (ex ? " — " + ex : ""); vd.classList.add("bad"); }
+      vd.classList.add("show");
+    }
+  });
+  return {bons:bons, total:total};
+}
+
+/* ---------- score global ---------- */
+var SCORES = {};
+var MAX = window.MAX_POINTS || 0;
+function maj(){
+  var s = 0;
+  for(var k in SCORES){ s += SCORES[k]; }
+  var el = document.getElementById("sc");
+  if(el) el.textContent = s + " / " + MAX;
+  var f = document.getElementById("fill");
+  if(f) f.style.width = (MAX ? (100*s/MAX) : 0) + "%";
+}
+window.majScore = maj;
+window.SCORE_SET = function(k,v){ SCORES[k] = v; maj(); };
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-check");
+    var root = document.getElementById(id);
+    if(!root) return;
+    var r = corrigeBloc(root);
+    SCORES[id] = r.bons;
+    var out = root.querySelector(".bloc-score");
+    if(out) out.textContent = r.bons + " / " + r.total;
+    maj();
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function(btn){
+  btn.addEventListener("click", function(){
+    var id = btn.getAttribute("data-reset");
+    var root = document.getElementById(id);
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
+    var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
+    SCORES[id] = 0; maj();
+  });
+});
+
+/* entrée = corriger le bloc */
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target;
+  if(!inp || inp.tagName !== "INPUT") return;
+  var bloc = inp.closest("[data-bloc]");
+  if(!bloc) return;
+  var b = document.querySelector('[data-check="' + bloc.id + '"]');
+  if(b) b.click();
+});
+
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ===== 1. Cartes-mémoire (flashcards) ===== */
+window.initCartes = function(id, data){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var pile = data.slice(), i = 0, revoir = [], su = 0, face = 0;
+  var zone = box.querySelector(".carte");
+  var cpt  = box.querySelector(".cpt");
+  var btnS = box.querySelector(".sais");
+  var btnR = box.querySelector(".revoir");
+
+  function rend(){
+    if(i >= pile.length){
+      if(revoir.length){
+        pile = revoir.slice(); revoir = []; i = 0;
+        zone.innerHTML = '<div class="recto">↻ On reprend les mots à revoir</div>';
+        cpt.textContent = pile.length + " carte(s) à revoir";
+        return;
       }
-      line.innerHTML = html;
-      container.appendChild(line);
+      zone.innerHTML = '<div class="recto">✅ Terminé · ' + su + ' mot(s) su(s)</div>';
+      cpt.textContent = "";
+      btnS.disabled = btnR.disabled = true;
+      return;
+    }
+    var c = pile[i];
+    face = 0;
+    zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    cpt.textContent = (i+1) + " / " + pile.length;
+  }
+  zone.addEventListener("click", function(){
+    if(i >= pile.length) return;
+    var c = pile[i];
+    if(face === 0){
+      face = 1;
+      zone.innerHTML = '<div class="recto petit">' + c[0] + '</div><div class="verso">' + c[1] + '</div>' +
+        '<div class="flip-aide">' + (c[2] ? c[2] : "") + '</div>';
+    } else {
+      face = 0;
+      zone.innerHTML = '<div class="recto">' + c[0] + '</div><div class="flip-aide">Clique pour voir la traduction</div>';
+    }
+  });
+  box.querySelector(".ecoute").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(i < pile.length) window.dire(pile[i][3] || pile[i][0], this);
+  });
+  btnS.addEventListener("click", function(){ if(i<pile.length){ su++; i++; rend(); } });
+  btnR.addEventListener("click", function(){ if(i<pile.length){ revoir.push(pile[i]); i++; rend(); } });
+  box.querySelector(".rejouer").addEventListener("click", function(){
+    pile = data.slice(); i = 0; revoir = []; su = 0;
+    btnS.disabled = btnR.disabled = false; rend();
+  });
+  rend();
+};
+
+/* ===== 2. Associer deux colonnes ===== */
+window.initAssoc = function(id, paires, pts){
+  var box = document.getElementById(id);
+  if(!box) return;
+  var G = box.querySelector(".colG"), D = box.querySelector(".colD");
+  var msg = box.querySelector(".assoc-msg");
+  var sel = null, faits = 0, err = 0;
+
+  function melange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function build(){
+    G.innerHTML = ""; D.innerHTML = ""; sel = null; faits = 0; err = 0;
+    msg.textContent = "";
+    melange(paires).forEach(function(p, n){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[0]; b.dataset.k = p[0];
+      G.appendChild(b);
     });
-    document.querySelector('[data-check="'+containerId+'"]').addEventListener('click', function(){
-      var score = 0;
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.classList.remove('ok','no');
-        if(matches(input.value, answers[idx])){ input.classList.add('ok'); score++; }
-        else { input.classList.add('no'); }
-      });
-      var sb = document.getElementById(containerId+'-score');
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = score+'/'+answers.length; }
-    });
-    document.querySelector('[data-reveal="'+containerId+'"]').addEventListener('click', function(){
-      container.querySelectorAll('input.blank').forEach(function(input){
-        var idx = +input.dataset.idx;
-        input.value = answers[idx][0];
-        input.classList.remove('no'); input.classList.add('ok');
-      });
-      var sb = document.getElementById(containerId+'-score');
-      if(sb){ sb.classList.add('show'); document.getElementById(containerId+'-score-num').textContent = answers.length+'/'+answers.length; }
+    melange(paires).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "jeton"; b.type = "button"; b.textContent = p[1]; b.dataset.k = p[0];
+      D.appendChild(b);
     });
   }
-
-  /* ================= BLOCK 1: -ER ================= */
-
-  buildMultiBlank('er-ex1', [
-    {given:"Vous avez passé vos vacances en Espagne ? — Oui, j'ai passé mes vacances en Espagne. (modèle)"},
-    {parts:["Vous avez emmené vos enfants ? — Oui,", {answers:["j'ai emmené mes enfants"], width:"w-full"}, "."]},
-    {parts:["Vous avez visité l'Andalousie ? — Oui,", {answers:["j'ai visité l'andalousie"], width:"w-full"}, "."]},
-    {parts:["Vous avez écouté du flamenco ? — Oui,", {answers:["j'ai écouté du flamenco"], width:"w-full"}, "."]},
-    {parts:["Vous avez filmé une corrida ? — Oui,", {answers:["j'ai filmé une corrida"], width:"w-full"}, "."]},
-    {parts:["Vous avez mangé des « tapas » ? — Oui,", {answers:["j'ai mangé des tapas"], width:"w-full"}, "."]},
-    {parts:["Vous avez rapporté des souvenirs ? — Oui,", {answers:["j'ai rapporté des souvenirs"], width:"w-full"}, "."]}
-  ]);
-
-  buildMultiBlank('er-ex2', [
-    {parts:["Aujourd'hui, j'invite Julien chez moi. → Demain,", {answers:["je vais inviter julien chez moi"], width:"w-full"}, ". Hier,", {answers:["j'ai invité julien chez moi"], width:"w-full"}, "."]},
-    {parts:["Ce soir, nous regardons une émission scientifique à la télé. → Demain soir,", {answers:["nous allons regarder une émission scientifique à la télé"], width:"w-full"}, ". Hier soir,", {answers:["nous avons regardé une émission scientifique à la télé"], width:"w-full"}, "."]},
-    {parts:["Cette année, Jean-Louis visite l'Écosse. → L'année prochaine,", {answers:["jean-louis va visiter l'écosse"], width:"w-full"}, ". L'année dernière,", {answers:["jean-louis a visité l'écosse"], width:"w-full"}, "."]},
-    {parts:["Cette semaine, je garde les enfants de ma fille. → La semaine prochaine,", {answers:["je vais garder les enfants de ma fille"], width:"w-full"}, ". La semaine dernière,", {answers:["j'ai gardé les enfants de ma fille"], width:"w-full"}, "."]},
-    {parts:["Ce mois-ci, vous travaillez avec des étudiants anglais. → Le mois prochain,", {answers:["vous allez travailler avec des étudiants anglais"], width:"w-full"}, ". Le mois dernier,", {answers:["vous avez travaillé avec des étudiants anglais"], width:"w-full"}, "."]}
-  ]);
-
-  /* ================= BLOCK 2: LE PARTICIPE PASSÉ ================= */
-
-  buildMultiBlank('part-ex1', [
-    {hint:"lire", parts:["lire →", {answers:["lu"], width:"w-sm"}]},
-    {hint:"boire", parts:["boire →", {answers:["bu"], width:"w-sm"}]},
-    {hint:"finir", parts:["finir →", {answers:["fini"], width:"w-sm"}]},
-    {hint:"prendre", parts:["prendre →", {answers:["pris"], width:"w-sm"}]},
-    {hint:"mettre", parts:["mettre →", {answers:["mis"], width:"w-sm"}]},
-    {hint:"écrire", parts:["écrire →", {answers:["écrit"], width:"w-sm"}]},
-    {hint:"être", parts:["être →", {answers:["été"], width:"w-sm"}]},
-    {hint:"avoir", parts:["avoir →", {answers:["eu"], width:"w-sm"}]},
-    {hint:"faire", parts:["faire →", {answers:["fait"], width:"w-sm"}]},
-    {hint:"ouvrir", parts:["ouvrir →", {answers:["ouvert"], width:"w-sm"}]},
-    {hint:"voir", parts:["voir →", {answers:["vu"], width:"w-sm"}]}
-  ]);
-
-  buildMultiBlank('part-ex2', [
-    {given:"Vos parents vous ont écrit. Vous avez répondu à leurs lettres ? (modèle)"},
-    {hint:"grandir", parts:["Tous les pantalons de mon fils sont trop courts ; il", {answers:["a grandi"], width:"w-med"}, "de 10 centimètres en 2 mois."]},
-    {hint:"traduire", parts:["Charles est un grand traducteur : il", {answers:["a traduit"], width:"w-med"}, "presque tout Shakespeare."]},
-    {hint:"découvrir", parts:["Christophe Colomb", {answers:["a découvert"], width:"w-med"}, "l'Amérique en 1492."]},
-    {hint:"choisir", parts:["J'ai longtemps hésité entre la robe rouge et la robe bleue, et finalement je", {answers:["ai choisi"], width:"w-med"}, "la bleue."]},
-    {hint:"pleuvoir", parts:["La campagne est verte cette année : il", {answers:["a plu"], width:"w-med"}, "trois mois sans interruption !"]}
-  ]);
-
-  buildMultiBlank('part-ex3', [
-    {parts:["Georges achète le journal et il prend l'autobus. →", {answers:["il a acheté"], width:"w-med"}, "le journal et il", {answers:["a pris"], width:"w-med"}, "l'autobus."]},
-    {parts:["Marie met un imperméable et elle prend un parapluie. →", {answers:["elle a mis"], width:"w-med"}, "un imperméable et elle", {answers:["a pris"], width:"w-med"}, "un parapluie."]},
-    {parts:["Nous buvons un café et nous mangeons un croissant. →", {answers:["nous avons bu"], width:"w-med"}, "un café et nous", {answers:["avons mangé"], width:"w-med"}, "un croissant."]},
-    {parts:["Vous lisez le journal et vous voyez une annonce intéressante. →", {answers:["vous avez lu"], width:"w-med"}, "le journal et vous", {answers:["avez vu"], width:"w-med"}, "une annonce intéressante."]},
-    {parts:["Julie écrit à sa mère et elle poste la lettre. →", {answers:["elle a écrit"], width:"w-med"}, "à sa mère et elle", {answers:["a posté"], width:"w-med"}, "la lettre."]},
-    {parts:["Tu finis ton travail et tu écris à tes amis. →", {answers:["tu as fini"], width:"w-med"}, "ton travail et tu", {answers:["as écrit"], width:"w-med"}, "à tes amis."]},
-    {parts:["Nous perdons nos clés et nous devons appeler les pompiers. →", {answers:["nous avons perdu"], width:"w-med"}, "nos clés et nous", {answers:["avons dû"], width:"w-med"}, "appeler les pompiers."]},
-    {parts:["Il y a une grève des transports et je dois rentrer à pied. →", {answers:["il y a eu"], width:"w-med"}, "une grève des transports et je", {answers:["ai dû"], width:"w-med"}, "rentrer à pied."]}
-  ]);
-
-  /* ================= BLOCK 3: ÊTRE ================= */
-
-  buildMultiBlank('etre-ex1', [
-    {given:"Un avion arrive à Orly. → Un avion est arrivé à Orly. (modèle)"},
-    {parts:["Un bébé naît dans une maternité. →", {answers:["un bébé est né"], width:"w-full"}, "dans une maternité."]},
-    {parts:["Une cigogne passe dans le ciel gris. →", {answers:["une cigogne est passée"], width:"w-full"}, "dans le ciel gris."]},
-    {parts:["Jean arrive des États-Unis. →", {answers:["jean est arrivé"], width:"w-full"}, "des États-Unis."]},
-    {parts:["Des enfants vont au bord de la mer. →", {answers:["des enfants sont allés"], width:"w-full"}, "au bord de la mer."]},
-    {parts:["Deux voleurs entrent dans un appartement. →", {answers:["deux voleurs sont entrés"], width:"w-full"}, "dans un appartement."]},
-    {parts:["Un homme d'État meurt dans son lit. →", {answers:["un homme d'état est mort"], width:"w-full"}, "dans son lit."]},
-    {parts:["Un grand écrivain rentre dans son pays. →", {answers:["un grand écrivain est rentré"], width:"w-full"}, "dans son pays."]},
-    {parts:["Jean monte dans un taxi. →", {answers:["jean est monté"], width:"w-full"}, "dans un taxi."]},
-    {parts:["Une femme sort sous la pluie. →", {answers:["une femme est sortie"], width:"w-full"}, "sous la pluie."]},
-    {parts:["Un homme tombe amoureux. →", {answers:["un homme est tombé"], width:"w-full"}, "amoureux."]}
-  ]);
-
-  buildFillExercise('etre-ex2', [
-    {hint:"rester", pre:"Mon grand-père est né en Provence. Il", answers:["est resté"], post:"toute sa vie en Provence"},
-    {hint:"mourir", pre:"et il", answers:["est mort"], post:"à 102 ans dans son village natal."},
-    {hint:"devenir", pre:"On dit, dans la famille, que s'il", answers:["est devenu"], post:"si vieux,"},
-    {hint:"intervenir", pre:"c'est parce qu'il n'", answers:["est jamais intervenu"], post:"dans les affaires du village :"},
-    {hint:"mourir", pre:"il est vrai que tous ses amis, qui", answers:["sont morts"], post:"assez jeunes,"},
-    {hint:"devenir", pre:"", answers:["sont devenus"], post:"un jour ou l'autre maires ou conseillers municipaux."},
-    {hint:"rester", pre:"Ma grand-mère et mon grand-père", answers:["sont restés"], post:"à l'écart du monde."},
-    {hint:"sortir", pre:"Ils ne", answers:["sont sortis"], post:"du village que pour aller voir leurs enfants :"},
-    {hint:"venir", pre:"ils", answers:["sont venus"], post:"chez nous (à 30 km !) pour notre mariage"},
-    {hint:"aller", pre:"et ils", answers:["sont allés"], post:"chez ma sœur quand son bébé"},
-    {hint:"naître", pre:"", answers:["est né"], post:"."},
-    {hint:"aller", pre:"La dernière fois que nous", answers:["sommes allés"], post:"les voir, les enfants et mon grand-père"},
-    {hint:"monter", pre:"", answers:["sont montés"], post:"au grenier"},
-    {hint:"redescendre", pre:"et ils", answers:["sont redescendus"], post:"chargés de vieux atlas entièrement annotés :"},
-    {hint:"sortir", pre:"mon grand-père n'", answers:["est jamais sorti"], post:"de sa Provence,"},
-    {hint:"aller", pre:"mais il", answers:["est allé"], post:"partout avec son imagination."}
-  ], {paragraph:true});
-
-  /* ================= BLOCK 4: ÊTRE OU AVOIR ================= */
-
-  buildMultiBlank('cod-ex1', [
-    {hint:"sans COD", parts:["Il", {answers:["est"], width:"tiny"}, "sorti dans la rue."]},
-    {hint:"avec COD", parts:["Il", {answers:["a"], width:"tiny"}, "sorti le chien."]},
-    {hint:"sans COD", parts:["Nous", {answers:["sommes"], width:"tiny"}, "rentrés tôt."]},
-    {hint:"avec COD", parts:["Nous", {answers:["avons"], width:"tiny"}, "rentré la voiture."]},
-    {hint:"sans COD", parts:["Elle", {answers:["est"], width:"tiny"}, "descendue à la cave."]},
-    {hint:"avec COD", parts:["Elle", {answers:["a"], width:"tiny"}, "descendu la poubelle."]},
-    {hint:"sans COD", parts:["Je", {answers:["suis"], width:"tiny"}, "monté à pied."]},
-    {hint:"avec COD", parts:["J'", {answers:["ai"], width:"tiny"}, "monté l'escalier."]}
-  ]);
-
-  /* ================= BLOCK 5: PRONOMINAUX ================= */
-
-  buildMultiBlank('pronom-ex1', [
-    {parts:["Mon fils s'est bien amusé au cirque. — Ma fille", {answers:["s'est bien amusée"], width:"w-med"}, "aussi !"]},
-    {parts:["Mes amis se sont ennuyés au théâtre. — Ma femme", {answers:["s'est ennuyée"], width:"w-med"}, "aussi !"]},
-    {parts:["On s'est couchés tard hier soir. — Nous", {answers:["nous sommes couchés","nous sommes couchées"], width:"w-med"}, "tard aussi !"]}
-  ]);
-
-  /* ================= QUICK DRILL: avoir ou être ? ================= */
-  (function(){
-    var container = document.getElementById('drill');
-    var items = [
-      {inf:"manger", correct:"avoir"},
-      {inf:"arriver", correct:"être"},
-      {inf:"finir", correct:"avoir"},
-      {inf:"sortir", correct:"être"},
-      {inf:"prendre", correct:"avoir"},
-      {inf:"monter", correct:"être"},
-      {inf:"voir", correct:"avoir"},
-      {inf:"naître", correct:"être"},
-      {inf:"écrire", correct:"avoir"},
-      {inf:"tomber", correct:"être"},
-      {inf:"boire", correct:"avoir"},
-      {inf:"se lever", correct:"être"},
-      {inf:"mettre", correct:"avoir"},
-      {inf:"retourner", correct:"être"},
-      {inf:"lire", correct:"avoir"},
-      {inf:"se coucher", correct:"être"}
-    ];
-    var BATCH = 8;
-    var totalPages = Math.ceil(items.length / BATCH);
-    var page = 0;
-    var continueBtn = document.getElementById('drill-continue');
-    var pageLabel = document.getElementById('drill-page');
-    var scoreBanner = document.getElementById('drill-score');
-
-    function renderPage(p){
-      container.innerHTML = '';
-      var start = p * BATCH, end = Math.min(start + BATCH, items.length);
-      for(var i = start; i < end; i++){
-        var item = items[i];
-        var line = document.createElement('div');
-        line.className = 'sel-line';
-        line.innerHTML = '<span class="qn">'+(i+1)+'.</span> <span class="hint-chip">'+item.inf+'</span> <select class="blank" data-idx="'+i+'"><option value="">…</option><option value="avoir">avoir</option><option value="être">être</option></select>';
-        container.appendChild(line);
-      }
-      scoreBanner.classList.remove('show');
-      pageLabel.textContent = 'Page '+(p+1)+' of '+totalPages;
-      continueBtn.textContent = (p+1 < totalPages) ? 'Next page →' : 'Restart from page 1';
+  box.addEventListener("click", function(e){
+    var j = e.target.closest(".jeton");
+    if(!j || j.classList.contains("pris")) return;
+    if(j.parentNode === G){
+      Array.prototype.forEach.call(G.children, function(x){ x.classList.remove("sel"); });
+      j.classList.add("sel"); sel = j; return;
     }
-    renderPage(page);
-    continueBtn.addEventListener('click', function(){ page = (page + 1) % totalPages; renderPage(page); });
-
-    document.querySelector('[data-check="drill"]').addEventListener('click', function(){
-      var score = 0, total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx; total++; sel.classList.remove('ok','no');
-        if(sel.value === items[idx].correct){ sel.classList.add('ok'); score++; }
-        else { sel.classList.add('no'); }
-      });
-      scoreBanner.classList.add('show');
-      document.getElementById('drill-score-num').textContent = score+'/'+total;
-    });
-    document.querySelector('[data-reveal="drill"]').addEventListener('click', function(){
-      var total = 0;
-      container.querySelectorAll('select.blank').forEach(function(sel){
-        var idx = +sel.dataset.idx; total++;
-        sel.value = items[idx].correct; sel.classList.remove('no'); sel.classList.add('ok');
-      });
-      scoreBanner.classList.add('show');
-      document.getElementById('drill-score-num').textContent = total+'/'+total;
-    });
-  })();
-
-  /* ================= PRODUCTION LIBRE ================= */
-  var wordsProd = ["je suis allé(e)","j'ai visité","je me suis promené(e)","il a embrassé","il a retiré","il a acheté","il a payé","il a traversé","sans regarder","je suis parti(e)","je suis resté(e)","je suis monté(e)","je suis retourné(e)","je suis rentré(e)","il s'est lavé","il s'est trompé","il s'est brûlé","il s'est mis en colère","elle s'est précipitée","elle s'est mise à pleurer","ils se sont disputés","ils se sont battus","il s'est enfermé","elle s'est couchée","elle s'est endormie","ils se sont rencontrés","ils se sont embrassés"];
-  (function(){
-    var bank = document.getElementById('bank-prod');
-    var areas = [document.getElementById('produce-weekend'), document.getElementById('produce-pascal'), document.getElementById('produce-rome'), document.getElementById('produce-menage')];
-    var activeArea = areas[0];
-    areas.forEach(function(a){ a.addEventListener('focus', function(){ activeArea = a; }); });
-    wordsProd.forEach(function(w){
-      var b = document.createElement('button');
-      b.className = 'phrase'; b.type = 'button'; b.textContent = w;
-      b.addEventListener('click', function(){
-        activeArea.value += (activeArea.value.length ? ' ' : '') + w;
-        activeArea.focus();
-      });
-      bank.appendChild(b);
-    });
-  })();
-
-  document.querySelectorAll('[data-model]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.getElementById(btn.dataset.model).classList.toggle('show');
-    });
+    if(!sel){ msg.textContent = "Choisis d'abord un mot à gauche."; return; }
+    if(j.dataset.k === sel.dataset.k){
+      j.classList.add("pris"); sel.classList.add("pris"); sel.classList.remove("sel");
+      sel = null; faits++;
+      if(faits === paires.length){
+        var p = Math.max(0, pts - err);
+        msg.textContent = "✅ Tout est associé — " + err + " erreur(s) · " + p + " / " + pts + " points";
+        window.SCORE_SET(id, p);
+      } else { msg.textContent = faits + " / " + paires.length; }
+    } else {
+      err++;
+      j.classList.add("rate"); setTimeout(function(){ j.classList.remove("rate"); }, 450);
+      msg.textContent = "✗ Pas celui-là. Essaie encore. (" + err + " erreur(s))";
+    }
   });
+  box.querySelector(".rejouer").addEventListener("click", function(){ build(); window.SCORE_SET(id, 0); });
+  build();
+};
+
+/* file d'attente : les appels inline s'exécutent avant ce script */
+var Q = window.__INIT || [];
+window.__INIT = { push: function(a){ run(a); } };
+function run(a){ if(a[0]==="cartes") window.initCartes(a[1],a[2]); else window.initAssoc(a[1],a[2],a[3]); }
+Q.forEach(run);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* compteur de mots */
+Array.prototype.forEach.call(document.querySelectorAll("textarea[data-compte]"), function(t){
+  var c = t.parentNode.querySelector(".compteur span");
+  t.addEventListener("input", function(){
+    var n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+    if(c) c.textContent = n;
+  });
+});
+/* modèles */
+Array.prototype.forEach.call(document.querySelectorAll("[data-modele]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-modele"));
+    if(!m) return;
+    m.classList.toggle("show");
+    b.textContent = m.classList.contains("show") ? "Cacher le modèle" : "Voir un modèle";
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lire]"), function(b){
+  b.addEventListener("click", function(){
+    var m = document.getElementById(b.getAttribute("data-lire"));
+    if(m) window.dire(m.textContent.replace(/\s+/g," ").trim(), b, 0.9);
+  });
+});
+/* traduction EN */
+var tgl = document.getElementById("en");
+if(tgl) tgl.addEventListener("click", function(){
+  document.body.classList.toggle("no-en");
+  tgl.textContent = document.body.classList.contains("no-en") ? "EN on/off" : "EN on/off";
+});
 
 })();
 </script>
-
-<script data-gt-datacheck-instrumentation="1">
+<style>
+.niv{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:99px;
+     padding:2px 8px;vertical-align:middle;margin-left:.55em;border:1px solid transparent;white-space:nowrap}
+.n1{background:#e8f5ee;color:#0f7a45;border-color:#bde5cd}
+.n2{background:#e9eefc;color:#1d4ed8;border-color:#c8d8f8}
+.n3{background:#fdecea;color:#b4261b;border-color:#f6ccc7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+ :root:not([data-theme="light"]) .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+ :root:not([data-theme="light"]) .n3{background:#331517;color:#ff9b93;border-color:#5a2427}}
+:root[data-theme="dark"] .n1{background:#12301f;color:#5fdc96;border-color:#1e4d33}
+:root[data-theme="dark"] .n2{background:#161f3d;color:#8fb0ff;border-color:#27356b}
+:root[data-theme="dark"] .n3{background:#331517;color:#ff9b93;border-color:#5a2427}
+.niv-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 14px;
+   padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:12px}
+.niv-bar .lab{font-size:.84rem;color:var(--muted);font-weight:600;margin-right:2px}
+.niv-f{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:99px;padding:4px 12px;
+   border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s}
+.niv-f:hover{border-color:var(--bleu);color:var(--bleu)}
+.niv-f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.niv-bar .expl{font-size:.8rem;color:var(--muted);flex-basis:100%;margin-top:2px}
+.mot.hide,.groupe-titre.hide,.lex.hide{display:none}
+.audio.pause{border-color:var(--rouge);color:var(--rouge);background:var(--kobg)}
+.btn.pause{border-color:var(--rouge);color:var(--rouge)}
+</style>
+<script>
+/* ---- lecture audio : pause / reprise sur le même bouton ---- */
 (function(){
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.dataset || !t.dataset.check) return;
-    var id = t.dataset.check;
-    var container = document.getElementById(id);
-    if(!container) return;
-    var wrongList = [];
-    container.querySelectorAll('.no, .bad').forEach(function(el){
-      var row = el;
-      if(el.tagName === 'INPUT' || el.tagName === 'SELECT'){
-        row = el.closest('.fill-line, .sel-line') || el.parentElement || el;
-      }
-      var txt = (row.textContent || '').replace(/\s+/g,' ').trim();
-      if(txt) wrongList.push(txt);
+  var synth = window.speechSynthesis;
+  if(!synth) return;
+  var actif = null;
+  function etat(b, s){
+    if(!b) return;
+    b.classList.toggle("on", s === "on");
+    b.classList.toggle("pause", s === "pause");
+    var t = (b.textContent || "").trim();
+    if(b.dataset.lbl === undefined && t.length > 3) b.dataset.lbl = b.innerHTML;
+    if(b.dataset.lbl !== undefined){
+      if(s === "pause") b.innerHTML = "▶️ Reprendre";
+      else if(s === "on") b.innerHTML = "⏸️ Pause";
+      else b.innerHTML = b.dataset.lbl;
+    }
+    if(s === "") b.removeAttribute("title");
+    else b.title = (s === "pause") ? "Reprendre la lecture" : "Mettre en pause";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".audio, .ecoute, [data-say], [data-lire]") : null;
+    if(!b) return;
+    if(actif === b && synth.speaking){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if(synth.paused){ synth.resume(); etat(b, "on"); return; }
+      synth.pause();
+      setTimeout(function(){
+        if(synth.paused){ etat(b, "pause"); }
+        else { synth.cancel(); etat(b, ""); actif = null; }   /* navigateur sans pause : on arrête */
+      }, 130);
+      return;
+    }
+    if(actif && actif !== b) etat(actif, "");
+    actif = b; etat(b, "on");
+  }, true);
+  setInterval(function(){
+    if(actif && !synth.speaking && !synth.paused){ etat(actif, ""); actif = null; }
+  }, 500);
+})();
+/* ---- filtre par niveau ---- */
+(function(){
+  var bar = document.querySelectorAll(".niv-bar");
+  if(!bar.length) return;
+  function eff(m){
+    if(m.dataset.niv) return m.dataset.niv;
+    var l = m.closest(".lex");
+    return (l && l.dataset.niv) ? l.dataset.niv : "2";
+  }
+  function filtre(n){
+    Array.prototype.forEach.call(document.querySelectorAll(".mot"), function(m){
+      m.classList.toggle("hide", n !== "0" && eff(m) !== n);
     });
-    if(window.__gtMark) window.__gtMark(id, wrongList);
+    Array.prototype.forEach.call(document.querySelectorAll(".lex"), function(l){
+      var vide = !l.querySelector(".mot:not(.hide)");
+      l.classList.toggle("hide", vide);
+      var t = l.previousElementSibling;
+      if(t && t.classList.contains("groupe-titre")) t.classList.toggle("hide", vide);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".niv-f"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll('.niv-f[data-niv="' + b.dataset.niv + '"]'),
+        function(x){ x.classList.add("on"); });
+      filtre(b.dataset.niv);
+    });
+  });
+})();
+</script>
+<style>
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px 7px 8px}
+.player .pl-nom{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-left:6px;white-space:nowrap}
+.player button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card-2);
+  color:var(--text);border-radius:50%;width:2.1em;height:2.1em;line-height:1;padding:0;flex:none;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.player button:hover{border-color:var(--bleu);color:var(--bleu)}
+.player .pl-play{background:var(--bleu);border-color:var(--bleu);color:#fff;width:2.4em;height:2.4em;font-size:1rem}
+.player .pl-play:hover{filter:brightness(1.12);color:#fff}
+.player .pl-t{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em}
+.player .pl-bar{flex:1;min-width:110px;height:10px;border-radius:99px;background:var(--border);
+  position:relative;cursor:pointer;touch-action:none}
+.player .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--bleu),var(--rouge))}
+.player .pl-tete{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--card);border:2px solid var(--bleu);left:0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.player .pl-vit{font:inherit;font-size:.78rem;font-weight:700;border-radius:99px;width:auto;height:auto;
+  padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
+.player.lit .pl-bar{background:var(--border)}
+.pl-aide{font-size:.8rem;color:var(--muted);margin:.45em 0 0 .2em}
+@media(max-width:520px){.player{border-radius:14px}.player .pl-t{min-width:0}}
+</style>
+<script>
+/* ===== lecteur : écouter, mettre en pause, reprendre, recommencer, choisir le moment ===== */
+(function(){
+  var synth = window.speechSynthesis || null;
+  var aClaude = !!(window.claude && window.claude.use);
+  if(!synth && !aClaude) return;
+
+  var ttsC, actif = null, branche = false;
+
+  function brancher(t){
+    if(branche) return; branche = true;
+    try{ t.onLine(function(e){ if(actif && actif.ligne) actif.ligne(e); }); }catch(e){}
+    try{ t.onState(function(e){ if(actif && actif.etat) actif.etat(e); }); }catch(e){}
+  }
+  function ttsReady(){
+    if(ttsC !== undefined) return Promise.resolve(ttsC);
+    if(!aClaude){ ttsC = null; return Promise.resolve(null); }
+    try{
+      return Promise.resolve(window.claude.use("tts")).then(function(t){
+        ttsC = (t && t.speak) ? t : null;
+        if(ttsC) brancher(ttsC);
+        return ttsC;
+      }, function(){ ttsC = null; return null; });
+    }catch(e){ ttsC = null; return Promise.resolve(null); }
+  }
+  try{ ttsReady(); }catch(e){}
+
+  function mmss(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+
+  /* découpe le texte en phrases : chaque phrase devient une ligne de lecture */
+  function decouper(t){
+    var brut = [], re = /[^.!?…]+[.!?…]*\s*/g, m;
+    while((m = re.exec(t)) !== null){
+      if(m[0].trim()) brut.push({ deb: m.index, txt: m[0].trim() });
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+    if(!brut.length) brut = [{ deb: 0, txt: t }];
+    var f = [];
+    for(var i = 0; i < brut.length; i++){
+      if(f.length && brut[i].txt.length < 25) f[f.length-1].txt += " " + brut[i].txt;
+      else f.push({ deb: brut[i].deb, txt: brut[i].txt });
+    }
+    var g = [];
+    for(var j = 0; j < f.length; j++){
+      var s = { deb: f[j].deb, txt: f[j].txt };
+      while(s.txt.length > 1200){
+        var c = s.txt.lastIndexOf(" ", 1200); if(c < 400) c = 1200;
+        g.push({ deb: s.deb, txt: s.txt.slice(0, c) });
+        s = { deb: s.deb + c + 1, txt: s.txt.slice(c + 1) };
+      }
+      g.push(s);
+    }
+    return g;
+  }
+
+  function construire(txt, rate, nom){
+    var p = document.createElement("div");
+    p.className = "player";
+    p.innerHTML =
+      '<button class="pl-play" type="button" title="Écouter">&#9654;</button>' +
+      (nom ? '<span class="pl-nom">' + nom + '</span>' : '') +
+      '<span class="pl-t">0:00 / 0:00</span>' +
+      '<div class="pl-bar"><div class="pl-fill"></div><div class="pl-tete"></div></div>' +
+      '<button class="pl-again" type="button" title="Recommencer du début">&#8634;</button>' +
+      '<button class="pl-vit" type="button" title="Vitesse de lecture">1&times;</button>';
+
+    var base = rate || 0.9, vit = 1,
+        bPlay = p.querySelector(".pl-play"), bAgain = p.querySelector(".pl-again"),
+        bVit = p.querySelector(".pl-vit"), tps = p.querySelector(".pl-t"),
+        bar = p.querySelector(".pl-bar"), fill = p.querySelector(".pl-fill"),
+        tete = p.querySelector(".pl-tete");
+
+    var N = txt.length, seg = decouper(txt);
+    var depart = 0, pos = 0, t0 = 0, timer = null, enCours = false, enPause = false, jeton = 0;
+    var api;
+
+    function duree(){ return N / (14.5 * base * vit); }
+    function vitesse(){ var r = base * vit; return Math.max(0.7, Math.min(1.5, r)); }
+
+    function affiche(){
+      var pc = N ? Math.min(1, pos / N) : 0;
+      fill.style.width = (pc*100) + "%";
+      tete.style.left = (pc*100) + "%";
+      tps.textContent = mmss(pc * duree()) + " / " + mmss(duree());
+    }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+    function tic(){
+      if(enPause) return;
+      var ecoule = (Date.now() - t0) / 1000;
+      var estim = depart + ecoule * (N / duree());
+      if(estim > pos) pos = Math.min(N, estim);
+      affiche();
+    }
+    function icone(){
+      bPlay.innerHTML = (enCours && !enPause) ? "&#10073;&#10073;" : "&#9654;";
+      bPlay.title = (enCours && !enPause) ? "Mettre en pause" : "Écouter";
+      p.classList.toggle("lit", enCours);
+    }
+    function fin(){
+      stopTimer(); enCours = false; enPause = false; pos = N; affiche(); icone();
+      if(actif === api) actif = null;
+    }
+    function arrete(){
+      stopTimer(); jeton++; enCours = false; enPause = false;
+      try{ if(ttsC) ttsC.stop(); }catch(e){}
+      if(synth) synth.cancel();
+      icone();
+      if(actif === api) actif = null;
+    }
+
+    /* voix du navigateur (repli) */
+    function lireNav(depuis){
+      if(!synth){ stopTimer(); enCours = false; icone(); return; }
+      synth.cancel();
+      depart = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      pos = depart; affiche();
+      var u = new SpeechSynthesisUtterance(txt.slice(depart));
+      u.lang = "fr-FR"; u.rate = base * vit; u.pitch = 1;
+      if(window.__voixFR) u.voice = window.__voixFR;
+      u.onboundary = function(e){
+        if(typeof e.charIndex === "number"){ pos = depart + e.charIndex; affiche(); }
+      };
+      u.onend = fin;
+      u.onerror = function(){ stopTimer(); enCours = false; enPause = false; icone(); };
+      t0 = Date.now(); enCours = true; enPause = false;
+      synth.speak(u);
+      stopTimer(); timer = setInterval(tic, 200);
+      icone();
+    }
+
+    /* voix de Claude en premier, voix du navigateur si elle n'est pas disponible */
+    function lire(depuis){
+      var d = Math.max(0, Math.min(N - 1, Math.round(depuis)));
+      var k = 0, i;
+      for(i = 0; i < seg.length; i++){ if(seg[i].deb <= d) k = i; }
+      jeton++; var mon = jeton;
+      enCours = true; enPause = false;
+      depart = seg[k].deb; pos = depart; t0 = Date.now();
+      affiche(); stopTimer(); timer = setInterval(tic, 200); icone();
+      actif = api;
+      ttsReady().then(function(t){
+        if(mon !== jeton) return;
+        if(!t){ lireNav(d); return; }
+        var lignes = [];
+        for(var j = k; j < seg.length; j++){
+          lignes.push({ text: seg[j].txt, id: "p" + seg[j].deb, language: "fr-FR" });
+        }
+        t.speak(lignes, { language: "fr-FR", rate: vitesse() }).then(function(){
+          if(mon === jeton) fin();
+        }, function(err){
+          if(mon !== jeton) return;
+          var c = err && err.code;
+          if(c === "not_granted" || c === "unavailable" || c === "not_supported"){ ttsC = null; lireNav(d); }
+          else { stopTimer(); enCours = false; enPause = false; icone(); }
+        });
+      }, function(){ if(mon === jeton) lireNav(d); });
+    }
+
+    api = {
+      ligne: function(e){
+        var n = parseInt(String((e && e.id) || "").replace(/[^0-9]/g, ""), 10);
+        if(!isNaN(n)){ pos = n; depart = n; t0 = Date.now(); affiche(); }
+      },
+      etat: function(e){
+        var st = e && e.state;
+        if(st === "paused"){ enPause = true; icone(); }
+        else if(st === "speaking"){ enPause = false; icone(); }
+      }
+    };
+
+    bPlay.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(enCours && !enPause){
+        if(ttsC){ try{ ttsC.pause(); enPause = true; icone(); return; }catch(x){} }
+        if(synth){
+          synth.pause();
+          setTimeout(function(){ if(!synth.paused){ arrete(); } else { enPause = true; icone(); } }, 120);
+          return;
+        }
+        arrete(); return;
+      }
+      if(enCours && enPause){
+        if(ttsC){ try{ ttsC.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }catch(x){} }
+        if(synth){ synth.resume(); enPause = false; t0 = Date.now(); depart = pos; icone(); return; }
+      }
+      lire(pos >= N ? 0 : pos);
+    });
+    bAgain.addEventListener("click", function(e){ e.stopPropagation(); pos = 0; lire(0); });
+    bVit.addEventListener("click", function(e){
+      e.stopPropagation();
+      vit = (vit === 1) ? 0.75 : (vit === 0.75 ? 1.25 : 1);
+      bVit.innerHTML = (vit === 1 ? "1" : String(vit)) + "&times;";
+      affiche();
+      if(enCours) lire(pos);
+    });
+    function viser(ev){
+      var r = bar.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var pc = Math.max(0, Math.min(1, x / r.width));
+      var cible = pc * N;
+      var sp = txt.lastIndexOf(" ", Math.round(cible));   /* on démarre sur un mot entier */
+      pos = (sp > 0 ? sp + 1 : 0);
+      affiche();
+      if(enCours) lire(pos);
+    }
+    bar.addEventListener("click", function(e){ e.stopPropagation(); viser(e); });
+    affiche(); icone();
+    return p;
+  }
+
+  function init(){
+    if(synth && synth.getVoices){
+      var vs = synth.getVoices() || [];
+      var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+      if(fr.length) window.__voixFR = fr.filter(function(v){ return /fr-FR/i.test(v.lang); })[0] || fr[0];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function(b){
+      if(b.dataset.lecteur) return;
+      var txt = b.getAttribute("data-say") || "";
+      if(txt.length < 120) return;                       /* les mots isolés gardent leur bouton */
+      var nom = "";
+      var rate = b.getAttribute("data-rate") ? parseFloat(b.getAttribute("data-rate")) : 0.9;
+      var p = construire(txt, rate, nom);
+      b.dataset.lecteur = "1";
+      b.parentNode.replaceChild(p, b);
+      var aide = document.createElement("div");
+      aide.className = "pl-aide";
+      aide.textContent = "Écoute, mets en pause, reprends, recommence — ou clique dans la barre pour repartir d'une phrase précise.";
+      p.parentNode.insertBefore(aide, p.nextSibling);
+    });
+  }
+  if(synth && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ window.__voixFR = null; init(); }, {once:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
   });
 })();
 </script>
 <script src="../../assets/i18n.js?v=3"></script>
-<script>
-I18N.add({
-"Next page →":{"es": "Página siguiente →", "fr": "Page suivante →"},
-"Practice":{"es": "Práctica", "fr": "Pratique"},
-"Show the pattern":{"es": "Ver el esquema", "fr": "Voir le modèle"},
-"Pattern — not the answer, just the shape":{"es": "Esquema: no es la respuesta, solo la forma", "fr": "Modèle — pas la réponse, juste la forme"},
-"Open practice — click a word to insert it, then write full sentences.":{"es": "Práctica libre: haz clic en una palabra para insertarla y después escribe frases completas.", "fr": "Pratique libre — cliquez sur un mot pour l'insérer, puis écrivez des phrases complètes."},
-"French · A1":{"es": "Francés · A1", "fr": "Français · A1"},
-"How this lesson works":{"es": "Cómo funciona esta lección", "fr": "Comment fonctionne cette leçon"},
-"The passé composé always has two parts: an":{"es": "El passé composé siempre tiene dos partes: un", "fr": "Le passé composé a toujours deux parties : un"},
-"(avoir or être) in the present tense, plus a":{"es": "(avoir o être) en presente, más un", "fr": "(avoir ou être) au présent, plus un"},
-". We'll build it up piece by piece — a bit of theory, then practice, then the next piece.":{"es": ". Lo vamos a construir por partes: un poco de teoría, práctica y la siguiente pieza.", "fr": ". Nous allons le construire morceau par morceau — un peu de théorie, de la pratique, puis la suite."},
-"Most verbs — starting with every single":{"es": "La mayoría de los verbos —empezando por todos los", "fr": "La plupart des verbes — à commencer par tous les"},
-"as their auxiliary, conjugated in the present, plus a participe passé ending in":{"es": "como auxiliar, conjugado en presente, más un participio pasado terminado en", "fr": "comme auxiliaire, conjugué au présent, plus un participe passé terminé en"},
-"Practice — les verbes en « -er »":{"es": "Práctica — los verbos en « -er »", "fr": "Pratique — les verbes en « -er »"},
-"Outside the":{"es": "Fuera de la familia", "fr": "En dehors de la famille"},
-"family you just practiced, most other participles fall into three more groups.":{"es": "que acabas de practicar, casi todos los demás participios caen en tres grupos más.", "fr": "que vous venez de pratiquer, la plupart des autres participes se rangent en trois groupes."},
-"(type finir) + quelques -re.":{"es": "(tipo finir) y algunos en -re.", "en": "(the finir type) + a few -re verbs."},
-"Practice — le participe passé":{"es": "Práctica — el participio pasado", "fr": "Pratique — le participe passé"},
-". The participle agrees with the subject like an adjective:":{"es": ". El participio concuerda con el sujeto como un adjetivo:", "fr": ". Le participe s'accorde avec le sujet comme un adjectif :"},
-"for feminine,":{"es": "para el femenino,", "fr": "pour le féminin,"},
-"for plural.":{"es": "para el plural.", "fr": "pour le pluriel."},
-"Practice — le passé composé avec « être »":{"es": "Práctica — el passé composé con « être »", "fr": "Pratique — le passé composé avec « être »"},
-"when they take a direct object.":{"es": "cuando llevan un complemento directo.", "fr": "quand ils ont un complément d'objet direct."},
-"Practice — être ou avoir ?":{"es": "Práctica — ¿être o avoir?", "fr": "Pratique — être ou avoir ?"},
-"Complétez avec l'auxiliaire correct.":{"es": "Completa con el auxiliar correcto.", "en": "Complete with the correct auxiliary."},
-"Watch for a direct object — it flips the auxiliary from être to avoir.":{"es": "Fíjate en el complemento directo: cambia el auxiliar de être a avoir.", "fr": "Attention au complément d'objet direct — il fait passer l'auxiliaire d'être à avoir."},
-"dans l'ascenseur. Every reflexive or reciprocal verb takes":{"es": "dans l'ascenseur. Todo verbo reflexivo o recíproco lleva", "fr": "dans l'ascenseur. Tout verbe pronominal ou réciproque prend"},
-"Practice — les verbes pronominaux":{"es": "Práctica — los verbos pronominales", "fr": "Pratique — les verbes pronominaux"},
-"Quick drill — avoir ou être ?":{"es": "Práctica rápida — ¿avoir o être?", "fr": "Exercice rapide — avoir ou être ?"},
-"A mixed review: choose the auxiliary each verb uses in the passé composé.":{"es": "Un repaso mezclado: elige el auxiliar que usa cada verbo en el passé composé.", "fr": "Une révision mélangée : choisissez l'auxiliaire de chaque verbe au passé composé."},
-"Open practice — click a word to insert it, then write full sentences in the passé composé.":{"es": "Práctica libre: haz clic en una palabra para insertarla y escribe frases completas en passé composé.", "fr": "Pratique libre — cliquez sur un mot pour l'insérer, puis écrivez des phrases complètes au passé composé."},
-"Adapted from the uploaded worksheets · Leçon 31 — Le passé composé":{"es": "Adaptado de las hojas del curso · Lección 31 — Le passé composé", "fr": "Adapté des fiches du cours · Leçon 31 — Le passé composé"}
-});
-</script>
 <script src="../../assets/ia-tutor.js?v=18"></script>
 </body></html>
