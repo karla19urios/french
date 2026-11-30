@@ -11,13 +11,26 @@
    Los archivos van en dos resoluciones: las "_s" para el personaje pequeño, que son las
    únicas que se cargan al entrar, y las grandes sólo cuando el estudiante lo agranda.
 
+   Encima de todo esto va el relevo: mount() monta la foto ya y se trae por detrás el
+   modelo de tres dimensiones (persona3d.js). Cuando llega, releva a la foto en el mismo
+   hueco. Si no puede — sin WebGL, con ahorro de datos, con menos movimiento pedido, o si
+   el archivo falla — la foto se queda y nadie se entera.
+
    window.Persona.mount(caja, opts) -> { el, state(nombre, ms), attach(audio), lire(alineacion),
                                          parler(bool), big(bool), destroy() }
+   opts.plano = true fuerza la foto y no intenta el modelo.
 */
 (function () {
   "use strict";
   var me = document.currentScript;
-  var BASE = (me && me.src ? me.src : location.href).replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "persona/";
+  var MOI = me && me.src ? me.src : location.href;
+  var RACINE = MOI.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+  var BASE = RACINE + "persona/";
+  // El ?v=N con el que la página pide este archivo se arrastra al motor 3D y al modelo:
+  // una sola subida de versión renueva los tres, y nadie se queda con la mitad vieja.
+  var VERSION = (MOI.match(/\?[^#]*/) || [""])[0];
+  var EN_3D = RACINE + "persona3d.js" + VERSION;
+  var MODELE = BASE + "modele.glb" + VERSION;
 
   var W = 402, H = 528;                       // el recorte del cuerpo, en píxeles del original
   // las cajas de boca y ojos, en fracción del cuerpo: medidas diferenciando los fotogramas
@@ -104,6 +117,12 @@
       ".pna .pna-y{z-index:3;left:" + (EYES.l * 100) + "%;top:" + (EYES.t * 100) + "%;" +
         "width:" + (EYES.w * 100) + "%;height:" + (EYES.h * 100) + "%;" +
         "-webkit-mask-image:" + MASQUE_YEUX + ";mask-image:" + MASQUE_YEUX + "}" +
+      // El envoltorio guarda el hueco: dentro vive primero la foto y luego el modelo, los
+      // dos a tamaño completo y en el mismo sitio, para que el relevo no mueva ni un
+      // píxel de la página alrededor.
+      ".pna-env{position:relative;display:block;pointer-events:none;" +
+        "aspect-ratio:" + W + "/" + H + "}" +
+      ".pna-env>.pna,.pna-env>.pna3{position:absolute;inset:0;width:100%;height:100%}" +
       "@media (prefers-reduced-motion:reduce){.pna{transform:none!important}}";
     document.head.appendChild(s);
   }
@@ -406,5 +425,77 @@
     return inst;
   }
 
-  window.Persona = { mount: mount, base: BASE, ratio: W + " / " + H };
+  // ---------- el relevo al modelo de tres dimensiones ----------
+  // La foto aparece en el mismo cuadro, porque pesa kilobytes y ya está en caché. El
+  // modelo pesa megas: se trae por detrás, sin bloquear nada, y cuando llega releva a la
+  // foto en su sitio exacto. Si no hay WebGL, si el teléfono va en ahorro de datos, si
+  // la alumna ha pedido menos movimiento o si el archivo no llega, no pasa nada: se
+  // queda la foto, que es un personaje completo por sí sola y no un sustituto pobre.
+  var guion = null;
+  function carga3d() {
+    if (window.Persona3D) return Promise.resolve();
+    if (guion) return guion;
+    guion = new Promise(function (ok, mal) {
+      var sc = document.createElement("script");
+      sc.src = EN_3D;
+      sc.async = true;
+      sc.onload = function () { window.Persona3D ? ok() : mal(new Error("persona3d sin Persona3D")); };
+      sc.onerror = function () { mal(new Error("no se pudo cargar persona3d.js")); };
+      document.head.appendChild(sc);
+    });
+    return guion;
+  }
+  function quiere3d(opts) {
+    if (opts.plano) return false;                              // la página pide foto y basta
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    } catch (e) {}
+    return true;
+  }
+
+  // Lo que ve quien llama: un objeto que no cambia aunque por debajo cambie el motor.
+  // Si devolviéramos el de la foto, al relevar se quedaría hablándole a un muñeco muerto.
+  function monta(caja, opts) {
+    opts = opts || {};
+    style();
+    var env = document.createElement("div");
+    env.className = "pna-env";
+    (caja || document.body).appendChild(env);
+
+    var plano = mount(env, opts), activo = plano;
+    // Lo último que se le pidió, para repetírselo al modelo cuando tome el relevo: si no,
+    // un relevo a media frase la dejaría muda hasta la siguiente.
+    var ult = { estado: null, ms: 0, audio: null, al: null, parler: false, big: false };
+
+    var proxy = {
+      el: env,
+      state: function (n, ms) { ult.estado = n; ult.ms = ms; activo.state(n, ms); return proxy; },
+      attach: function (a) { ult.audio = a || null; if (!a) ult.al = null; activo.attach(a); return proxy; },
+      parler: function (on) { ult.parler = !!on; activo.parler(on); return proxy; },
+      lire: function (al) { ult.al = al; activo.lire(al); return proxy; },
+      big: function (on) { ult.big = !!on; activo.big(on); return proxy; },
+      destroy: function () { try { activo.destroy(); } catch (e) {} env.remove(); }
+    };
+
+    if (quiere3d(opts)) {
+      carga3d().then(function () {
+        return window.Persona3D.mount(env, { modelo: MODELE, alt: opts.alt, big: ult.big });
+      }).then(function (tri) {
+        // Si entretanto la página la ha quitado de en medio, el modelo se tira: montarlo
+        // en un hueco que ya no existe deja una tarjeta gráfica trabajando para nadie.
+        if (!env.parentNode) { try { tri.destroy(); } catch (e) {} return; }
+        tri.el.style.position = "absolute";
+        tri.el.style.inset = "0";
+        activo = tri;
+        if (ult.audio) tri.attach(ult.audio);
+        if (ult.al) tri.lire(ult.al);
+        if (ult.parler) tri.parler(true);
+        if (ult.estado) tri.state(ult.estado, ult.ms);
+        try { plano.destroy(); } catch (e) {}
+      })["catch"](function () { /* la foto se queda, y no se le dice nada a nadie */ });
+    }
+    return proxy;
+  }
+
+  window.Persona = { mount: monta, plano: mount, base: BASE, ratio: W + " / " + H };
 })();
