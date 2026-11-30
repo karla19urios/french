@@ -67,16 +67,17 @@ footer, .hero-inner, .navpills, main:has(.grid) { max-width: min(1760px, 100%) !
   .browser-body .wrap, .page .wrap { padding-left: 0 !important; padding-right: 0 !important; }
 }
 
-/* The ES/EN/FR switcher floats at the top right of every page, above everything.
-   The lessons' sticky bar ends with its own buttons in that same corner, so the
-   globe sat on top of them: "EN on/off" and the light/dark toggle lived under the
-   pill. The switcher is 147px wide plus 12px of margin, so 170px keeps the bar's
-   buttons clear of it. The bar's progress track is flex:1 and gives up the space,
+/* The site's language switcher floats at the top right of every page, above
+   everything. The lessons' sticky bar ends with its own buttons in that same
+   corner, so the globe sat on top of them: the language select and the
+   light/dark toggle lived under the pill. The switcher now carries six
+   languages (ES EN FR DE KO ZH) and measures 223px plus 12px of margin, so
+   240px keeps the bar's buttons clear of it. The bar's progress track is flex:1 and gives up the space,
    so nothing opens a hole. Below 561px the switcher moves to the bottom right and
    the phone rule above hands the padding back — this block comes after it so that
    between 561 and 600px, where the switcher is still up there, the room is kept. */
 @media (min-width: 561px) {
-  html body .bar { padding-right: 170px !important; }
+  html body .bar { padding-right: 240px !important; }
 }
 /* Same corner, other pages: the row of tabs at the top of a lesson or a section is
    centred, so it only reaches the switcher on middle-sized screens — from 561px,
