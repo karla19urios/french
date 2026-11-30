@@ -1,0 +1,25 @@
+three.js r160 (MIT), copiado de cdn.jsdelivr.net/npm/three@0.160.0 y usado por assets/persona3d.js.
+
+El sitio no carga nada de ningún CDN: por eso está aquí dentro y no en una etiqueta <script>
+que apunte afuera. Un CDN caído dejaría el personaje sin cara, y el navegador de un estudiante
+en clase no tiene por qué ir a pedir código a un tercero.
+
+Qué es cada cosa y de dónde sale (misma versión, 0.160.0):
+  three.module.min.js        build/three.module.min.js
+  GLTFLoader.js              examples/jsm/loaders/GLTFLoader.js      — lee el modelo .glb
+  BufferGeometryUtils.js     examples/jsm/utils/BufferGeometryUtils.js
+  KTX2Loader.js              examples/jsm/loaders/KTX2Loader.js      — texturas comprimidas
+  WorkerPool.js              examples/jsm/utils/WorkerPool.js
+  ktx-parse.module.js        examples/jsm/libs/ktx-parse.module.js
+  zstddec.module.js          examples/jsm/libs/zstddec.module.js
+  basis/                     examples/jsm/libs/basis/               — descompresor de esas texturas
+  DRACOLoader.js             examples/jsm/loaders/DRACOLoader.js    — mallas comprimidas
+  draco/                     examples/jsm/libs/draco/gltf/
+  meshopt_decoder.module.js  examples/jsm/libs/meshopt_decoder.module.js
+
+Único cambio sobre el original: los import que decían 'three' o '../libs/…' ahora apuntan al
+archivo de al lado, porque sin un import map el navegador no sabe qué es 'three'. Si algún día
+se actualiza la versión, hay que volver a hacer ese reemplazo.
+
+Los tres descompresores (basis, draco, meshopt) sólo se descargan si el modelo los necesita:
+persona3d.js mira las extensiones que declara el propio .glb antes de pedirlos.
