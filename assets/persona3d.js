@@ -209,22 +209,6 @@
     return (!ext || ext.indexOf(nombre) >= 0) ? import(url) : Promise.resolve(null);
   }
 
-  // Una página puede montar dos retratos: el de la tarjeta y el del botón flotante. El
-  // modelo son nueve megas, y pedirlo dos veces a la vez es pedirlo dos veces: la caché
-  // del navegador no ayuda cuando las dos peticiones salen en el mismo instante.
-  var bajando = {};
-  function traeModelo(url) {
-    if (!bajando[url]) {
-      bajando[url] = fetch(url).then(function (r) {
-        if (!r.ok) throw new Error("el modelo no llegó: HTTP " + r.status);
-        return r.arrayBuffer();
-      });
-      // Un fallo no se queda cacheado: el segundo retrato merece su propio intento.
-      bajando[url]["catch"](function () { delete bajando[url]; });
-    }
-    return bajando[url];
-  }
-
   function mount(caja, opts) {
     opts = opts || {};
     if (!soporta()) return Promise.reject(new Error("sin webgl"));
@@ -234,7 +218,10 @@
     return Promise.all([
       import(V + "three.module.min.js"),
       import(V + "GLTFLoader.js"),
-      traeModelo(opts.modelo)
+      fetch(opts.modelo).then(function (r) {
+        if (!r.ok) throw new Error("el modelo no llegó: HTTP " + r.status);
+        return r.arrayBuffer();
+      })
     ]).then(function (m) {
       var buf = m[2], ext = extensiones(buf);
       return Promise.all([
@@ -242,10 +229,7 @@
         siHace(ext, "KHR_draco_mesh_compression", V + "DRACOLoader.js"),
         siHace(ext, "EXT_meshopt_compression", V + "meshopt_decoder.module.js")
       ]).then(function (d) {
-        // Draco y meshopt descodifican en un worker y se quedan con el buffer. Como ese
-        // buffer ahora lo comparten los dos retratos, en ese caso va una copia.
-        var mio = (d[0] || d[1] || d[2]) ? buf.slice(0) : buf;
-        return arranca(caja, opts, m[0], m[1].GLTFLoader, mio, d[0], d[1], d[2]);
+        return arranca(caja, opts, m[0], m[1].GLTFLoader, buf, d[0], d[1], d[2]);
       });
     });
   }
@@ -313,16 +297,6 @@
           if (!tete && o.isBone && /head|t[eê]te|cabeza/i.test(o.name || "")) tete = o;
         });
         if (!mallas.length) return mal(new Error("el modelo no trae blendshapes"));
-
-        // Un glTF que no trae textura de rugosidad se queda con el 1 de fábrica: mate del
-        // todo, sin un reflejo. En la piel da igual, porque esa sí trae su propio mapa; el
-        // pelo en cambio sale como una mancha negra recortada. Con algo de brillo vuelven
-        // a verse los mechones y la cabeza deja de parecer un casco.
-        raiz.traverse(function (o) {
-          var m = o.isMesh && o.material;
-          if (m && !m.roughnessMap && m.roughness === 1 &&
-              /hair|cheveu|pelo/i.test(m.name || o.name || "")) m.roughness = .34;
-        });
         scene.add(raiz);
         try { ok(instancia()); } catch (e) { mal(e); }
       }, null, function (e) { mal(e || new Error("no se pudo cargar el modelo")); });
@@ -516,7 +490,6 @@
           return faltan;
         },
         _visemes: function () { return lettres; },
-        _raiz: function () { return raiz; },
         _camara: function () {
           return { caja: [caja3.min.toArray().map(function (x) { return +x.toFixed(3); }),
                           caja3.max.toArray().map(function (x) { return +x.toFixed(3); })],
@@ -538,23 +511,11 @@
       encuadra();
       if (window.ResizeObserver) new ResizeObserver(encuadra).observe(box);
       else window.addEventListener("resize", encuadra);
-      // Dibujar cuesta batería, y en esta página hay dos retratos: el de la tarjeta y el
-      // del botón flotante. El que está fuera de la pantalla no se dibuja — ni cuando la
-      // pestaña se va al fondo, ni cuando la alumna ha bajado y ya no lo tiene delante.
-      var aqui = true;
-      function manda() {
-        var debe = aqui && !document.hidden;
-        if (debe && !raf) { antes = 0; raf = requestAnimationFrame(boucle); }
-        else if (!debe && raf) { cancelAnimationFrame(raf); raf = 0; }
-      }
       raf = requestAnimationFrame(boucle);
-      document.addEventListener("visibilitychange", function () { manda(); });
-      if (window.IntersectionObserver) {
-        new IntersectionObserver(function (e) {
-          aqui = e[e.length - 1].isIntersecting;
-          manda();
-        }, { rootMargin: "120px" }).observe(box);
-      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+        else if (!raf) { antes = 0; raf = requestAnimationFrame(boucle); }
+      });
       return inst;
     }
   }
