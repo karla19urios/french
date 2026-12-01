@@ -1,8 +1,16 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:.875rem -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les prépositions à, de, en, par, pour &middot; B2.1</title>
+<style>:root{color-scheme:light dark}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
 <link rel="stylesheet" href="../../assets/typography.css?v=3">
-</head><body>
+</head>
+<body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -112,25 +120,172 @@
   }
 })();
 </script>
-<title>Les Prépositions — à, de, en, par, pour</title>
 <style>
+/* Deux retouches pour cette page, qui n'a pas de barre d'outils en haut :
+
+   1. ses .bar sont des barres de progression de 5 px, et typography.css reserve
+      285 px au bout de toute .bar pour laisser passer le selecteur du site ;
+   2. son propre selecteur de langue est fixe en haut a droite, a l'endroit exact
+      ou le site pose sa pastille de six langues. Il descend d'un cran ; sous
+      561 px la pastille s'en va en bas a droite et le coin se libere. */
+html body .bar{padding-right:0!important}
+@media (min-width:561px){.langsel.langfix{top:58px!important}}
+</style>
+
+<style>
+.langfix{position:fixed;top:12px;right:12px;z-index:9999;font:500 .82rem/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;
+ padding:6px 9px;border-radius:9px;border:1px solid var(--line,var(--border,#d7d7d7));
+ background:var(--paper,var(--card,#fff));color:var(--ink,var(--text,#1a1a1a));box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;max-width:9em}
+.langfix:focus-visible{outline:2px solid var(--bleu,#002395);outline-offset:1px}
+@media print{.langfix{display:none}}
+</style>
+<script>window.__I18N_DATA = {"D": {"Vérifier": {"en": "Check", "es": "Comprobar", "de": "Prüfen", "ko": "확인", "zh": "检查"}, "Voir les réponses": {"en": "See the answers", "es": "Ver las respuestas", "de": "Lösungen anzeigen", "ko": "정답 보기", "zh": "查看答案"}, "Score : ⟦1⟧": {"en": "Score: ⟦1⟧", "es": "Puntuación: ⟦1⟧", "de": "Punkte: ⟦1⟧", "ko": "점수: ⟦1⟧", "zh": "得分：⟦1⟧"}, "6 pts": {"de": "6 P.", "ko": "6점", "zh": "6 分"}, "Voir un modèle": {"en": "See a model", "es": "Ver un modelo", "de": "Muster ansehen", "ko": "모범 답안 보기", "zh": "查看范文"}, "12 pts": {"de": "12 P.", "ko": "12점", "zh": "12 分"}, "13 pts": {"en": "13 pts", "es": "13 pts", "de": "13 P.", "ko": "13점", "zh": "13 分"}, "8 pts": {"de": "8 P.", "ko": "8점", "zh": "8 分"}, "Démarrer 90 s": {"en": "Start 90 s", "es": "Empezar 90 s", "de": "90 s starten", "ko": "90초 시작", "zh": "开始 90 秒"}, "Démarrer 1 min": {"en": "Start 1 min", "es": "Iniciar 1 min", "de": "1 Min. starten", "ko": "1분 시작", "zh": "开始 1 分钟"}, "Les Prépositions — à, de, en, par, pour": {"en": "Prepositions — à, de, en, par, pour", "es": "Las preposiciones — à, de, en, par, pour", "de": "Die Präpositionen — à, de, en, par, pour", "ko": "전치사 — à, de, en, par, pour", "zh": "介词 —— à, de, en, par, pour"}, "Grammaire avancée · Niveau B2 – C1": {"en": "Advanced grammar · Level B2 – C1", "es": "Gramática avanzada · Nivel B2 – C1", "de": "Grammatik für Fortgeschrittene · Niveau B2 – C1", "ko": "고급 문법 · B2 – C1 수준", "zh": "高级语法 · B2 – C1 水平"}, "Les Prépositions": {"en": "Prepositions", "es": "Las preposiciones", "de": "Die Präpositionen", "ko": "전치사", "zh": "介词"}, "À, de, en, par, pour — lieu, verbe, adjectif, locutions, cause, moyen, agent du passif": {"en": "À, de, en, par, pour — place, verb, adjective, set phrases, cause, means, passive agent", "es": "À, de, en, par, pour — lugar, verbo, adjetivo, locuciones, causa, medio, agente de la pasiva", "de": "À, de, en, par, pour — Ort, Verb, Adjektiv, feste Wendungen, Grund, Mittel, Urheber im Passiv", "ko": "À, de, en, par, pour — 장소, 동사, 형용사, 관용구, 원인, 수단, 수동태 행위자", "zh": "À, de, en, par, pour —— 地点、动词、形容词、固定短语、原因、手段、被动态施动者"}, "5 prépositions": {"en": "5 prepositions", "es": "5 preposiciones", "de": "5 Präpositionen", "ko": "전치사 5개", "zh": "5 个介词"}, "Fiche 16 · Grammaire progressive": {"en": "Sheet 16 · Grammaire progressive", "es": "Ficha 16 · Grammaire progressive", "de": "Blatt 16 · Grammaire progressive", "ko": "학습지 16 · Grammaire progressive", "zh": "第 16 页 · Grammaire progressive"}, "Exercices autocorrigés + production libre": {"en": "Self-marked exercises + free production", "es": "Ejercicios autocorregidos + producción libre", "de": "Automatisch korrigierte Übungen + freie Produktion", "ko": "자동 채점 연습 + 자유 표현", "zh": "自动批改练习 + 自由表达"}, "Synthèse + Oral TCF/TEF": {"en": "Review + TCF/TEF speaking", "es": "Síntesis + oral TCF/TEF", "de": "Zusammenfassung + mündlich TCF/TEF", "ko": "종합 + TCF/TEF 말하기", "zh": "综合 + TCF/TEF 口语"}, "6 · Synthèse": {"en": "6 · Review", "es": "6 · Síntesis", "de": "6 · Zusammenfassung", "ko": "6 · 종합", "zh": "6 · 综合"}, "Les prépositions à, de, en, par et pour sont parmi les plus fréquentes du français — et parmi les plus piégeuses, car un même verbe ou adjectif impose souvent une préposition précise, sans logique traduisible depuis une autre langue. Au niveau B2-C1, l'enjeu n'est plus de connaître la règle générale, mais d'automatiser les constructions avec les verbes, adjectifs et locutions qui les exigent.": {"en": "The prepositions <b>à<\/b>, <b>de<\/b>, <b>en<\/b>, <b>par<\/b> and <b>pour<\/b> are among the most frequent in French — and among the trickiest, because a given verb or adjective often requires a specific preposition, with no logic that translates from another language. At B2-C1 level, the challenge is no longer knowing the general rule, but automating the constructions with the verbs, adjectives and set phrases that require them.", "es": "Las preposiciones <b>à<\/b>, <b>de<\/b>, <b>en<\/b>, <b>par<\/b> y <b>pour<\/b> están entre las más frecuentes del francés, y entre las más traicioneras, porque un mismo verbo o adjetivo suele imponer una preposición concreta, sin una lógica que se pueda traducir desde otra lengua. En el nivel B2-C1, el reto ya no es conocer la regla general, sino automatizar las construcciones con los verbos, adjetivos y locuciones que las exigen.", "de": "Die Präpositionen <b>à<\/b>, <b>de<\/b>, <b>en<\/b>, <b>par<\/b> und <b>pour<\/b> gehören zu den häufigsten im Französischen — und zu den tückischsten, denn ein Verb oder Adjektiv verlangt oft eine bestimmte Präposition, ohne eine Logik, die sich aus einer anderen Sprache übertragen ließe. Auf Niveau B2-C1 geht es nicht mehr darum, die allgemeine Regel zu kennen, sondern die Konstruktionen mit den Verben, Adjektiven und Wendungen zu automatisieren, die sie verlangen.", "ko": "전치사 <b>à<\/b>, <b>de<\/b>, <b>en<\/b>, <b>par<\/b>, <b>pour<\/b>는 프랑스어에서 가장 자주 쓰이는 동시에 가장 까다로운 전치사입니다. 같은 동사나 형용사가 다른 언어로 옮길 수 없는 특정 전치사를 요구하는 경우가 많기 때문입니다. B2-C1 수준에서 중요한 것은 일반 규칙을 아는 것이 아니라, 그 전치사를 요구하는 동사, 형용사, 관용구와의 결합을 자동화하는 것입니다.", "zh": "介词 <b>à<\/b>、<b>de<\/b>、<b>en<\/b>、<b>par<\/b> 和 <b>pour<\/b> 是法语中最常用的介词之一 —— 也是最容易出错的，因为同一个动词或形容词往往要求某个特定的介词，而这种搭配无法从其他语言类推。在 B2-C1 水平，关键不再是了解一般规则，而是熟练掌握要求这些介词的动词、形容词和固定短语。"}, "Each section below covers one preposition: its core meanings (place, manner, cause, means…), the verbs/adjectives that require it, and fixed expressions. Work through them in order, or jump to your weak point via the pills above.": {"es": "Cada sección de abajo trata una preposición: sus valores principales (lugar, modo, causa, medio…), los verbos/adjetivos que la exigen y las expresiones fijas. Hágalas en orden o vaya directamente a su punto débil con los botones de arriba.", "de": "Jeder Abschnitt unten behandelt eine Präposition: ihre Hauptbedeutungen (Ort, Art und Weise, Grund, Mittel…), die Verben/Adjektive, die sie verlangen, und feste Ausdrücke. Arbeiten Sie sie der Reihe nach durch oder springen Sie über die Schaltflächen oben zu Ihrer Schwachstelle.", "ko": "아래 각 부분은 전치사 하나를 다룹니다: 주요 의미 (장소, 방법, 원인, 수단…), 그 전치사를 요구하는 동사/형용사, 고정 표현. 순서대로 공부하거나 위의 버튼으로 약한 부분에 바로 가십시오.", "zh": "下面每个部分讲一个介词：它的主要含义（地点、方式、原因、手段……）、要求它的动词/形容词，以及固定表达。可以按顺序学习，也可以通过上面的按钮直接跳到您的薄弱点。"}, "La préposition « à »": {"en": "The preposition « à »", "es": "La preposición « à »", "de": "Die Präposition „à“", "ko": "전치사 « à »", "zh": "介词「à」"}, "préposition 1": {"en": "preposition 1", "es": "preposición 1", "de": "Präposition 1", "ko": "전치사 1", "zh": "介词 1"}, "La préposition « de »": {"en": "The preposition « de »", "es": "La preposición « de »", "de": "Die Präposition „de“", "ko": "전치사 « de »", "zh": "介词「de」"}, "préposition 2": {"en": "preposition 2", "es": "preposición 2", "de": "Präposition 2", "ko": "전치사 2", "zh": "介词 2"}, "La préposition « en »": {"en": "The preposition « en »", "es": "La preposición « en »", "de": "Die Präposition „en“", "ko": "전치사 « en »", "zh": "介词「en」"}, "préposition 3": {"en": "preposition 3", "es": "preposición 3", "de": "Präposition 3", "ko": "전치사 3", "zh": "介词 3"}, "La préposition « par »": {"en": "The preposition « par »", "es": "La preposición « par »", "de": "Die Präposition „par“", "ko": "전치사 « par »", "zh": "介词「par」"}, "préposition 4": {"en": "preposition 4", "es": "preposición 4", "de": "Präposition 4", "ko": "전치사 4", "zh": "介词 4"}, "La préposition « pour »": {"en": "The preposition « pour »", "es": "La preposición « pour »", "de": "Die Präposition „pour“", "ko": "전치사 « pour »", "zh": "介词「pour」"}, "préposition 5": {"en": "preposition 5", "es": "preposición 5", "de": "Präposition 5", "ko": "전치사 5", "zh": "介词 5"}, "« À » covers place, a tendency toward something/someone, reaching a goal, comparison, manner, and the purpose or composition of an object. Watch the contractions: à+le = au, à+les = aux.": {"es": "« À » expresa el lugar, la tendencia hacia algo/alguien, el logro de un objetivo, la comparación, el modo, y el uso o la composición de un objeto. Atención a las contracciones: à+le = au, à+les = aux.", "de": "„À“ drückt Ort, Ausrichtung auf etwas/jemanden, Erreichen eines Ziels, Vergleich, Art und Weise sowie Zweck oder Beschaffenheit eines Gegenstands aus. Achtung bei den Zusammenziehungen: à+le = au, à+les = aux.", "ko": "« À »는 장소, 무언가/누군가를 향한 지향, 목표 달성, 비교, 방법, 물건의 용도나 구성을 나타냅니다. 축약에 주의하십시오: à+le = au, à+les = aux.", "zh": "「À」表示地点、朝向某物/某人、达到目标、比较、方式，以及物品的用途或构成。注意缩合：à+le = au，à+les = aux。"}, "Exercice A · Textes à trous": {"en": "Exercise A · Gap-fill texts", "es": "Ejercicio A · Textos con huecos", "de": "Übung A · Lückentexte", "ko": "연습 A · 빈칸 채우기 글", "zh": "练习 A · 填空短文"}, "Complétez avec « à » ; faites la contraction si nécessaire": {"en": "Complete with « à »; contract if necessary", "es": "Complete con « à »; haga la contracción si es necesario", "de": "Ergänzen Sie mit „à“; ziehen Sie bei Bedarf zusammen", "ko": "« à »로 완성하십시오. 필요하면 축약하십시오", "zh": "用「à」补全；必要时缩合"}, "18 pts": {"en": "18 pts", "es": "18 pts", "de": "18 Pkt.", "ko": "18점", "zh": "18 分"}, "27 pts": {"en": "27 pts", "es": "27 pts", "de": "27 Pkt.", "ko": "27점", "zh": "27 分"}, "Exercice B · Expressions équivalentes": {"en": "Exercise B · Equivalent expressions", "es": "Ejercicio B · Expresiones equivalentes", "de": "Übung B · Gleichbedeutende Ausdrücke", "ko": "연습 B · 같은 뜻의 표현", "zh": "练习 B · 对等表达"}, "Trouvez l'expression équivalente avec « à »": {"en": "Find the equivalent expression with « à »", "es": "Encuentre la expresión equivalente con « à »", "de": "Finden Sie den gleichbedeutenden Ausdruck mit „à“", "ko": "« à »를 쓴 같은 뜻의 표현을 찾으십시오", "zh": "找出用「à」的对等表达"}, "Modèle : parler fort = parler à haute voix. (5 pts)": {"en": "Model: parler fort = parler à haute voix. (5 pts)", "es": "Modelo: parler fort = parler à haute voix. (5 pts)", "de": "Muster: parler fort = parler à haute voix. (5 Pkt.)", "ko": "보기: parler fort = parler à haute voix. (5점)", "zh": "例子: parler fort = parler à haute voix. (5 分)"}, "Exercice C1 · Vente et fabrication": {"en": "Exercise C1 · Selling and making", "es": "Ejercicio C1 · Venta y fabricación", "de": "Übung C1 · Verkauf und Herstellung", "ko": "연습 C1 · 판매와 제작", "zh": "练习 C1 · 销售与制作"}, "Reliez chaque élément à son complément avec « à »": {"en": "Match each item with its complement using « à »", "es": "Relacione cada elemento con su complemento con « à »", "de": "Verbinden Sie jedes Element mit seiner Ergänzung mit „à“", "ko": "« à »를 써서 각 요소를 보어와 연결하십시오", "zh": "用「à」把每个成分与其补语连起来"}, "Exercice C2 · Objets composés": {"en": "Exercise C2 · Compound objects", "es": "Ejercicio C2 · Objetos compuestos", "de": "Übung C2 · Zusammengesetzte Gegenstände", "ko": "연습 C2 · 복합 명사 물건", "zh": "练习 C2 · 复合名词物品"}, "Reliez chaque objet à sa fonction avec « à »": {"en": "Match each object with its function using « à »", "es": "Relacione cada objeto con su función con « à »", "de": "Verbinden Sie jeden Gegenstand mit seiner Funktion mit „à“", "ko": "« à »를 써서 각 물건을 기능과 연결하십시오", "zh": "用「à」把每件物品与其用途连起来"}, "Production libre": {"en": "Free production", "es": "Producción libre", "de": "Freie Produktion", "ko": "자유 표현", "zh": "自由表达"}, "Employez trois des expressions de l'exercice C2 (un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème) dans des phrases personnelles.": {"en": "Use three of the expressions from exercise C2 (un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème) in personal sentences.", "es": "Use tres de las expresiones del ejercicio C2 (un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème) en frases personales.", "de": "Verwenden Sie drei Ausdrücke aus Übung C2 (un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème) in eigenen Sätzen.", "ko": "C2 연습의 표현 세 개 (un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème)를 자신의 문장에 쓰십시오.", "zh": "在自己的句子中使用练习 C2 中的三个表达（un sac à main, une flûte à bec, des chaussures à talons hauts, un seau à glace, un fer à repasser, un chou à la crème）。"}, "« De » marks origin, possession, category, cause, manner, quantity, and the required link after many adjectives (fier de, content de…) and the impersonal « il est + adj. + de ». It also follows indefinite pronouns before an adjective: quelqu'un de sérieux.": {"es": "« De » expresa el origen, la posesión, la categoría, la causa, el modo, la cantidad y el enlace obligatorio después de muchos adjetivos (fier de, content de…) y del impersonal « il est + adj. + de ». También sigue a los pronombres indefinidos delante de un adjetivo: quelqu'un <u>de<\/u> sérieux.", "de": "„De“ bezeichnet Herkunft, Besitz, Kategorie, Grund, Art und Weise, Menge und die nötige Verbindung nach vielen Adjektiven (fier de, content de…) und im unpersönlichen „il est + Adj. + de“. Es steht auch nach Indefinitpronomen vor einem Adjektiv: quelqu'un <u>de<\/u> sérieux.", "ko": "« De »는 출처, 소유, 범주, 원인, 방법, 양, 그리고 많은 형용사 (fier de, content de…)와 비인칭 « il est + 형용사 + de » 뒤의 필수 연결을 나타냅니다. 형용사 앞의 부정 대명사 뒤에도 옵니다: quelqu'un <u>de<\/u> sérieux.", "zh": "「De」表示来源、所属、类别、原因、方式、数量，以及许多形容词（fier de, content de…）和无人称句「il est + 形容词 + de」后必需的连接。它也用在不定代词和形容词之间：quelqu'un <u>de<\/u> sérieux。"}, "Exercice D · Texte à trous": {"en": "Exercise D · Gap-fill text", "es": "Ejercicio D · Texto con huecos", "de": "Übung D · Lückentext", "ko": "연습 D · 빈칸 채우기", "zh": "练习 D · 填空"}, "Complétez ce texte avec « de » en faisant la contraction si nécessaire": {"en": "Complete this text with « de », contracting if necessary", "es": "Complete este texto con « de », haciendo la contracción si es necesario", "de": "Ergänzen Sie diesen Text mit „de“ und ziehen Sie bei Bedarf zusammen", "ko": "필요하면 축약하며 « de »로 이 글을 완성하십시오", "zh": "用「de」补全这段文字，必要时缩合"}, "Exercice E · Adjectif + de": {"en": "Exercise E · Adjective + de", "es": "Ejercicio E · Adjetivo + de", "de": "Übung E · Adjektiv + de", "ko": "연습 E · 형용사 + de", "zh": "练习 E · 形容词 + de"}, "Complétez avec une expression adjectif + « de »": {"en": "Complete with an adjective + « de » expression", "es": "Complete con una expresión adjetivo + « de »", "de": "Ergänzen Sie mit einem Ausdruck Adjektiv + „de“", "ko": "형용사 + « de » 표현으로 완성하십시오", "zh": "用「形容词 + de」的表达补全"}, "Banque : content de, fier de, satisfait de, sûr de, responsable de. (4 pts)": {"en": "Word bank: content de, fier de, satisfait de, sûr de, responsable de. (4 pts)", "es": "Banco: content de, fier de, satisfait de, sûr de, responsable de. (4 pts)", "de": "Wortliste: content de, fier de, satisfait de, sûr de, responsable de. (4 Pkt.)", "ko": "단어 목록: content de, fier de, satisfait de, sûr de, responsable de. (4점)", "zh": "词库: content de, fier de, satisfait de, sûr de, responsable de. (4 分)"}, "Exercice F · Il est important de…": {"en": "Exercise F · Il est important de…", "es": "Ejercicio F · Il est important de…", "de": "Übung F · Il est important de…", "ko": "연습 F · Il est important de…", "zh": "练习 F · Il est important de…"}, "Construisez une phrase avec chacune de ces expressions": {"en": "Build a sentence with each of these expressions", "es": "Construya una frase con cada una de estas expresiones", "de": "Bilden Sie mit jedem dieser Ausdrücke einen Satz", "ko": "이 표현들로 각각 문장을 만드십시오", "zh": "用每个表达造一个句子"}, "Production libre — pas d'autocorrection.": {"en": "Free production — not self-marked.", "es": "Producción libre — sin autocorrección.", "de": "Freie Produktion — keine automatische Korrektur.", "ko": "자유 표현 — 자동 채점 없음.", "zh": "自由表达 —— 不自动批改。"}, "Production libre · Paraphrase": {"en": "Free production · Paraphrase", "es": "Producción libre · Paráfrasis", "de": "Freie Produktion · Umschreibung", "ko": "자유 표현 · 바꿔 쓰기", "zh": "自由表达 · 释义"}, "Expliquez dans une paraphrase. Modèle : ils étaient morts de rire → ils riaient beaucoup au point d'en mourir.": {"en": "Explain with a paraphrase. Model: ils étaient morts de rire → ils riaient beaucoup au point d'en mourir.", "es": "Explique con una paráfrasis. Modelo: ils étaient morts de rire → ils riaient beaucoup au point d'en mourir.", "de": "Erklären Sie mit einer Umschreibung. Muster: ils étaient morts de rire → ils riaient beaucoup au point d'en mourir.", "ko": "바꿔 쓰기로 설명하십시오. 보기: ils étaient morts de rire → ils riaient beaucoup au point d'en mourir.", "zh": "用释义来解释。例子: ils étaient morts de rire → ils riaient beaucoup au point d'en mourir."}, "Exercice H · Expressions équivalentes": {"en": "Exercise H · Equivalent expressions", "es": "Ejercicio H · Expresiones equivalentes", "de": "Übung H · Gleichbedeutende Ausdrücke", "ko": "연습 H · 같은 뜻의 표현", "zh": "练习 H · 对等表达"}, "Donnez l'expression équivalente avec « de »": {"en": "Give the equivalent expression with « de »", "es": "Dé la expresión equivalente con « de »", "de": "Geben Sie den gleichbedeutenden Ausdruck mit „de“ an", "ko": "« de »를 쓴 같은 뜻의 표현을 쓰십시오", "zh": "写出用「de」的对等表达"}, "Modèle : répondre sèchement (ton) → répondre d'un ton sec. (4 pts)": {"en": "Model: répondre sèchement (ton) → répondre d'un ton sec. (4 pts)", "es": "Modelo: répondre sèchement (ton) → répondre d'un ton sec. (4 pts)", "de": "Muster: répondre sèchement (ton) → répondre d'un ton sec. (4 Pkt.)", "ko": "보기: répondre sèchement (ton) → répondre d'un ton sec. (4점)", "zh": "例子: répondre sèchement (ton) → répondre d'un ton sec. (4 分)"}, "« En » marks a general category — place without a determiner, material, manner, state, means of transport — while « dans » marks something specific, usually with an article and a qualifier. Compare: en classe (generically, as a student) vs dans la classe (that specific room).": {"es": "« En » expresa una categoría general —lugar sin determinante, materia, modo, estado, medio de transporte—, mientras que « dans » marca algo concreto, normalmente con artículo y un complemento. Compare: en classe (de forma general, como alumno) vs dans la classe (esa sala concreta).", "de": "„En“ bezeichnet eine allgemeine Kategorie — Ort ohne Begleiter, Material, Art und Weise, Zustand, Verkehrsmittel —, während „dans“ etwas Bestimmtes bezeichnet, meist mit Artikel und näherer Bestimmung. Vergleichen Sie: en classe (allgemein, als Schüler) und dans la classe (dieser bestimmte Raum).", "ko": "« En »은 일반적인 범주 — 한정사 없는 장소, 재료, 방법, 상태, 교통수단 — 를 나타내고, « dans »은 보통 관사와 수식어를 동반해 구체적인 것을 나타냅니다. 비교: en classe (일반적으로, 학생으로서) vs dans la classe (바로 그 교실).", "zh": "「En」表示一般类别 —— 不带限定词的地点、材料、方式、状态、交通工具 —— 而「dans」表示具体的事物，通常带冠词和修饰语。比较：en classe（泛指，作为学生在上课）与 dans la classe（那间具体的教室）。"}, "Exercice I · Automatisation": {"en": "Exercise I · Automation", "es": "Ejercicio I · Automatización", "de": "Übung I · Automatisierung", "ko": "연습 I · 자동화", "zh": "练习 I · 熟练练习"}, "Complétez avec « en »": {"en": "Complete with « en »", "es": "Complete con « en »", "de": "Ergänzen Sie mit „en“", "ko": "« en »으로 완성하십시오", "zh": "用「en」补全"}, "Exercice J · En ou dans ?": {"en": "Exercise J · En or dans?", "es": "Ejercicio J · ¿En o dans?", "de": "Übung J · En oder dans?", "ko": "연습 J · en인가 dans인가?", "zh": "练习 J · en 还是 dans？"}, "Complétez avec « en » ou « dans »": {"en": "Complete with « en » or « dans »", "es": "Complete con « en » o « dans »", "de": "Ergänzen Sie mit „en“ oder „dans“", "ko": "« en »이나 « dans »으로 완성하십시오", "zh": "用「en」或「dans」补全"}, "Généralité (en) vs spécificité (dans). (27 pts)": {"en": "Generality (en) vs specificity (dans). (27 pts)", "es": "Generalidad (en) frente a especificidad (dans). (27 pts)", "de": "Allgemeines (en) vs. Bestimmtes (dans). (27 Pkt.)", "ko": "일반성 (en) vs 구체성 (dans). (27점)", "zh": "泛指（en）与特指（dans）。（27 分）"}, "« Par » is the preposition of passage, means, cause, distribution, and the passive agent — it is also what links a sentence's opening or closing action (finir par, commencer par).": {"es": "« Par » es la preposición del paso, el medio, la causa, la distribución y el agente de la pasiva; también enlaza la acción que abre o cierra una frase (finir par, commencer par).", "de": "„Par“ ist die Präposition des Durchgangs, des Mittels, des Grundes, der Verteilung und des Urhebers im Passiv — außerdem verbindet sie die Anfangs- oder Schlusshandlung eines Satzes (finir par, commencer par).", "ko": "« Par »는 통과, 수단, 원인, 배분, 수동태 행위자의 전치사이며, 문장을 여는 행동이나 끝맺는 행동을 연결하기도 합니다 (finir par, commencer par).", "zh": "「Par」是表示经过、手段、原因、分配和被动态施动者的介词 —— 它还用来连接句子开头或结尾的动作（finir par, commencer par）。"}, "Production libre · Plusieurs moyens": {"en": "Free production · Several means", "es": "Producción libre · Varios medios", "de": "Freie Produktion · Mehrere Mittel", "ko": "자유 표현 · 여러 수단", "zh": "自由表达 · 多种手段"}, "Complétez en utilisant la préposition « par » et apprenez ces expressions — plusieurs réponses sont possibles pour chaque item.": {"en": "Complete using the preposition « par » and learn these expressions — several answers are possible for each item.", "es": "Complete usando la preposición « par » y aprenda estas expresiones: varias respuestas son posibles para cada ítem.", "de": "Ergänzen Sie mit der Präposition „par“ und lernen Sie diese Ausdrücke — für jedes Item sind mehrere Antworten möglich.", "ko": "전치사 « par »를 써서 완성하고 이 표현들을 익히십시오 — 문항마다 답이 여럿일 수 있습니다.", "zh": "用介词「par」补全，并记住这些表达 —— 每题都有多种可能的答案。"}, "« Pour » marks destination, purpose/goal, a cause stated as justification, and an intended (planned) duration — distinct from « pendant », which states how long something actually lasted.": {"es": "« Pour » expresa el destino, la finalidad, una causa presentada como justificación y una duración prevista, distinta de « pendant », que indica cuánto duró algo realmente.", "de": "„Pour“ bezeichnet Ziel, Zweck, einen als Rechtfertigung genannten Grund und eine geplante Dauer — im Unterschied zu „pendant“, das angibt, wie lange etwas tatsächlich gedauert hat.", "ko": "« Pour »는 목적지, 목적, 정당화로 제시하는 원인, 그리고 예정된 기간을 나타냅니다 — 실제로 얼마나 지속되었는지를 말하는 « pendant »과 다릅니다.", "zh": "「Pour」表示目的地、目的、作为理由说明的原因，以及预计的时长 —— 与表示实际持续多久的「pendant」不同。"}, "Production libre · Répondez avec « pour »": {"en": "Free production · Answer with « pour »", "es": "Producción libre · Responda con « pour »", "de": "Freie Produktion · Antworten Sie mit „pour“", "ko": "자유 표현 · « pour »로 답하기", "zh": "自由表达 · 用「pour」回答"}, "Répondez aux questions suivantes en utilisant la préposition « pour ». Modèle : Où sont-ils partis ? → Ils sont partis pour le Mexique.": {"en": "Answer the following questions using the preposition « pour ». Model: Où sont-ils partis ? → Ils sont partis pour le Mexique.", "es": "Responda a las siguientes preguntas usando la preposición « pour ». Modelo: Où sont-ils partis ? → Ils sont partis pour le Mexique.", "de": "Beantworten Sie die folgenden Fragen mit der Präposition „pour“. Muster: Où sont-ils partis ? → Ils sont partis pour le Mexique.", "ko": "전치사 « pour »를 써서 다음 질문에 답하십시오. 보기: Où sont-ils partis ? → Ils sont partis pour le Mexique.", "zh": "用介词「pour」回答下列问题。例子: Où sont-ils partis ? → Ils sont partis pour le Mexique."}, "Exercice L · Synthèse par / pour": {"en": "Exercise L · Review par / pour", "es": "Ejercicio L · Síntesis par / pour", "de": "Übung L · Zusammenfassung par / pour", "ko": "연습 L · 종합 par / pour", "zh": "练习 L · 综合 par / pour"}, "Complétez par « par » ou « pour »": {"en": "Complete with « par » or « pour »", "es": "Complete con « par » o « pour »", "de": "Ergänzen Sie mit „par“ oder „pour“", "ko": "« par »나 « pour »로 완성하십시오", "zh": "用「par」或「pour」补全"}, "Synthèse — les cinq prépositions": {"en": "Review — the five prepositions", "es": "Síntesis — las cinco preposiciones", "de": "Zusammenfassung — die fünf Präpositionen", "ko": "종합 — 다섯 전치사", "zh": "综合 —— 五个介词"}, "capstone": {"en": "capstone", "es": "cierre", "de": "Abschluss", "ko": "마무리", "zh": "总结"}, "capstone oral": {"en": "speaking capstone", "es": "cierre oral", "de": "mündlicher Abschluss", "ko": "말하기 마무리", "zh": "口语总结"}, "Ce dernier exercice mélange les cinq prépositions dans des phrases originales : il n'y a plus d'indice de catégorie, comme à l'examen.": {"en": "This last exercise mixes the five prepositions in original sentences: there are no more category hints, as in the exam.", "es": "Este último ejercicio mezcla las cinco preposiciones en frases originales: ya no hay pistas de categoría, como en el examen.", "de": "Diese letzte Übung mischt die fünf Präpositionen in eigenen Sätzen: Es gibt keine Kategorie-Hinweise mehr, wie in der Prüfung.", "ko": "이 마지막 연습은 새로 만든 문장에서 다섯 전치사를 섞습니다: 시험에서처럼 범주 힌트가 없습니다.", "zh": "最后这个练习在原创句子中混合五个介词：像考试一样，不再有类别提示。"}, "Exercice N · Mélange des cinq prépositions": {"en": "Exercise N · Mix of the five prepositions", "es": "Ejercicio N · Mezcla de las cinco preposiciones", "de": "Übung N · Mischung der fünf Präpositionen", "ko": "연습 N · 다섯 전치사 섞기", "zh": "练习 N · 五个介词混合"}, "Choisissez la préposition qui convient": {"en": "Choose the right preposition", "es": "Elija la preposición adecuada", "de": "Wählen Sie die passende Präposition", "ko": "알맞은 전치사를 고르십시오", "zh": "选择合适的介词"}, "Production guidée — TCF / TEF": {"en": "Guided production — TCF / TEF", "es": "Producción guiada — TCF / TEF", "de": "Gelenkte Produktion — TCF / TEF", "ko": "안내된 표현 — TCF / TEF", "zh": "引导式表达 —— TCF / TEF"}, "Sujet 1 · Production écrite et orale (3 min)": {"en": "Topic 1 · Written and spoken production (3 min)", "es": "Tema 1 · Producción escrita y oral (3 min)", "de": "Thema 1 · Schriftliche und mündliche Produktion (3 Min.)", "ko": "주제 1 · 쓰기와 말하기 (3분)", "zh": "话题 1 · 书面与口头表达（3 分钟）"}, "Racontez un souvenir de voyage ou de déménagement. Utilisez obligatoirement les cinq prépositions travaillées dans cette classe :": {"en": "Tell about a memory of a trip or a move. You must use the five prepositions worked on in this class:", "es": "Cuente un recuerdo de un viaje o de una mudanza. Use obligatoriamente las cinco preposiciones trabajadas en esta clase:", "de": "Erzählen Sie eine Erinnerung an eine Reise oder einen Umzug. Verwenden Sie unbedingt die fünf Präpositionen dieser Stunde:", "ko": "여행이나 이사의 추억을 이야기하십시오. 이 수업에서 다룬 다섯 전치사를 반드시 쓰십시오:", "zh": "讲述一段旅行或搬家的回忆。必须用到本课学过的五个介词："}, "1. à + verbe ou adjectif (penser à, prêt à…)": {"en": "1. à + verb or adjective (penser à, prêt à…)", "es": "1. à + verbo o adjetivo (penser à, prêt à…)", "de": "1. à + Verb oder Adjektiv (penser à, prêt à…)", "ko": "1. à + 동사 또는 형용사 (penser à, prêt à…)", "zh": "1. à + 动词或形容词（penser à, prêt à…）"}, "2. de + adjectif ou cause (fier de, trembler de…)": {"en": "2. de + adjective or cause (fier de, trembler de…)", "es": "2. de + adjetivo o causa (fier de, trembler de…)", "de": "2. de + Adjektiv oder Grund (fier de, trembler de…)", "ko": "2. de + 형용사 또는 원인 (fier de, trembler de…)", "zh": "2. de + 形容词或原因（fier de, trembler de…）"}, "3. en + moyen de transport ou matière": {"en": "3. en + means of transport or material", "es": "3. en + medio de transporte o materia", "de": "3. en + Verkehrsmittel oder Material", "ko": "3. en + 교통수단 또는 재료", "zh": "3. en + 交通工具或材料"}, "4. par + cause ou moyen": {"en": "4. par + cause or means", "es": "4. par + causa o medio", "de": "4. par + Grund oder Mittel", "ko": "4. par + 원인 또는 수단", "zh": "4. par + 原因或手段"}, "5. pour + but ou durée prévue": {"en": "5. pour + purpose or planned duration", "es": "5. pour + finalidad o duración prevista", "de": "5. pour + Zweck oder geplante Dauer", "ko": "5. pour + 목적 또는 예정 기간", "zh": "5. pour + 目的或预计时长"}, "Démarrer 3 min": {"en": "Start 3 min", "es": "Empezar 3 min", "de": "3 Min. starten", "ko": "3분 시작", "zh": "开始 3 分钟"}, "Relisez-vous : avez-vous coché les cinq prépositions demandées ?": {"en": "Reread your text: did you tick off the five required prepositions?", "es": "Reléase: ¿ha marcado las cinco preposiciones pedidas?", "de": "Lesen Sie noch einmal: Haben Sie alle fünf verlangten Präpositionen verwendet?", "ko": "다시 읽어 보십시오: 요구한 다섯 전치사를 모두 썼습니까?", "zh": "再读一遍：五个要求的介词都用上了吗？"}, "Sujet 2 · Drill rapide — par ou pour": {"en": "Topic 2 · Quick drill — par or pour", "es": "Tema 2 · Ejercicio rápido — par o pour", "de": "Thema 2 · Schneller Drill — par oder pour", "ko": "주제 2 · 빠른 훈련 — par 또는 pour", "zh": "话题 2 · 快速练习 —— par 还是 pour"}, "À voix haute, complétez ces phrases avec « par » ou « pour » le plus vite possible : « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »": {"en": "Out loud, complete these sentences with « par » or « pour » as fast as possible: « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »", "es": "En voz alta, complete estas frases con « par » o « pour » lo más rápido posible: « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »", "de": "Ergänzen Sie diese Sätze laut so schnell wie möglich mit „par“ oder „pour“: « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »", "ko": "소리 내어 최대한 빨리 « par »나 « pour »로 이 문장들을 완성하십시오: « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »", "zh": "大声地、尽快地用「par」或「pour」补全这些句子: « Il a fini ___ accepter. » / « Elle est partie ___ deux mois. » / « Le colis a été envoyé ___ avion. » / « Il a été puni ___ son retard. »"}, "Enchaînez les quatre phrases sans vous arrêter.": {"en": "Go through the four sentences without stopping.", "es": "Encadene las cuatro frases sin parar.", "de": "Sprechen Sie die vier Sätze ohne Pause hintereinander.", "ko": "네 문장을 멈추지 말고 이어서 말하십시오.", "zh": "一口气说完四个句子。"}, "Sujet 3 · Drill rapide — à, de ou en": {"en": "Topic 3 · Quick drill — à, de or en", "es": "Tema 3 · Ejercicio rápido — à, de o en", "de": "Thema 3 · Schneller Drill — à, de oder en", "ko": "주제 3 · 빠른 훈련 — à, de 또는 en", "zh": "话题 3 · 快速练习 —— à、de 还是 en"}, "Transformez à voix haute : « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) ».": {"en": "Transform out loud: « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) ».", "es": "Transforme en voz alta: « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) ».", "de": "Formen Sie laut um: « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) ».", "ko": "소리 내어 바꾸십시오: « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) ».", "zh": "大声改写: « Je m'intéresse (histoire) » / « Il est fier (son fils) » / « Elle voyage (train) » / « Nous rêvons (changement) » / « Il a répondu (ton sec) »."}, "Drill de reformulation — visez l'automatisme, pas la perfection.": {"en": "Rephrasing drill — aim for automatic, not perfect.", "es": "Ejercicio de reformulación: busque el automatismo, no la perfección.", "de": "Umformulierungsdrill — Ziel ist Automatisierung, nicht Perfektion.", "ko": "바꿔 말하기 훈련 — 완벽함보다 자동화를 목표로 하십시오.", "zh": "改述练习 —— 目标是自动化，而不是完美。"}, "A1 francés · Les Prépositions à, de, en, par, pour — Niveau B2-C1": {"en": "A1 francés · Prepositions à, de, en, par, pour — Level B2-C1", "es": "A1 francés · Las preposiciones à, de, en, par, pour — Nivel B2-C1", "de": "A1 francés · Die Präpositionen à, de, en, par, pour — Niveau B2-C1", "ko": "A1 francés · 전치사 à, de, en, par, pour — B2-C1 수준", "zh": "A1 francés · 介词 à, de, en, par, pour —— B2-C1 水平"}}, "U": {"en": {"u_revoir": " card(s) to review", "u_fini1": "✅ Done · ", "u_fini2": " word(s) known", "u_choisis": "Pick a word on the left first.", "u_assoc": "✅ All matched — ", "u_err1": " mistake(s) · ", "u_pts": " points", "u_nope": "✗ Not that one. Try again. (", "u_err2": " mistake(s))", "u_cacher": "Hide the model", "u_voir": "See a model", "u_repr_b": "▶️ Resume", "u_pause_b": "⏸️ Pause", "u_repr_t": "Resume playback", "u_pause_t": "Pause", "u_ecouter": "Listen", "u_recom": "Start over", "u_vit": "Playback speed", "u_aide": "Listen, pause, resume, start over — or click in the bar to pick up from a particular sentence.", "u_ecris": "Write here…", "u_mots": " word(s)"}, "es": {"u_revoir": " tarjeta(s) por repasar", "u_fini1": "✅ Terminado · ", "u_fini2": " palabra(s) que ya sabes", "u_choisis": "Elige primero una palabra de la izquierda.", "u_assoc": "✅ Todo emparejado — ", "u_err1": " error(es) · ", "u_pts": " puntos", "u_nope": "✗ Ese no. Inténtalo otra vez. (", "u_err2": " error(es))", "u_cacher": "Ocultar el modelo", "u_voir": "Ver un modelo", "u_repr_b": "▶️ Reanudar", "u_pause_b": "⏸️ Pausa", "u_repr_t": "Reanudar la lectura", "u_pause_t": "Poner en pausa", "u_ecouter": "Escuchar", "u_recom": "Empezar de nuevo", "u_vit": "Velocidad de lectura", "u_aide": "Escucha, pausa, reanuda, vuelve a empezar — o haz clic en la barra para retomar en una frase concreta.", "u_ecris": "Escribe aquí…", "u_mots": " palabra(s)"}, "de": {"u_revoir": " Karte(n) zum Üben", "u_fini1": "✅ Fertig · ", "u_fini2": " Wort/Wörter gekonnt", "u_choisis": "Wähl zuerst ein Wort auf der linken Seite.", "u_assoc": "✅ Alles zugeordnet — ", "u_err1": " Fehler · ", "u_pts": " Punkte", "u_nope": "✗ Das ist es nicht. Versuch es nochmal. (", "u_err2": " Fehler)", "u_cacher": "Beispiel ausblenden", "u_voir": "Beispiel ansehen", "u_repr_b": "▶️ Weiter", "u_pause_b": "⏸️ Pause", "u_repr_t": "Weiterhören", "u_pause_t": "Pausieren", "u_ecouter": "Anhören", "u_recom": "Von vorn beginnen", "u_vit": "Lesegeschwindigkeit", "u_aide": "Hören, pausieren, weiterhören, neu starten — oder in die Leiste klicken, um bei einem bestimmten Satz weiterzuhören.", "u_ecris": "Schreib hier…", "u_mots": " Wort/Wörter"}, "ko": {"u_revoir": "장 복습 예정", "u_fini1": "✅ 완료 · ", "u_fini2": "개 단어를 외웠습니다", "u_choisis": "먼저 왼쪽에서 단어를 고르십시오.", "u_assoc": "✅ 모두 연결되었습니다 — ", "u_err1": "번 오답 · ", "u_pts": "점", "u_nope": "✗ 정답이 아닙니다. 다시 시도하십시오. (", "u_err2": "번 오답)", "u_cacher": "예시 숨기기", "u_voir": "예시 보기", "u_repr_b": "▶️ 계속", "u_pause_b": "⏸️ 일시정지", "u_repr_t": "이어 듣기", "u_pause_t": "일시정지", "u_ecouter": "듣기", "u_recom": "처음부터 다시 재생", "u_vit": "재생 속도", "u_aide": "듣기, 일시정지, 이어 듣기, 처음부터 다시 재생이 가능합니다. 막대를 누르면 원하는 문장부터 다시 들을 수 있습니다.", "u_ecris": "여기에 입력하십시오…", "u_mots": "개 단어"}, "zh": {"u_revoir": " 张待复习", "u_fini1": "✅ 完成 · ", "u_fini2": " 个词已掌握", "u_choisis": "请先在左侧选择一个词。", "u_assoc": "✅ 全部配对完成 —— ", "u_err1": " 处错误 · ", "u_pts": " 分", "u_nope": "✗ 不正确，请再试一次。（", "u_err2": " 处错误）", "u_cacher": "隐藏范例", "u_voir": "查看范例", "u_repr_b": "▶️ 继续", "u_pause_b": "⏸️ 暂停", "u_repr_t": "继续播放", "u_pause_t": "暂停播放", "u_ecouter": "收听", "u_recom": "从头播放", "u_vit": "播放速度", "u_aide": "可收听、暂停、继续或从头播放；也可点击进度条，从某一句重新收听。", "u_ecris": "请在此输入……", "u_mots": " 个词"}}};</script>
+<script>
+/* découpage commun (extraction + exécution) : unités de texte d'une page */
+window.__units = function(root){
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|SELECT|OPTION|NOSCRIPT|SVG|IFRAME|INPUT|TEMPLATE)$/i;
+  var LET = /[A-Za-zÀ-ÖØ-öø-ÿĀ-žЀ-ӿ]/;
+  function atom(el){ return /^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|SVG|IFRAME|CANVAS|VIDEO|AUDIO)$/i.test(el.tagName) || !!el.id || el.hasAttribute('data-say') || el.hasAttribute('data-a') || el.hasAttribute('data-ph'); }
+  function norm(t){ return t.replace(/[   ]/g,' ').replace(/\s+/g,' ').trim(); }
+  function keyOf(el){
+    var atoms = [], s = '';
+    (function rec(n){
+      for(var c = n.firstChild; c; c = c.nextSibling){
+        if(c.nodeType === 3) s += c.nodeValue;
+        else if(c.nodeType === 1){
+          if(atom(c)){ atoms.push(c); s += '⟦' + atoms.length + '⟧'; }
+          else if(!SKIP.test(c.tagName)) rec(c);
+        }
+      }
+    })(el);
+    return { key: norm(s), atoms: atoms };
+  }
+  var out = [];
+  (function walk(el){
+    if(SKIP.test(el.tagName) || el.id === 'langsel' || (el.hasAttribute && el.hasAttribute('data-noi18n'))) return;
+    if(/^(IMG|CANVAS|VIDEO|AUDIO)$/i.test(el.tagName)) return;
+    var own = false;
+    for(var c = el.firstChild; c; c = c.nextSibling){ if(c.nodeType === 3 && LET.test(c.nodeValue)){ own = true; break; } }
+    if(own){ var k = keyOf(el); if(LET.test(k.key.replace(/⟦\d+⟧/g,''))) out.push({el: el, key: k.key, atoms: k.atoms}); return; }
+    for(var i = 0; i < el.children.length; i++) walk(el.children[i]);
+  })(root || document.body);
+  return out;
+};
+
+/* moteur de traduction à l'exécution (unités de texte) */
+(function(){
+  var DATA = window.__I18N_DATA || {D:{}, U:{}}, D = DATA.D, U = DATA.U || {};
+  var cur = 'fr', reg = [], busy = false, obs = null, LANGS = ['fr','en','es','de','ko','zh'];
+  window.T = function(k, def){ var d = U[cur]; return (d && d[k] != null) ? d[k] : def; };
+  function entree(k){ return D[k] || null; }
+  function enregistre(u){
+    var el = u.el;
+    if(el.__i18n) return;
+    if(!entree(u.key)) return;
+    el.__i18n = {key: u.key, atoms: u.atoms, marks: null, orig: null, tr: false};
+    reg.push(el);
+    if(cur !== 'fr') pose(el);
+  }
+  function scan(root){ if(!root || !window.__units) return; var l = window.__units(root); for(var i = 0; i < l.length; i++) enregistre(l[i]); }
+  function rend(el){
+    var s = el.__i18n; if(!s || !s.tr) return;
+    el.textContent = ''; for(var j = 0; j < s.orig.length; j++) el.appendChild(s.orig[j]);
+    for(var i = 0; i < s.atoms.length; i++){ var a = s.atoms[i], m = s.marks[i]; if(m && m.parentNode) m.parentNode.replaceChild(a, m); }
+    s.tr = false;
+  }
+  function pose(el){
+    var s = el.__i18n, e = entree(s.key), v = (cur === 'fr' || !e) ? null : e[cur];
+    if(v == null || v === ''){ rend(el); return; }
+    if(!s.tr){
+      s.marks = [];
+      for(var i = 0; i < s.atoms.length; i++){ var c = document.createComment('i18n'); var a = s.atoms[i]; if(a.parentNode) a.parentNode.replaceChild(c, a); s.marks.push(c); }
+      s.orig = Array.prototype.slice.call(el.childNodes);
+    }
+    el.innerHTML = v.replace(/⟦(\d+)⟧/g, '<i data-ph="$1"></i>');
+    var ph = el.querySelectorAll('i[data-ph]');
+    for(var k = 0; k < ph.length; k++){ var at = s.atoms[+ph[k].getAttribute('data-ph') - 1]; if(at) ph[k].parentNode.replaceChild(at, ph[k]); else ph[k].parentNode.removeChild(ph[k]); }
+    s.tr = true;
+  }
+  function attrs(){
+    var l = document.querySelectorAll('[data-en]');
+    for(var i = 0; i < l.length; i++){
+      var el = l[i]; if(el.__en === undefined) el.__en = el.getAttribute('data-en');
+      var e = entree(el.__en.replace(/[  ]/g,' ').replace(/\s+/g,' ').trim()), v = (cur === 'fr' || cur === 'en' || !e) ? null : e[cur];
+      el.setAttribute('data-en', v ? v.replace(/<[^>]+>/g, '') : el.__en);
+    }
+    var p = document.querySelectorAll('[data-tph]');
+    for(var j = 0; j < p.length; j++) p[j].setAttribute('placeholder', window.T(p[j].getAttribute('data-tph'), p[j].getAttribute('data-phfr') || ''));
+  }
+  function appliquer(lg){
+    if(LANGS.indexOf(lg) < 0) lg = 'fr';
+    cur = lg; busy = true;
+    try{
+      for(var i = 0; i < reg.length; i++){ if(reg[i].__i18n) pose(reg[i]); }
+      attrs();
+      document.documentElement.setAttribute('lang', lg);
+      var sel = document.getElementById('langsel'); if(sel && sel.value !== lg) sel.value = lg;
+      var fr = document.getElementById('gframe');
+      if(fr && fr.contentWindow){ try{ fr.contentWindow.postMessage({__lang: lg}, '*'); }catch(e){} }
+    } finally { busy = false; if(obs) obs.takeRecords(); }
+    try{ document.dispatchEvent(new CustomEvent('kl-langue', {detail: lg})); }catch(e){}
+  }
+  window.__langue = function(){ return cur; };
+  window.__appliquer = appliquer;
+  function init(){
+    scan(document.body);
+    var lg = 'fr';
+    try{ lg = localStorage.getItem('kl_langue') || 'fr'; }catch(e){}
+    var sel = document.getElementById('langsel');
+    if(sel){ sel.value = lg; sel.addEventListener('change', function(){ try{ localStorage.setItem('kl_langue', sel.value); }catch(e){} appliquer(sel.value); }); }
+    if(lg !== 'fr') appliquer(lg);
+    var fr = document.getElementById('gframe');
+    if(fr) fr.addEventListener('load', function(){ try{ fr.contentWindow.postMessage({__lang: cur}, '*'); }catch(e){} });
+    window.addEventListener('message', function(e){
+      var d = e.data; if(!d || typeof d.__lang !== 'string') return;
+      if(window.parent !== window && e.source === window.parent) appliquer(d.__lang);
+    });
+    if(window.MutationObserver){
+      obs = new MutationObserver(function(ms){
+        if(busy) return;
+        var a_scanner = [];
+        for(var i = 0; i < ms.length; i++){
+          var m = ms[i], t = m.target;
+          for(var p = t; p && p !== document.body; p = p.parentNode){ if(p.__i18n){ var s = p.__i18n; p.__i18n = null; var ix = reg.indexOf(p); if(ix >= 0) reg.splice(ix, 1); a_scanner.push(p); break; } }
+          if(m.type === 'childList'){ for(var j = 0; j < m.addedNodes.length; j++){ var n = m.addedNodes[j]; a_scanner.push(n.nodeType === 1 ? n : n.parentNode); } }
+          else a_scanner.push(t.nodeType === 1 ? t : t.parentNode);
+        }
+        busy = true;
+        try{ for(var k = 0; k < a_scanner.length; k++){ var r = a_scanner[k]; if(r && r.nodeType === 1 && document.body.contains(r)) scan(r); } if(cur !== 'fr') attrs(); }
+        finally{ busy = false; obs.takeRecords(); }
+      });
+      obs.observe(document.body, {childList: true, subtree: true, characterData: true});
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<select class="langsel langfix" id="langsel" aria-label="Langue / Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ko">한국어</option><option value="zh">中文</option></select>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
 :root{
-  --bg:#EAF2FE; --paper:#ffffff; --paper-2:#F5F9FF; --ink:#393B66; --ink-soft:#646363; --line:#D5E3F8;
-  --bleu:#393B66; --rouge:#378EF6; --accent:#393B66; --accent-ink:#393B66;
+  --bg:#f7f3ec; --paper:#ffffff; --paper-2:#fbf8f2; --ink:#1c1a17; --ink-soft:#5c564c; --line:#e2dccf;
+  --bleu:#002395; --rouge:#ED2939; --accent:#8a5a2b; --accent-ink:#6b4521;
   --green:#1f7a4d; --green-bg:#e6f3ec; --red:#b23b3b; --red-bg:#fbeaea; --purple:#5b4b9e; --purple-bg:#eeebf8;
   --shadow:0 10px 30px rgba(28,26,23,.08);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1D1F3A; --paper:#2A2C50; --paper-2:#31345E; --ink:#F4F6FF; --ink-soft:#B8B8B8; --line:#3F4278;
-    --bleu:#378EF6; --rouge:#7DB6FA; --accent:#7DB6FA; --accent-ink:#7DB6FA;
+    --bg:#15130f; --paper:#1e1b16; --paper-2:#252019; --ink:#f3efe6; --ink-soft:#c9c2b4; --line:#38322a;
+    --bleu:#6d8cff; --rouge:#ff6b6f; --accent:#d9a765; --accent-ink:#e8c48e;
     --green:#5bc694; --green-bg:#1b2c24; --red:#e38080; --red-bg:#2e1c1c; --purple:#a79bdb; --purple-bg:#242042;
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#1D1F3A; --paper:#2A2C50; --paper-2:#31345E; --ink:#F4F6FF; --ink-soft:#B8B8B8; --line:#3F4278;
-  --bleu:#378EF6; --rouge:#7DB6FA; --accent:#7DB6FA; --accent-ink:#7DB6FA;
+  --bg:#15130f; --paper:#1e1b16; --paper-2:#252019; --ink:#f3efe6; --ink-soft:#c9c2b4; --line:#38322a;
+  --bleu:#6d8cff; --rouge:#ff6b6f; --accent:#d9a765; --accent-ink:#e8c48e;
   --green:#5bc694; --green-bg:#1b2c24; --red:#e38080; --red-bg:#2e1c1c; --purple:#a79bdb; --purple-bg:#242042;
   --shadow:0 10px 30px rgba(0,0,0,.35);
 }
@@ -140,29 +295,29 @@ h1,h2,h3{font-family:'Fraunces',serif; margin:0;}
 .stripe{height:6px; background:linear-gradient(90deg,var(--bleu) 0 33%, #fff 33% 66%, var(--rouge) 66% 100%);}
 .wrap{max-width:900px; margin:0 auto; padding:0 20px 80px;}
 .hero{padding:40px 0 28px; text-align:center;}
-.hero-kicker{font-family:'IBM Plex Mono',monospace; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink);}
+.hero-kicker{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink);}
 .hero h1{font-size:clamp(26px,5vw,42px); margin-top:8px; font-weight:700;}
-.hero-sub{color:var(--ink-soft); margin-top:10px; font-size:1rem;}
+.hero-sub{color:var(--ink-soft); margin-top:10px; font-size:16px;}
 .hero-meta{margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;}
-.hero-tags span{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.7188rem; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft);}
+.hero-tags span{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft);}
 .navpills{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:18px 0 10px; position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0;}
-.navpills a{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-decoration:none; color:var(--ink-soft); border:1px solid var(--line); padding:6px 11px; border-radius:999px; background:var(--paper); transition:.15s;}
+.navpills a{font-family:'IBM Plex Mono',monospace; font-size:11px; text-decoration:none; color:var(--ink-soft); border:1px solid var(--line); padding:6px 11px; border-radius:999px; background:var(--paper); transition:.15s;}
 .navpills a:hover{border-color:var(--accent); color:var(--accent-ink);}
 .sec{margin:46px 0;}
 .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:18px; border-bottom:2px solid var(--ink); padding-bottom:10px;}
-.sec-num{font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--accent-ink); font-weight:600;}
-.sec-head h2{font-size:1.5625rem;}
-.sec-tag{margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; color:var(--ink-soft); text-align:right;}
+.sec-num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--accent-ink); font-weight:600;}
+.sec-head h2{font-size:25px;}
+.sec-tag{margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); text-align:right;}
 .card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:18px; box-shadow:var(--shadow);}
-.instr-box{background:var(--paper-2); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin:14px 0; font-size:.9062rem;}
-.instr-box > b{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
+.instr-box{background:var(--paper-2); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin:14px 0; font-size:14.5px;}
+.instr-box > b{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
 .instr-box.warn{border-left-color:var(--red);}
 .instr-box.warn > b{color:var(--red);}
 .rule-box{background:linear-gradient(180deg,var(--paper-2),var(--paper)); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0;}
 .rule-box .ex{margin:6px 0; font-style:italic; color:var(--ink);}
 .rule-box .ex b{font-style:normal; color:var(--bleu);}
-table.grammar-table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.8438rem;}
-table.grammar-table th{background:var(--ink); color:var(--paper); text-align:left; padding:9px 11px; font-family:'IBM Plex Mono',monospace; font-size:.6875rem; letter-spacing:.04em; text-transform:uppercase;}
+table.grammar-table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+table.grammar-table th{background:var(--ink); color:var(--paper); text-align:left; padding:9px 11px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em; text-transform:uppercase;}
 table.grammar-table td{padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top;}
 table.grammar-table tr:nth-child(even) td{background:var(--paper-2);}
 table.grammar-table .ex{font-style:italic; color:var(--ink-soft);}
@@ -170,14 +325,14 @@ table.grammar-table b.hl{color:var(--bleu); font-style:normal;}
 .conn-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;}
 @media(max-width:680px){.conn-grid{grid-template-columns:1fr;}}
 .conn-card{background:var(--paper-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
-.conn-card h4{font-family:'IBM Plex Mono',monospace; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:8px;}
-.conn-card p{margin:4px 0; font-size:.8625rem;}
-.conn-card .ex{font-style:italic; color:var(--ink-soft); font-size:.8125rem;}
-.ex-tag{font-family:'IBM Plex Mono',monospace; font-size:.6875rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-ink);}
-.ex-title{font-size:1.125rem; font-weight:600; margin:4px 0 2px;}
-.ex-sub{color:var(--ink-soft); font-size:.8625rem; margin-bottom:12px;}
-.fill-line{line-height:2.5; font-size:.9375rem;}
-.blank{display:inline-block; min-width:60px; border:none; border-bottom:2px solid var(--ink-soft); background:transparent; font-family:'IBM Plex Mono',monospace; font-size:.875rem; padding:2px 6px; color:var(--ink); text-align:center;}
+.conn-card h4{font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:8px;}
+.conn-card p{margin:4px 0; font-size:13.8px;}
+.conn-card .ex{font-style:italic; color:var(--ink-soft); font-size:13px;}
+.ex-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-ink);}
+.ex-title{font-size:18px; font-weight:600; margin:4px 0 2px;}
+.ex-sub{color:var(--ink-soft); font-size:13.8px; margin-bottom:12px;}
+.fill-line{line-height:2.5; font-size:15px;}
+.blank{display:inline-block; min-width:60px; border:none; border-bottom:2px solid var(--ink-soft); background:transparent; font-family:'IBM Plex Mono',monospace; font-size:14px; padding:2px 6px; color:var(--ink); text-align:center;}
 .blank.w-full{min-width:220px;}
 .blank.w-lg{min-width:160px;}
 .blank.w-med{min-width:110px;}
@@ -188,26 +343,27 @@ table.grammar-table b.hl{color:var(--bleu); font-style:normal;}
 .blank.no{border-bottom-color:var(--red); background:var(--red-bg); color:var(--red);}
 select.blank{appearance:none; -webkit-appearance:none; cursor:pointer; min-width:170px; padding:4px 8px;}
 .btn-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
-button.btn{font-family:'IBM Plex Mono',monospace; font-size:.7812rem; text-transform:uppercase; letter-spacing:.05em; padding:9px 18px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; transition:.15s;}
+button.btn{font-family:'IBM Plex Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; padding:9px 18px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; transition:.15s;}
 button.btn:hover{opacity:.82;}
 button.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line);}
-.score-banner{margin-top:14px; display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--ink-soft);}
-.score-num{font-size:1rem; font-weight:600; color:var(--ink);}
+.score-banner{margin-top:14px; display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-soft);}
+.score-num{font-size:16px; font-weight:600; color:var(--ink);}
 .oral-card{background:var(--paper-2); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0;}
-.oral-num{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:var(--accent-ink);}
-.oral-prompt{font-size:.9688rem; margin:6px 0 10px; font-weight:500;}
+.oral-num{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent-ink);}
+.oral-prompt{font-size:15.5px; margin:6px 0 10px; font-weight:500;}
 .phrase-bank{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;}
-.phrase{font-family:'IBM Plex Mono',monospace; font-size:.7188rem; background:var(--paper); border:1px solid var(--line); padding:4px 10px; border-radius:999px;}
+.phrase{font-family:'IBM Plex Mono',monospace; font-size:11.5px; background:var(--paper); border:1px solid var(--line); padding:4px 10px; border-radius:999px;}
 .timer-row{display:flex; align-items:center; gap:12px; margin-top:10px;}
-.timer-display{font-family:'IBM Plex Mono',monospace; font-size:1.375rem; font-weight:600;}
-.checklist-mini{font-size:.7812rem; color:var(--ink-soft); margin-top:6px;}
-.model-answer{margin-top:10px; padding:12px 14px; background:var(--purple-bg); border:1px solid var(--line); border-radius:8px; font-size:.8625rem; display:none;}
+.timer-display{font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:600;}
+.checklist-mini{font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+.model-answer{margin-top:10px; padding:12px 14px; background:var(--purple-bg); border:1px solid var(--line); border-radius:8px; font-size:13.8px; display:none;}
 .model-answer.show{display:block;}
-textarea.open-ans{width:100%; min-height:90px; font-family:'Work Sans',sans-serif; font-size:.875rem; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--paper-2); color:var(--ink); resize:vertical;}
-.cat-badge{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.6562rem; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--ink); color:var(--paper); margin-bottom:8px;}
-.eng-note{font-size:.8rem; color:var(--ink-soft); margin-top:6px; padding-top:6px; border-top:1px dashed var(--line);}
-footer{text-align:center; padding:30px 0; color:var(--ink-soft); font-size:.7812rem; font-family:'IBM Plex Mono',monospace;}
+textarea.open-ans{width:100%; min-height:90px; font-family:'Work Sans',sans-serif; font-size:14px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--paper-2); color:var(--ink); resize:vertical;}
+.cat-badge{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--ink); color:var(--paper); margin-bottom:8px;}
+.eng-note{font-size:12.8px; color:var(--ink-soft); margin-top:6px; padding-top:6px; border-top:1px dashed var(--line);}
+footer{text-align:center; padding:30px 0; color:var(--ink-soft); font-size:12.5px; font-family:'IBM Plex Mono',monospace;}
 </style>
+
 <div class="stripe"></div>
 <div class="wrap">
 
@@ -434,7 +590,7 @@ footer{text-align:center; padding:30px 0; color:var(--ink-soft); font-size:.7812
     <div class="oral-num">Production libre · Plusieurs moyens</div>
     <div class="oral-prompt">Complétez en utilisant la préposition « par » et apprenez ces expressions — plusieurs réponses sont possibles pour chaque item.</div>
     <div class="phrase-bank"><span class="phrase">par courrier</span><span class="phrase">par mail/e-mail</span><span class="phrase">par fax</span><span class="phrase">par hasard</span><span class="phrase">par jalousie</span><span class="phrase">par pitié</span><span class="phrase">par curiosité</span><span class="phrase">par erreur</span><span class="phrase">par télépathie</span><span class="phrase">par tous les temps</span></div>
-    <ol style="font-size:.9062rem; padding-left:20px;">
+    <ol style="font-size:14.5px; padding-left:20px;">
       <li>Aujourd'hui on dispose de beaucoup de moyens pour envoyer une information. On peut l'envoyer ______, ______ ou ______.</li>
       <li>Il y a plusieurs explications possibles à sa conduite. Elle a pu agir ______, ______, ______, ou ______.</li>
       <li>Nous les avons connus tout à fait ______ au cours d'un voyage.</li>
@@ -466,7 +622,7 @@ footer{text-align:center; padding:30px 0; color:var(--ink-soft); font-size:.7812
   <div class="oral-card">
     <div class="oral-num">Production libre · Répondez avec « pour »</div>
     <div class="oral-prompt">Répondez aux questions suivantes en utilisant la préposition « pour ». Modèle : Où sont-ils partis ? → Ils sont partis pour le Mexique.</div>
-    <ol style="font-size:.9062rem; padding-left:20px;">
+    <ol style="font-size:14.5px; padding-left:20px;">
       <li>À qui est adressé ce message ?</li>
       <li>Pourquoi a-t-il dit ça ?</li>
       <li>Pour quelle raison le magasin est-il fermé ?</li>
@@ -545,6 +701,7 @@ footer{text-align:center; padding:30px 0; color:var(--ink-soft); font-size:.7812
 
 </div>
 <footer>A1 francés · Les Prépositions à, de, en, par, pour — Niveau B2-C1</footer>
+<div style="text-align:center;padding:4px 16px 22px;font-size:.85rem"><a href="../grammaire.html">&larr; B2.1</a></div>
 
 <script>
 function norm(s){
@@ -771,7 +928,51 @@ buildMultiBlank('ex-j', exJ);
 buildMultiBlank('ex-l', exL);
 buildMCQExercise('ex-n', exN);
 </script>
-
+<script>
+/* Ces pages se corrigent toutes seules, mais elles ne savaient pas écrire dans le suivi
+   de la leçon. Après chaque « Vérifier », on relit le bloc et on dit au suivi du site
+   quels items restent à revoir — comme le faisaient les anciennes pages. */
+(function(){
+  if(!window.__gtMark) return;
+  function attendu(it){
+    var a = it.getAttribute("data-answer");
+    if(a) return a;
+    var i = it.querySelector("input[type=text][data-a]");
+    return i ? i.getAttribute("data-a").split("|")[0] : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-check"), root = document.getElementById(id);
+      if(!root) return;
+      var faux = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".q, .blank"), function(it){
+        var vd = it.querySelector(".vd");
+        if(vd && vd.classList.contains("show") && vd.classList.contains("bad")){
+          var a = attendu(it);
+          if(a && faux.indexOf(a) < 0) faux.push(a);
+        }
+      });
+      try{ window.__gtMark(id, faux); }catch(e){}
+    });
+  });
+})();
+</script>
+<script>
+/* old progress entries from the previous version of this lesson would otherwise count as "reviewed" */
+(function(){
+  try{
+    var s = sessionStorage.getItem("frenchSiteAuth_v2"); if(!s) return;
+    var code = s.split("|")[0]; var raw = localStorage.getItem("progress_" + code); if(!raw) return;
+    var data = JSON.parse(raw); var p = location.pathname; try{ p = decodeURIComponent(p); }catch(e){}
+    var d = data[p]; if(!d || !d.reviewed) return;
+    var ids = {};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(el){ ids[el.getAttribute("data-check")] = 1; });
+    var ch = false;
+    Object.keys(d.reviewed).forEach(function(k){ if(!ids[k]){ delete d.reviewed[k]; if(d.wrong) delete d.wrong[k]; ch = true; } });
+    if(ch) localStorage.setItem("progress_" + code, JSON.stringify(data));
+  }catch(e){}
+})();
+</script>
 <script src="../../assets/i18n.js?v=4"></script>
 <script src="../../assets/ia-tutor.js?v=27"></script>
 </body></html>
