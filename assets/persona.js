@@ -23,48 +23,91 @@
   // las cajas de boca y ojos, en fracción del cuerpo: medidas diferenciando los fotogramas
   var MOUTH = { l: 142 / W, t: 123 / H, w: 170 / W, h: 107 / H };
   var EYES  = { l: 127 / W, t:  56 / H, w: 200 / W, h: 104 / H };
-  var BOUCHES = ["m_repos", "m_mmm", "m_ou", "m_sourire", "m_ah"];   // de cerrada a abierta
+  // Cinco fotos puestas de la menos a la más abierta. La apertura es un número con
+  // decimales que viaja por la escalera: se pintan las dos fotos vecinas fundidas, y la
+  // quijada baja lo que pida esa altura. El número «j» de cada foto no es un gusto: es
+  // dónde cae la sombra de debajo del mentón, medida en la propia foto.
+  var BOUCHES = [
+    { n: "m_e",     j: .15 },   // apenas separados: el peldaño más bajo
+    { n: "m_le",    j: .54 },   // media
+    { n: "m_o",     j: .62 },   // redonda y abierta
+    { n: "m_ah",    j: .92 },   // abierta
+    { n: "m_oh",    j: 1.0 }    // del todo
+  ];
+  // La boca cerrada del todo no está: mientras habla los labios nunca llegan a juntarse,
+  // que es lo que hace una boca de dibujo animado. En la carpeta hay seis bocas más
+  // —m_repos, m_mmm, m_ou, m_je, m_i, m_sourire— que no están en la escalera: son
+  // peldaños de repuesto. Sólo se descargan las que estén aquí arriba.
+  var TOPE = BOUCHES.length - 1;
+  // La quijada que pide una altura cualquiera de la escalera: cada foto trae la suya, y
+  // entre dos peldaños se reparte igual que se reparten las fotos. Antes salía del sitio
+  // en la lista, y entonces una boca pequeña y redonda pedía media mandíbula sin motivo.
+  function quijada(v) {
+    if (v <= 0) return 0;
+    if (v >= TOPE) return BOUCHES[TOPE].j;
+    var i = Math.floor(v);
+    return BOUCHES[i].j + (BOUCHES[i + 1].j - BOUCHES[i].j) * (v - i);
+  }
   var PLEIN = { l: 0, t: 0, w: 1, h: 1 };                            // el cuerpo entero
   // Los mismos óvalos que las máscaras de CSS, en números: radio x, radio y, y del foco.
   var MASC_BOUCHE = [.58, .54, .52], MASC_YEUX = [.64, .50, .50];
 
-  // ---------- de las letras a la boca ----------
-  // El volumen no sabe pronunciar: la m de "comme" suena fuerte y pide boca abierta,
-  // cuando los labios tienen que estar pegados. Las marcas de tiempo de la voz dicen
-  // qué letra suena en cada instante, y de ahí sale la forma.
-  var VOYELLES = { "a": 4, "\u00e2": 4, "\u00e0": 4,
-                   "o": 2, "\u00f4": 2, "u": 2, "\u00fb": 2, "\u00f9": 2, "\u0153": 2,
-                   "e": 3, "\u00e9": 3, "\u00e8": 3, "\u00ea": 3, "\u00eb": 3,
-                   "i": 3, "\u00ee": 3, "\u00ef": 3, "y": 3 };
-  // m_mmm enseña los dientes: no sirve para una m. La boca cerrada es m_repos.
-  var BILABIALES = "mbp";          // los labios se tocan: entre ellos no se ve nada
-  var LABIODENTALES = "fv";        // los dientes de arriba sobre el labio de abajo
+  // ---------- del texto al ritmo ----------
+  // La boca no deletrea. No intenta decir la letra que suena: se abre y se cierra al
+  // compás de lo que se está diciendo, como en los dibujos animados. De las marcas de
+  // tiempo de la voz sólo saca una cosa, CUÁNDO suena una vocal, porque una vocal es una
+  // sílaba y una sílaba es un golpe de boca. Las vocales la abren, el resto la cierra.
+  //
+  // Lo que se probó antes y no vale: con el volumen, la m de "comme" suena fuerte y pedía
+  // boca abierta cuando los labios tienen que estar pegados. Y con una forma por fonema
+  // sale una lectura literal, que es justo lo que no se quiere.
+  var VOYELLES = "a\u00e1\u00e0\u00e2e\u00e9\u00e8\u00ea\u00ebi\u00ed\u00ee\u00efo\u00f3\u00f4\u00f6u\u00fa\u00fb\u00fcy\u0153\u00e6";
+  var BILABIALES = "mbp";          // los labios se juntan todo lo que da el peldaño de abajo
+  // Qué peldaño toca cada vocal, por turnos. Dos seguidas nunca abren igual, y la vuelta
+  // es larga y sin orden para que no se note el bucle dentro de una frase: con cuatro
+  // alturas en fila la boca repetía el mismo dibujo cada segundo y parecía un metrónomo.
+  // Encima, una vocal larga sube un peldaño y una muy corta baja otro.
+  var ABERTURAS = [4, 2, 3, 1, 4, 3, 1, 2, 4, 1, 3, 2];
+  var CONSONNE = 0;                // una consonante deja la boca en el peldaño de abajo
   var MUDAS = " \t\n\r.,;:!?\u2026\u00ab\u00bb\"'()[]-\u2013\u2014/";
   var SILENCIO_MIN = 0.11;         // una pausa más corta que esto no cierra la boca
 
-  // Devuelve [{t0, t1, m}] a partir de la alineación que manda la voz.
+  function estVoyelle(c) { return VOYELLES.indexOf(c) >= 0; }
+
+  // Cuánto dura una vocal de las normales en esta frase: la vara con la que se mide si
+  // una vocal es larga o corta. La mediana y no el promedio, que una sola vocal
+  // larguísima al final de la frase no tuerza la medida de todas las demás.
+  function duracionTipica(car, ini, fin, n) {
+    var d = [], i;
+    for (i = 0; i < n; i++) {
+      if (estVoyelle(String(car[i]).toLowerCase())) d.push(fin[i] - ini[i]);
+    }
+    if (!d.length) return 0;
+    d.sort(function (a, b) { return a - b; });
+    return d[d.length >> 1] || 0;
+  }
+
+  // Devuelve [{t0, t1, m}] a partir de la alineación que manda la voz: por cada tramo,
+  // en qué peldaño de la escalera está la boca.
   function visemes(car, ini, fin) {
     var n = Math.min(car.length, ini.length, fin.length), v = new Array(n), i, c;
+    var tipica = duracionTipica(car, ini, fin, n), turno = 0, antes = "";
     for (i = 0; i < n; i++) {
       c = String(car[i]).toLowerCase();
-      if (MUDAS.indexOf(c) >= 0) { v[i] = -1; continue; }                  // silencio
-      if (BILABIALES.indexOf(c) >= 0) { v[i] = 0; continue; }              // m, b, p: cerrada
-      if (LABIODENTALES.indexOf(c) >= 0) { v[i] = 1; continue; }           // f, v
-      if (VOYELLES[c] != null) {
-        // "ou" y "eu" son una sola vocal redonda, no dos
-        var sig = (car[i + 1] || "").toLowerCase();
-        v[i] = ((c === "o" || c === "e") && sig === "u") ? 2 : VOYELLES[c];
-        continue;
+      if (MUDAS.indexOf(c) >= 0) { v[i] = -1; antes = c; continue; }       // silencio
+      if (BILABIALES.indexOf(c) >= 0) { v[i] = 0; antes = c; continue; }   // m, b, p: cerrada
+      if (!estVoyelle(c)) { v[i] = CONSONNE; antes = c; continue; }        // el resto cierra
+      // Un grupo de vocales —"eau", "ou", "ai"— es una sola sílaba: un solo golpe de
+      // boca, no uno por letra. Mientras sigan llegando vocales, la boca no cambia.
+      if (estVoyelle(antes)) { v[i] = v[i - 1]; antes = c; continue; }
+      var a = ABERTURAS[turno++ % ABERTURAS.length];
+      if (tipica) {
+        var r = (fin[i] - ini[i]) / tipica;
+        if (r > 1.35) a++;
+        else if (r < .7) a--;
       }
-      v[i] = -2;                                                           // consonante
-    }
-    // Una consonante ya va colocando la boca de la vocal que viene detrás — es lo que
-    // hace que una cara hablando no parezca una marioneta. Un punto menos de apertura.
-    for (i = 0; i < n; i++) {
-      if (v[i] !== -2) continue;
-      var j = i + 1, prox = 3;
-      while (j < n && j <= i + 3) { if (v[j] >= 0) { prox = v[j]; break; } j++; }
-      v[i] = Math.max(1, prox - 1);
+      v[i] = Math.max(1, Math.min(TOPE, a));
+      antes = c;
     }
     for (i = 0; i < n; i++) {
       if (v[i] !== -1) continue;
@@ -390,13 +433,13 @@
       if (yeuxActif) { yeuxDerniers = yeuxActif; yeuxActif.classList.add("on"); }
     }
     function montreBouche(n) {
-      var nom = n < 0 ? null : BOUCHES[n];
+      var nom = n < 0 ? null : BOUCHES[n].n;
       if (boucheActive && boucheActive !== (nom && bouches[nom])) boucheActive.classList.remove("on");
       boucheActive = nom ? boucheImg(nom) : null;
       if (boucheActive) boucheActive.classList.add("on");
     }
     // La apertura es un número con decimales; la foto es la más cercana y la diferencia
-    // la pone la quijada estirándose. Cinco fotos dan un movimiento seguido, no cinco saltos.
+    // la pone la quijada estirándose. Siete fotos dan un movimiento seguido, no siete saltos.
     var pose = "";
     function poseBouche(v) {
       boucheV = v;
@@ -409,7 +452,7 @@
     function precharge() {                     // bocas: al primer intento de hablar
       if (chargees.bouches) return;
       chargees.bouches = 1;
-      BOUCHES.forEach(boucheImg);
+      BOUCHES.forEach(function (b) { boucheImg(b.n); });
     }
 
     // ---------- bucle ----------
@@ -420,12 +463,14 @@
     var lisse = 0, pic = 0, courant = -1, alterne = 0, faux0 = 0;
     var prochainClin = performance.now() + 1200 + Math.random() * 3000, clinJusqua = 0, clinPhase = 0;
 
+    // Sin marcas de tiempo sólo queda el volumen: se reparte en cuatro alturas, con una
+    // boca redonda de vez en cuando para que no suba y baje siempre por el mismo sitio.
     function choisir(n) {
       var r = pic > .012 ? n / pic : 0;
-      if (r >= .78) return 4;                  // ah
-      if (r >= .46) return (alterne++ % 3 === 2) ? 2 : 3;   // sourire, y un « ou » de vez en cuando
-      if (r >= .17) return 1;                  // mmm
-      return 0;                                // boca cerrada
+      if (r >= .78) return TOPE;               // del todo
+      if (r >= .46) return (alterne++ % 3 === 2) ? 2 : 3;   // media, y una redonda a veces
+      if (r >= .17) return 1;
+      return 0;                                // apenas separados
     }
 
     function boucle(t) {
@@ -449,10 +494,10 @@
       }
       var t0 = performance.now();
       malla.pinta({
-        jaw: v >= 0 ? v / (BOUCHES.length - 1) : 0,
+        jaw: v >= 0 ? quijada(v) : 0,
         corpsA: corpsAntes || corpsActif, corpsB: corpsActif, corpsK: kc,
-        boucheA: i < 0 ? null : boucheImg(BOUCHES[i]),
-        boucheB: i < 0 ? null : boucheImg(BOUCHES[i + 1]),
+        boucheA: i < 0 ? null : boucheImg(BOUCHES[i].n),
+        boucheB: i < 0 ? null : boucheImg(BOUCHES[i + 1].n),
         boucheK: f,
         yeuxA: yeuxActif || yeuxDerniers,
         yeuxAlfa: yeuxActif ? ky : 1 - ky
@@ -613,8 +658,8 @@
       // para las pruebas: qué está pintando ahora mismo
       _etat: function () {
         return { malla: !!malla, ms: +coutMalla.toFixed(3), bouche: +boucheV.toFixed(3),
-                 jaw: boucheV >= 0 ? +(Math.min(BOUCHES.length - 1, Math.max(0, boucheV)) /
-                                        (BOUCHES.length - 1)).toFixed(3) : 0,
+                 foto: boucheV < 0 ? null : BOUCHES[Math.round(Math.min(TOPE, Math.max(0, boucheV)))].n,
+                 jaw: boucheV >= 0 ? +quijada(Math.min(TOPE, Math.max(0, boucheV))).toFixed(3) : 0,
                  corps: corpsActif && corpsActif.getAttribute("src"),
                  yeux: yeuxActif && yeuxActif.getAttribute("src") };
       },
@@ -634,5 +679,14 @@
     return inst;
   }
 
-  window.Persona = { mount: mount, base: BASE, ratio: W + " / " + H };
+  // _bouches y _visemes quedan a la vista para poder comprobar el ritmo sin hacer hablar
+  // a nadie: dale una frase y dice en qué peldaño está la boca en cada tramo.
+  window.Persona = { mount: mount, base: BASE, ratio: W + " / " + H,
+                     _bouches: BOUCHES,
+                     _visemes: function (txt, dur) {
+                       var c = String(txt).split(""), ini = [], fin = [], k;
+                       var paso = (dur || c.length * .075) / c.length;
+                       for (k = 0; k < c.length; k++) { ini.push(k * paso); fin.push((k + 1) * paso); }
+                       return visemes(c, ini, fin).map(function (g) { return g.m; });
+                     } };
 })();
