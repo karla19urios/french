@@ -625,8 +625,12 @@
   }
 
   var CSS =
+  // El hueco flotante no recoge el ratón: lo recogen sólo las dos cosas con las que se
+  // habla, la pastilla y el panel. Si no, el rectángulo entero se queda los toques de la
+  // lección que tiene debajo, y el retrato es casi todo hueco transparente.
   ".iat-root{position:fixed;right:14px;bottom:14px;z-index:2147482000;font:inherit;" +
-    "font-size:.9375rem;line-height:1.5;color:#393B66}" +
+    "font-size:.9375rem;line-height:1.5;color:#393B66;pointer-events:none}" +
+  // Con el teclado no cambia nada: el botón sigue siendo botón y el tabulador lo alcanza.
   ".iat-btn{display:block;position:relative;padding:0;border:none;background:none;cursor:pointer;" +
     "font:inherit;line-height:0}" +
   ".iat-btn:focus-visible{outline:2px solid #378EF6;outline-offset:6px;border-radius:14px}" +
@@ -638,6 +642,7 @@
     "filter:drop-shadow(0 10px 18px rgba(25,28,60,.3))}" +
   ".iat-btn:hover .iat-stage{filter:drop-shadow(0 12px 22px rgba(55,142,246,.45))}" +
   ".iat-btn-txt{display:block;margin-top:-10px;padding:6px 13px;border-radius:999px;" +
+    "pointer-events:auto;" +
     "background:#378EF6;color:#fff;font-size:.82rem;font-weight:600;line-height:1.3;" +
     "box-shadow:0 5px 14px rgba(55,142,246,.4);white-space:nowrap}" +
   ".iat-stage-panel{flex:none;width:92px;margin:4px auto -6px}" +
@@ -674,6 +679,7 @@
   ".iat-root.mini .iat-mic{width:34px;height:34px;font-size:.92rem}" +
   ".iat-root.mini .iat-note{margin:6px 10px 8px;font-size:.66rem}" +
   ".iat-panel{position:absolute;right:0;bottom:0;width:min(406px,calc(100vw - 28px));" +
+    "pointer-events:auto;" +
     "max-height:min(72vh,560px);display:flex;flex-direction:column;overflow:hidden;" +
     "border-radius:18px;background:#fff;border:1px solid rgba(57,59,102,.14);" +
     "box-shadow:0 18px 50px rgba(30,32,70,.26)}" +
