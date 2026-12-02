@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -468,12 +481,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>est</span><span>un</span><span>une</span></div>
 <div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="être + profession, sans article">Madame Roux <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="est" size="4" spellcheck="false" type="text"/></span> boulangère. <i>(pas d'article après être !)</i><div class="vd"></div></div>
-<div class="q" data-note="c'est + article">C'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="une" size="4" spellcheck="false" type="text"/></span> boulangère très sympathique.<div class="vd"></div></div>
-<div class="q" data-note="il est coiffeur">Karim <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="est" size="4" spellcheck="false" type="text"/></span> coiffeur.<div class="vd"></div></div>
-<div class="q" data-note="c'est un + nom masculin">C'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="un" size="3" spellcheck="false" type="text"/></span> très bon coiffeur.<div class="vd"></div></div>
-<div class="q" data-note="elle est vétérinaire">Julie <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="est" size="4" spellcheck="false" type="text"/></span> vétérinaire.<div class="vd"></div></div>
-<div class="q" data-note="c'est une + nom féminin">C'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="une" size="4" spellcheck="false" type="text"/></span> vétérinaire formidable.<div class="vd"></div></div>
+<div class="q" data-note="être + profession, sans article">Madame Roux <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="est"><option value="">—</option><option>sont</option><option>est</option><option>sommes</option></select></span> boulangère. <i>(pas d'article après être !)</i><div class="vd"></div></div>
+<div class="q" data-note="c'est + article">C'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une"><option value="">—</option><option>un</option><option>des</option><option>une</option></select></span> boulangère très sympathique.<div class="vd"></div></div>
+<div class="q" data-note="il est coiffeur">Karim <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="est"><option value="">—</option><option>sommes</option><option>êtes</option><option>est</option></select></span> coiffeur.<div class="vd"></div></div>
+<div class="q" data-note="c'est un + nom masculin">C'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un"><option value="">—</option><option>une</option><option>des</option><option>un</option></select></span> très bon coiffeur.<div class="vd"></div></div>
+<div class="q" data-note="elle est vétérinaire">Julie <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="est"><option value="">—</option><option>est</option><option>suis</option><option>sommes</option></select></span> vétérinaire.<div class="vd"></div></div>
+<div class="q" data-note="c'est une + nom féminin">C'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une"><option value="">—</option><option>une</option><option>un</option><option>des</option></select></span> vétérinaire formidable.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k079" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k080" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -481,12 +494,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k022">6 points · Écris la profession que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">boulangère</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">coiffeuse</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">pharmacien</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">photographe</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">réalisatrice</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vétérinaire</span></div><div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="boulangère"><button class="audio" data-say="Elle est boulangère." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="boulangère" size="12" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="pharmacien"><button class="audio" data-say="Il est pharmacien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="pharmacien" size="12" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="coiffeuse"><button class="audio" data-say="Elle est coiffeuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="coiffeuse" size="11" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="photographe"><button class="audio" data-say="Il est photographe." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="photographe" size="13" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="réalisatrice"><button class="audio" data-say="Elle est réalisatrice." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="réalisatrice" size="14" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vétérinaire"><button class="audio" data-say="Il est vétérinaire." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vétérinaire" size="13" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="boulangère"><button class="audio" data-say="Elle est boulangère." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="boulangère"><option value="">—</option><option>pharmacien</option><option>vétérinaire</option><option>boulangère</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="pharmacien"><button class="audio" data-say="Il est pharmacien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pharmacien"><option value="">—</option><option>pharmacien</option><option>boulangère</option><option>coiffeuse</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="coiffeuse"><button class="audio" data-say="Elle est coiffeuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="coiffeuse"><option value="">—</option><option>coiffeuse</option><option>pharmacien</option><option>boulangère</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="photographe"><button class="audio" data-say="Il est photographe." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="photographe"><option value="">—</option><option>vétérinaire</option><option>réalisatrice</option><option>photographe</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="réalisatrice"><button class="audio" data-say="Elle est réalisatrice." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réalisatrice"><option value="">—</option><option>réalisatrice</option><option>photographe</option><option>vétérinaire</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vétérinaire"><button class="audio" data-say="Il est vétérinaire." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vétérinaire"><option value="">—</option><option>vétérinaire</option><option>photographe</option><option>boulangère</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k081" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k082" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -638,6 +651,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -649,7 +672,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -724,6 +747,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -735,7 +759,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1262,7 +1286,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

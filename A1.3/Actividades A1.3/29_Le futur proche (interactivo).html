@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -435,14 +448,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k015">8 points · Transforme : <em>Je mange → je vais manger</em>.</p>
 <div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="aller + infinitif">Je mange. → Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais manger" size="13" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="tu vas travailler">Tu travailles. → Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vas travailler" size="16" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="il va finir">Il finit. → Il <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="va finir" size="10" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="nous allons partir">Nous partons. → Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allons partir" size="15" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="vous allez lire">Vous lisez. → Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allez lire" size="12" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="ils vont boire">Ils boivent. → Ils <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vont boire" size="12" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="elle va prendre">Elle prend le bus. → Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="va prendre" size="12" spellcheck="false" type="text"/></span> le bus.<div class="vd"></div></div>
-<div class="q" data-note="le pronom se place devant l'infinitif">Je me lève tôt. → Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais me lever" size="15" spellcheck="false" type="text"/></span> tôt.<div class="vd"></div></div>
+<div class="q" data-note="aller + infinitif">Je mange. → Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais manger"><option value="">—</option><option>vais mangé</option><option>vais manger</option><option>va manger</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="tu vas travailler">Tu travailles. → Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vas travailler"><option value="">—</option><option>vas travaillé</option><option>va travailler</option><option>vas travailler</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="il va finir">Il finit. → Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="va finir"><option value="">—</option><option>va finir</option><option>vont finir</option><option>vas finir</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="nous allons partir">Nous partons. → Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allons partir"><option value="">—</option><option>allons partir</option><option>va partir</option><option>vont partir</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="vous allez lire">Vous lisez. → Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allez lire"><option value="">—</option><option>va lire</option><option>vont lire</option><option>allez lire</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="ils vont boire">Ils boivent. → Ils <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vont boire"><option value="">—</option><option>vont boire</option><option>va boire</option><option>vas boire</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="elle va prendre">Elle prend le bus. → Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="va prendre"><option value="">—</option><option>vont prendre</option><option>vas prendre</option><option>va prendre</option></select></span> le bus.<div class="vd"></div></div>
+<div class="q" data-note="le pronom se place devant l'infinitif">Je me lève tôt. → Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais me lever"><option value="">—</option><option>vais me levé</option><option>va me lever</option><option>vais me lever</option></select></span> tôt.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k071" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k072" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -451,13 +464,13 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>vais commencer</span><span>vas finir</span><span>va pleuvoir</span><span>allons déménager</span><span>allez recevoir</span><span>vont venir</span><span>vais me coucher</span></div>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="je vais commencer">Aujourd'hui je commence à 8 h. Demain, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais commencer" size="16" spellcheck="false" type="text"/></span> à 9 h.<div class="vd"></div></div>
-<div class="q" data-note="tu vas finir">Aujourd'hui tu finis tard. Demain, tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vas finir" size="11" spellcheck="false" type="text"/></span> tôt.<div class="vd"></div></div>
-<div class="q" data-note="il va pleuvoir">Il fait beau aujourd'hui, mais demain il <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="va pleuvoir" size="13" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="nous allons déménager">Samedi, nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allons déménager" size="18" spellcheck="false" type="text"/></span> dans le nouvel appartement.<div class="vd"></div></div>
-<div class="q" data-note="vous allez recevoir">Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allez recevoir" size="16" spellcheck="false" type="text"/></span> le colis jeudi.<div class="vd"></div></div>
-<div class="q" data-note="ils vont venir">Mes cousins <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vont venir" size="12" spellcheck="false" type="text"/></span> pour Noël.<div class="vd"></div></div>
-<div class="q" data-note="je vais me coucher">Il est tard : je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais me coucher" size="17" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
+<div class="q" data-note="je vais commencer">Aujourd'hui je commence à 8 h. Demain, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais commencer"><option value="">—</option><option>vais commencé</option><option>vais commencer</option><option>va commencer</option></select></span> à 9 h.<div class="vd"></div></div>
+<div class="q" data-note="tu vas finir">Aujourd'hui tu finis tard. Demain, tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vas finir"><option value="">—</option><option>vas finir</option><option>va finir</option><option>vont finir</option></select></span> tôt.<div class="vd"></div></div>
+<div class="q" data-note="il va pleuvoir">Il fait beau aujourd'hui, mais demain il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="va pleuvoir"><option value="">—</option><option>va pleuvoir</option><option>vont pleuvoir</option><option>vas pleuvoir</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="nous allons déménager">Samedi, nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allons déménager"><option value="">—</option><option>allons déménagé</option><option>va déménager</option><option>allons déménager</option></select></span> dans le nouvel appartement.<div class="vd"></div></div>
+<div class="q" data-note="vous allez recevoir">Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allez recevoir"><option value="">—</option><option>va recevoir</option><option>vont recevoir</option><option>allez recevoir</option></select></span> le colis jeudi.<div class="vd"></div></div>
+<div class="q" data-note="ils vont venir">Mes cousins <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vont venir"><option value="">—</option><option>vont venir</option><option>va venir</option><option>vas venir</option></select></span> pour Noël.<div class="vd"></div></div>
+<div class="q" data-note="je vais me coucher">Il est tard : je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais me coucher"><option value="">—</option><option>vais me coucher</option><option>vais me couché</option><option>va me coucher</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k073" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k074" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -495,14 +508,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k019">8 points · Écris le futur proche que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">allez comprendre</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">allons partir</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ne va pas venir</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">va pleuvoir</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vais manger</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vais me lever</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vas tomber</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vont arriver</span></div><div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="je vais manger"><button class="audio" data-say="Je vais manger." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais manger" size="13" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="tu vas tomber"><button class="audio" data-say="Tu vas tomber !" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vas tomber" size="12" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="il va pleuvoir"><button class="audio" data-say="Il va pleuvoir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="va pleuvoir" size="13" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="nous allons partir"><button class="audio" data-say="Nous allons partir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allons partir" size="15" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vous allez comprendre"><button class="audio" data-say="Vous allez comprendre." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="allez comprendre" size="18" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="ils vont arriver"><button class="audio" data-say="Ils vont arriver." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vont arriver" size="14" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="je vais me lever"><button class="audio" data-say="Je vais me lever tôt." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vais me lever" size="15" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="la négation autour d'aller"><button class="audio" data-say="Elle ne va pas venir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ne va pas venir" size="17" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="je vais manger"><button class="audio" data-say="Je vais manger." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais manger"><option value="">—</option><option>vais mangé</option><option>vais manger</option><option>va manger</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="tu vas tomber"><button class="audio" data-say="Tu vas tomber !" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vas tomber"><option value="">—</option><option>vas tomber</option><option>vas tombé</option><option>va tomber</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="il va pleuvoir"><button class="audio" data-say="Il va pleuvoir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="va pleuvoir"><option value="">—</option><option>va pleuvoir</option><option>vont pleuvoir</option><option>vas pleuvoir</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="nous allons partir"><button class="audio" data-say="Nous allons partir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allons partir"><option value="">—</option><option>va partir</option><option>allons partir</option><option>vont partir</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vous allez comprendre"><button class="audio" data-say="Vous allez comprendre." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="allez comprendre"><option value="">—</option><option>allez comprendre</option><option>va comprendre</option><option>vont comprendre</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="ils vont arriver"><button class="audio" data-say="Ils vont arriver." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vont arriver"><option value="">—</option><option>vont arrivé</option><option>vont arriver</option><option>va arriver</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="je vais me lever"><button class="audio" data-say="Je vais me lever tôt." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vais me lever"><option value="">—</option><option>vais me lever</option><option>vais me levé</option><option>va me lever</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="la négation autour d'aller"><button class="audio" data-say="Elle ne va pas venir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ne va pas venir"><option value="">—</option><option>ne va pas venir</option><option>ne vont pas venir</option><option>ne vas pas venir</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k079" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k080" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -654,6 +667,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -665,7 +688,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -740,6 +763,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -751,7 +775,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1278,7 +1302,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

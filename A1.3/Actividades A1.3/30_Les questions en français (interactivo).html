@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -454,14 +467,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k015">8 points · <em>qui</em>, <em>que</em>, <em>qu'est-ce que</em> ou <em>quoi</em> ?</p>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="une personne &amp;rarr; qui">… cherchez-vous ? — Le directeur. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qui" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une chose, formel &amp;rarr; que">… cherchez-vous ? — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Que" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une chose, courant &amp;rarr; qu'est-ce que">… vous cherchez ? — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qu'est-ce que" size="15" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="après le verbe &amp;rarr; quoi">Vous cherchez … — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quoi" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="après une préposition &amp;rarr; quoi">De … parlez-vous ? — Du nouveau projet. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quoi" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une personne, même après une préposition &amp;rarr; qui">Avec … voyages-tu ? — Avec ma sœur. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="qui" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="devant une voyelle&amp;nbsp;: que &amp;rarr; qu'">… attendez-vous ? — Le bus de 9 h. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qu'" size="4" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une personne, sujet &amp;rarr; qui">… habite au troisième ? — Madame Bernadac. → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qui" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="une personne &amp;rarr; qui">… cherchez-vous ? — Le directeur. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qui"><option value="">—</option><option>Qu'est-ce que</option><option>Qui</option><option>Quelle</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une chose, formel &amp;rarr; que">… cherchez-vous ? — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Que"><option value="">—</option><option>Qu'est-ce que</option><option>Où</option><option>Que</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une chose, courant &amp;rarr; qu'est-ce que">… vous cherchez ? — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qu'est-ce que"><option value="">—</option><option>Quand</option><option>Qui</option><option>Qu'est-ce que</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="après le verbe &amp;rarr; quoi">Vous cherchez … — Mes clés. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quoi"><option value="">—</option><option>quoi</option><option>que</option><option>qui</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="après une préposition &amp;rarr; quoi">De … parlez-vous ? — Du nouveau projet. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quoi"><option value="">—</option><option>où</option><option>que</option><option>quoi</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une personne, même après une préposition &amp;rarr; qui">Avec … voyages-tu ? — Avec ma sœur. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="qui"><option value="">—</option><option>qu'</option><option>comment</option><option>qui</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="devant une voyelle&amp;nbsp;: que &amp;rarr; qu'">… attendez-vous ? — Le bus de 9 h. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qu'"><option value="">—</option><option>Qu'</option><option>Quelle</option><option>Que</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une personne, sujet &amp;rarr; qui">… habite au troisième ? — Madame Bernadac. → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qui"><option value="">—</option><option>Qu'</option><option>Qui</option><option>Où</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k074" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k075" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -526,14 +539,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k020">8 points · Écris le mot interrogatif.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Combien</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Comment</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Où</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Pourquoi</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Qu'est-ce que</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Quand</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Quelle</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Qui</span></div><div class="card" data-bloc="" id="bI">
 <div class="liste">
-<div class="q" data-note="un lieu"><button class="audio" data-say="Où est-ce que tu habites ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Où" size="4" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="un moment"><button class="audio" data-say="Quand partez-vous ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Quand" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="la manière"><button class="audio" data-say="Comment viens-tu ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Comment" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="un prix"><button class="audio" data-say="Combien ça coûte ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Combien" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="la raison"><button class="audio" data-say="Pourquoi tu ris ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Pourquoi" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une personne"><button class="audio" data-say="Qui vient ce soir ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qui" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une chose, registre courant"><button class="audio" data-say="Qu'est-ce que tu fais ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Qu'est-ce que" size="15" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="accord avec « heure »"><button class="audio" data-say="Quelle heure est-il ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Quelle" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="un lieu"><button class="audio" data-say="Où est-ce que tu habites ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Où"><option value="">—</option><option>Où</option><option>Que</option><option>Pourquoi</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="un moment"><button class="audio" data-say="Quand partez-vous ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Quand"><option value="">—</option><option>Qu'</option><option>Qui</option><option>Quand</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="la manière"><button class="audio" data-say="Comment viens-tu ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Comment"><option value="">—</option><option>Combien</option><option>Qu'est-ce que</option><option>Comment</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="un prix"><button class="audio" data-say="Combien ça coûte ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Combien"><option value="">—</option><option>Combien</option><option>Que</option><option>Qu'est-ce que</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="la raison"><button class="audio" data-say="Pourquoi tu ris ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Pourquoi"><option value="">—</option><option>Où</option><option>Pourquoi</option><option>Qui</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une personne"><button class="audio" data-say="Qui vient ce soir ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qui"><option value="">—</option><option>Qu'est-ce que</option><option>Qui</option><option>Comment</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une chose, registre courant"><button class="audio" data-say="Qu'est-ce que tu fais ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Qu'est-ce que"><option value="">—</option><option>Qu'est-ce que</option><option>Combien</option><option>Quelle</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="accord avec « heure »"><button class="audio" data-say="Quelle heure est-il ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Quelle"><option value="">—</option><option>Quelle</option><option>Quand</option><option>Combien</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bI" data-t="k084" type="button">Vérifier</button><button class="btn" data-reset="bI" data-t="k085" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -685,6 +698,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -696,7 +719,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -771,6 +794,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -782,7 +806,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1309,7 +1333,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

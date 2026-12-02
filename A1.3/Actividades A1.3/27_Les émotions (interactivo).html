@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -422,12 +435,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k014">6 points · N'oublie pas le pronom !</p>
 <div class="card" data-bloc="" id="bB">
 <div class="liste">
-<div class="q" data-note="je me sens">Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="me sens" size="9" spellcheck="false" type="text"/></span> bien aujourd'hui.<div class="vd"></div></div>
-<div class="q" data-note="tu te sens">Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="te sens" size="9" spellcheck="false" type="text"/></span> comment ?<div class="vd"></div></div>
-<div class="q" data-note="elle se sent">Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="se sent" size="9" spellcheck="false" type="text"/></span> fatiguée.<div class="vd"></div></div>
-<div class="q" data-note="nous nous sentons">Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="nous sentons" size="14" spellcheck="false" type="text"/></span> prêts pour l'examen.<div class="vd"></div></div>
-<div class="q" data-note="vous vous sentez">Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vous sentez" size="13" spellcheck="false" type="text"/></span> mieux ?<div class="vd"></div></div>
-<div class="q" data-note="ils se sentent">Ils <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="se sentent" size="12" spellcheck="false" type="text"/></span> très fiers.<div class="vd"></div></div>
+<div class="q" data-note="je me sens">Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="me sens"><option value="">—</option><option>te sens</option><option>me sens</option><option>me sent</option></select></span> bien aujourd'hui.<div class="vd"></div></div>
+<div class="q" data-note="tu te sens">Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="te sens"><option value="">—</option><option>se sens</option><option>te sens</option><option>te sent</option></select></span> comment ?<div class="vd"></div></div>
+<div class="q" data-note="elle se sent">Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="se sent"><option value="">—</option><option>me sent</option><option>se sent</option><option>se sentent</option></select></span> fatiguée.<div class="vd"></div></div>
+<div class="q" data-note="nous nous sentons">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nous sentons"><option value="">—</option><option>nous sentons</option><option>vous sentons</option><option>nous sent</option></select></span> prêts pour l'examen.<div class="vd"></div></div>
+<div class="q" data-note="vous vous sentez">Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vous sentez"><option value="">—</option><option>vous sentez</option><option>nous sentez</option><option>vous sent</option></select></span> mieux ?<div class="vd"></div></div>
+<div class="q" data-note="ils se sentent">Ils <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="se sentent"><option value="">—</option><option>se sentent</option><option>me sentent</option><option>se sent</option></select></span> très fiers.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bB" data-t="k071" type="button">Vérifier</button><button class="btn" data-reset="bB" data-t="k072" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -480,14 +493,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>me sens</span><span>ai</span><span>suis</span><span>m'ennuie</span><span>te sens</span><span>sommes</span><span>se sent</span><span>ont</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="se sentir">— Ça va ? — Oui, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="me sens" size="9" spellcheck="false" type="text"/></span> très bien, merci !<div class="vd"></div></div>
-<div class="q" data-note="tu te sens">— Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="te sens" size="9" spellcheck="false" type="text"/></span> comment avant l'examen ?<div class="vd"></div></div>
-<div class="q" data-note="avoir peur">— Pas très bien : j'<span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ai" size="4" spellcheck="false" type="text"/></span> peur de tout oublier.<div class="vd"></div></div>
-<div class="q" data-note="être + adjectif">— Moi, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="suis" size="6" spellcheck="false" type="text"/></span> fatigué : j'ai dormi quatre heures.<div class="vd"></div></div>
-<div class="q" data-note="s'ennuyer">— Et le dimanche ? — Le dimanche, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="m'ennuie" size="10" spellcheck="false" type="text"/></span> un peu.<div class="vd"></div></div>
-<div class="q" data-note="nous sommes contents">— Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sommes" size="8" spellcheck="false" type="text"/></span> contents de vous voir !<div class="vd"></div></div>
-<div class="q" data-note="il se sent">— Et Karim ? — Il <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="se sent" size="9" spellcheck="false" type="text"/></span> mieux depuis hier.<div class="vd"></div></div>
-<div class="q" data-note="ils ont peur">— Les enfants <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ont" size="5" spellcheck="false" type="text"/></span> peur de l'orage.<div class="vd"></div></div>
+<div class="q" data-note="se sentir">— Ça va ? — Oui, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="me sens"><option value="">—</option><option>me sens</option><option>te sens</option><option>me sent</option></select></span> très bien, merci !<div class="vd"></div></div>
+<div class="q" data-note="tu te sens">— Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="te sens"><option value="">—</option><option>se sens</option><option>te sent</option><option>te sens</option></select></span> comment avant l'examen ?<div class="vd"></div></div>
+<div class="q" data-note="avoir peur">— Pas très bien : j'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ai"><option value="">—</option><option>ai</option><option>ont</option><option>avez</option></select></span> peur de tout oublier.<div class="vd"></div></div>
+<div class="q" data-note="être + adjectif">— Moi, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="suis"><option value="">—</option><option>sommes</option><option>suis</option><option>es</option></select></span> fatigué : j'ai dormi quatre heures.<div class="vd"></div></div>
+<div class="q" data-note="s'ennuyer">— Et le dimanche ? — Le dimanche, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="m'ennuie"><option value="">—</option><option>s'ennuie</option><option>m'ennuie</option><option>m'ennuient</option></select></span> un peu.<div class="vd"></div></div>
+<div class="q" data-note="nous sommes contents">— Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sommes"><option value="">—</option><option>suis</option><option>sommes</option><option>es</option></select></span> contents de vous voir !<div class="vd"></div></div>
+<div class="q" data-note="il se sent">— Et Karim ? — Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="se sent"><option value="">—</option><option>me sent</option><option>se sent</option><option>se sentent</option></select></span> mieux depuis hier.<div class="vd"></div></div>
+<div class="q" data-note="ils ont peur">— Les enfants <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ont"><option value="">—</option><option>ai</option><option>ont</option><option>avez</option></select></span> peur de l'orage.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k079" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k080" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -495,14 +508,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k019">8 points · Écris l'adjectif ou le verbe.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">fatigué</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">fiers</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">inquiète</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">joyeuse</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">m'ennuie</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">peur</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">surprises</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">te sens</span></div><div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="féminin de joyeux"><button class="audio" data-say="Je me sens joyeuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="joyeuse" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="masculin"><button class="audio" data-say="Il est fatigué." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fatigué" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="masculin pluriel"><button class="audio" data-say="Nous sommes fiers." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fiers" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="féminin de inquiet"><button class="audio" data-say="Elle est inquiète." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="inquiète" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="avoir peur"><button class="audio" data-say="J'ai peur du noir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="peur" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="tu te sens"><button class="audio" data-say="Tu te sens mieux ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="te sens" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="féminin pluriel"><button class="audio" data-say="Elles sont surprises." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="surprises" size="11" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="s'ennuyer"><button class="audio" data-say="Je m'ennuie le dimanche." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="m'ennuie" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="féminin de joyeux"><button class="audio" data-say="Je me sens joyeuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="joyeuse"><option value="">—</option><option>joyeuse</option><option>joyeux</option><option>joyeuses</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="masculin"><button class="audio" data-say="Il est fatigué." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fatigué"><option value="">—</option><option>fatigués</option><option>fatiguée</option><option>fatigué</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="masculin pluriel"><button class="audio" data-say="Nous sommes fiers." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fiers"><option value="">—</option><option>fier</option><option>fiers</option><option>fière</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="féminin de inquiet"><button class="audio" data-say="Elle est inquiète." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="inquiète"><option value="">—</option><option>inquiète</option><option>inquiet</option><option>inquiets</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="avoir peur"><button class="audio" data-say="J'ai peur du noir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="peur"><option value="">—</option><option>peur</option><option>peureux</option><option>peureuse</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="tu te sens"><button class="audio" data-say="Tu te sens mieux ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="te sens"><option value="">—</option><option>te sens</option><option>se sens</option><option>te sent</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="féminin pluriel"><button class="audio" data-say="Elles sont surprises." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="surprises"><option value="">—</option><option>surpris</option><option>surprise</option><option>surprises</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="s'ennuyer"><button class="audio" data-say="Je m'ennuie le dimanche." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="m'ennuie"><option value="">—</option><option>m'ennuie</option><option>s'ennuie</option><option>m'ennuient</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k081" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k082" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -654,6 +667,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -665,7 +688,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -740,6 +763,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -751,7 +775,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1278,7 +1302,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

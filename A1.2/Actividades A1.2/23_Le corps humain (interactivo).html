@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -447,12 +460,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k014">6 points · Écris le pluriel.</p>
 <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cheveux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">doigts</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">genoux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ongles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">orteils</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">yeux</span></div><div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="tout change&amp;nbsp;: des yeux">un œil → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="yeux" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="-eu &amp;rarr; -eux">un cheveu → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="cheveux" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="-ou &amp;rarr; -oux (exception)">un genou → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="genoux" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="régulier&amp;nbsp;: + s">un doigt → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="doigts" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="régulier&amp;nbsp;: + s">un orteil → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="orteils" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="régulier&amp;nbsp;: + s">un ongle → des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ongles" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="tout change&amp;nbsp;: des yeux">un œil → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="yeux"><option value="">—</option><option>yeux</option><option>œils</option><option>yeus</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="-eu &amp;rarr; -eux">un cheveu → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cheveux"><option value="">—</option><option>cheveus</option><option>cheveux</option><option>cheveaux</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="-ou &amp;rarr; -oux (exception)">un genou → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="genoux"><option value="">—</option><option>genoux</option><option>genous</option><option>genoues</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="régulier&amp;nbsp;: + s">un doigt → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="doigts"><option value="">—</option><option>doigts</option><option>doigt</option><option>doigs</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="régulier&amp;nbsp;: + s">un orteil → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="orteils"><option value="">—</option><option>orteil</option><option>orteils</option><option>orteilles</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="régulier&amp;nbsp;: + s">un ongle → des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ongles"><option value="">—</option><option>ongle</option><option>onglets</option><option>ongles</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k078" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k079" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -461,14 +474,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>au</span><span>à la</span><span>à l'</span><span>aux</span></div>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="les jambes &amp;rarr; aux">Après le match, j'ai mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="5" spellcheck="false" type="text"/></span> jambes.<div class="vd"></div></div>
-<div class="q" data-note="le dos &amp;rarr; au">Il a mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au" size="4" spellcheck="false" type="text"/></span> dos depuis ce matin.<div class="vd"></div></div>
-<div class="q" data-note="la gorge &amp;rarr; à la">Elle a mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à la" size="6" spellcheck="false" type="text"/></span> gorge, elle ne peut pas parler.<div class="vd"></div></div>
-<div class="q" data-note="l'estomac &amp;rarr; à l'">J'ai mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à l'" size="5" spellcheck="false" type="text"/></span> estomac, j'ai trop mangé.<div class="vd"></div></div>
-<div class="q" data-note="les pieds &amp;rarr; aux">Nous avons mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="5" spellcheck="false" type="text"/></span> pieds après cette randonnée.<div class="vd"></div></div>
-<div class="q" data-note="la tête &amp;rarr; à la">Tu as mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à la" size="6" spellcheck="false" type="text"/></span> tête ?<div class="vd"></div></div>
-<div class="q" data-note="les dents &amp;rarr; aux">Le bébé a mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="5" spellcheck="false" type="text"/></span> dents.<div class="vd"></div></div>
-<div class="q" data-note="le ventre &amp;rarr; au">Il a mal <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au" size="4" spellcheck="false" type="text"/></span> ventre.<div class="vd"></div></div>
+<div class="q" data-note="les jambes &amp;rarr; aux">Après le match, j'ai mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>aux</option><option>à l'</option><option>au</option></select></span> jambes.<div class="vd"></div></div>
+<div class="q" data-note="le dos &amp;rarr; au">Il a mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au"><option value="">—</option><option>au</option><option>aux</option><option>à la</option></select></span> dos depuis ce matin.<div class="vd"></div></div>
+<div class="q" data-note="la gorge &amp;rarr; à la">Elle a mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à la"><option value="">—</option><option>à la</option><option>aux</option><option>à l'</option></select></span> gorge, elle ne peut pas parler.<div class="vd"></div></div>
+<div class="q" data-note="l'estomac &amp;rarr; à l'">J'ai mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à l'"><option value="">—</option><option>aux</option><option>à l'</option><option>à la</option></select></span> estomac, j'ai trop mangé.<div class="vd"></div></div>
+<div class="q" data-note="les pieds &amp;rarr; aux">Nous avons mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>aux</option><option>à la</option><option>à l'</option></select></span> pieds après cette randonnée.<div class="vd"></div></div>
+<div class="q" data-note="la tête &amp;rarr; à la">Tu as mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à la"><option value="">—</option><option>aux</option><option>à la</option><option>au</option></select></span> tête ?<div class="vd"></div></div>
+<div class="q" data-note="les dents &amp;rarr; aux">Le bébé a mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>aux</option><option>au</option><option>à l'</option></select></span> dents.<div class="vd"></div></div>
+<div class="q" data-note="le ventre &amp;rarr; au">Il a mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au"><option value="">—</option><option>aux</option><option>à l'</option><option>au</option></select></span> ventre.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k080" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k081" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -498,14 +511,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>bouge</span><span>bouges</span><span>bougeons</span><span>lève</span><span>levons</span><span>lèvent</span><span>baissez</span><span>saigne</span></div>
 <div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="je bouge">Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="bouge" size="7" spellcheck="false" type="text"/></span> la tête pour dire non.<div class="vd"></div></div>
-<div class="q" data-note="nous levons (sans accent)">Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="levons" size="7" spellcheck="false" type="text"/></span> les bras en l'air.<div class="vd"></div></div>
-<div class="q" data-note="vous baissez">Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="baissez" size="8" spellcheck="false" type="text"/></span> les yeux quand vous lisez.<div class="vd"></div></div>
-<div class="q" data-note="il saigne">Mon nez <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="saigne" size="7" spellcheck="false" type="text"/></span> depuis dix minutes.<div class="vd"></div></div>
-<div class="q" data-note="ils lèvent (avec accent)">Ils <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="lèvent" size="7" spellcheck="false" type="text"/></span> les épaules, ils ne savent pas.<div class="vd"></div></div>
-<div class="q" data-note="tu bouges">Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="bouges" size="7" spellcheck="false" type="text"/></span> trop, reste tranquille !<div class="vd"></div></div>
-<div class="q" data-note="bouger &amp;rarr; nous bougeons (avec e)">Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="bougeons" size="9" spellcheck="false" type="text"/></span> beaucoup pendant le cours de danse.<div class="vd"></div></div>
-<div class="q" data-note="elle lève (avec accent)">Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="lève" size="5" spellcheck="false" type="text"/></span> le bras pour répondre.<div class="vd"></div></div>
+<div class="q" data-note="je bouge">Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bouge"><option value="">—</option><option>bouge</option><option>bougent</option><option>bougeons</option></select></span> la tête pour dire non.<div class="vd"></div></div>
+<div class="q" data-note="nous levons (sans accent)">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="levons"><option value="">—</option><option>levons</option><option>lève</option><option>lèvent</option></select></span> les bras en l'air.<div class="vd"></div></div>
+<div class="q" data-note="vous baissez">Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="baissez"><option value="">—</option><option>baisse</option><option>baissez</option><option>baissent</option></select></span> les yeux quand vous lisez.<div class="vd"></div></div>
+<div class="q" data-note="il saigne">Mon nez <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="saigne"><option value="">—</option><option>saigne</option><option>saignent</option><option>saignons</option></select></span> depuis dix minutes.<div class="vd"></div></div>
+<div class="q" data-note="ils lèvent (avec accent)">Ils <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="lèvent"><option value="">—</option><option>lève</option><option>levons</option><option>lèvent</option></select></span> les épaules, ils ne savent pas.<div class="vd"></div></div>
+<div class="q" data-note="tu bouges">Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bouges"><option value="">—</option><option>bouge</option><option>bougent</option><option>bouges</option></select></span> trop, reste tranquille !<div class="vd"></div></div>
+<div class="q" data-note="bouger &amp;rarr; nous bougeons (avec e)">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bougeons"><option value="">—</option><option>bouge</option><option>bougent</option><option>bougeons</option></select></span> beaucoup pendant le cours de danse.<div class="vd"></div></div>
+<div class="q" data-note="elle lève (avec accent)">Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="lève"><option value="">—</option><option>lèvent</option><option>lève</option><option>levons</option></select></span> le bras pour répondre.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k085" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k086" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -513,14 +526,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k019">8 points · Écris la partie du corps que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dents</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dos</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">estomac</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">genou</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">gorge</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">pieds</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">tête</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">yeux</span></div><div class="card" data-bloc="" id="bH">
 <div class="liste">
-<div class="q" data-note="la tête"><button class="audio" data-say="J'ai mal à la tête." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="tête" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="la gorge"><button class="audio" data-say="J'ai mal à la gorge." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="gorge" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="les yeux"><button class="audio" data-say="J'ai mal aux yeux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="yeux" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="le dos"><button class="audio" data-say="J'ai mal au dos." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dos" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="l'estomac"><button class="audio" data-say="J'ai mal à l'estomac." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="estomac" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="les dents"><button class="audio" data-say="J'ai mal aux dents." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dents" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="le genou"><button class="audio" data-say="J'ai mal au genou." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="genou" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="les pieds"><button class="audio" data-say="J'ai mal aux pieds." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="pieds" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="la tête"><button class="audio" data-say="J'ai mal à la tête." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="tête"><option value="">—</option><option>yeux</option><option>tête</option><option>pieds</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="la gorge"><button class="audio" data-say="J'ai mal à la gorge." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="gorge"><option value="">—</option><option>gorge</option><option>pieds</option><option>dents</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="les yeux"><button class="audio" data-say="J'ai mal aux yeux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="yeux"><option value="">—</option><option>œils</option><option>yeux</option><option>yeus</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="le dos"><button class="audio" data-say="J'ai mal au dos." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dos"><option value="">—</option><option>doss</option><option>dos</option><option>dots</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="l'estomac"><button class="audio" data-say="J'ai mal à l'estomac." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="estomac"><option value="">—</option><option>orteils</option><option>cheveux</option><option>estomac</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="les dents"><button class="audio" data-say="J'ai mal aux dents." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dents"><option value="">—</option><option>genou</option><option>dents</option><option>gorge</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="le genou"><button class="audio" data-say="J'ai mal au genou." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="genou"><option value="">—</option><option>gorge</option><option>genou</option><option>pieds</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="les pieds"><button class="audio" data-say="J'ai mal aux pieds." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pieds"><option value="">—</option><option>pieds</option><option>dents</option><option>gorge</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bH" data-t="k087" type="button">Vérifier</button><button class="btn" data-reset="bH" data-t="k088" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -672,6 +685,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -683,7 +706,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -758,6 +781,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -769,7 +793,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1296,7 +1320,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

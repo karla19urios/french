@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -549,12 +562,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>à</span><span>de</span><span>vers</span><span>jusqu'à</span></div>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="à + heure">Je me réveille <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à" size="3" spellcheck="false" type="text"/></span> sept heures, et je me lève cinq minutes après.<div class="vd"></div></div>
-<div class="q" data-note="de… à…">Le magasin est ouvert <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de" size="3" spellcheck="false" type="text"/></span> 9 h à 18 h.<div class="vd"></div></div>
-<div class="q" data-note="de… à…">Je travaille de 9 h <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à" size="3" spellcheck="false" type="text"/></span> 17 h.<div class="vd"></div></div>
-<div class="q" data-note="vers = environ">Je me couche <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vers" size="5" spellcheck="false" type="text"/></span> minuit. <i>(= environ)</i><div class="vd"></div></div>
-<div class="q" data-note="jusqu'à = until">Elle dort <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="jusqu'à" size="8" spellcheck="false" type="text"/></span> dix heures le dimanche.<div class="vd"></div></div>
-<div class="q" data-note="à + heure">Le train part <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à" size="3" spellcheck="false" type="text"/></span> treize heures quarante-cinq.<div class="vd"></div></div>
+<div class="q" data-note="à + heure">Je me réveille <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à"><option value="">—</option><option>de</option><option>à</option><option>chez</option></select></span> sept heures, et je me lève cinq minutes après.<div class="vd"></div></div>
+<div class="q" data-note="de… à…">Le magasin est ouvert <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de"><option value="">—</option><option>à</option><option>sur</option><option>de</option></select></span> 9 h à 18 h.<div class="vd"></div></div>
+<div class="q" data-note="de… à…">Je travaille de 9 h <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à"><option value="">—</option><option>de</option><option>à</option><option>avec</option></select></span> 17 h.<div class="vd"></div></div>
+<div class="q" data-note="vers = environ">Je me couche <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vers"><option value="">—</option><option>à</option><option>jusqu'à</option><option>vers</option></select></span> minuit. <i>(= environ)</i><div class="vd"></div></div>
+<div class="q" data-note="jusqu'à = until">Elle dort <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="jusqu'à"><option value="">—</option><option>jusqu'à</option><option>vers</option><option>dès</option></select></span> dix heures le dimanche.<div class="vd"></div></div>
+<div class="q" data-note="à + heure">Le train part <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à"><option value="">—</option><option>à</option><option>de</option><option>en</option></select></span> treize heures quarante-cinq.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k090" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k091" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -562,12 +575,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k020">6 points · Écris l'heure en chiffres, format <em>8 h 15</em>.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">0 h 10</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">12 h 00</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">19 h 20</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">8 h 15</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">9 h 30</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">9 h 45</span></div><div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="8 h 15"><button class="audio" data-say="Il est huit heures et quart." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="8 h 15|8h15" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="9 h 30"><button class="audio" data-say="Il est neuf heures et demie." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="9 h 30|9h30" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="9 h 45"><button class="audio" data-say="Il est dix heures moins le quart." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="9 h 45|9h45" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="12 h 00 (midi)"><button class="audio" data-say="Il est midi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="12 h 00|12h00|12 h|midi" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="19 h 20"><button class="audio" data-say="Il est sept heures vingt du soir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="19 h 20|19h20" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="0 h 10"><button class="audio" data-say="Il est minuit dix." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="0 h 10|0h10|00 h 10" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="8 h 15"><button class="audio" data-say="Il est huit heures et quart." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="8 h 15|8h15"><option value="">—</option><option>0 h 10</option><option>8 h 15</option><option>9 h 45</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="9 h 30"><button class="audio" data-say="Il est neuf heures et demie." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="9 h 30|9h30"><option value="">—</option><option>8 h 15</option><option>9 h 30</option><option>9 h 45</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="9 h 45"><button class="audio" data-say="Il est dix heures moins le quart." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="9 h 45|9h45"><option value="">—</option><option>9 h 30</option><option>8 h 15</option><option>9 h 45</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="12 h 00 (midi)"><button class="audio" data-say="Il est midi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="12 h 00|12h00|12 h|midi"><option value="">—</option><option>12 h 00</option><option>19 h 20</option><option>9 h 45</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="19 h 20"><button class="audio" data-say="Il est sept heures vingt du soir." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="19 h 20|19h20"><option value="">—</option><option>12 h 00</option><option>19 h 20</option><option>0 h 10</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="0 h 10"><button class="audio" data-say="Il est minuit dix." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="0 h 10|0h10|00 h 10"><option value="">—</option><option>0 h 10</option><option>9 h 30</option><option>8 h 15</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k092" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k093" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -576,12 +589,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>heure</span><span>quart</span><span>demie</span><span>moins</span><span>midi</span><span>retard</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="Quelle heure est-il ?">— Pardon madame, quelle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="heure" size="6" spellcheck="false" type="text"/></span> est-il ?<div class="vd"></div></div>
-<div class="q" data-note="et quart = 15">— Il est huit heures et <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quart" size="6" spellcheck="false" type="text"/></span>. <i>(8 h 15)</i><div class="vd"></div></div>
-<div class="q" data-note="12 h 00 = midi">— Et le train de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="midi" size="5" spellcheck="false" type="text"/></span> ? Il part à 12 h 00.<div class="vd"></div></div>
-<div class="q" data-note="moins le quart">— Celui de Marseille part à deux heures <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="moins" size="6" spellcheck="false" type="text"/></span> le quart. <i>(13 h 45)</i><div class="vd"></div></div>
-<div class="q" data-note="et demie = 30">— Et celui de Lyon ? — À sept heures et <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="demie" size="6" spellcheck="false" type="text"/></span>. <i>(19 h 30)</i><div class="vd"></div></div>
-<div class="q" data-note="être en retard">— Attention, il a dix minutes de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="retard" size="7" spellcheck="false" type="text"/></span> !<div class="vd"></div></div>
+<div class="q" data-note="Quelle heure est-il ?">— Pardon madame, quelle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="heure"><option value="">—</option><option>heure</option><option>quart</option><option>demie</option></select></span> est-il ?<div class="vd"></div></div>
+<div class="q" data-note="et quart = 15">— Il est huit heures et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quart"><option value="">—</option><option>demie</option><option>quart</option><option>heure</option></select></span>. <i>(8 h 15)</i><div class="vd"></div></div>
+<div class="q" data-note="12 h 00 = midi">— Et le train de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="midi"><option value="">—</option><option>vers</option><option>quart</option><option>midi</option></select></span> ? Il part à 12 h 00.<div class="vd"></div></div>
+<div class="q" data-note="moins le quart">— Celui de Marseille part à deux heures <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="moins"><option value="">—</option><option>aussi</option><option>autant</option><option>moins</option></select></span> le quart. <i>(13 h 45)</i><div class="vd"></div></div>
+<div class="q" data-note="et demie = 30">— Et celui de Lyon ? — À sept heures et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="demie"><option value="">—</option><option>heure</option><option>demie</option><option>quart</option></select></span>. <i>(19 h 30)</i><div class="vd"></div></div>
+<div class="q" data-note="être en retard">— Attention, il a dix minutes de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="retard"><option value="">—</option><option>retard</option><option>heure</option><option>quart</option></select></span> !<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k094" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k095" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -733,6 +746,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -744,7 +767,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -819,6 +842,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -830,7 +854,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1357,7 +1381,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

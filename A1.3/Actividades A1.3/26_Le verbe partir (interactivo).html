@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -420,14 +433,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k015">8 points · Attention à la consonne qui tombe !</p>
 <div class="card" data-bloc="" id="bB">
 <div class="liste">
-<div class="q" data-note="je pars &amp;mdash; pas «&amp;nbsp;je part&amp;nbsp;»">(partir) Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="pars" size="7" spellcheck="false" type="text"/></span> demain matin.<div class="vd"></div></div>
-<div class="q" data-note="nous partons">(partir) Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="partons" size="9" spellcheck="false" type="text"/></span> à six heures.<div class="vd"></div></div>
-<div class="q" data-note="tu sors">(sortir) Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sors" size="7" spellcheck="false" type="text"/></span> ce soir ?<div class="vd"></div></div>
-<div class="q" data-note="ils sortent">(sortir) Ils <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sortent" size="9" spellcheck="false" type="text"/></span> du cinéma.<div class="vd"></div></div>
-<div class="q" data-note="elle dort">(dormir) Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dort" size="6" spellcheck="false" type="text"/></span> huit heures par nuit.<div class="vd"></div></div>
-<div class="q" data-note="vous dormez">(dormir) Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dormez" size="8" spellcheck="false" type="text"/></span> bien ici ?<div class="vd"></div></div>
-<div class="q" data-note="il sert">(servir) Le garçon <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sert" size="6" spellcheck="false" type="text"/></span> le café.<div class="vd"></div></div>
-<div class="q" data-note="je sens">(sentir) Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sens" size="6" spellcheck="false" type="text"/></span> une odeur de pain.<div class="vd"></div></div>
+<div class="q" data-note="je pars &amp;mdash; pas «&amp;nbsp;je part&amp;nbsp;»">(partir) Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pars"><option value="">—</option><option>pars</option><option>part</option><option>partent</option></select></span> demain matin.<div class="vd"></div></div>
+<div class="q" data-note="nous partons">(partir) Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="partons"><option value="">—</option><option>part</option><option>partent</option><option>partons</option></select></span> à six heures.<div class="vd"></div></div>
+<div class="q" data-note="tu sors">(sortir) Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sors"><option value="">—</option><option>sort</option><option>sors</option><option>sortent</option></select></span> ce soir ?<div class="vd"></div></div>
+<div class="q" data-note="ils sortent">(sortir) Ils <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sortent"><option value="">—</option><option>sortent</option><option>sort</option><option>sortons</option></select></span> du cinéma.<div class="vd"></div></div>
+<div class="q" data-note="elle dort">(dormir) Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dort"><option value="">—</option><option>dort</option><option>dorment</option><option>dormons</option></select></span> huit heures par nuit.<div class="vd"></div></div>
+<div class="q" data-note="vous dormez">(dormir) Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dormez"><option value="">—</option><option>dormez</option><option>dort</option><option>dorment</option></select></span> bien ici ?<div class="vd"></div></div>
+<div class="q" data-note="il sert">(servir) Le garçon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sert"><option value="">—</option><option>servent</option><option>sert</option><option>servons</option></select></span> le café.<div class="vd"></div></div>
+<div class="q" data-note="je sens">(sentir) Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sens"><option value="">—</option><option>sent</option><option>sentent</option><option>sens</option></select></span> une odeur de pain.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bB" data-t="k077" type="button">Vérifier</button><button class="btn" data-reset="bB" data-t="k078" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -435,12 +448,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k016">6 points · Les deux intrus de la famille.</p>
 <div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="je vis">(vivre) Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vis" size="5" spellcheck="false" type="text"/></span> à Lyon depuis trois ans.<div class="vd"></div></div>
-<div class="q" data-note="nous vivons">(vivre) Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vivons" size="8" spellcheck="false" type="text"/></span> dans un petit appartement.<div class="vd"></div></div>
-<div class="q" data-note="ils vivent">(vivre) Ils <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vivent" size="8" spellcheck="false" type="text"/></span> à la campagne.<div class="vd"></div></div>
-<div class="q" data-note="tu suis">(suivre) Tu <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="suis" size="6" spellcheck="false" type="text"/></span> des cours du soir ?<div class="vd"></div></div>
-<div class="q" data-note="elle suit">(suivre) Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="suit" size="6" spellcheck="false" type="text"/></span> la même route tous les jours.<div class="vd"></div></div>
-<div class="q" data-note="vous suivez">(suivre) Vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="suivez" size="8" spellcheck="false" type="text"/></span> le guide ?<div class="vd"></div></div>
+<div class="q" data-note="je vis">(vivre) Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vis"><option value="">—</option><option>vit</option><option>vis</option><option>vivent</option></select></span> à Lyon depuis trois ans.<div class="vd"></div></div>
+<div class="q" data-note="nous vivons">(vivre) Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vivons"><option value="">—</option><option>vit</option><option>vivons</option><option>vivent</option></select></span> dans un petit appartement.<div class="vd"></div></div>
+<div class="q" data-note="ils vivent">(vivre) Ils <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vivent"><option value="">—</option><option>vit</option><option>vivons</option><option>vivent</option></select></span> à la campagne.<div class="vd"></div></div>
+<div class="q" data-note="tu suis">(suivre) Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="suis"><option value="">—</option><option>es</option><option>suis</option><option>sont</option></select></span> des cours du soir ?<div class="vd"></div></div>
+<div class="q" data-note="elle suit">(suivre) Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="suit"><option value="">—</option><option>suivent</option><option>suivons</option><option>suit</option></select></span> la même route tous les jours.<div class="vd"></div></div>
+<div class="q" data-note="vous suivez">(suivre) Vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="suivez"><option value="">—</option><option>suit</option><option>suivez</option><option>suivent</option></select></span> le guide ?<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k079" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k080" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -466,10 +479,10 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>la</span><span>le</span><span>les</span><span>l'</span><span>en</span><span>au</span><span>aux</span></div>
 <div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="la &amp;rarr; en">Je connais <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="la" size="4" spellcheck="false" type="text"/></span> Colombie → j'habite <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="en" size="4" spellcheck="false" type="text"/></span> Colombie.<div class="vd"></div></div>
-<div class="q" data-note="le &amp;rarr; au">Je connais <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="le" size="4" spellcheck="false" type="text"/></span> Brésil → j'habite <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au" size="4" spellcheck="false" type="text"/></span> Brésil.<div class="vd"></div></div>
-<div class="q" data-note="les &amp;rarr; aux">Je connais <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="les" size="5" spellcheck="false" type="text"/></span> Antilles → j'habite <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="5" spellcheck="false" type="text"/></span> Antilles.<div class="vd"></div></div>
-<div class="q" data-note="masculin + voyelle &amp;rarr; en">Je connais <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="l'" size="4" spellcheck="false" type="text"/></span> Équateur → j'habite <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="en" size="4" spellcheck="false" type="text"/></span> Équateur.<div class="vd"></div></div>
+<div class="q" data-note="la &amp;rarr; en">Je connais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="la"><option value="">—</option><option>la</option><option>l'</option><option>les</option></select></span> Colombie → j'habite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="en"><option value="">—</option><option>en</option><option>aux</option><option>à</option></select></span> Colombie.<div class="vd"></div></div>
+<div class="q" data-note="le &amp;rarr; au">Je connais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le"><option value="">—</option><option>au</option><option>le</option><option>en</option></select></span> Brésil → j'habite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au"><option value="">—</option><option>aux</option><option>au</option><option>à</option></select></span> Brésil.<div class="vd"></div></div>
+<div class="q" data-note="les &amp;rarr; aux">Je connais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="les"><option value="">—</option><option>le</option><option>la</option><option>les</option></select></span> Antilles → j'habite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>au</option><option>à</option><option>aux</option></select></span> Antilles.<div class="vd"></div></div>
+<div class="q" data-note="masculin + voyelle &amp;rarr; en">Je connais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="l'"><option value="">—</option><option>la</option><option>le</option><option>l'</option></select></span> Équateur → j'habite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="en"><option value="">—</option><option>aux</option><option>à</option><option>en</option></select></span> Équateur.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k083" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k084" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -491,14 +504,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k020">8 points · Écris le verbe ou la préposition.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">au</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">aux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dorment</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">pars</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sers</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sort</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">suivez</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">à</span></div><div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="je pars"><button class="audio" data-say="Je pars en Colombie." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="pars" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="le Japon &amp;rarr; au"><button class="audio" data-say="Nous partons au Japon." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au" size="4" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="elle sort"><button class="audio" data-say="Elle sort à huit heures." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sort" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="ils dorment"><button class="audio" data-say="Ils dorment chez des amis." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dorment" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="les Pays-Bas &amp;rarr; aux"><button class="audio" data-say="Tu vis aux Pays-Bas ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vous suivez"><button class="audio" data-say="Vous suivez la route." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="suivez" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="je sers"><button class="audio" data-say="Je sers le dessert." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sers" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="une ville &amp;rarr; à"><button class="audio" data-say="Il habite à Lisbonne." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à" size="3" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="je pars"><button class="audio" data-say="Je pars en Colombie." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pars"><option value="">—</option><option>part</option><option>partent</option><option>pars</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="le Japon &amp;rarr; au"><button class="audio" data-say="Nous partons au Japon." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au"><option value="">—</option><option>en</option><option>aux</option><option>au</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="elle sort"><button class="audio" data-say="Elle sort à huit heures." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sort"><option value="">—</option><option>sortent</option><option>sortons</option><option>sort</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="ils dorment"><button class="audio" data-say="Ils dorment chez des amis." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dorment"><option value="">—</option><option>dort</option><option>dormons</option><option>dorment</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="les Pays-Bas &amp;rarr; aux"><button class="audio" data-say="Tu vis aux Pays-Bas ?" style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>en</option><option>aux</option><option>à</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vous suivez"><button class="audio" data-say="Vous suivez la route." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="suivez"><option value="">—</option><option>suivez</option><option>suit</option><option>suivent</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="je sers"><button class="audio" data-say="Je sers le dessert." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sers"><option value="">—</option><option>sers</option><option>sert</option><option>servent</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="une ville &amp;rarr; à"><button class="audio" data-say="Il habite à Lisbonne." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à"><option value="">—</option><option>au</option><option>à</option><option>en</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k087" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k088" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -650,6 +663,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -661,7 +684,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -736,6 +759,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -747,7 +771,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1274,7 +1298,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -433,13 +446,13 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>son</span><span>sa</span><span>ses</span></div>
 <div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="mère = féminin &amp;rarr; sa">la mère de Paul → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sa" size="4" spellcheck="false" type="text"/></span> mère.<div class="vd"></div></div>
-<div class="q" data-note="voiture = féminin (même pour Jean)">la voiture de Jean → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sa" size="4" spellcheck="false" type="text"/></span> voiture.<div class="vd"></div></div>
-<div class="q" data-note="vélo = masculin (même pour la voisine)">le vélo de la voisine → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> vélo.<div class="vd"></div></div>
-<div class="q" data-note="cahier = masculin">le cahier de l'étudiante → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> cahier.<div class="vd"></div></div>
-<div class="q" data-note="pluriel &amp;rarr; ses">les livres du professeur → ce sont <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses" size="5" spellcheck="false" type="text"/></span> livres.<div class="vd"></div></div>
-<div class="q" data-note="adresse&amp;nbsp;: voyelle &amp;rarr; son">l'adresse d'Ivan → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> adresse.<div class="vd"></div></div>
-<div class="q" data-note="amie&amp;nbsp;: voyelle &amp;rarr; son">l'amie de Franck → c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> amie.<div class="vd"></div></div>
+<div class="q" data-note="mère = féminin &amp;rarr; sa">la mère de Paul → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sa"><option value="">—</option><option>sa</option><option>ses</option><option>son</option></select></span> mère.<div class="vd"></div></div>
+<div class="q" data-note="voiture = féminin (même pour Jean)">la voiture de Jean → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sa"><option value="">—</option><option>son</option><option>sa</option><option>ses</option></select></span> voiture.<div class="vd"></div></div>
+<div class="q" data-note="vélo = masculin (même pour la voisine)">le vélo de la voisine → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>leur</option><option>son</option><option>ses</option></select></span> vélo.<div class="vd"></div></div>
+<div class="q" data-note="cahier = masculin">le cahier de l'étudiante → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>son</option><option>leur</option><option>ses</option></select></span> cahier.<div class="vd"></div></div>
+<div class="q" data-note="pluriel &amp;rarr; ses">les livres du professeur → ce sont <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses"><option value="">—</option><option>leur</option><option>son</option><option>ses</option></select></span> livres.<div class="vd"></div></div>
+<div class="q" data-note="adresse&amp;nbsp;: voyelle &amp;rarr; son">l'adresse d'Ivan → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>leurs</option><option>ses</option><option>son</option></select></span> adresse.<div class="vd"></div></div>
+<div class="q" data-note="amie&amp;nbsp;: voyelle &amp;rarr; son">l'amie de Franck → c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>leur</option><option>son</option><option>leurs</option></select></span> amie.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k068" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k069" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -448,13 +461,13 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>son</span><span>sa</span><span>ses</span></div>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="bouche = féminin">Il aime son visage et <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sa" size="4" spellcheck="false" type="text"/></span> bouche.<div class="vd"></div></div>
-<div class="q" data-note="yeux = pluriel">Il aime <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses" size="5" spellcheck="false" type="text"/></span> yeux verts.<div class="vd"></div></div>
-<div class="q" data-note="cheveux = pluriel"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses|Ses" size="5" spellcheck="false" type="text"/></span> cheveux sont longs.<div class="vd"></div></div>
-<div class="q" data-note="mains = pluriel">Il adore <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses" size="5" spellcheck="false" type="text"/></span> mains.<div class="vd"></div></div>
-<div class="q" data-note="sourire = masculin">Il aime <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> sourire.<div class="vd"></div></div>
-<div class="q" data-note="silhouette = féminin"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sa|Sa" size="4" spellcheck="false" type="text"/></span> silhouette est élégante.<div class="vd"></div></div>
-<div class="q" data-note="style = masculin">Et il aime beaucoup <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son" size="5" spellcheck="false" type="text"/></span> style !<div class="vd"></div></div>
+<div class="q" data-note="bouche = féminin">Il aime son visage et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sa"><option value="">—</option><option>sa</option><option>ses</option><option>son</option></select></span> bouche.<div class="vd"></div></div>
+<div class="q" data-note="yeux = pluriel">Il aime <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses"><option value="">—</option><option>leurs</option><option>son</option><option>ses</option></select></span> yeux verts.<div class="vd"></div></div>
+<div class="q" data-note="cheveux = pluriel"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses|Ses"><option value="">—</option><option>son</option><option>leurs</option><option>ses</option></select></span> cheveux sont longs.<div class="vd"></div></div>
+<div class="q" data-note="mains = pluriel">Il adore <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses"><option value="">—</option><option>leurs</option><option>son</option><option>ses</option></select></span> mains.<div class="vd"></div></div>
+<div class="q" data-note="sourire = masculin">Il aime <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>leur</option><option>son</option><option>leurs</option></select></span> sourire.<div class="vd"></div></div>
+<div class="q" data-note="silhouette = féminin"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sa|Sa"><option value="">—</option><option>sa</option><option>son</option><option>ses</option></select></span> silhouette est élégante.<div class="vd"></div></div>
+<div class="q" data-note="style = masculin">Et il aime beaucoup <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son"><option value="">—</option><option>son</option><option>ses</option><option>leur</option></select></span> style !<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k070" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k071" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -463,14 +476,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>son</span><span>sa</span><span>ses</span><span>leur</span><span>leurs</span></div>
 <div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="lit = masculin"><b>Il est ordonné.</b> <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son|Son" size="5" spellcheck="false" type="text"/></span> lit est bien fait.<div class="vd"></div></div>
-<div class="q" data-note="pluriel"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses|Ses" size="5" spellcheck="false" type="text"/></span> vêtements sont repassés.<div class="vd"></div></div>
-<div class="q" data-note="écriture&amp;nbsp;: voyelle &amp;rarr; son"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="son|Son" size="5" spellcheck="false" type="text"/></span> écriture est lisible.<div class="vd"></div></div>
-<div class="q" data-note="pluriel"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ses|Ses" size="5" spellcheck="false" type="text"/></span> cahiers sont propres.<div class="vd"></div></div>
-<div class="q" data-note="un seul lit &amp;rarr; leur"><b>Ils sont désordonnés.</b> <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="leur|Leur" size="6" spellcheck="false" type="text"/></span> lit est mal fait.<div class="vd"></div></div>
-<div class="q" data-note="plusieurs &amp;rarr; leurs"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="leurs|Leurs" size="6" spellcheck="false" type="text"/></span> vêtements sont froissés.<div class="vd"></div></div>
-<div class="q" data-note="une seule écriture &amp;rarr; leur"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="leur|Leur" size="6" spellcheck="false" type="text"/></span> écriture est illisible.<div class="vd"></div></div>
-<div class="q" data-note="plusieurs &amp;rarr; leurs"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="leurs|Leurs" size="6" spellcheck="false" type="text"/></span> cahiers sont sales.<div class="vd"></div></div>
+<div class="q" data-note="lit = masculin"><b>Il est ordonné.</b> <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son|Son"><option value="">—</option><option>ses</option><option>son</option><option>leurs</option></select></span> lit est bien fait.<div class="vd"></div></div>
+<div class="q" data-note="pluriel"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses|Ses"><option value="">—</option><option>leur</option><option>son</option><option>ses</option></select></span> vêtements sont repassés.<div class="vd"></div></div>
+<div class="q" data-note="écriture&amp;nbsp;: voyelle &amp;rarr; son"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="son|Son"><option value="">—</option><option>leur</option><option>leurs</option><option>son</option></select></span> écriture est lisible.<div class="vd"></div></div>
+<div class="q" data-note="pluriel"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ses|Ses"><option value="">—</option><option>leurs</option><option>ses</option><option>son</option></select></span> cahiers sont propres.<div class="vd"></div></div>
+<div class="q" data-note="un seul lit &amp;rarr; leur"><b>Ils sont désordonnés.</b> <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="leur|Leur"><option value="">—</option><option>ses</option><option>leur</option><option>leurs</option></select></span> lit est mal fait.<div class="vd"></div></div>
+<div class="q" data-note="plusieurs &amp;rarr; leurs"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="leurs|Leurs"><option value="">—</option><option>leur</option><option>leurs</option><option>ses</option></select></span> vêtements sont froissés.<div class="vd"></div></div>
+<div class="q" data-note="une seule écriture &amp;rarr; leur"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="leur|Leur"><option value="">—</option><option>leur</option><option>ses</option><option>son</option></select></span> écriture est illisible.<div class="vd"></div></div>
+<div class="q" data-note="plusieurs &amp;rarr; leurs"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="leurs|Leurs"><option value="">—</option><option>son</option><option>ses</option><option>leurs</option></select></span> cahiers sont sales.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k072" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k073" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -479,12 +492,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>mon</span><span>ma</span><span>mes</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="mon maillot">À la piscine, j'emporte <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mon" size="5" spellcheck="false" type="text"/></span> maillot. <i>(m)</i><div class="vd"></div></div>
-<div class="q" data-note="ma serviette">… et <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ma" size="4" spellcheck="false" type="text"/></span> serviette. <i>(f)</i><div class="vd"></div></div>
-<div class="q" data-note="mes lunettes">Je prends aussi <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mes" size="5" spellcheck="false" type="text"/></span> lunettes. <i>(pl)</i><div class="vd"></div></div>
-<div class="q" data-note="mon stylo">À l'école, j'ai <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mon" size="5" spellcheck="false" type="text"/></span> stylo. <i>(m)</i><div class="vd"></div></div>
-<div class="q" data-note="ma règle">… et <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ma" size="4" spellcheck="false" type="text"/></span> règle. <i>(f)</i><div class="vd"></div></div>
-<div class="q" data-note="mes cahiers">Dans le sac, il y a <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mes" size="5" spellcheck="false" type="text"/></span> cahiers. <i>(pl)</i><div class="vd"></div></div>
+<div class="q" data-note="mon maillot">À la piscine, j'emporte <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mon"><option value="">—</option><option>mon</option><option>ma</option><option>mes</option></select></span> maillot. <i>(m)</i><div class="vd"></div></div>
+<div class="q" data-note="ma serviette">… et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ma"><option value="">—</option><option>mes</option><option>ma</option><option>mon</option></select></span> serviette. <i>(f)</i><div class="vd"></div></div>
+<div class="q" data-note="mes lunettes">Je prends aussi <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mes"><option value="">—</option><option>ma</option><option>mes</option><option>mon</option></select></span> lunettes. <i>(pl)</i><div class="vd"></div></div>
+<div class="q" data-note="mon stylo">À l'école, j'ai <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mon"><option value="">—</option><option>ma</option><option>mon</option><option>mes</option></select></span> stylo. <i>(m)</i><div class="vd"></div></div>
+<div class="q" data-note="ma règle">… et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ma"><option value="">—</option><option>ma</option><option>mes</option><option>mon</option></select></span> règle. <i>(f)</i><div class="vd"></div></div>
+<div class="q" data-note="mes cahiers">Dans le sac, il y a <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mes"><option value="">—</option><option>ma</option><option>mes</option><option>mon</option></select></span> cahiers. <i>(pl)</i><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k074" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k075" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -492,12 +505,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k017">6 points · Écris le possessif que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Leur</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Leurs</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">ma</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">mon</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Notre</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Ses</span></div><div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="ma photo"><button class="audio" data-say="C'est ma photo de classe." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ma" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="mon amie"><button class="audio" data-say="Voici mon amie Clara." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mon" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="ses cours"><button class="audio" data-say="Ses cours sont super." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Ses|ses" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="notre professeure"><button class="audio" data-say="Notre professeure est gentille." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Notre|notre" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="leur mère"><button class="audio" data-say="Leur mère est médecin." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Leur|leur" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="leurs cheveux"><button class="audio" data-say="Leurs cheveux sont roux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Leurs|leurs" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="ma photo"><button class="audio" data-say="C'est ma photo de classe." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ma"><option value="">—</option><option>mon</option><option>ma</option><option>mes</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="mon amie"><button class="audio" data-say="Voici mon amie Clara." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mon"><option value="">—</option><option>ma</option><option>mon</option><option>mes</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="ses cours"><button class="audio" data-say="Ses cours sont super." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Ses|ses"><option value="">—</option><option>Leur</option><option>Son</option><option>Ses</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="notre professeure"><button class="audio" data-say="Notre professeure est gentille." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Notre|notre"><option value="">—</option><option>Votre</option><option>Nos</option><option>Notre</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="leur mère"><button class="audio" data-say="Leur mère est médecin." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Leur|leur"><option value="">—</option><option>Son</option><option>Leur</option><option>Leurs</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="leurs cheveux"><button class="audio" data-say="Leurs cheveux sont roux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Leurs|leurs"><option value="">—</option><option>Leurs</option><option>Son</option><option>Ses</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k076" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k077" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -649,6 +662,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -660,7 +683,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -735,6 +758,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -746,7 +770,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1273,7 +1297,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

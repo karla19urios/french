@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -454,14 +467,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k013">8 points · En minuscules, avec le trait d'union si besoin.</p>
 <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cinq</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dix-huit</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dix-sept</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">neuf</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">onze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quatorze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">seize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vingt</span></div><div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="cinq">5 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="cinq" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="neuf">9 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="neuf" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="onze">11 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="onze" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="quatorze">14 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quatorze" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="seize">16 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="seize" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="dix-sept">17 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dix-sept|dix sept" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="dix-huit">18 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dix-huit|dix huit" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vingt">20 → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vingt" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="cinq">5 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cinq"><option value="">—</option><option>neuf</option><option>sept</option><option>cinq</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="neuf">9 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="neuf"><option value="">—</option><option>cinq</option><option>sept</option><option>neuf</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="onze">11 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="onze"><option value="">—</option><option>seize</option><option>onze</option><option>quatorze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="quatorze">14 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quatorze"><option value="">—</option><option>douze</option><option>seize</option><option>quatorze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="seize">16 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="seize"><option value="">—</option><option>seize</option><option>treize</option><option>quinze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="dix-sept">17 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dix-sept|dix sept"><option value="">—</option><option>vingt</option><option>dix-huit</option><option>dix-sept</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="dix-huit">18 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dix-huit|dix huit"><option value="">—</option><option>dix-sept</option><option>dix-huit</option><option>vingt</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vingt">20 → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vingt"><option value="">—</option><option>vingt</option><option>dix-huit</option><option>dix-sept</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k063" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k064" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -469,12 +482,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k014">6 points · Écris le résultat en lettres.</p>
 <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">douze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quinze</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">seize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sept</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">treize</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">vingt</span></div><div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="sept">3 + 4 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sept" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="douze">10 + 2 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="douze" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="quinze">20 − 5 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quinze" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="seize">8 + 8 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="seize" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="treize">19 − 6 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="treize" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vingt">2 × 10 = <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vingt" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="sept">3 + 4 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sept"><option value="">—</option><option>neuf</option><option>sept</option><option>cinq</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="douze">10 + 2 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="douze"><option value="">—</option><option>onze</option><option>douze</option><option>quinze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="quinze">20 − 5 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quinze"><option value="">—</option><option>douze</option><option>treize</option><option>quinze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="seize">8 + 8 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="seize"><option value="">—</option><option>seize</option><option>quinze</option><option>douze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="treize">19 − 6 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="treize"><option value="">—</option><option>douze</option><option>seize</option><option>treize</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vingt">2 × 10 = <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vingt"><option value="">—</option><option>vingt</option><option>dix-sept</option><option>dix-huit</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k065" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k066" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -482,12 +495,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k015">6 points · Écris le nombre en chiffres.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">11</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">13</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">15</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">17</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">20</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">8</span></div><div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="huit euros"><button class="audio" data-say="Ça fait huit euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="8|huit" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="treize euros"><button class="audio" data-say="Ça fait treize euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="13|treize" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="quinze euros"><button class="audio" data-say="Ça fait quinze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="15|quinze" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="dix-sept euros"><button class="audio" data-say="Ça fait dix-sept euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="17|dix-sept|dix sept" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="onze euros"><button class="audio" data-say="Ça fait onze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="11|onze" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vingt euros"><button class="audio" data-say="Ça fait vingt euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="20|vingt" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="huit euros"><button class="audio" data-say="Ça fait huit euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="8|huit"><option value="">—</option><option>20</option><option>8</option><option>15</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="treize euros"><button class="audio" data-say="Ça fait treize euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="13|treize"><option value="">—</option><option>20</option><option>13</option><option>15</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="quinze euros"><button class="audio" data-say="Ça fait quinze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="15|quinze"><option value="">—</option><option>15</option><option>11</option><option>20</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="dix-sept euros"><button class="audio" data-say="Ça fait dix-sept euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="17|dix-sept|dix sept"><option value="">—</option><option>17</option><option>13</option><option>11</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="onze euros"><button class="audio" data-say="Ça fait onze euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="11|onze"><option value="">—</option><option>17</option><option>11</option><option>13</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vingt euros"><button class="audio" data-say="Ça fait vingt euros." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="20|vingt"><option value="">—</option><option>13</option><option>15</option><option>20</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k067" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k068" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -496,12 +509,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>voudrais</span><span>combien</span><span>fait</span><span>reste</span><span>euros</span><span>journée</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="Je voudrais… (poli)">— Bonjour ! Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="voudrais" size="9" spellcheck="false" type="text"/></span> six pommes, s'il vous plaît.<div class="vd"></div></div>
-<div class="q" data-note="Il reste deux tomates.">— Voilà. Il <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="reste" size="7" spellcheck="false" type="text"/></span> aussi deux tomates, vous les voulez ?<div class="vd"></div></div>
-<div class="q" data-note="Ça fait combien&amp;nbsp;?">— Oui, merci. Ça fait <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="combien" size="8" spellcheck="false" type="text"/></span> ?<div class="vd"></div></div>
-<div class="q" data-note="Ça fait quinze euros.">— Ça <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fait" size="6" spellcheck="false" type="text"/></span> quinze euros.<div class="vd"></div></div>
-<div class="q" data-note="vingt euros">— Voilà vingt <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="euros" size="7" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="Bonne journée&amp;nbsp;!">— Et cinq euros pour vous. Bonne <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="journée|journee" size="9" spellcheck="false" type="text"/></span> !<div class="vd"></div></div>
+<div class="q" data-note="Je voudrais… (poli)">— Bonjour ! Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="voudrais"><option value="">—</option><option>voudrait</option><option>voudraient</option><option>voudrais</option></select></span> six pommes, s'il vous plaît.<div class="vd"></div></div>
+<div class="q" data-note="Il reste deux tomates.">— Voilà. Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="reste"><option value="">—</option><option>reste</option><option>restent</option><option>restons</option></select></span> aussi deux tomates, vous les voulez ?<div class="vd"></div></div>
+<div class="q" data-note="Ça fait combien&amp;nbsp;?">— Oui, merci. Ça fait <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="combien"><option value="">—</option><option>quelle</option><option>quand</option><option>combien</option></select></span> ?<div class="vd"></div></div>
+<div class="q" data-note="Ça fait quinze euros.">— Ça <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fait"><option value="">—</option><option>fais</option><option>fait</option><option>faisons</option></select></span> quinze euros.<div class="vd"></div></div>
+<div class="q" data-note="vingt euros">— Voilà vingt <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="euros"><option value="">—</option><option>euro</option><option>euros</option><option>centimes</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="Bonne journée&amp;nbsp;!">— Et cinq euros pour vous. Bonne <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="journée|journee"><option value="">—</option><option>journée</option><option>jour</option><option>soirée</option></select></span> !<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k069" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k070" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -653,6 +666,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -664,7 +687,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -739,6 +762,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -750,7 +774,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1277,7 +1301,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

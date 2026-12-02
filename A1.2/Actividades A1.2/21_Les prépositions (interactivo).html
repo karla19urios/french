@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -466,14 +479,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>du</span><span>de la</span><span>de l'</span><span>des</span></div>
 <div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="de + le = du">Le fauteuil est à droite <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du" size="5" spellcheck="false" type="text"/></span> canapé.<div class="vd"></div></div>
-<div class="q" data-note="de + la">La lampe est à gauche <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de la" size="6" spellcheck="false" type="text"/></span> porte.<div class="vd"></div></div>
-<div class="q" data-note="de + l'">Nous habitons en face <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de l'" size="6" spellcheck="false" type="text"/></span> école.<div class="vd"></div></div>
-<div class="q" data-note="de + les = des">Le stade est loin <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="des" size="5" spellcheck="false" type="text"/></span> magasins.<div class="vd"></div></div>
-<div class="q" data-note="de + la">La boulangerie est près <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de la" size="6" spellcheck="false" type="text"/></span> gare.<div class="vd"></div></div>
-<div class="q" data-note="de + l'">Le parking est à côté <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de l'" size="6" spellcheck="false" type="text"/></span> hôtel.<div class="vd"></div></div>
-<div class="q" data-note="de + le = du">Le café est en face <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du" size="5" spellcheck="false" type="text"/></span> cinéma.<div class="vd"></div></div>
-<div class="q" data-note="de + le = du">Le jardin est loin <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du" size="5" spellcheck="false" type="text"/></span> centre-ville.<div class="vd"></div></div>
+<div class="q" data-note="de + le = du">Le fauteuil est à droite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du"><option value="">—</option><option>des</option><option>de la</option><option>du</option></select></span> canapé.<div class="vd"></div></div>
+<div class="q" data-note="de + la">La lampe est à gauche <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de la"><option value="">—</option><option>de l'</option><option>du</option><option>de la</option></select></span> porte.<div class="vd"></div></div>
+<div class="q" data-note="de + l'">Nous habitons en face <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de l'"><option value="">—</option><option>de l'</option><option>des</option><option>de la</option></select></span> école.<div class="vd"></div></div>
+<div class="q" data-note="de + les = des">Le stade est loin <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="des"><option value="">—</option><option>de la</option><option>de l'</option><option>des</option></select></span> magasins.<div class="vd"></div></div>
+<div class="q" data-note="de + la">La boulangerie est près <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de la"><option value="">—</option><option>de l'</option><option>du</option><option>de la</option></select></span> gare.<div class="vd"></div></div>
+<div class="q" data-note="de + l'">Le parking est à côté <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de l'"><option value="">—</option><option>des</option><option>de la</option><option>de l'</option></select></span> hôtel.<div class="vd"></div></div>
+<div class="q" data-note="de + le = du">Le café est en face <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du"><option value="">—</option><option>des</option><option>du</option><option>de l'</option></select></span> cinéma.<div class="vd"></div></div>
+<div class="q" data-note="de + le = du">Le jardin est loin <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du"><option value="">—</option><option>du</option><option>des</option><option>de la</option></select></span> centre-ville.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k079" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k080" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -482,14 +495,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>moi</span><span>toi</span><span>lui</span><span>elle</span><span>nous</span><span>vous</span><span>eux</span><span>elles</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="je &amp;rarr; moi">Le chien dort devant <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="moi" size="5" spellcheck="false" type="text"/></span>. <i>(je)</i><div class="vd"></div></div>
-<div class="q" data-note="tu &amp;rarr; toi">Je suis assis à côté de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="toi" size="5" spellcheck="false" type="text"/></span>. <i>(tu)</i><div class="vd"></div></div>
-<div class="q" data-note="il &amp;rarr; lui">Elle habite en face de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="lui" size="5" spellcheck="false" type="text"/></span>. <i>(il)</i><div class="vd"></div></div>
-<div class="q" data-note="ils &amp;rarr; eux">Nous marchons derrière <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="eux" size="5" spellcheck="false" type="text"/></span>. <i>(ils)</i><div class="vd"></div></div>
-<div class="q" data-note="elles &amp;rarr; elles">Le chat dort près d'<span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="elles" size="6" spellcheck="false" type="text"/></span>. <i>(elles)</i><div class="vd"></div></div>
-<div class="q" data-note="nous &amp;rarr; nous">Ils sont assis loin de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="nous" size="6" spellcheck="false" type="text"/></span>. <i>(nous)</i><div class="vd"></div></div>
-<div class="q" data-note="vous &amp;rarr; vous">Le professeur est devant <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="vous" size="6" spellcheck="false" type="text"/></span>. <i>(vous)</i><div class="vd"></div></div>
-<div class="q" data-note="elle &amp;rarr; elle">Le sac est à droite d'<span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="elle" size="6" spellcheck="false" type="text"/></span>. <i>(elle)</i><div class="vd"></div></div>
+<div class="q" data-note="je &amp;rarr; moi">Le chien dort devant <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="moi"><option value="">—</option><option>moi</option><option>eux</option><option>nous</option></select></span>. <i>(je)</i><div class="vd"></div></div>
+<div class="q" data-note="tu &amp;rarr; toi">Je suis assis à côté de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="toi"><option value="">—</option><option>vous</option><option>toi</option><option>moi</option></select></span>. <i>(tu)</i><div class="vd"></div></div>
+<div class="q" data-note="il &amp;rarr; lui">Elle habite en face de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="lui"><option value="">—</option><option>vous</option><option>lui</option><option>elle</option></select></span>. <i>(il)</i><div class="vd"></div></div>
+<div class="q" data-note="ils &amp;rarr; eux">Nous marchons derrière <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="eux"><option value="">—</option><option>eux</option><option>moi</option><option>vous</option></select></span>. <i>(ils)</i><div class="vd"></div></div>
+<div class="q" data-note="elles &amp;rarr; elles">Le chat dort près d'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="elles"><option value="">—</option><option>nous</option><option>lui</option><option>elles</option></select></span>. <i>(elles)</i><div class="vd"></div></div>
+<div class="q" data-note="nous &amp;rarr; nous">Ils sont assis loin de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nous"><option value="">—</option><option>elle</option><option>moi</option><option>nous</option></select></span>. <i>(nous)</i><div class="vd"></div></div>
+<div class="q" data-note="vous &amp;rarr; vous">Le professeur est devant <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vous"><option value="">—</option><option>elle</option><option>vous</option><option>elles</option></select></span>. <i>(vous)</i><div class="vd"></div></div>
+<div class="q" data-note="elle &amp;rarr; elle">Le sac est à droite d'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="elle"><option value="">—</option><option>eux</option><option>elle</option><option>elles</option></select></span>. <i>(elle)</i><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k081" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k082" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -497,14 +510,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k018">8 points · Écris la préposition que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">à gauche de</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dans</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">derrière</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">devant</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">en face du</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">près de</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sous</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sur</span></div><div class="card" data-bloc="" id="bG">
 <div class="liste">
-<div class="q" data-note="sur la table"><button class="audio" data-say="Le livre est sur la table." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sur" size="5" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="sous le lit"><button class="audio" data-say="Le chat dort sous le lit." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sous" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="dans le vase"><button class="audio" data-say="Les fleurs sont dans le vase." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dans" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="devant la maison"><button class="audio" data-say="Le jardin est devant la maison." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="devant" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="derrière la maison"><button class="audio" data-say="La cour est derrière la maison." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="derrière" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="à gauche de"><button class="audio" data-say="La lampe est à gauche de la porte." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à gauche de" size="12" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="en face du"><button class="audio" data-say="Le café est en face du cinéma." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="en face du" size="11" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="près de la gare"><button class="audio" data-say="J'habite près de la gare." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="près de" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="sur la table"><button class="audio" data-say="Le livre est sur la table." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sur"><option value="">—</option><option>sur</option><option>derrière</option><option>sous</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="sous le lit"><button class="audio" data-say="Le chat dort sous le lit." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sous"><option value="">—</option><option>dans</option><option>sous</option><option>derrière</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="dans le vase"><button class="audio" data-say="Les fleurs sont dans le vase." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dans"><option value="">—</option><option>dans</option><option>sous</option><option>derrière</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="devant la maison"><button class="audio" data-say="Le jardin est devant la maison." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="devant"><option value="">—</option><option>devant</option><option>dans</option><option>derrière</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="derrière la maison"><button class="audio" data-say="La cour est derrière la maison." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="derrière"><option value="">—</option><option>devant</option><option>dans</option><option>derrière</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="à gauche de"><button class="audio" data-say="La lampe est à gauche de la porte." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à gauche de"><option value="">—</option><option>à gauche de</option><option>en face du</option><option>près de</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="en face du"><button class="audio" data-say="Le café est en face du cinéma." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="en face du"><option value="">—</option><option>près de</option><option>à gauche de</option><option>en face du</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="près de la gare"><button class="audio" data-say="J'habite près de la gare." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="près de"><option value="">—</option><option>à gauche de</option><option>en face du</option><option>près de</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bG" data-t="k083" type="button">Vérifier</button><button class="btn" data-reset="bG" data-t="k084" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -656,6 +669,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -667,7 +690,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -742,6 +765,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -753,7 +777,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1280,7 +1304,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -432,12 +445,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k014">6 points · Écris le mot de la famille.</p>
 <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cousin</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">frères et sœurs</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">grand-père</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">père</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sœur</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">tante</span></div><div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="ma tante">La sœur de ma mère, c'est ma <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="tante" size="7" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="mon grand-père">Le père de mon père, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="grand-père|grand pere|grand-pere" size="12" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="mon cousin">Le fils de mon oncle, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="cousin" size="8" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="ma sœur">La fille de mes parents, c'est ma <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sœur|soeur" size="7" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="mon père">Le mari de ma mère, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="père|pere" size="7" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="frères et sœurs">Les enfants de mes parents et moi, nous sommes <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="frères et sœurs|freres et soeurs|frère et sœur|frere et soeur" size="18" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
+<div class="q" data-note="ma tante">La sœur de ma mère, c'est ma <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="tante"><option value="">—</option><option>oncle</option><option>frère</option><option>tante</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="mon grand-père">Le père de mon père, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="grand-père|grand pere|grand-pere"><option value="">—</option><option>grand-père</option><option>grands-parents</option><option>généreuse</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="mon cousin">Le fils de mon oncle, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cousin"><option value="">—</option><option>cousin</option><option>cousins</option><option>oncle</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="ma sœur">La fille de mes parents, c'est ma <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sœur|soeur"><option value="">—</option><option>père</option><option>sœur</option><option>frère</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="mon père">Le mari de ma mère, c'est mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="père|pere"><option value="">—</option><option>sœur</option><option>père</option><option>frère</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="frères et sœurs">Les enfants de mes parents et moi, nous sommes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="frères et sœurs|freres et soeurs|frère et sœur|frere et soeur"><option value="">—</option><option>généreuse</option><option>frères et sœurs</option><option>cousines</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k078" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k079" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -458,12 +471,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k016">6 points · Écris le mot de la famille que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">cousins</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">grands-parents</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">oncle</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">père</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">sœur</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">tante</span></div><div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="mon père"><button class="audio" data-say="Mon père est pharmacien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="père|pere" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="ma sœur"><button class="audio" data-say="Ma sœur est sérieuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="sœur|soeur" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="mes grands-parents"><button class="audio" data-say="Mes grands-parents habitent à la campagne." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="grands-parents|grands parents" size="15" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="ma tante"><button class="audio" data-say="Ma tante s'appelle Nadia." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="tante" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="mon oncle"><button class="audio" data-say="Mon oncle est très drôle." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="oncle" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="deux cousins"><button class="audio" data-say="J'ai deux cousins." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="cousins" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="mon père"><button class="audio" data-say="Mon père est pharmacien." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="père|pere"><option value="">—</option><option>sœur</option><option>père</option><option>frère</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="ma sœur"><button class="audio" data-say="Ma sœur est sérieuse." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sœur|soeur"><option value="">—</option><option>père</option><option>oncle</option><option>sœur</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="mes grands-parents"><button class="audio" data-say="Mes grands-parents habitent à la campagne." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="grands-parents|grands parents"><option value="">—</option><option>grand-père</option><option>généreuse</option><option>grands-parents</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="ma tante"><button class="audio" data-say="Ma tante s'appelle Nadia." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="tante"><option value="">—</option><option>tante</option><option>oncle</option><option>frère</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="mon oncle"><button class="audio" data-say="Mon oncle est très drôle." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="oncle"><option value="">—</option><option>frère</option><option>tante</option><option>oncle</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="deux cousins"><button class="audio" data-say="J'ai deux cousins." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cousins"><option value="">—</option><option>famille</option><option>cousin</option><option>cousins</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k082" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k083" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -472,12 +485,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>famille</span><span>frère</span><span>ans</span><span>généreuse</span><span>s'appelle</span><span>cousines</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="la famille">— Tu as une grande <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="famille" size="9" spellcheck="false" type="text"/></span> ? — Oui, assez grande !<div class="vd"></div></div>
-<div class="q" data-note="un frère">— Tu as un <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="frère" size="7" spellcheck="false" type="text"/></span> ? — Oui, deux : Ismaël et Samba.<div class="vd"></div></div>
-<div class="q" data-note="avoir … ans">— Ismaël a quel âge ? — Il a vingt <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="ans" size="5" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="s'appeler">— Et ta mère ? — Elle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="s'appelle" size="11" spellcheck="false" type="text"/></span> Fatou.<div class="vd"></div></div>
-<div class="q" data-note="le caractère">— Elle est comment ? — Très <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="généreuse" size="11" spellcheck="false" type="text"/></span>.<div class="vd"></div></div>
-<div class="q" data-note="des cousines">— Tu as des <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="cousines" size="10" spellcheck="false" type="text"/></span> ? — Oui, quatre.<div class="vd"></div></div>
+<div class="q" data-note="la famille">— Tu as une grande <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="famille"><option value="">—</option><option>cousins</option><option>famille</option><option>cousin</option></select></span> ? — Oui, assez grande !<div class="vd"></div></div>
+<div class="q" data-note="un frère">— Tu as un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="frère"><option value="">—</option><option>oncle</option><option>frère</option><option>tante</option></select></span> ? — Oui, deux : Ismaël et Samba.<div class="vd"></div></div>
+<div class="q" data-note="avoir … ans">— Ismaël a quel âge ? — Il a vingt <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ans"><option value="">—</option><option>an</option><option>ans</option><option>années</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="s'appeler">— Et ta mère ? — Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="s'appelle"><option value="">—</option><option>m'appelle</option><option>s'appelle</option><option>s'appellent</option></select></span> Fatou.<div class="vd"></div></div>
+<div class="q" data-note="le caractère">— Elle est comment ? — Très <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="généreuse"><option value="">—</option><option>généreux</option><option>généreuses</option><option>généreuse</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="des cousines">— Tu as des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cousines"><option value="">—</option><option>famille</option><option>cousins</option><option>cousines</option></select></span> ? — Oui, quatre.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k084" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k085" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -683,6 +696,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -694,7 +717,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -769,6 +792,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -780,7 +804,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1307,7 +1331,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

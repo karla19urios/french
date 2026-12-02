@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -444,14 +457,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k015">8 points · Écris le petit mot qui manque.</p>
 <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Au</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">En</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">en</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">Le</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">le</span></div><div class="card" data-bloc="" id="bC">
 <div class="liste">
-<div class="q" data-note="en + mois"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="En|en" size="4" spellcheck="false" type="text"/></span> juillet, il fait très chaud.<div class="vd"></div></div>
-<div class="q" data-note="au printemps (le seul avec « au »)"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Au|au" size="4" spellcheck="false" type="text"/></span> printemps, la nature s'éveille.<div class="vd"></div></div>
-<div class="q" data-note="en hiver"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="En|en" size="4" spellcheck="false" type="text"/></span> hiver, il neige beaucoup.<div class="vd"></div></div>
-<div class="q" data-note="en automne"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="En|en" size="4" spellcheck="false" type="text"/></span> automne, les nuits sont fraîches.<div class="vd"></div></div>
-<div class="q" data-note="le + date"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="Le|le" size="4" spellcheck="false" type="text"/></span> 15 août, le temps se rafraîchit.<div class="vd"></div></div>
-<div class="q" data-note="en mars">Mon anniversaire est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="en" size="4" spellcheck="false" type="text"/></span> mars.<div class="vd"></div></div>
-<div class="q" data-note="le premier septembre">Les cours commencent <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="le" size="4" spellcheck="false" type="text"/></span> 1er septembre.<div class="vd"></div></div>
-<div class="q" data-note="en été"><span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="En|en" size="4" spellcheck="false" type="text"/></span> été, il y a des orages.<div class="vd"></div></div>
+<div class="q" data-note="en + mois"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="En|en"><option value="">—</option><option>En</option><option>Le</option><option>Au</option></select></span> juillet, il fait très chaud.<div class="vd"></div></div>
+<div class="q" data-note="au printemps (le seul avec « au »)"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Au|au"><option value="">—</option><option>Au</option><option>Le</option><option>En</option></select></span> printemps, la nature s'éveille.<div class="vd"></div></div>
+<div class="q" data-note="en hiver"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="En|en"><option value="">—</option><option>Le</option><option>Au</option><option>En</option></select></span> hiver, il neige beaucoup.<div class="vd"></div></div>
+<div class="q" data-note="en automne"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="En|en"><option value="">—</option><option>Le</option><option>En</option><option>Au</option></select></span> automne, les nuits sont fraîches.<div class="vd"></div></div>
+<div class="q" data-note="le + date"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Le|le"><option value="">—</option><option>Le</option><option>En</option><option>Au</option></select></span> 15 août, le temps se rafraîchit.<div class="vd"></div></div>
+<div class="q" data-note="en mars">Mon anniversaire est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="en"><option value="">—</option><option>au</option><option>en</option><option>le</option></select></span> mars.<div class="vd"></div></div>
+<div class="q" data-note="le premier septembre">Les cours commencent <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le"><option value="">—</option><option>le</option><option>en</option><option>au</option></select></span> 1er septembre.<div class="vd"></div></div>
+<div class="q" data-note="en été"><span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="En|en"><option value="">—</option><option>En</option><option>Au</option><option>Le</option></select></span> été, il y a des orages.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" data-t="k085" type="button">Vérifier</button><button class="btn" data-reset="bC" data-t="k086" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -472,12 +485,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k017">6 points · Écris le mois ou le mot qui manque.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">canicule</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">décembre</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">doux</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">fraîches</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">janvier</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">quatorze</span></div><div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="janvier"><button class="audio" data-say="En janvier, il fait très froid." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="janvier" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="la canicule"><button class="audio" data-say="En juillet, c'est la canicule." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="canicule" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="fraîches"><button class="audio" data-say="En automne, les nuits sont fraîches." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fraîches|fraiches" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="doux"><button class="audio" data-say="Au printemps, il fait doux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="doux" size="7" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="moins quatorze degrés"><button class="audio" data-say="Il fait moins quatorze degrés." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="quatorze|14" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="décembre"><button class="audio" data-say="En décembre, il neige." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="décembre|decembre" size="9" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="janvier"><button class="audio" data-say="En janvier, il fait très froid." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="janvier"><option value="">—</option><option>janvier</option><option>décembre</option><option>février</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="la canicule"><button class="audio" data-say="En juillet, c'est la canicule." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="canicule"><option value="">—</option><option>canicule</option><option>fraîches</option><option>degrés</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="fraîches"><button class="audio" data-say="En automne, les nuits sont fraîches." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fraîches|fraiches"><option value="">—</option><option>canicule</option><option>saison</option><option>fraîches</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="doux"><button class="audio" data-say="Au printemps, il fait doux." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="doux"><option value="">—</option><option>doux</option><option>douce</option><option>douces</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="moins quatorze degrés"><button class="audio" data-say="Il fait moins quatorze degrés." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quatorze|14"><option value="">—</option><option>quinze</option><option>quatorze</option><option>onze</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="décembre"><button class="audio" data-say="En décembre, il neige." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="décembre|decembre"><option value="">—</option><option>janvier</option><option>juin</option><option>décembre</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k089" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k090" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -486,12 +499,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>saison</span><span>fait</span><span>hiver</span><span>mois</span><span>neige</span><span>degrés</span></div>
 <div class="card" data-bloc="" id="bF">
 <div class="liste">
-<div class="q" data-note="Quelle saison&amp;nbsp;?">— Je voudrais visiter Strasbourg. Quelle <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="saison" size="7" spellcheck="false" type="text"/></span> vous me conseillez ?<div class="vd"></div></div>
-<div class="q" data-note="il fait chaud">— En été, il <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fait" size="6" spellcheck="false" type="text"/></span> très chaud : c'est la canicule.<div class="vd"></div></div>
-<div class="q" data-note="en hiver">— Et en <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="hiver" size="6" spellcheck="false" type="text"/></span> ?  — Moins trente-cinq degrés parfois !<div class="vd"></div></div>
-<div class="q" data-note="la neige">— Oh là là ! Et il y a beaucoup de <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="neige" size="6" spellcheck="false" type="text"/></span> ?<div class="vd"></div></div>
-<div class="q" data-note="degrés">— Oui, mais le ciel est bleu. Il fait moins dix <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="degrés|degres" size="8" spellcheck="false" type="text"/></span> en moyenne.<div class="vd"></div></div>
-<div class="q" data-note="au mois de mai">— Alors je viens au <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="mois" size="6" spellcheck="false" type="text"/></span> de mai : il fait doux.<div class="vd"></div></div>
+<div class="q" data-note="Quelle saison&amp;nbsp;?">— Je voudrais visiter Strasbourg. Quelle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="saison"><option value="">—</option><option>degrés</option><option>saison</option><option>neige</option></select></span> vous me conseillez ?<div class="vd"></div></div>
+<div class="q" data-note="il fait chaud">— En été, il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fait"><option value="">—</option><option>faisons</option><option>fait</option><option>faites</option></select></span> très chaud : c'est la canicule.<div class="vd"></div></div>
+<div class="q" data-note="en hiver">— Et en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="hiver"><option value="">—</option><option>hiver</option><option>printemps</option><option>été</option></select></span> ?  — Moins trente-cinq degrés parfois !<div class="vd"></div></div>
+<div class="q" data-note="la neige">— Oh là là ! Et il y a beaucoup de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="neige"><option value="">—</option><option>neige</option><option>mois</option><option>doux</option></select></span> ?<div class="vd"></div></div>
+<div class="q" data-note="degrés">— Oui, mais le ciel est bleu. Il fait moins dix <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="degrés|degres"><option value="">—</option><option>degrés</option><option>saison</option><option>neige</option></select></span> en moyenne.<div class="vd"></div></div>
+<div class="q" data-note="au mois de mai">— Alors je viens au <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mois"><option value="">—</option><option>mois</option><option>moi</option><option>mai</option></select></span> de mai : il fait doux.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" data-t="k091" type="button">Vérifier</button><button class="btn" data-reset="bF" data-t="k092" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -521,12 +534,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>le</span><span>premier</span><span>né</span><span>née</span><span>en</span><span>anniversaire</span></div>
 <div class="card" data-bloc="" id="bH">
 <div class="liste">
-<div class="q" data-note="né (garçon) / née (fille)">— Quelle est votre date de naissance ?  — Je suis <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="né|née" size="5" spellcheck="false" type="text"/></span> le 5 mai 1998.<div class="vd"></div></div>
-<div class="q" data-note="Marie &amp;rarr; née, avec un -e">Marie dit : « Je suis <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="née" size="5" spellcheck="false" type="text"/></span> en septembre. »<div class="vd"></div></div>
-<div class="q" data-note="en + mois">Je suis née <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="en" size="3" spellcheck="false" type="text"/></span> mars.<div class="vd"></div></div>
-<div class="q" data-note="le + jour + mois">Mon anniversaire, c'est <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="le" size="3" spellcheck="false" type="text"/></span> 14 juillet.<div class="vd"></div></div>
-<div class="q" data-note="le 1er &amp;rarr; le premier">La fête nationale, c'est le <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="premier" size="8" spellcheck="false" type="text"/></span> mai en Europe.<div class="vd"></div></div>
-<div class="q" data-note="l'anniversaire = birthday">Mon <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="anniversaire" size="13" spellcheck="false" type="text"/></span> est en décembre.<div class="vd"></div></div>
+<div class="q" data-note="né (garçon) / née (fille)">— Quelle est votre date de naissance ?  — Je suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="né|née"><option value="">—</option><option>nés</option><option>né</option><option>nées</option></select></span> le 5 mai 1998.<div class="vd"></div></div>
+<div class="q" data-note="Marie &amp;rarr; née, avec un -e">Marie dit : « Je suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="née"><option value="">—</option><option>née</option><option>nés</option><option>nées</option></select></span> en septembre. »<div class="vd"></div></div>
+<div class="q" data-note="en + mois">Je suis née <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="en"><option value="">—</option><option>le</option><option>au</option><option>en</option></select></span> mars.<div class="vd"></div></div>
+<div class="q" data-note="le + jour + mois">Mon anniversaire, c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le"><option value="">—</option><option>au</option><option>le</option><option>en</option></select></span> 14 juillet.<div class="vd"></div></div>
+<div class="q" data-note="le 1er &amp;rarr; le premier">La fête nationale, c'est le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="premier"><option value="">—</option><option>premières</option><option>premier</option><option>première</option></select></span> mai en Europe.<div class="vd"></div></div>
+<div class="q" data-note="l'anniversaire = birthday">Mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="anniversaire"><option value="">—</option><option>canicule</option><option>fraîches</option><option>anniversaire</option></select></span> est en décembre.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bH" data-t="k095" type="button">Vérifier</button><button class="btn" data-reset="bH" data-t="k096" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -688,6 +701,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -699,7 +722,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -774,6 +797,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -785,7 +809,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1312,7 +1336,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

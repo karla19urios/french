@@ -217,6 +217,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -446,14 +459,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>au</span><span>à la</span><span>aux</span><span>du</span><span>de la</span><span>de l'</span></div>
 <div class="card" data-bloc="" id="bB">
 <div class="liste">
-<div class="q" data-note="à + le = au">Je joue <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au" size="4" spellcheck="false" type="text"/></span> football.<div class="vd"></div></div>
-<div class="q" data-note="à + la">Ils jouent <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="à la" size="5" spellcheck="false" type="text"/></span> pétanque le dimanche.<div class="vd"></div></div>
-<div class="q" data-note="à + les = aux">Vous jouez <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="aux" size="4" spellcheck="false" type="text"/></span> cartes.<div class="vd"></div></div>
-<div class="q" data-note="de + le = du">Tu fais <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du" size="4" spellcheck="false" type="text"/></span> ski en hiver.<div class="vd"></div></div>
-<div class="q" data-note="de + la">Nous faisons <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de la" size="6" spellcheck="false" type="text"/></span> natation le mardi.<div class="vd"></div></div>
-<div class="q" data-note="devant une voyelle&amp;nbsp;: de l'">On fait <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de l'" size="5" spellcheck="false" type="text"/></span> escalade ensemble.<div class="vd"></div></div>
-<div class="q" data-note="jouer de + le = du">Elle joue <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du" size="4" spellcheck="false" type="text"/></span> piano depuis dix ans.<div class="vd"></div></div>
-<div class="q" data-note="jouer de + la">Je joue <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de la" size="6" spellcheck="false" type="text"/></span> trompette.<div class="vd"></div></div>
+<div class="q" data-note="à + le = au">Je joue <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au"><option value="">—</option><option>à la</option><option>au</option><option>aux</option></select></span> football.<div class="vd"></div></div>
+<div class="q" data-note="à + la">Ils jouent <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à la"><option value="">—</option><option>aux</option><option>au</option><option>à la</option></select></span> pétanque le dimanche.<div class="vd"></div></div>
+<div class="q" data-note="à + les = aux">Vous jouez <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>à la</option><option>au</option><option>aux</option></select></span> cartes.<div class="vd"></div></div>
+<div class="q" data-note="de + le = du">Tu fais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du"><option value="">—</option><option>de l'</option><option>de la</option><option>du</option></select></span> ski en hiver.<div class="vd"></div></div>
+<div class="q" data-note="de + la">Nous faisons <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de la"><option value="">—</option><option>de l'</option><option>de la</option><option>du</option></select></span> natation le mardi.<div class="vd"></div></div>
+<div class="q" data-note="devant une voyelle&amp;nbsp;: de l'">On fait <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de l'"><option value="">—</option><option>du</option><option>de l'</option><option>de la</option></select></span> escalade ensemble.<div class="vd"></div></div>
+<div class="q" data-note="jouer de + le = du">Elle joue <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du"><option value="">—</option><option>du</option><option>de la</option><option>de l'</option></select></span> piano depuis dix ans.<div class="vd"></div></div>
+<div class="q" data-note="jouer de + la">Je joue <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de la"><option value="">—</option><option>du</option><option>de l'</option><option>de la</option></select></span> trompette.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bB" data-t="k110" type="button">Vérifier</button><button class="btn" data-reset="bB" data-t="k111" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -475,12 +488,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>veux</span><span>veut</span><span>voulons</span><span>veulent</span><span>peux</span><span>pouvez</span></div>
 <div class="card" data-bloc="" id="bD">
 <div class="liste">
-<div class="q" data-note="je veux">Je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="veux" size="6" spellcheck="false" type="text"/></span> aller à la montagne cet hiver.<div class="vd"></div></div>
-<div class="q" data-note="il veut">Mon mari <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="veut" size="6" spellcheck="false" type="text"/></span> changer de voiture.<div class="vd"></div></div>
-<div class="q" data-note="nous voulons">Nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="voulons" size="8" spellcheck="false" type="text"/></span> changer d'appartement.<div class="vd"></div></div>
-<div class="q" data-note="elles veulent">Mes filles <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="veulent" size="8" spellcheck="false" type="text"/></span> aller à Paris au printemps.<div class="vd"></div></div>
-<div class="q" data-note="je peux">Est-ce que je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="peux" size="6" spellcheck="false" type="text"/></span> essayer cette robe ?<div class="vd"></div></div>
-<div class="q" data-note="vous pouvez">Est-ce que vous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="pouvez" size="7" spellcheck="false" type="text"/></span> m'aider ?<div class="vd"></div></div>
+<div class="q" data-note="je veux">Je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="veux"><option value="">—</option><option>veux</option><option>veut</option><option>veulent</option></select></span> aller à la montagne cet hiver.<div class="vd"></div></div>
+<div class="q" data-note="il veut">Mon mari <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="veut"><option value="">—</option><option>veut</option><option>veulent</option><option>voulons</option></select></span> changer de voiture.<div class="vd"></div></div>
+<div class="q" data-note="nous voulons">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="voulons"><option value="">—</option><option>veut</option><option>veulent</option><option>voulons</option></select></span> changer d'appartement.<div class="vd"></div></div>
+<div class="q" data-note="elles veulent">Mes filles <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="veulent"><option value="">—</option><option>veut</option><option>veulent</option><option>voulons</option></select></span> aller à Paris au printemps.<div class="vd"></div></div>
+<div class="q" data-note="je peux">Est-ce que je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="peux"><option value="">—</option><option>peut</option><option>peuvent</option><option>peux</option></select></span> essayer cette robe ?<div class="vd"></div></div>
+<div class="q" data-note="vous pouvez">Est-ce que vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pouvez"><option value="">—</option><option>pouvez</option><option>peut</option><option>peuvent</option></select></span> m'aider ?<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" data-t="k114" type="button">Vérifier</button><button class="btn" data-reset="bD" data-t="k115" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -489,14 +502,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="pastille"><span>fais du</span><span>joue au</span><span>jouons aux</span><span>faisons de la</span><span>joue de la</span><span>joue de l'</span><span>fais de la</span><span>joue au ping-pong</span></div>
 <div class="card" data-bloc="" id="bE">
 <div class="liste">
-<div class="q" data-note="faire du vélo">Chère Mamie, le matin, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fais du" size="8" spellcheck="false" type="text"/></span> vélo avec mon cousin.<div class="vd"></div></div>
-<div class="q" data-note="jouer au basket">Après, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="joue au" size="8" spellcheck="false" type="text"/></span> basket sur la place du village.<div class="vd"></div></div>
-<div class="q" data-note="jouer au ping-pong">Quand il pleut, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="joue au ping-pong" size="18" spellcheck="false" type="text"/></span> dans le garage.<div class="vd"></div></div>
-<div class="q" data-note="jouer aux dominos">Et le soir, nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="jouons aux" size="11" spellcheck="false" type="text"/></span> dominos.<div class="vd"></div></div>
-<div class="q" data-note="faire de la natation">Le jeudi, nous <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="faisons de la" size="14" spellcheck="false" type="text"/></span> natation au lac.<div class="vd"></div></div>
-<div class="q" data-note="jouer de la trompette">Quelquefois mon cousin <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="joue de la" size="11" spellcheck="false" type="text"/></span> trompette !<div class="vd"></div></div>
-<div class="q" data-note="jouer de l'accordéon (voyelle)">Tonton <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="joue de l'" size="10" spellcheck="false" type="text"/></span> accordéon le dimanche.<div class="vd"></div></div>
-<div class="q" data-note="faire de la guitare">Et moi, je <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="fais de la" size="11" spellcheck="false" type="text"/></span> guitare. C'est rigolo !<div class="vd"></div></div>
+<div class="q" data-note="faire du vélo">Chère Mamie, le matin, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fais du"><option value="">—</option><option>joue au</option><option>du piano</option><option>fais du</option></select></span> vélo avec mon cousin.<div class="vd"></div></div>
+<div class="q" data-note="jouer au basket">Après, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="joue au"><option value="">—</option><option>fais du</option><option>du piano</option><option>joue au</option></select></span> basket sur la place du village.<div class="vd"></div></div>
+<div class="q" data-note="jouer au ping-pong">Quand il pleut, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="joue au ping-pong"><option value="">—</option><option>joue de l'</option><option>joue au ping-pong</option><option>de la natation</option></select></span> dans le garage.<div class="vd"></div></div>
+<div class="q" data-note="jouer aux dominos">Et le soir, nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="jouons aux"><option value="">—</option><option>au football</option><option>jouons aux</option><option>du piano</option></select></span> dominos.<div class="vd"></div></div>
+<div class="q" data-note="faire de la natation">Le jeudi, nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faisons de la"><option value="">—</option><option>faisons de la</option><option>de la natation</option><option>fais de la</option></select></span> natation au lac.<div class="vd"></div></div>
+<div class="q" data-note="jouer de la trompette">Quelquefois mon cousin <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="joue de la"><option value="">—</option><option>fais de la</option><option>faisons de la</option><option>joue de la</option></select></span> trompette !<div class="vd"></div></div>
+<div class="q" data-note="jouer de l'accordéon (voyelle)">Tonton <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="joue de l'"><option value="">—</option><option>joue au ping-pong</option><option>fais de la</option><option>joue de l'</option></select></span> accordéon le dimanche.<div class="vd"></div></div>
+<div class="q" data-note="faire de la guitare">Et moi, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fais de la"><option value="">—</option><option>joue de la</option><option>faisons de la</option><option>fais de la</option></select></span> guitare. C'est rigolo !<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" data-t="k116" type="button">Vérifier</button><button class="btn" data-reset="bE" data-t="k117" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -532,12 +545,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead" data-t="k025">6 points · Écris l'expression que tu entends.</p>
 <div class="dictee"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card-2)"><span style="font:800 .68rem/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--rouge);margin-right:2px">Les réponses possibles</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">au football</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">de la natation</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">dois</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">du piano</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">faites</span><span style="font:600 .92rem/1 var(--sans);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:6px 11px;color:var(--text)">veux</span></div><div class="card" data-bloc="" id="bH">
 <div class="liste">
-<div class="q" data-note="jouer au football"><button class="audio" data-say="Je joue au football." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="au football" size="13" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="faire de la natation"><button class="audio" data-say="Nous faisons de la natation." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="de la natation" size="16" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="jouer du piano"><button class="audio" data-say="Elle joue du piano." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="du piano" size="10" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="je veux"><button class="audio" data-say="Je veux apprendre le surf." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="veux" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="tu dois"><button class="audio" data-say="Tu dois travailler samedi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="dois" size="6" spellcheck="false" type="text"/></span><div class="vd"></div></div>
-<div class="q" data-note="vous faites"><button class="audio" data-say="Vous faites de l'escalade." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><input autocomplete="off" data-a="faites" size="8" spellcheck="false" type="text"/></span><div class="vd"></div></div>
+<div class="q" data-note="jouer au football"><button class="audio" data-say="Je joue au football." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="au football"><option value="">—</option><option>jouons aux</option><option>du piano</option><option>au football</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="faire de la natation"><button class="audio" data-say="Nous faisons de la natation." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="de la natation"><option value="">—</option><option>faisons de la</option><option>de la natation</option><option>fais de la</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="jouer du piano"><button class="audio" data-say="Elle joue du piano." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="du piano"><option value="">—</option><option>joue au</option><option>fais du</option><option>du piano</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="je veux"><button class="audio" data-say="Je veux apprendre le surf." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="veux"><option value="">—</option><option>veux</option><option>veut</option><option>veulent</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="tu dois"><button class="audio" data-say="Tu dois travailler samedi." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dois"><option value="">—</option><option>doit</option><option>doivent</option><option>dois</option></select></span><div class="vd"></div></div>
+<div class="q" data-note="vous faites"><button class="audio" data-say="Vous faites de l'escalade." style="width:auto;height:auto;border-radius:99px;padding:4px 12px;font-size:.82rem" type="button">🔈 Écouter</button> → <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faites"><option value="">—</option><option>font</option><option>faites</option><option>fais</option></select></span><div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bH" data-t="k122" type="button">Vérifier</button><button class="btn" data-reset="bH" data-t="k123" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div></div>
@@ -704,6 +717,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -715,7 +738,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -790,6 +813,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -801,7 +825,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1328,7 +1352,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
