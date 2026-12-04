@@ -812,11 +812,23 @@
     });
   }
 
+  /* Les leçons venues des artifacts portent leur propre moteur de traduction
+     (window.__appliquer, dictionnaire window.__I18N_DATA) : il ne connaît que
+     son sélecteur à lui. Sans ce pont, le sélecteur 🌐 ne traduisait que le
+     décor et le corps de la leçon restait en français. */
+  function pontArtifact() {
+    if (typeof window.__appliquer !== 'function') return;
+    try { if (window.__langue && window.__langue() === lang) return; } catch (e) { /* on applique quand même */ }
+    try { window.__appliquer(lang); } catch (e) { return; }
+    try { localStorage.setItem('kl_langue', lang); } catch (e) { /* ignore */ }
+  }
+
   function setLang(code) {
     if (!LANGS.some(function (l) { return l.code === code; })) return;
     lang = code;
     try { localStorage.setItem(STORE, code); } catch (e) { /* ignore */ }
     apply();
+    pontArtifact();
   }
 
   /* ---------- API ---------- */
@@ -851,7 +863,10 @@
   function boot() {
     buildSwitch();
     apply();
+    pontArtifact();
     startObserver();
+    /* le moteur de la leçon se met en route après nous sur certaines pages */
+    window.addEventListener('load', pontArtifact);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

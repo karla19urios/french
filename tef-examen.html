@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:.875rem -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
-<link rel="stylesheet" href="assets/typography.css?v=3">
+<link rel="stylesheet" href="assets/typography.css?v=4">
 <script src="assets/tts.js?v=5"></script>
 </head><body>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
@@ -155,7 +155,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,B
 .hero h1{font-size:clamp(1.9rem,5vw,2.9rem);margin:.9rem 0 .4rem;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 .hero p{color:var(--muted);margin:0 auto;max-width:64ch;font-size:1.02rem}
 nav.toc{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem}
-nav.toc a{text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--card);border-radius:999px;padding:.4rem .85rem;font-size:.84rem;font-weight:700;transition:all .15s ease}
+nav.toc a{text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--card);border-radius:999px;padding:.4rem .85rem;font-size:.84rem;font-weight:700;transition:all .15s ease;flex-wrap:wrap;overflow-wrap:anywhere;}
 nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
 
 section{margin-top:3rem}
@@ -192,7 +192,10 @@ section{margin-top:3rem}
 .slot-h b{font-size:.92rem;display:flex;align-items:center;gap:.5rem}
 .slot-h .k{width:22px;height:22px;border-radius:50%;background:var(--bleu);color:#fff;font-size:.72rem;font-weight:900;display:grid;place-items:center;flex:0 0 22px}
 .fcard.b .slot-h .k{background:var(--rouge)}
-.slot-h .ex{font-size:.82rem;color:var(--muted);font-style:italic;flex:1;text-align:right}
+.slot-h .ex{font-size:.82rem;color:var(--muted);font-style:italic;flex:1 1 14rem;min-width:0;text-align:right}
+/* sur un téléphone, l'exemple ne se laisse pas écraser en colonne d'une lettre :
+   il descend sur sa propre ligne, sous le titre. */
+@media (max-width:560px){.slot-h .ex{flex:1 1 100%;order:3;text-align:left;margin-top:2px}}
 .slot-h .tg{font-size:.75rem;color:var(--muted);font-weight:700}
 .bank{display:none;margin-top:.6rem;display:none;flex-wrap:wrap;gap:6px}
 .slot.open .bank{display:flex}
