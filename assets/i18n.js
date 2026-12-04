@@ -56,6 +56,10 @@
     "🔊 Listen": { es: "🔊 Escuchar", fr: "🔊 Écouter" },
     "🔊 Read it aloud": { es: "🔊 Leer en voz alta", fr: "🔊 Lire à voix haute" },
     "Vérifier": { es: "Comprobar", en: "Check" },
+
+    /* el texto de una escucha se enseña sólo cuando el alumno lo pide */
+    "\uD83D\uDC41\uFE0F Voir le texte": { es: "\uD83D\uDC41\uFE0F Ver el texto", en: "\uD83D\uDC41\uFE0F Show the text", de: "\uD83D\uDC41\uFE0F Text anzeigen", ko: "\uD83D\uDC41\uFE0F 글 보기", zh: "\uD83D\uDC41\uFE0F 显示文本" },
+    "\uD83D\uDE48 Cacher le texte": { es: "\uD83D\uDE48 Ocultar el texto", en: "\uD83D\uDE48 Hide the text", de: "\uD83D\uDE48 Text ausblenden", ko: "\uD83D\uDE48 글 숨기기", zh: "\uD83D\uDE48 隐藏文本" },
     "Voir les réponses": { es: "Ver las respuestas", en: "Show answers" },
     "Recommencer": { es: "Empezar de nuevo", en: "Start over" },
 

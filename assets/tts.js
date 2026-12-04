@@ -36,6 +36,29 @@
   }
   window.__ttsKey = function(t){ return cyrb53(norm(t)); };
 
+  // ¿hay MP3 para este texto? true / false / null mientras el manifiesto no ha llegado.
+  // Los lectores de las lecciones lo preguntan: con MP3 leen de una vez, sin MP3 leen
+  // frase por frase, porque la voz del navegador corta los textos largos.
+  window.__ttsHas = function(t){
+    if(!manifest) return null;
+    var k = cyrb53(norm(t));
+    return !!manifest[k];
+  };
+
+  // Apunta un texto largo como «recién oído», para que al pedir un trozo del final
+  // suene el MP3 desde ese punto y no la voz del navegador. Los lectores de las
+  // lecciones lo llaman cuando el alumno pincha en la barra sin haber dado antes al play.
+  window.__ttsPrime = function(t){
+    t = norm(t);
+    if(!t || !manifest) return false;
+    var key = cyrb53(t);
+    if(!manifest[key]) return false;
+    recent = recent.filter(function(x){ return x.t !== t; });
+    recent.unshift({t: t, k: key});
+    recent.length = Math.min(recent.length, 8);
+    return true;
+  };
+
   var proto = Object.getPrototypeOf(ss);
   function nativeGet(name){ var d = Object.getOwnPropertyDescriptor(proto, name); return d && d.get ? d.get.call(ss) : false; }
   var nativeSpeak = proto.speak.bind(ss), nativeCancel = proto.cancel.bind(ss),
