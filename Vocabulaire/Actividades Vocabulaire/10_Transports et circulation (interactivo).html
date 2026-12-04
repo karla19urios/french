@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -525,14 +538,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le mot. Pense à l'article.</p>
 <div class="card" id="bC" data-bloc>
 <div class="liste">
-<div class="q" data-note="les passagers">Ce sont les voyageurs qui prennent l'avion ou le bateau&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="les passagers|des passagers" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une escale">C'est une étape dans un vol qui n'est pas direct&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une escale|l&#x27;escale" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un paquebot">C'est un grand bateau permettant de faire une croisière de luxe&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un paquebot|le paquebot" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un vol">C'est le nom d'un déplacement en avion&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un vol|le vol" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un ticket (= un titre de transport)">C'est ce qu'il faut acheter pour avoir le droit de monter dans le bus&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un ticket|un titre de transport|le ticket" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le permis de conduire">C'est le document officiel sans lequel on ne peut pas conduire&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le permis de conduire|un permis de conduire" size="18" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une station-service">C'est là qu'on s'arrête pour prendre de l'essence&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une station-service|la station-service|une station service" size="17" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un casque">C'est ce qu'il est obligatoire de porter sur la tête à moto&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un casque|le casque" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="les passagers">Ce sont les voyageurs qui prennent l'avion ou le bateau&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="les passagers|des passagers"><option value="">—</option><option>les passagers</option><option>un paquebot</option><option>une escale</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une escale">C'est une étape dans un vol qui n'est pas direct&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une escale|l&#x27;escale"><option value="">—</option><option>un casque</option><option>une escale</option><option>un ticket</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un paquebot">C'est un grand bateau permettant de faire une croisière de luxe&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un paquebot|le paquebot"><option value="">—</option><option>un paquebot</option><option>une escale</option><option>les passagers</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un vol">C'est le nom d'un déplacement en avion&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un vol|le vol"><option value="">—</option><option>un vol</option><option>un ticket</option><option>un casque</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un ticket (= un titre de transport)">C'est ce qu'il faut acheter pour avoir le droit de monter dans le bus&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un ticket|un titre de transport|le ticket"><option value="">—</option><option>un casque</option><option>une escale</option><option>un ticket</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le permis de conduire">C'est le document officiel sans lequel on ne peut pas conduire&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le permis de conduire|un permis de conduire"><option value="">—</option><option>les passagers</option><option>un paquebot</option><option>le permis de conduire</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une station-service">C'est là qu'on s'arrête pour prendre de l'essence&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une station-service|la station-service|une station service"><option value="">—</option><option>une station-service</option><option>les passagers</option><option>un paquebot</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un casque">C'est ce qu'il est obligatoire de porter sur la tête à moto&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un casque|le casque"><option value="">—</option><option>un casque</option><option>un ticket</option><option>une escale</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -555,14 +568,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bE" data-bloc>
 <div class="liste">
-<div class="q" data-note="reculer ≠ avancer">Roland va en arrière avec sa voiture&nbsp;: il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="recule" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="attacher / mettre sa ceinture">Hugues <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="attache|met" size="8" autocomplete="off" spellcheck="false"></span> sa ceinture de sécurité avant de démarrer.<div class="vd"></div></div>
-<div class="q" data-note="réparer">Le mécanicien <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="répare" size="8" autocomplete="off" spellcheck="false"></span> la voiture qui est en panne.<div class="vd"></div></div>
-<div class="q" data-note="freiner = appuyer sur la pédale de frein">Leïla est en voiture&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="freine" size="8" autocomplete="off" spellcheck="false"></span> pour s'arrêter devant un piéton.<div class="vd"></div></div>
-<div class="q" data-note="faire le plein">Le réservoir est vide, je dois <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="faire" size="6" autocomplete="off" spellcheck="false"></span> le plein avant de partir.<div class="vd"></div></div>
-<div class="q" data-note="accélérer ≠ ralentir">Félix est pressé&nbsp;: il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="accélère" size="9" autocomplete="off" spellcheck="false"></span> pour rouler plus vite.<div class="vd"></div></div>
-<div class="q" data-note="rentrer / mettre la voiture au garage">En arrivant chez elle, Rachel <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rentre|gare|met" size="8" autocomplete="off" spellcheck="false"></span> sa voiture dans son garage.<div class="vd"></div></div>
-<div class="q" data-note="changer de vitesse">Bénédicte <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="change" size="7" autocomplete="off" spellcheck="false"></span> de vitesse&nbsp;: elle passe en quatrième.<div class="vd"></div></div>
+<div class="q" data-note="reculer ≠ avancer">Roland va en arrière avec sa voiture&nbsp;: il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="recule"><option value="">—</option><option>répare</option><option>freine</option><option>recule</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="attacher / mettre sa ceinture">Hugues <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="attache|met"><option value="">—</option><option>attache</option><option>freine</option><option>recule</option></select></span> sa ceinture de sécurité avant de démarrer.<div class="vd"></div></div>
+<div class="q" data-note="réparer">Le mécanicien <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="répare"><option value="">—</option><option>répare</option><option>recule</option><option>freine</option></select></span> la voiture qui est en panne.<div class="vd"></div></div>
+<div class="q" data-note="freiner = appuyer sur la pédale de frein">Leïla est en voiture&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="freine"><option value="">—</option><option>freine</option><option>répare</option><option>recule</option></select></span> pour s'arrêter devant un piéton.<div class="vd"></div></div>
+<div class="q" data-note="faire le plein">Le réservoir est vide, je dois <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faire"><option value="">—</option><option>faire</option><option>répare</option><option>recule</option></select></span> le plein avant de partir.<div class="vd"></div></div>
+<div class="q" data-note="accélérer ≠ ralentir">Félix est pressé&nbsp;: il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="accélère"><option value="">—</option><option>accélère</option><option>attache</option><option>répare</option></select></span> pour rouler plus vite.<div class="vd"></div></div>
+<div class="q" data-note="rentrer / mettre la voiture au garage">En arrivant chez elle, Rachel <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rentre|gare|met"><option value="">—</option><option>rentre</option><option>rentrent</option><option>rentrons</option></select></span> sa voiture dans son garage.<div class="vd"></div></div>
+<div class="q" data-note="changer de vitesse">Bénédicte <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="change"><option value="">—</option><option>changent</option><option>changeons</option><option>change</option></select></span> de vitesse&nbsp;: elle passe en quatrième.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -570,34 +583,34 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Complète les deux scènes, puis écoute-les.</p>
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#9992;&#65039; Comptoir d'enregistrement &middot; 6 h 15</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">Bonjour, votre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="billet" size="8" autocomplete="off" spellcheck="false"></span> et une pièce d'identité, s'il vous plaît.</span></div>
-<div class="rep"><span class="qui">Mme Da Silva</span><span class="dit">Voilà. C'est bien un vol <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="direct" size="8" autocomplete="off" spellcheck="false"></span> pour Lisbonne&nbsp;?</span></div>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">Non, madame&nbsp;: vous avez une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="escale" size="8" autocomplete="off" spellcheck="false"></span> de cinquante minutes à Madrid.</span></div>
-<div class="rep"><span class="qui">Mme Da Silva</span><span class="dit">Ah. Et l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="embarquement" size="13" autocomplete="off" spellcheck="false"></span> est à quelle heure&nbsp;?</span></div>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">À sept heures dix, porte C. L'avion <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="décolle" size="9" autocomplete="off" spellcheck="false"></span> à sept heures quarante.</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">Bonjour, votre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="billet"><option value="">—</option><option>escale</option><option>billet</option><option>direct</option></select></span> et une pièce d'identité, s'il vous plaît.</span></div>
+<div class="rep"><span class="qui">Mme Da Silva</span><span class="dit">Voilà. C'est bien un vol <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="direct"><option value="">—</option><option>escale</option><option>direct</option><option>billet</option></select></span> pour Lisbonne&nbsp;?</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">Non, madame&nbsp;: vous avez une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="escale"><option value="">—</option><option>billet</option><option>direct</option><option>escale</option></select></span> de cinquante minutes à Madrid.</span></div>
+<div class="rep"><span class="qui">Mme Da Silva</span><span class="dit">Ah. Et l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="embarquement"><option value="">—</option><option>prochaine</option><option>décolle</option><option>embarquement</option></select></span> est à quelle heure&nbsp;?</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">À sept heures dix, porte C. L'avion <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="décolle"><option value="">—</option><option>changer</option><option>décolle</option><option>escale</option></select></span> à sept heures quarante.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, votre billet et une pièce d'identité, s'il vous plaît. Voilà. C'est bien un vol direct pour Lisbonne ? Non, madame : vous avez une escale de cinquante minutes à Madrid. Ah. Et l'embarquement est à quelle heure ? À sept heures dix, porte C. L'avion décolle à sept heures quarante." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#128647; Ligne 6, 18 h 40 &middot; le métro est plein</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Une passagère</span><span class="dit">Pardon, vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="descendez" size="10" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Un passager</span><span class="dit">Oui, je descends à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="prochaine" size="10" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Une passagère</span><span class="dit">Pardon, vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="descendez"><option value="">—</option><option>descendez</option><option>descend</option><option>descendent</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Un passager</span><span class="dit">Oui, je descends à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="prochaine"><option value="">—</option><option>prochaine</option><option>décolle</option><option>changer</option></select></span>.</span></div>
 <div class="rep"><span class="qui">Une passagère</span><span class="dit">Merci. Je cherche Bercy&nbsp;: c'est direct&nbsp;?</span></div>
-<div class="rep"><span class="qui">Un passager</span><span class="dit">Non, il faut <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="changer" size="8" autocomplete="off" spellcheck="false"></span> à Nation.</span></div>
+<div class="rep"><span class="qui">Un passager</span><span class="dit">Non, il faut <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="changer"><option value="">—</option><option>décolle</option><option>changer</option><option>escale</option></select></span> à Nation.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Pardon, vous descendez ? Oui, je descends à la prochaine. Merci. Je cherche Bercy : c'est direct ? Non, il faut changer à Nation." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> À la station-service, puis au garage</h2>
 <p class="lead">8 points &middot; Deux scènes de voiture.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#9981; Station-service, sur l'autoroute</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Camille</span><span class="dit">Tu peux faire le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="plein" size="7" autocomplete="off" spellcheck="false"></span> pendant que je prends un café&nbsp;?</span></div>
-<div class="rep"><span class="qui">Yassine</span><span class="dit">Oui. C'est du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="gasoil|diesel" size="8" autocomplete="off" spellcheck="false"></span> ou du sans plomb&nbsp;?</span></div>
-<div class="rep"><span class="qui">Camille</span><span class="dit">Sans plomb 95. Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réservoir" size="10" autocomplete="off" spellcheck="false"></span> est presque vide, on a fait six cents kilomètres.</span></div>
-<div class="rep"><span class="qui">Yassine</span><span class="dit">Et il faudrait vérifier les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="roues|pneus" size="7" autocomplete="off" spellcheck="false"></span> aussi, l'avant tire à droite.</span></div>
+<div class="rep"><span class="qui">Camille</span><span class="dit">Tu peux faire le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="plein"><option value="">—</option><option>roues</option><option>gasoil</option><option>plein</option></select></span> pendant que je prends un café&nbsp;?</span></div>
+<div class="rep"><span class="qui">Yassine</span><span class="dit">Oui. C'est du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="gasoil|diesel"><option value="">—</option><option>moteur</option><option>répare</option><option>gasoil</option></select></span> ou du sans plomb&nbsp;?</span></div>
+<div class="rep"><span class="qui">Camille</span><span class="dit">Sans plomb 95. Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réservoir"><option value="">—</option><option>réservoir</option><option>démarre</option><option>réviser</option></select></span> est presque vide, on a fait six cents kilomètres.</span></div>
+<div class="rep"><span class="qui">Yassine</span><span class="dit">Et il faudrait vérifier les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="roues|pneus"><option value="">—</option><option>plein</option><option>moteur</option><option>roues</option></select></span> aussi, l'avant tire à droite.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu peux faire le plein pendant que je prends un café ? Oui. C'est du gasoil ou du sans plomb ? Sans plomb 95. Le réservoir est presque vide, on a fait six cents kilomètres. Et il faudrait vérifier les roues aussi, l'avant tire à droite." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#128295; Chez le garagiste, le lendemain</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Le garagiste</span><span class="dit">Alors, qu'est-ce qui ne va pas&nbsp;?</span></div>
-<div class="rep"><span class="qui">Yassine</span><span class="dit">Elle ne <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="démarre" size="9" autocomplete="off" spellcheck="false"></span> pas le matin, quand il fait froid.</span></div>
-<div class="rep"><span class="qui">Le garagiste</span><span class="dit">Je regarde le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="moteur" size="8" autocomplete="off" spellcheck="false"></span>. Vous l'avez fait <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réviser" size="9" autocomplete="off" spellcheck="false"></span> quand, la dernière fois&nbsp;?</span></div>
+<div class="rep"><span class="qui">Yassine</span><span class="dit">Elle ne <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="démarre"><option value="">—</option><option>réviser</option><option>démarre</option><option>répare</option></select></span> pas le matin, quand il fait froid.</span></div>
+<div class="rep"><span class="qui">Le garagiste</span><span class="dit">Je regarde le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="moteur"><option value="">—</option><option>moteur</option><option>gasoil</option><option>répare</option></select></span>. Vous l'avez fait <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réviser"><option value="">—</option><option>réviser</option><option>démarre</option><option>gasoil</option></select></span> quand, la dernière fois&nbsp;?</span></div>
 <div class="rep"><span class="qui">Yassine</span><span class="dit">Il y a&hellip; deux ans. Peut-être trois.</span></div>
-<div class="rep"><span class="qui">Le garagiste</span><span class="dit">Voilà le problème. Je la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="répare" size="8" autocomplete="off" spellcheck="false"></span> et je vous appelle ce soir.</span></div>
+<div class="rep"><span class="qui">Le garagiste</span><span class="dit">Voilà le problème. Je la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="répare"><option value="">—</option><option>gasoil</option><option>moteur</option><option>répare</option></select></span> et je vous appelle ce soir.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Alors, qu'est-ce qui ne va pas ? Elle ne démarre pas le matin, quand il fait froid. Je regarde le moteur. Vous l'avez fait réviser quand, la dernière fois ? Il y a… deux ans. Peut-être trois. Voilà le problème. Je la répare et je vous appelle ce soir." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -774,6 +787,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -785,7 +808,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -860,6 +883,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -871,7 +895,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1398,7 +1422,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

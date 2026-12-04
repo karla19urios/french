@@ -388,6 +388,11 @@ footer b{color:var(--text)}
 .cloze p{margin:0 0 1rem}
 .cloze input{border:none;border-bottom:2px solid var(--rouge);background:transparent;color:var(--text);font:inherit;font-size:.97rem;font-weight:700;padding:.1rem .2rem;width:10em;text-align:center}
 .cloze input:focus{outline:none;background:var(--bleu-soft);border-radius:6px 6px 0 0}
+.cloze select{border:none;border-bottom:2px solid var(--rouge);background:transparent;color:var(--text);font:inherit;font-size:.97rem;font-weight:700;padding:.1rem .2rem;max-width:14em;cursor:pointer}
+.cloze select:focus{outline:none;background:var(--bleu-soft);border-radius:6px 6px 0 0}
+.cloze select.good{border-bottom-color:var(--vert);color:var(--vert)}
+.cloze select.bad{border-bottom-color:var(--rouge);color:var(--rouge)}
+.cloze select option{background:var(--card);color:var(--text);font-weight:400}
 .cloze input.good{border-bottom-color:var(--vert);color:var(--vert)}
 .cloze input.bad{border-bottom-color:var(--rouge);color:var(--rouge)}
 .cloze .inf{font-size:.72rem;color:var(--muted);font-weight:700}
@@ -895,16 +900,16 @@ var CE_ITEMS = [
 
 /* ---- E / I / J : textes à trous ---- */
 var CLOZE_E = [
-  "<span class='titre'>Une année à la crèche</span>Ce que j'observe cette année est fascinant. Je note tout {{|ce que}} font les enfants de deux ans : {{|ce qu'}}ils mangent, {{|ce qu'}}ils inventent, {{|ce qui}} les fait rire, {{|ce dont}} ils ont peur et {{|ce qui}} les intéresse vraiment.",
-  "Et je découvre que {{|ce que}} disent les manuels est souvent différent de {{|ce que}} je vois : c'est justement {{|ce qui}} rend ce travail passionnant."
+  "<span class='titre'>Une année à la crèche</span>Ce que j'observe cette année est fascinant. Je note tout {{|ce que|ce qui / ce dont}} font les enfants de deux ans : {{|ce qu'|ce qui / ce que}}ils mangent, {{|ce qu'|ce qui / ce que}}ils inventent, {{|ce qui|ce que / ce dont}} les fait rire, {{|ce dont|ce qui / ce que}} ils ont peur et {{|ce qui|ce que / ce dont}} les intéresse vraiment.",
+  "Et je découvre que {{|ce que|ce qui / ce dont}} disent les manuels est souvent différent de {{|ce que|ce qui / ce dont}} je vois : c'est justement {{|ce qui|ce que / ce dont}} rend ce travail passionnant."
 ];
 var CLOZE_I = [
-  "<span class='titre'>Tout va mal</span>La rue dans {{|laquelle}} j'habite est bruyante. L'immeuble dans {{|lequel}} je vis est très vieux. Les voisins avec {{|lesquels}} je partage le palier ne disent jamais bonjour.",
-  "La société pour {{|laquelle}} je travaille ne paie pas bien. Les réunions {{à|auxquelles}} j'assiste ne servent à rien. Et la machine à café à côté de {{|laquelle}} tout le monde discute est en panne depuis janvier."
+  "<span class='titre'>Tout va mal</span>La rue dans {{|laquelle|lesquels / lequel}} j'habite est bruyante. L'immeuble dans {{|lequel|laquelle / lesquels}} je vis est très vieux. Les voisins avec {{|lesquels|laquelle / lequel}} je partage le palier ne disent jamais bonjour.",
+  "La société pour {{|laquelle|lesquels / lequel}} je travaille ne paie pas bien. Les réunions {{à|auxquelles|auxquels / à lesquelles}} j'assiste ne servent à rien. Et la machine à café à côté de {{|laquelle|lesquels / lequel}} tout le monde discute est en panne depuis janvier."
 ];
 var CLOZE_J = [
-  "<span class='titre'>Chère Daisy</span>Je ne comprends pas la raison {{pour|pour laquelle}} tu as refusé mon invitation. Les amis {{chez|chez qui / chez lesquels}} je vais passer le week-end sont charmants, et la maison {{dans|dans laquelle}} ils habitent est magnifique.",
-  "Il y a aussi deux musiciens {{avec|avec qui / avec lesquels}} tu pourrais parler toute la nuit, et la fête {{à|à laquelle}} ils participent chaque été est inoubliable. Sans compter le lac {{près de|près duquel}} nous irons nous baigner. Alors viens, je t'en prie ! — Benoît"
+  "<span class='titre'>Chère Daisy</span>Je ne comprends pas la raison {{pour|pour laquelle|pour lequel / pour lesquelles}} tu as refusé mon invitation. Les amis {{chez|chez qui / chez lesquels|chez laquelle / chez quoi}} je vais passer le week-end sont charmants, et la maison {{dans|dans laquelle|dans lequel / dans lesquelles}} ils habitent est magnifique.",
+  "Il y a aussi deux musiciens {{avec|avec qui / avec lesquels|avec laquelle / avec quoi}} tu pourrais parler toute la nuit, et la fête {{à|à laquelle|auquel / à lequel}} ils participent chaque été est inoubliable. Sans compter le lac {{près de|près duquel|près de laquelle / près de lequel}} nous irons nous baigner. Alors viens, je t'en prie ! — Benoît"
 ];
 
 /* ---- F : mise en relief ---- */
@@ -1261,10 +1266,20 @@ document.getElementById('oL').addEventListener('click', function(e){
 function buildCloze(hostId, texts, key){
   var n = 0;
   document.getElementById(hostId).innerHTML = texts.map(function(t){
-    return '<p>' + t.replace(/\{\{([^|]*)\|([^}]+)\}\}/g, function(m, inf, rep){
+    return '<p>' + t.replace(/\{\{([^|{}]*)\|([^|{}]+)(?:\|([^{}]+))?\}\}/g, function(m, inf, rep, mal){
       n++;
-      return (inf ? '<span class="inf">(' + esc(inf) + ')</span> ' : '')
-        + '<input type="text" data-a="' + esc(rep) + '" autocomplete="off" spellcheck="false" aria-label="trou ' + n + '">';
+      var pista = inf ? '<span class="inf">(' + esc(inf) + ')</span> ' : '';
+      var falsas = (mal || '').split('/').map(function(s){ return s.trim(); }).filter(Boolean);
+      if(!falsas.length){
+        return pista + '<input type="text" data-a="' + esc(rep) + '" autocomplete="off" spellcheck="false" aria-label="trou ' + n + '">';
+      }
+      /* se elige, no se adivina: la buena pasa por las tres posiciones por turnos */
+      var ops = falsas.slice();
+      ops.splice(n % (falsas.length + 1), 0, rep.split('/')[0].trim());
+      return pista + '<select class="pick" data-a="' + esc(rep) + '" aria-label="trou ' + n + '">'
+        + '<option value="">&mdash;</option>'
+        + ops.map(function(o){ return '<option>' + esc(o) + '</option>'; }).join('')
+        + '</select>';
     }) + '</p>';
   }).join('');
   TOTALS[key] = n;
@@ -1273,7 +1288,7 @@ function buildCloze(hostId, texts, key){
 }
 function gradeCloze(hostId, key, reveal){
   var ok = 0, tot = 0;
-  document.querySelectorAll('#' + hostId + ' input').forEach(function(inp){
+  document.querySelectorAll('#' + hostId + ' input, #' + hostId + ' select').forEach(function(inp){
     tot++;
     var alts = inp.getAttribute('data-a').split('/').map(function(x){ return norm(x); });
     var good = alts.indexOf(norm(inp.value)) >= 0;

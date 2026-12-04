@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -534,7 +547,7 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <h2 class="sec" id="exD"><span class="n">4</span> Le message du répondeur</h2>
 <p class="lead">8 points &middot; Complète l'annonce, puis écoute-la.</p>
 <div class="card" id="bD" data-bloc>
-<div class="dial"><div class="lieu">&#128172; Annonce du répondeur</div><div class="dial-txt" hidden><div class="rep"><span class="qui">&nbsp;</span><span class="dit">«&nbsp;Bonjour, vous êtes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bien" size="6" autocomplete="off" spellcheck="false"></span> chez Hélène et Éric Foster. Nous sommes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="absents" size="9" autocomplete="off" spellcheck="false"></span> pour le moment, mais vous pouvez nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="laisser" size="9" autocomplete="off" spellcheck="false"></span> un message après le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bip" size="5" autocomplete="off" spellcheck="false"></span>. N'oubliez pas de donner vos <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="coordonnées" size="12" autocomplete="off" spellcheck="false"></span>&nbsp;: votre nom et votre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="numéro" size="8" autocomplete="off" spellcheck="false"></span> de téléphone. Nous vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rappellerons" size="13" autocomplete="off" spellcheck="false"></span> dès que <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="possible" size="9" autocomplete="off" spellcheck="false"></span>. Merci, à bientôt&nbsp;!&nbsp;»</span></div></div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, vous êtes bien chez Hélène et Éric Foster. Nous sommes absents pour le moment, mais vous pouvez nous laisser un message après le bip. N'oubliez pas de donner vos coordonnées : votre nom et votre numéro de téléphone. Nous vous rappellerons dès que possible. Merci, à bientôt !" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter l'annonce</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
+<div class="dial"><div class="lieu">&#128172; Annonce du répondeur</div><div class="dial-txt" hidden><div class="rep"><span class="qui">&nbsp;</span><span class="dit">«&nbsp;Bonjour, vous êtes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bien"><option value="">—</option><option>laisser</option><option>absents</option><option>bien</option></select></span> chez Hélène et Éric Foster. Nous sommes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="absents"><option value="">—</option><option>absents</option><option>laisser</option><option>possible</option></select></span> pour le moment, mais vous pouvez nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="laisser"><option value="">—</option><option>absents</option><option>possible</option><option>laisser</option></select></span> un message après le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bip"><option value="">—</option><option>numéro</option><option>bip</option><option>possible</option></select></span>. N'oubliez pas de donner vos <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="coordonnées"><option value="">—</option><option>possible</option><option>numéro</option><option>coordonnées</option></select></span>&nbsp;: votre nom et votre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="numéro"><option value="">—</option><option>possible</option><option>bip</option><option>numéro</option></select></span> de téléphone. Nous vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rappellerons"><option value="">—</option><option>possible</option><option>absents</option><option>rappellerons</option></select></span> dès que <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="possible"><option value="">—</option><option>laisser</option><option>absents</option><option>possible</option></select></span>. Merci, à bientôt&nbsp;!&nbsp;»</span></div></div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, vous êtes bien chez Hélène et Éric Foster. Nous sommes absents pour le moment, mais vous pouvez nous laisser un message après le bip. N'oubliez pas de donner vos coordonnées : votre nom et votre numéro de téléphone. Nous vous rappellerons dès que possible. Merci, à bientôt !" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter l'annonce</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exE"><span class="n">5</span> Vrai ou faux&nbsp;? « Vous dites&hellip; »</h2>
 <p class="lead">8 points &middot; Le sens exact des formules.</p>
@@ -556,28 +569,28 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128222; Standard d'une entreprise &middot; 10 h 15</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">La standardiste</span><span class="dit">Cabinet Lefort, bonjour&nbsp;!</span></div>
-<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Bonjour, <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pourrais-je|puis-je" size="11" autocomplete="off" spellcheck="false"></span> parler à monsieur Baudoin, s'il vous plaît&nbsp;?</span></div>
-<div class="rep"><span class="qui">La standardiste</span><span class="dit">C'est de la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="part" size="6" autocomplete="off" spellcheck="false"></span> de qui&nbsp;?</span></div>
+<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Bonjour, <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pourrais-je|puis-je"><option value="">—</option><option>pourrais-je</option><option>rappellerai</option><option>coordonnées</option></select></span> parler à monsieur Baudoin, s'il vous plaît&nbsp;?</span></div>
+<div class="rep"><span class="qui">La standardiste</span><span class="dit">C'est de la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="part"><option value="">—</option><option>ligne</option><option>message</option><option>part</option></select></span> de qui&nbsp;?</span></div>
 <div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">De la part de Manon Gaubert.</span></div>
-<div class="rep"><span class="qui">La standardiste</span><span class="dit">Un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="instant" size="9" autocomplete="off" spellcheck="false"></span>, s'il vous plaît&hellip; Il est en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ligne" size="7" autocomplete="off" spellcheck="false"></span>, vous patientez&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Non merci, je le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rappellerai" size="12" autocomplete="off" spellcheck="false"></span> plus tard.</span></div>
-<div class="rep"><span class="qui">La standardiste</span><span class="dit">Ou je peux prendre un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="message" size="9" autocomplete="off" spellcheck="false"></span>, si vous voulez.</span></div>
-<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Volontiers. Demandez-lui de me rappeler&nbsp;; il a mes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="coordonnées" size="12" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">La standardiste</span><span class="dit">Très bien, je lui <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="transmettrai" size="13" autocomplete="off" spellcheck="false"></span> votre message. Au revoir, madame.</span></div>
+<div class="rep"><span class="qui">La standardiste</span><span class="dit">Un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="instant"><option value="">—</option><option>message</option><option>ligne</option><option>instant</option></select></span>, s'il vous plaît&hellip; Il est en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ligne"><option value="">—</option><option>instant</option><option>message</option><option>ligne</option></select></span>, vous patientez&nbsp;?</span></div>
+<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Non merci, je le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rappellerai"><option value="">—</option><option>rappellerai</option><option>coordonnées</option><option>message</option></select></span> plus tard.</span></div>
+<div class="rep"><span class="qui">La standardiste</span><span class="dit">Ou je peux prendre un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="message"><option value="">—</option><option>instant</option><option>message</option><option>ligne</option></select></span>, si vous voulez.</span></div>
+<div class="rep"><span class="qui">Mme Gaubert</span><span class="dit">Volontiers. Demandez-lui de me rappeler&nbsp;; il a mes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="coordonnées"><option value="">—</option><option>rappellerai</option><option>message</option><option>coordonnées</option></select></span>.</span></div>
+<div class="rep"><span class="qui">La standardiste</span><span class="dit">Très bien, je lui <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="transmettrai"><option value="">—</option><option>transmettrai</option><option>ligne</option><option>pourrais-je</option></select></span> votre message. Au revoir, madame.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Cabinet Lefort, bonjour ! Bonjour, pourrais-je parler à monsieur Baudoin, s'il vous plaît ? C'est de la part de qui ? De la part de Manon Gaubert. Un instant, s'il vous plaît… Il est en ligne, vous patientez ? Non merci, je le rappellerai plus tard. Ou je peux prendre un message, si vous voulez. Volontiers. Demandez-lui de me rappeler ; il a mes coordonnées. Très bien, je lui transmettrai votre message. Au revoir, madame." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Une invitation qui se complique</h2>
 <p class="lead">8 points &middot; Deux conversations entre amis.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#127909; Mercredi, par téléphone</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Karine</span><span class="dit">Tu es <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="libre" size="7" autocomplete="off" spellcheck="false"></span> vendredi soir&nbsp;? On va au cinéma.</span></div>
-<div class="rep"><span class="qui">Julien</span><span class="dit">Ah, ça tombe <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bien" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;! Je n'ai rien de prévu. Je veux <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bien" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;!</span></div>
-<div class="rep"><span class="qui">Karine</span><span class="dit">Super. Et samedi, ça te <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dirait" size="8" autocomplete="off" spellcheck="false"></span> de faire une promenade en forêt&nbsp;?</span></div>
-<div class="rep"><span class="qui">Julien</span><span class="dit">Samedi, je suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pris" size="6" autocomplete="off" spellcheck="false"></span>, désolé. Ce sera pour une autre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fois" size="6" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Karine</span><span class="dit">Tu es <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="libre"><option value="">—</option><option>pris</option><option>libre</option><option>bien</option></select></span> vendredi soir&nbsp;? On va au cinéma.</span></div>
+<div class="rep"><span class="qui">Julien</span><span class="dit">Ah, ça tombe <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bien"><option value="">—</option><option>bien</option><option>pris</option><option>fois</option></select></span>&nbsp;! Je n'ai rien de prévu. Je veux <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bien"><option value="">—</option><option>fois</option><option>pris</option><option>bien</option></select></span>&nbsp;!</span></div>
+<div class="rep"><span class="qui">Karine</span><span class="dit">Super. Et samedi, ça te <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dirait"><option value="">—</option><option>dirait</option><option>diraient</option><option>dirais</option></select></span> de faire une promenade en forêt&nbsp;?</span></div>
+<div class="rep"><span class="qui">Julien</span><span class="dit">Samedi, je suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pris"><option value="">—</option><option>prendre</option><option>pris</option><option>prend</option></select></span>, désolé. Ce sera pour une autre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fois"><option value="">—</option><option>pris</option><option>fois</option><option>bien</option></select></span>.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu es libre vendredi soir ? On va au cinéma. Ah, ça tombe bien ! Je n'ai rien de prévu. Je veux bien ! Super. Et samedi, ça te dirait de faire une promenade en forêt ? Samedi, je suis pris, désolé. Ce sera pour une autre fois." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#128546; Vendredi, devant le cinéma</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Karine</span><span class="dit">Mauvaise nouvelle&nbsp;: il n'y a plus de place, c'est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="complet" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Julien</span><span class="dit">Oh&hellip; Tant <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pis" size="5" autocomplete="off" spellcheck="false"></span>&nbsp;! Ce sera pour la prochaine fois.</span></div>
+<div class="rep"><span class="qui">Karine</span><span class="dit">Mauvaise nouvelle&nbsp;: il n'y a plus de place, c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="complet"><option value="">—</option><option>complet</option><option>libre</option><option>fois</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Julien</span><span class="dit">Oh&hellip; Tant <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pis"><option value="">—</option><option>pire que</option><option>pire</option><option>pis</option></select></span>&nbsp;! Ce sera pour la prochaine fois.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Mauvaise nouvelle : il n'y a plus de place, c'est complet. Oh… Tant pis ! Ce sera pour la prochaine fois." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Que réponds-tu&nbsp;?</h2>
@@ -755,6 +768,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -766,7 +789,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -841,6 +864,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -852,7 +876,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1379,7 +1403,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

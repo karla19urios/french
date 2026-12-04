@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -566,14 +579,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bC" data-bloc>
 <div class="liste">
-<div class="q" data-note="passer son temps à + infinitif">Ma fille adore les vêtements&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="passe" size="7" autocomplete="off" spellcheck="false"></span> ses samedis à faire les magasins.<div class="vd"></div></div>
-<div class="q" data-note="se déguiser en + personnage">Pour son anniversaire, Thomas s'est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="déguisé" size="9" autocomplete="off" spellcheck="false"></span> en Martien. Personne ne l'a reconnu.<div class="vd"></div></div>
-<div class="q" data-note="battre les cartes">Est-ce que tu peux <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="battre" size="8" autocomplete="off" spellcheck="false"></span> les cartes&nbsp;? Elles ne sont pas bien mélangées.<div class="vd"></div></div>
-<div class="q" data-note="s'ennuyer">La petite Manon trouve le temps long&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="s&#x27;ennuie|s&#x27;ennuie." size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="se reposer">Le dimanche, je n'ai pas travaillé&nbsp;: je me suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="reposé|reposée" size="9" autocomplete="off" spellcheck="false"></span> toute la journée.<div class="vd"></div></div>
-<div class="q" data-note="consacrer son temps à">Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="consacre" size="9" autocomplete="off" spellcheck="false"></span> son temps libre au bricolage et au jardinage.<div class="vd"></div></div>
-<div class="q" data-note="s'entraîner">Avant chaque compétition, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="s&#x27;entraîne" size="11" autocomplete="off" spellcheck="false"></span> deux heures par jour.<div class="vd"></div></div>
-<div class="q" data-note="encourager son équipe">Les supporters <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="encouragent" size="12" autocomplete="off" spellcheck="false"></span> leur équipe du début à la fin.<div class="vd"></div></div>
+<div class="q" data-note="passer son temps à + infinitif">Ma fille adore les vêtements&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="passe"><option value="">—</option><option>passe</option><option>passent</option><option>passons</option></select></span> ses samedis à faire les magasins.<div class="vd"></div></div>
+<div class="q" data-note="se déguiser en + personnage">Pour son anniversaire, Thomas s'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="déguisé"><option value="">—</option><option>reposé</option><option>déguisé</option><option>battre</option></select></span> en Martien. Personne ne l'a reconnu.<div class="vd"></div></div>
+<div class="q" data-note="battre les cartes">Est-ce que tu peux <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="battre"><option value="">—</option><option>battre</option><option>reposé</option><option>déguisé</option></select></span> les cartes&nbsp;? Elles ne sont pas bien mélangées.<div class="vd"></div></div>
+<div class="q" data-note="s'ennuyer">La petite Manon trouve le temps long&nbsp;: elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="s&#x27;ennuie|s&#x27;ennuie."><option value="">—</option><option>s'ennuie</option><option>m'ennuie</option><option>s'ennuient</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="se reposer">Le dimanche, je n'ai pas travaillé&nbsp;: je me suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="reposé|reposée"><option value="">—</option><option>battre</option><option>déguisé</option><option>reposé</option></select></span> toute la journée.<div class="vd"></div></div>
+<div class="q" data-note="consacrer son temps à">Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="consacre"><option value="">—</option><option>déguisé</option><option>battre</option><option>consacre</option></select></span> son temps libre au bricolage et au jardinage.<div class="vd"></div></div>
+<div class="q" data-note="s'entraîner">Avant chaque compétition, elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="s&#x27;entraîne"><option value="">—</option><option>s'entraîne</option><option>m'entraîne</option><option>s'entraînent</option></select></span> deux heures par jour.<div class="vd"></div></div>
+<div class="q" data-note="encourager son équipe">Les supporters <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="encouragent"><option value="">—</option><option>encouragent</option><option>consacre</option><option>déguisé</option></select></span> leur équipe du début à la fin.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -596,12 +609,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points &middot; Six devinettes. Écris le sport.</p>
 <div class="card" id="bE" data-bloc>
 <div class="liste">
-<div class="q" data-note="le tennis">On y joue à deux, sur un court divisé par un filet, avec une raquette et une balle&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le tennis|tennis" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le football (le foot)">Onze joueurs, un ballon, un gardien de but et un arbitre qui siffle&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le football|le foot|football|foot" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le marathon">Une course de 42 kilomètres, en ville ou sur route&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le marathon|marathon" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le cyclisme — le Tour de France">Un vélo, des étapes, et chaque juillet une grande course en France&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le cyclisme|cyclisme|le vélo" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="l'équitation">On monte à cheval, dans un manège ou en concours&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="l&#x27;équitation|équitation|l&#x27;equitation" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="l'athlétisme">Saut en hauteur, saut en longueur, lancer de poids&nbsp;: toutes ces épreuves, c'est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="l&#x27;athlétisme|athlétisme|l&#x27;athletisme" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="le tennis">On y joue à deux, sur un court divisé par un filet, avec une raquette et une balle&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le tennis|tennis"><option value="">—</option><option>le marathon</option><option>le tennis</option><option>le cyclisme</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le football (le foot)">Onze joueurs, un ballon, un gardien de but et un arbitre qui siffle&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le football|le foot|football|foot"><option value="">—</option><option>le football</option><option>le cyclisme</option><option>le marathon</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le marathon">Une course de 42 kilomètres, en ville ou sur route&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le marathon|marathon"><option value="">—</option><option>le marathon</option><option>le football</option><option>le cyclisme</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le cyclisme — le Tour de France">Un vélo, des étapes, et chaque juillet une grande course en France&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le cyclisme|cyclisme|le vélo"><option value="">—</option><option>le cyclisme</option><option>le football</option><option>le marathon</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="l'équitation">On monte à cheval, dans un manège ou en concours&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="l&#x27;équitation|équitation|l&#x27;equitation"><option value="">—</option><option>l'athlétisme</option><option>le marathon</option><option>l'équitation</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="l'athlétisme">Saut en hauteur, saut en longueur, lancer de poids&nbsp;: toutes ces épreuves, c'est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="l&#x27;athlétisme|athlétisme|l&#x27;athletisme"><option value="">—</option><option>l'athlétisme</option><option>l'équitation</option><option>le cyclisme</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -610,29 +623,29 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#127947;&#65039; Club de gym &middot; lundi matin, septembre</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">L'employé</span><span class="dit">Bonjour&nbsp;! Vous venez pour une inscription&nbsp;?</span></div>
-<div class="rep"><span class="qui">Hugo</span><span class="dit">Oui. Je veux reprendre une activité <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sportive" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;: je n'ai rien fait depuis deux ans.</span></div>
-<div class="rep"><span class="qui">L'employé</span><span class="dit">Qu'est-ce qui vous intéresse&nbsp;? Nous avons la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="musculation" size="12" autocomplete="off" spellcheck="false"></span>, le stretching, l'aérobic&hellip;</span></div>
-<div class="rep"><span class="qui">Hugo</span><span class="dit">Plutôt courir, en fait. Je faisais du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="jogging" size="9" autocomplete="off" spellcheck="false"></span> avant.</span></div>
-<div class="rep"><span class="qui">L'employé</span><span class="dit">Alors venez aussi le mardi&nbsp;: un groupe s'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="entraîne" size="10" autocomplete="off" spellcheck="false"></span> dans le parc à dix-huit heures.</span></div>
-<div class="rep"><span class="qui">Hugo</span><span class="dit">Avec un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="entraîneur" size="11" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">L'employé</span><span class="dit">Oui, c'est Claire, et elle est excellente. Attention, elle va vous faire <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="courir" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;!</span></div>
-<div class="rep"><span class="qui">Hugo</span><span class="dit">C'est le but. Je m'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ennuie" size="8" autocomplete="off" spellcheck="false"></span> trop sur un tapis, tout seul&nbsp;: je préfère courir en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="groupe" size="8" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Hugo</span><span class="dit">Oui. Je veux reprendre une activité <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sportive"><option value="">—</option><option>jogging</option><option>sportive</option><option>entraîneur</option></select></span>&nbsp;: je n'ai rien fait depuis deux ans.</span></div>
+<div class="rep"><span class="qui">L'employé</span><span class="dit">Qu'est-ce qui vous intéresse&nbsp;? Nous avons la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="musculation"><option value="">—</option><option>entraîneur</option><option>musculation</option><option>sportive</option></select></span>, le stretching, l'aérobic&hellip;</span></div>
+<div class="rep"><span class="qui">Hugo</span><span class="dit">Plutôt courir, en fait. Je faisais du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="jogging"><option value="">—</option><option>courir</option><option>sportive</option><option>jogging</option></select></span> avant.</span></div>
+<div class="rep"><span class="qui">L'employé</span><span class="dit">Alors venez aussi le mardi&nbsp;: un groupe s'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="entraîne"><option value="">—</option><option>entraînent</option><option>entraînons</option><option>entraîne</option></select></span> dans le parc à dix-huit heures.</span></div>
+<div class="rep"><span class="qui">Hugo</span><span class="dit">Avec un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="entraîneur"><option value="">—</option><option>entraîneur</option><option>musculation</option><option>sportive</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">L'employé</span><span class="dit">Oui, c'est Claire, et elle est excellente. Attention, elle va vous faire <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="courir"><option value="">—</option><option>groupe</option><option>jogging</option><option>courir</option></select></span>&nbsp;!</span></div>
+<div class="rep"><span class="qui">Hugo</span><span class="dit">C'est le but. Je m'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ennuie"><option value="">—</option><option>ennuient</option><option>ennuie</option><option>ennuyons</option></select></span> trop sur un tapis, tout seul&nbsp;: je préfère courir en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="groupe"><option value="">—</option><option>courir</option><option>jogging</option><option>groupe</option></select></span>.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour ! Vous venez pour une inscription ? Oui. Je veux reprendre une activité sportive : je n'ai rien fait depuis deux ans. Qu'est-ce qui vous intéresse ? Nous avons la musculation, le stretching, l'aérobic… Plutôt courir, en fait. Je faisais du jogging avant. Alors venez aussi le mardi : un groupe s'entraîne dans le parc à dix-huit heures. Avec un entraîneur ? Oui, c'est Claire, et elle est excellente. Attention, elle va vous faire courir ! C'est le but. Je m'ennuie trop sur un tapis, tout seul : je préfère courir en groupe." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Dimanche à la maison</h2>
 <p class="lead">8 points &middot; Devant le match, puis autour de la table.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#128250; 16 h &middot; devant la télévision</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Tu as vu&nbsp;? L'arbitre lui a donné un carton <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rouge" size="7" autocomplete="off" spellcheck="false"></span>&nbsp;!</span></div>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Pour cette <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="faute" size="7" autocomplete="off" spellcheck="false"></span>-là&nbsp;? Il exagère.</span></div>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Ils finissent à dix, alors. Et il reste toute la deuxième <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mi-temps|mitemps" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="gardien" size="8" autocomplete="off" spellcheck="false"></span> va passer un mauvais après-midi.</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Tu as vu&nbsp;? L'arbitre lui a donné un carton <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rouge"><option value="">—</option><option>faute</option><option>rouge</option><option>échecs</option></select></span>&nbsp;!</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Pour cette <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faute"><option value="">—</option><option>rouge</option><option>partie</option><option>faute</option></select></span>-là&nbsp;? Il exagère.</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Ils finissent à dix, alors. Et il reste toute la deuxième <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mi-temps|mitemps"><option value="">—</option><option>mi-temps</option><option>dominos</option><option>gardien</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="gardien"><option value="">—</option><option>dominos</option><option>gardien</option><option>partie</option></select></span> va passer un mauvais après-midi.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu as vu ? L'arbitre lui a donné un carton rouge ! Pour cette faute-là ? Il exagère. Ils finissent à dix, alors. Et il reste toute la deuxième mi-temps. Le gardien va passer un mauvais après-midi." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127922; 18 h &middot; autour de la table basse</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Le match est fini. On fait une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="partie" size="8" autocomplete="off" spellcheck="false"></span> de cartes&nbsp;?</span></div>
-<div class="rep"><span class="qui">Yann</span><span class="dit">D'accord. Tu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bats" size="6" autocomplete="off" spellcheck="false"></span> les cartes, je sers le thé.</span></div>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Ou alors les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="échecs" size="8" autocomplete="off" spellcheck="false"></span>, si tu veux réfléchir.</span></div>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Un dimanche&nbsp;? Non. Je préfère les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dominos|dames" size="9" autocomplete="off" spellcheck="false"></span>, ça ne fatigue personne.</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Le match est fini. On fait une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="partie"><option value="">—</option><option>partie</option><option>échecs</option><option>faute</option></select></span> de cartes&nbsp;?</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">D'accord. Tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bats"><option value="">—</option><option>rouge</option><option>mi-temps</option><option>bats</option></select></span> les cartes, je sers le thé.</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Ou alors les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="échecs"><option value="">—</option><option>partie</option><option>rouge</option><option>échecs</option></select></span>, si tu veux réfléchir.</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Un dimanche&nbsp;? Non. Je préfère les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dominos|dames"><option value="">—</option><option>dominos</option><option>gardien</option><option>échecs</option></select></span>, ça ne fatigue personne.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Le match est fini. On fait une partie de cartes ? D'accord. Tu bats les cartes, je sers le thé. Ou alors les échecs, si tu veux réfléchir. Un dimanche ? Non. Je préfère les dominos, ça ne fatigue personne." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -810,6 +823,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -821,7 +844,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -896,6 +919,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -907,7 +931,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1434,7 +1458,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

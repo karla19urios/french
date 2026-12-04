@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -527,14 +540,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le mot qui manque.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="la devise">La <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="devise" size="8" autocomplete="off" spellcheck="false"></span> de la France est «&nbsp;liberté &ndash; égalité &ndash; fraternité&nbsp;».<div class="vd"></div></div>
-<div class="q" data-note="le drapeau">Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="drapeau" size="9" autocomplete="off" spellcheck="false"></span> de la France est bleu, blanc, rouge.<div class="vd"></div></div>
-<div class="q" data-note="l'hymne national">L'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="hymne" size="7" autocomplete="off" spellcheck="false"></span> national s'appelle «&nbsp;la Marseillaise&nbsp;».<div class="vd"></div></div>
-<div class="q" data-note="l'emblème">L'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="emblème" size="9" autocomplete="off" spellcheck="false"></span> de la République est Marianne.<div class="vd"></div></div>
-<div class="q" data-note="une république">La France est une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="république" size="11" autocomplete="off" spellcheck="false"></span> démocratique.<div class="vd"></div></div>
-<div class="q" data-note="le maire">Chaque commune est administrée par un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="maire" size="7" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="l'Assemblée nationale (le Parlement)">Le peuple est représenté par l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Assemblée nationale|Assemblée|Parlement" size="17" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="être élu">Le président de la République est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="élu" size="5" autocomplete="off" spellcheck="false"></span> pour cinq ans.<div class="vd"></div></div>
+<div class="q" data-note="la devise">La <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="devise"><option value="">—</option><option>maire</option><option>drapeau</option><option>devise</option></select></span> de la France est «&nbsp;liberté &ndash; égalité &ndash; fraternité&nbsp;».<div class="vd"></div></div>
+<div class="q" data-note="le drapeau">Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="drapeau"><option value="">—</option><option>emblème</option><option>devise</option><option>drapeau</option></select></span> de la France est bleu, blanc, rouge.<div class="vd"></div></div>
+<div class="q" data-note="l'hymne national">L'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="hymne"><option value="">—</option><option>hymne</option><option>maire</option><option>devise</option></select></span> national s'appelle «&nbsp;la Marseillaise&nbsp;».<div class="vd"></div></div>
+<div class="q" data-note="l'emblème">L'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="emblème"><option value="">—</option><option>emblème</option><option>drapeau</option><option>devise</option></select></span> de la République est Marianne.<div class="vd"></div></div>
+<div class="q" data-note="une république">La France est une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="république"><option value="">—</option><option>emblème</option><option>république</option><option>drapeau</option></select></span> démocratique.<div class="vd"></div></div>
+<div class="q" data-note="le maire">Chaque commune est administrée par un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="maire"><option value="">—</option><option>hymne</option><option>devise</option><option>maire</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="l'Assemblée nationale (le Parlement)">Le peuple est représenté par l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Assemblée nationale|Assemblée|Parlement"><option value="">—</option><option>république</option><option>Assemblée nationale</option><option>drapeau</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="être élu">Le président de la République est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="élu"><option value="">—</option><option>hymne</option><option>élu</option><option>maire</option></select></span> pour cinq ans.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -558,30 +571,30 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128240; Kiosque, place de la mairie &middot; 8 h</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Le vendeur</span><span class="dit">Bonjour&nbsp;! Comme d'habitude&nbsp;?</span></div>
-<div class="rep"><span class="qui">M. Faure</span><span class="dit">Oui, mon <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="quotidien" size="10" autocomplete="off" spellcheck="false"></span>, s'il vous plaît. Et le magazine de la semaine.</span></div>
-<div class="rep"><span class="qui">Le vendeur</span><span class="dit">L'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="hebdomadaire" size="13" autocomplete="off" spellcheck="false"></span>&nbsp;? Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="paraît" size="8" autocomplete="off" spellcheck="false"></span> le jeudi, il arrive demain.</span></div>
-<div class="rep"><span class="qui">M. Faure</span><span class="dit">Ah oui, c'est vrai. Vous avez le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mensuel" size="9" autocomplete="off" spellcheck="false"></span> d'histoire&nbsp;?</span></div>
-<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Celui-là, oui. Vous savez que vous pouvez prendre un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="abonnement" size="11" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">M. Faure</span><span class="dit">Je préfère venir ici. Et puis je lis déjà beaucoup la presse en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ligne" size="7" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Pour suivre l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="actualité" size="10" autocomplete="off" spellcheck="false"></span>, vous avez raison, c'est plus rapide.</span></div>
-<div class="rep"><span class="qui">M. Faure</span><span class="dit">Oui, mais pour un bon <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="article" size="9" autocomplete="off" spellcheck="false"></span>, je préfère encore le papier.</span></div>
+<div class="rep"><span class="qui">M. Faure</span><span class="dit">Oui, mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quotidien"><option value="">—</option><option>actualité</option><option>quotidien</option><option>abonnement</option></select></span>, s'il vous plaît. Et le magazine de la semaine.</span></div>
+<div class="rep"><span class="qui">Le vendeur</span><span class="dit">L'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="hebdomadaire"><option value="">—</option><option>abonnement</option><option>hebdomadaire</option><option>actualité</option></select></span>&nbsp;? Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="paraît"><option value="">—</option><option>paraissent</option><option>paraît</option><option>paraissons</option></select></span> le jeudi, il arrive demain.</span></div>
+<div class="rep"><span class="qui">M. Faure</span><span class="dit">Ah oui, c'est vrai. Vous avez le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mensuel"><option value="">—</option><option>article</option><option>ligne</option><option>mensuel</option></select></span> d'histoire&nbsp;?</span></div>
+<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Celui-là, oui. Vous savez que vous pouvez prendre un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="abonnement"><option value="">—</option><option>abonnement</option><option>quotidien</option><option>actualité</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">M. Faure</span><span class="dit">Je préfère venir ici. Et puis je lis déjà beaucoup la presse en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ligne"><option value="">—</option><option>mensuel</option><option>ligne</option><option>article</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Pour suivre l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="actualité"><option value="">—</option><option>actualité</option><option>quotidien</option><option>abonnement</option></select></span>, vous avez raison, c'est plus rapide.</span></div>
+<div class="rep"><span class="qui">M. Faure</span><span class="dit">Oui, mais pour un bon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="article"><option value="">—</option><option>mensuel</option><option>article</option><option>quotidien</option></select></span>, je préfère encore le papier.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour ! Comme d'habitude ? Oui, mon quotidien, s'il vous plaît. Et le magazine de la semaine. L'hebdomadaire ? Il paraît le jeudi, il arrive demain. Ah oui, c'est vrai. Vous avez le mensuel d'histoire ? Celui-là, oui. Vous savez que vous pouvez prendre un abonnement ? Je préfère venir ici. Et puis je lis déjà beaucoup la presse en ligne. Pour suivre l'actualité, vous avez raison, c'est plus rapide. Oui, mais pour un bon article, je préfère encore le papier." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Jour d'élection</h2>
 <p class="lead">8 points &middot; Devant le bureau de vote, puis à la mairie.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#128499;&#65039; Dimanche matin, devant l'école</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Sabine</span><span class="dit">Tu as suivi la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="campagne" size="9" autocomplete="off" spellcheck="false"></span> électorale&nbsp;?</span></div>
-<div class="rep"><span class="qui">Valérie</span><span class="dit">Un peu. J'ai regardé le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="débat|débats" size="7" autocomplete="off" spellcheck="false"></span> à la télévision mardi soir.</span></div>
-<div class="rep"><span class="qui">Sabine</span><span class="dit">Moi, je n'ai pas bien compris le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="programme" size="10" autocomplete="off" spellcheck="false"></span> de cette candidate.</span></div>
-<div class="rep"><span class="qui">Valérie</span><span class="dit">Elle était aussi au grand <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="meeting" size="8" autocomplete="off" spellcheck="false"></span> de jeudi, dans la salle des fêtes.</span></div>
-<div class="rep"><span class="qui">Sabine</span><span class="dit">Nous n'avons pas les mêmes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="opinions" size="9" autocomplete="off" spellcheck="false"></span> politiques, toi et moi&hellip;</span></div>
-<div class="rep"><span class="qui">Valérie</span><span class="dit">Non&nbsp;: tu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="votes" size="7" autocomplete="off" spellcheck="false"></span> à gauche et moi à droite. Mais on va voter toutes les deux.</span></div>
+<div class="rep"><span class="qui">Sabine</span><span class="dit">Tu as suivi la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="campagne"><option value="">—</option><option>opinions</option><option>programme</option><option>campagne</option></select></span> électorale&nbsp;?</span></div>
+<div class="rep"><span class="qui">Valérie</span><span class="dit">Un peu. J'ai regardé le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="débat|débats"><option value="">—</option><option>débat</option><option>maire</option><option>meeting</option></select></span> à la télévision mardi soir.</span></div>
+<div class="rep"><span class="qui">Sabine</span><span class="dit">Moi, je n'ai pas bien compris le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="programme"><option value="">—</option><option>opinions</option><option>campagne</option><option>programme</option></select></span> de cette candidate.</span></div>
+<div class="rep"><span class="qui">Valérie</span><span class="dit">Elle était aussi au grand <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="meeting"><option value="">—</option><option>déclarer</option><option>meeting</option><option>opinions</option></select></span> de jeudi, dans la salle des fêtes.</span></div>
+<div class="rep"><span class="qui">Sabine</span><span class="dit">Nous n'avons pas les mêmes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="opinions"><option value="">—</option><option>campagne</option><option>déclarer</option><option>opinions</option></select></span> politiques, toi et moi&hellip;</span></div>
+<div class="rep"><span class="qui">Valérie</span><span class="dit">Non&nbsp;: tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="votes"><option value="">—</option><option>vote</option><option>votent</option><option>votes</option></select></span> à gauche et moi à droite. Mais on va voter toutes les deux.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu as suivi la campagne électorale ? Un peu. J'ai regardé le débat à la télévision mardi soir. Moi, je n'ai pas bien compris le programme de cette candidate. Elle était aussi au grand meeting de jeudi, dans la salle des fêtes. Nous n'avons pas les mêmes opinions politiques, toi et moi… Non : tu votes à gauche et moi à droite. Mais on va voter toutes les deux." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127963;&#65039; Lundi, à la mairie</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">L'employée</span><span class="dit">Bonjour, c'est pour quelle démarche&nbsp;?</span></div>
-<div class="rep"><span class="qui">Karim</span><span class="dit">Je viens <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="déclarer" size="10" autocomplete="off" spellcheck="false"></span> la naissance de ma fille.</span></div>
-<div class="rep"><span class="qui">L'employée</span><span class="dit">Félicitations&nbsp;! Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="maire" size="7" autocomplete="off" spellcheck="false"></span> passera vous saluer, il est juste à côté.</span></div>
+<div class="rep"><span class="qui">Karim</span><span class="dit">Je viens <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="déclarer"><option value="">—</option><option>opinions</option><option>meeting</option><option>déclarer</option></select></span> la naissance de ma fille.</span></div>
+<div class="rep"><span class="qui">L'employée</span><span class="dit">Félicitations&nbsp;! Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="maire"><option value="">—</option><option>débat</option><option>maire</option><option>meeting</option></select></span> passera vous saluer, il est juste à côté.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, c'est pour quelle démarche ? Je viens déclarer la naissance de ma fille. Félicitations ! Le maire passera vous saluer, il est juste à côté." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -759,6 +772,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -770,7 +793,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -845,6 +868,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -856,7 +880,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1383,7 +1407,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -549,12 +562,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="sonner = appuyer sur la sonnette">J'arrive devant le portail et je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sonne" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="accrocher / suspendre au portemanteau">Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="accroche|suspend" size="10" autocomplete="off" spellcheck="false"></span> son manteau au portemanteau.<div class="vd"></div></div>
-<div class="q" data-note="repeindre → nous repeignons">Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="repeignons|peignons" size="11" autocomplete="off" spellcheck="false"></span> les murs en blanc ce week-end.<div class="vd"></div></div>
-<div class="q" data-note="réparer = remettre en état">Elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="répare" size="8" autocomplete="off" spellcheck="false"></span> tout elle-même : elle est très bricoleuse.<div class="vd"></div></div>
-<div class="q" data-note="fermer à clé">Avant de partir, je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ferme" size="7" autocomplete="off" spellcheck="false"></span> la porte à clé.<div class="vd"></div></div>
-<div class="q" data-note="se débarrasser de quelque chose">On doit se <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="débarrasser" size="12" autocomplete="off" spellcheck="false"></span> de ces vieux cartons.<div class="vd"></div></div>
+<div class="q" data-note="sonner = appuyer sur la sonnette">J'arrive devant le portail et je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sonne"><option value="">—</option><option>répare</option><option>sonne</option><option>accroche</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="accrocher / suspendre au portemanteau">Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="accroche|suspend"><option value="">—</option><option>accroche</option><option>répare</option><option>repeignons</option></select></span> son manteau au portemanteau.<div class="vd"></div></div>
+<div class="q" data-note="repeindre → nous repeignons">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="repeignons|peignons"><option value="">—</option><option>débarrasser</option><option>repeignons</option><option>accroche</option></select></span> les murs en blanc ce week-end.<div class="vd"></div></div>
+<div class="q" data-note="réparer = remettre en état">Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="répare"><option value="">—</option><option>répare</option><option>sonne</option><option>accroche</option></select></span> tout elle-même : elle est très bricoleuse.<div class="vd"></div></div>
+<div class="q" data-note="fermer à clé">Avant de partir, je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ferme"><option value="">—</option><option>ferment</option><option>fermons</option><option>ferme</option></select></span> la porte à clé.<div class="vd"></div></div>
+<div class="q" data-note="se débarrasser de quelque chose">On doit se <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="débarrasser"><option value="">—</option><option>débarrasser</option><option>repeignons</option><option>accroche</option></select></span> de ces vieux cartons.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -562,14 +575,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Complète la scène, puis écoute-la en entier.</p>
 <div class="card" id="bE" data-bloc>
 <div class="dial"><div class="lieu">&#127968; Visite d'un appartement &middot; mardi 18 h</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">Bonjour, c'est au quatrième, mais je vous préviens&nbsp;: l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ascenseur" size="10" autocomplete="off" spellcheck="false"></span> est en panne.</span></div>
-<div class="rep"><span class="qui">Madame Roy</span><span class="dit">Quatre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="étages" size="8" autocomplete="off" spellcheck="false"></span> à pied&hellip; bon, allons-y.</span></div>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">Voilà. Vous entrez, et là c'est l'entrée&nbsp;: vous avez un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="portemanteau" size="13" autocomplete="off" spellcheck="false"></span> pour les manteaux.</span></div>
-<div class="rep"><span class="qui">Madame Roy</span><span class="dit">La pièce est claire. Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="plafond" size="9" autocomplete="off" spellcheck="false"></span> est très haut, j'aime beaucoup.</span></div>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">La cuisine est équipée&nbsp;: four, <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="frigo|réfrigérateur" size="12" autocomplete="off" spellcheck="false"></span> et lave-vaisselle.</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">Bonjour, c'est au quatrième, mais je vous préviens&nbsp;: l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ascenseur"><option value="">—</option><option>plafond</option><option>ascenseur</option><option>couloir</option></select></span> est en panne.</span></div>
+<div class="rep"><span class="qui">Madame Roy</span><span class="dit">Quatre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="étages"><option value="">—</option><option>étages</option><option>frigo</option><option>plafond</option></select></span> à pied&hellip; bon, allons-y.</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">Voilà. Vous entrez, et là c'est l'entrée&nbsp;: vous avez un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="portemanteau"><option value="">—</option><option>ascenseur</option><option>plafond</option><option>portemanteau</option></select></span> pour les manteaux.</span></div>
+<div class="rep"><span class="qui">Madame Roy</span><span class="dit">La pièce est claire. Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="plafond"><option value="">—</option><option>couloir</option><option>étages</option><option>plafond</option></select></span> est très haut, j'aime beaucoup.</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">La cuisine est équipée&nbsp;: four, <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="frigo|réfrigérateur"><option value="">—</option><option>frigo</option><option>étages</option><option>couloir</option></select></span> et lave-vaisselle.</span></div>
 <div class="rep"><span class="qui">Madame Roy</span><span class="dit">Et pour les valises, il y a de la place&nbsp;?</span></div>
-<div class="rep"><span class="qui">L'agent</span><span class="dit">Oui, un petit <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="débarras" size="9" autocomplete="off" spellcheck="false"></span> au fond du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="couloir" size="8" autocomplete="off" spellcheck="false"></span>, et une cave dans l'immeuble.</span></div>
-<div class="rep"><span class="qui">Madame Roy</span><span class="dit">Parfait. Il faudra juste <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="repeindre" size="10" autocomplete="off" spellcheck="false"></span> les murs&nbsp;: ce papier peint a trente ans.</span></div>
+<div class="rep"><span class="qui">L'agent</span><span class="dit">Oui, un petit <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="débarras"><option value="">—</option><option>repeindre</option><option>étages</option><option>débarras</option></select></span> au fond du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="couloir"><option value="">—</option><option>plafond</option><option>étages</option><option>couloir</option></select></span>, et une cave dans l'immeuble.</span></div>
+<div class="rep"><span class="qui">Madame Roy</span><span class="dit">Parfait. Il faudra juste <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="repeindre"><option value="">—</option><option>repeindre</option><option>débarras</option><option>étages</option></select></span> les murs&nbsp;: ce papier peint a trente ans.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, c'est au quatrième, mais je vous préviens : l'ascenseur est en panne. Quatre étages à pied… bon, allons-y. Voilà. Vous entrez, et là c'est l'entrée : vous avez un portemanteau pour les manteaux. La pièce est claire. Le plafond est très haut, j'aime beaucoup. La cuisine est équipée : four, frigo et lave-vaisselle. Et pour les valises, il y a de la place ? Oui, un petit débarras au fond du couloir, et une cave dans l'immeuble. Parfait. Il faudra juste repeindre les murs : ce papier peint a trente ans." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exF"><span class="n">6</span> Deux scènes très ordinaires</h2>
@@ -577,16 +590,16 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128682; Dans le hall, 19 h</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Un voisin</span><span class="dit">Bonsoir&nbsp;! Vous êtes la nouvelle du troisième&nbsp;?</span></div>
-<div class="rep"><span class="qui">Léna</span><span class="dit">Oui, j'emménage aujourd'hui. On est voisins de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="palier" size="8" autocomplete="off" spellcheck="false"></span>, alors&nbsp;?</span></div>
-<div class="rep"><span class="qui">Un voisin</span><span class="dit">Exactement. Si vous attendez un colis, la gardienne le garde dans sa <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="loge" size="6" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Léna</span><span class="dit">Merci&nbsp;! Et les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="boîtes" size="8" autocomplete="off" spellcheck="false"></span> aux lettres, elles sont où&nbsp;?</span></div>
-<div class="rep"><span class="qui">Un voisin</span><span class="dit">À gauche en entrant. Ah, et le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="code" size="6" autocomplete="off" spellcheck="false"></span> de la porte change en janvier.</span></div>
+<div class="rep"><span class="qui">Léna</span><span class="dit">Oui, j'emménage aujourd'hui. On est voisins de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="palier"><option value="">—</option><option>boîtes</option><option>évier</option><option>palier</option></select></span>, alors&nbsp;?</span></div>
+<div class="rep"><span class="qui">Un voisin</span><span class="dit">Exactement. Si vous attendez un colis, la gardienne le garde dans sa <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="loge"><option value="">—</option><option>code</option><option>évier</option><option>loge</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Léna</span><span class="dit">Merci&nbsp;! Et les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="boîtes"><option value="">—</option><option>palier</option><option>évier</option><option>boîtes</option></select></span> aux lettres, elles sont où&nbsp;?</span></div>
+<div class="rep"><span class="qui">Un voisin</span><span class="dit">À gauche en entrant. Ah, et le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="code"><option value="">—</option><option>loge</option><option>évier</option><option>code</option></select></span> de la porte change en janvier.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonsoir ! Vous êtes la nouvelle du troisième ? Oui, j'emménage aujourd'hui. On est voisins de palier, alors ? Exactement. Si vous attendez un colis, la gardienne le garde dans sa loge. Merci ! Et les boîtes aux lettres, elles sont où ? À gauche en entrant. Ah, et le code de la porte change en janvier." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#128230; Le jour du déménagement</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Marc</span><span class="dit">Où est-ce que je mets ces <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cartons" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Sofia</span><span class="dit">Ceux-là dans la chambre. Les livres, dans la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bibliothèque" size="13" autocomplete="off" spellcheck="false"></span> du salon.</span></div>
+<div class="rep"><span class="qui">Marc</span><span class="dit">Où est-ce que je mets ces <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cartons"><option value="">—</option><option>cartons</option><option>placards</option><option>boîtes</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Sofia</span><span class="dit">Ceux-là dans la chambre. Les livres, dans la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bibliothèque"><option value="">—</option><option>placards</option><option>bibliothèque</option><option>cartons</option></select></span> du salon.</span></div>
 <div class="rep"><span class="qui">Marc</span><span class="dit">Et la vaisselle&nbsp;? Elle est fragile.</span></div>
-<div class="rep"><span class="qui">Sofia</span><span class="dit">Dans les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="placards" size="9" autocomplete="off" spellcheck="false"></span> de la cuisine, au-dessus de l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="évier" size="7" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Sofia</span><span class="dit">Dans les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="placards"><option value="">—</option><option>cartons</option><option>placards</option><option>palier</option></select></span> de la cuisine, au-dessus de l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="évier"><option value="">—</option><option>palier</option><option>évier</option><option>code</option></select></span>.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Où est-ce que je mets ces cartons ? Ceux-là dans la chambre. Les livres, dans la bibliothèque du salon. Et la vaisselle ? Elle est fragile. Dans les placards de la cuisine, au-dessus de l'évier." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -761,6 +774,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -772,7 +795,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -847,6 +870,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -858,7 +882,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1385,7 +1409,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

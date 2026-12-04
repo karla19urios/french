@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -506,14 +519,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le nom de l'objet. Pense à l'article&nbsp;: <em>un, une, le, la, des</em>.</p>
 <div class="card" id="bC" data-bloc>
 <div class="liste">
-<div class="q" data-note="la nappe">Le tissu qu'on étale sur la table avant tout le reste&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une nappe|la nappe" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="les couverts">La fourchette, le couteau et la cuillère, ensemble&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="les couverts|des couverts" size="13" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une serviette">On s'essuie la bouche avec&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une serviette|la serviette" size="13" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="⚠️ un verre À vin (usage), pas « de vin »">Pour boire du vin, on prend <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un verre à vin" size="13" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une corbeille à pain">On y met le pain, au milieu de la table&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une corbeille à pain|la corbeille à pain" size="17" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la salière et la poivrière">Le sel et le poivre sont dans <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="la salière et la poivrière|une salière et une poivrière" size="22" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un tire-bouchon">Pour ouvrir le vin, il faut <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un tire-bouchon|le tire-bouchon" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le plateau de fromages">Après le plat et avant le dessert arrive <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le plateau de fromages" size="18" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="la nappe">Le tissu qu'on étale sur la table avant tout le reste&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une nappe|la nappe"><option value="">—</option><option>les couverts</option><option>une nappe</option><option>une serviette</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="les couverts">La fourchette, le couteau et la cuillère, ensemble&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="les couverts|des couverts"><option value="">—</option><option>une serviette</option><option>une nappe</option><option>les couverts</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une serviette">On s'essuie la bouche avec&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une serviette|la serviette"><option value="">—</option><option>les couverts</option><option>une nappe</option><option>une serviette</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="⚠️ un verre À vin (usage), pas « de vin »">Pour boire du vin, on prend <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un verre à vin"><option value="">—</option><option>une corbeille à pain</option><option>un verre à vin</option><option>le plateau de fromages</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une corbeille à pain">On y met le pain, au milieu de la table&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une corbeille à pain|la corbeille à pain"><option value="">—</option><option>une corbeille à pain</option><option>le plateau de fromages</option><option>un verre à vin</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la salière et la poivrière">Le sel et le poivre sont dans <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="la salière et la poivrière|une salière et une poivrière"><option value="">—</option><option>le plateau de fromages</option><option>une corbeille à pain</option><option>la salière et la poivrière</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un tire-bouchon">Pour ouvrir le vin, il faut <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un tire-bouchon|le tire-bouchon"><option value="">—</option><option>un tire-bouchon</option><option>une serviette</option><option>les couverts</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le plateau de fromages">Après le plat et avant le dessert arrive <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le plateau de fromages"><option value="">—</option><option>le plateau de fromages</option><option>une corbeille à pain</option><option>un verre à vin</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -537,30 +550,30 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bE" data-bloc>
 <div class="dial"><div class="lieu">&#129481; Dans la cuisine &middot; 7 h 30</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Élodie</span><span class="dit">Chéri, le petit déjeuner est prêt&nbsp;?</span></div>
-<div class="rep"><span class="qui">Vincent</span><span class="dit">Oui, mais je ne trouve pas la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cafetière" size="11" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Élodie</span><span class="dit">Elle est dans le placard, à droite. Il reste du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="lait" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Vincent</span><span class="dit">Un fond. Et il n'y a plus de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="beurre" size="8" autocomplete="off" spellcheck="false"></span> pour les tartines.</span></div>
-<div class="rep"><span class="qui">Élodie</span><span class="dit">Prends le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="miel" size="6" autocomplete="off" spellcheck="false"></span>, alors. Ou la confiture de framboises.</span></div>
-<div class="rep"><span class="qui">Vincent</span><span class="dit">Et le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pain" size="6" autocomplete="off" spellcheck="false"></span>&nbsp;? Il est dur comme une pierre.</span></div>
-<div class="rep"><span class="qui">Élodie</span><span class="dit">Fais-le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="griller" size="8" autocomplete="off" spellcheck="false"></span>. Les tartines grillées, c'est meilleur. Et presse-moi un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="jus" size="5" autocomplete="off" spellcheck="false"></span> d'orange, s'il te plaît.</span></div>
-<div class="rep"><span class="qui">Vincent</span><span class="dit">Bon. Je descends quand même à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="boulangerie" size="12" autocomplete="off" spellcheck="false"></span>, je reviens dans cinq minutes.</span></div>
+<div class="rep"><span class="qui">Vincent</span><span class="dit">Oui, mais je ne trouve pas la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cafetière"><option value="">—</option><option>beurre</option><option>boulangerie</option><option>cafetière</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Élodie</span><span class="dit">Elle est dans le placard, à droite. Il reste du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="lait"><option value="">—</option><option>miel</option><option>pain</option><option>lait</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Vincent</span><span class="dit">Un fond. Et il n'y a plus de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="beurre"><option value="">—</option><option>griller</option><option>beurre</option><option>miel</option></select></span> pour les tartines.</span></div>
+<div class="rep"><span class="qui">Élodie</span><span class="dit">Prends le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="miel"><option value="">—</option><option>pain</option><option>miel</option><option>lait</option></select></span>, alors. Ou la confiture de framboises.</span></div>
+<div class="rep"><span class="qui">Vincent</span><span class="dit">Et le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pain"><option value="">—</option><option>pain</option><option>lait</option><option>miel</option></select></span>&nbsp;? Il est dur comme une pierre.</span></div>
+<div class="rep"><span class="qui">Élodie</span><span class="dit">Fais-le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="griller"><option value="">—</option><option>griller</option><option>beurre</option><option>pain</option></select></span>. Les tartines grillées, c'est meilleur. Et presse-moi un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="jus"><option value="">—</option><option>lait</option><option>pain</option><option>jus</option></select></span> d'orange, s'il te plaît.</span></div>
+<div class="rep"><span class="qui">Vincent</span><span class="dit">Bon. Je descends quand même à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="boulangerie"><option value="">—</option><option>griller</option><option>beurre</option><option>boulangerie</option></select></span>, je reviens dans cinq minutes.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Chéri, le petit déjeuner est prêt ? Oui, mais je ne trouve pas la cafetière. Elle est dans le placard, à droite. Il reste du lait ? Un fond. Et il n'y a plus de beurre pour les tartines. Prends le miel, alors. Ou la confiture de framboises. Et le pain ? Il est dur comme une pierre. Fais-le griller. Les tartines grillées, c'est meilleur. Et presse-moi un jus d'orange, s'il te plaît. Bon. Je descends quand même à la boulangerie, je reviens dans cinq minutes." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exF"><span class="n">6</span> Un dîner entre amis</h2>
 <p class="lead">8 points &middot; Avant, pendant, après. Deux moments de la soirée.</p>
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#127869;&#65039; Vingt minutes avant l'arrivée des invités</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Nour</span><span class="dit">Tu peux mettre la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="table" size="7" autocomplete="off" spellcheck="false"></span>&nbsp;? Ils arrivent à huit heures.</span></div>
+<div class="rep"><span class="qui">Nour</span><span class="dit">Tu peux mettre la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="table"><option value="">—</option><option>carafe</option><option>table</option><option>eau</option></select></span>&nbsp;? Ils arrivent à huit heures.</span></div>
 <div class="rep"><span class="qui">Samir</span><span class="dit">D'accord. Nappe blanche&nbsp;?</span></div>
-<div class="rep"><span class="qui">Nour</span><span class="dit">Oui, et sors les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="couverts" size="9" autocomplete="off" spellcheck="false"></span> du tiroir du haut. Deux verres par personne.</span></div>
+<div class="rep"><span class="qui">Nour</span><span class="dit">Oui, et sors les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="couverts"><option value="">—</option><option>corbeille</option><option>fromage</option><option>couverts</option></select></span> du tiroir du haut. Deux verres par personne.</span></div>
 <div class="rep"><span class="qui">Samir</span><span class="dit">Deux&nbsp;?</span></div>
-<div class="rep"><span class="qui">Nour</span><span class="dit">Un verre à <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="eau" size="5" autocomplete="off" spellcheck="false"></span> et un verre à vin. Et mets une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="carafe" size="8" autocomplete="off" spellcheck="false"></span> d'eau au milieu.</span></div>
+<div class="rep"><span class="qui">Nour</span><span class="dit">Un verre à <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="eau"><option value="">—</option><option>eau</option><option>table</option><option>carafe</option></select></span> et un verre à vin. Et mets une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="carafe"><option value="">—</option><option>table</option><option>fromage</option><option>carafe</option></select></span> d'eau au milieu.</span></div>
 <div class="rep"><span class="qui">Samir</span><span class="dit">Le pain&nbsp;?</span></div>
-<div class="rep"><span class="qui">Nour</span><span class="dit">Dans la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="corbeille" size="10" autocomplete="off" spellcheck="false"></span>. Ah&nbsp;: et trouve le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="tire-bouchon" size="13" autocomplete="off" spellcheck="false"></span>, je ne le vois nulle part.</span></div>
+<div class="rep"><span class="qui">Nour</span><span class="dit">Dans la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="corbeille"><option value="">—</option><option>couverts</option><option>corbeille</option><option>fromage</option></select></span>. Ah&nbsp;: et trouve le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="tire-bouchon"><option value="">—</option><option>convivialité</option><option>tire-bouchon</option><option>corbeille</option></select></span>, je ne le vois nulle part.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu peux mettre la table ? Ils arrivent à huit heures. D'accord. Nappe blanche ? Oui, et sors les couverts du tiroir du haut. Deux verres par personne. Deux ? Un verre à eau et un verre à vin. Et mets une carafe d'eau au milieu. Le pain ? Dans la corbeille. Ah : et trouve le tire-bouchon, je ne le vois nulle part." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127850; Vers 23 h, à table</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Un invité</span><span class="dit">On est là depuis trois heures et personne n'a envie de partir&nbsp;!</span></div>
-<div class="rep"><span class="qui">Nour</span><span class="dit">C'est ça, la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="convivialité" size="13" autocomplete="off" spellcheck="false"></span>. Je vous ressers du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fromage" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Nour</span><span class="dit">C'est ça, la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="convivialité"><option value="">—</option><option>corbeille</option><option>couverts</option><option>convivialité</option></select></span>. Je vous ressers du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fromage"><option value="">—</option><option>couverts</option><option>fromage</option><option>carafe</option></select></span>&nbsp;?</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="On est là depuis trois heures et personne n'a envie de partir ! C'est ça, la convivialité. Je vous ressers du fromage ?" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -735,6 +748,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -746,7 +769,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -821,6 +844,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -832,7 +856,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1359,7 +1383,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

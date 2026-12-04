@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -554,12 +567,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points · Le piège classique. Écris <strong>au</strong>, <strong>à la</strong>, <strong>à l'</strong> ou <strong>aux</strong>.</p>
 <div class="card" id="bD" data-bloc>
   <div class="liste">
-    <div class="q" data-note="la tête → à la tête"><span>J'ai trop lu : j'ai mal </span><input type="text" data-a="à la" size="5"><span> tête.</span><div class="vd"></div></div>
-    <div class="q" data-note="le dos → au dos"><span>Après trois heures de voiture, il a mal </span><input type="text" data-a="au" size="5"><span> dos.</span><div class="vd"></div></div>
-    <div class="q" data-note="les dents (pluriel) → aux dents"><span>Le dentiste, enfin : il a mal </span><input type="text" data-a="aux" size="5"><span> dents depuis lundi.</span><div class="vd"></div></div>
-    <div class="q" data-note="l'estomac (voyelle) → à l'estomac"><span>Elle a mangé trop vite, elle a mal </span><input type="text" data-a="à l'" size="5"><span> estomac.</span><div class="vd"></div></div>
-    <div class="q" data-note="la gorge → à la gorge"><span>Je ne peux plus parler, j'ai mal </span><input type="text" data-a="à la" size="5"><span> gorge.</span><div class="vd"></div></div>
-    <div class="q" data-note="les jambes (pluriel) → aux jambes"><span>Après le marathon, il a mal </span><input type="text" data-a="aux" size="5"><span> jambes.</span><div class="vd"></div></div>
+    <div class="q" data-note="la tête → à la tête"><span>J'ai trop lu : j'ai mal </span><select class="pick vacio" data-a="à la"><option value="">—</option><option>à la</option><option>au</option><option>aux</option></select><span> tête.</span><div class="vd"></div></div>
+    <div class="q" data-note="le dos → au dos"><span>Après trois heures de voiture, il a mal </span><select class="pick vacio" data-a="au"><option value="">—</option><option>au</option><option>aux</option><option>à l'</option></select><span> dos.</span><div class="vd"></div></div>
+    <div class="q" data-note="les dents (pluriel) → aux dents"><span>Le dentiste, enfin : il a mal </span><select class="pick vacio" data-a="aux"><option value="">—</option><option>à l'</option><option>au</option><option>aux</option></select><span> dents depuis lundi.</span><div class="vd"></div></div>
+    <div class="q" data-note="l'estomac (voyelle) → à l'estomac"><span>Elle a mangé trop vite, elle a mal </span><select class="pick vacio" data-a="à l'"><option value="">—</option><option>aux</option><option>au</option><option>à l'</option></select><span> estomac.</span><div class="vd"></div></div>
+    <div class="q" data-note="la gorge → à la gorge"><span>Je ne peux plus parler, j'ai mal </span><select class="pick vacio" data-a="à la"><option value="">—</option><option>aux</option><option>à l'</option><option>à la</option></select><span> gorge.</span><div class="vd"></div></div>
+    <div class="q" data-note="les jambes (pluriel) → aux jambes"><span>Après le marathon, il a mal </span><select class="pick vacio" data-a="aux"><option value="">—</option><option>aux</option><option>à la</option><option>au</option></select><span> jambes.</span><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -569,14 +582,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
   <div class="dial">
     <div class="lieu">🩺 Cabinet médical · mardi 9 h 30</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Le médecin</span><span class="dit">Bonjour, asseyez-vous. Qu'est-ce qui vous amène ?</span></div>
-    <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Bonjour docteur. Je suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="épuisée|fatiguée|crevée" size="10"></span> depuis un mois. Je dors, mais ça ne change rien.</span></div>
-    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Vous avez de la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fièvre" size="8"></span> ?</span></div>
-    <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Non. Mais j'ai souvent mal <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="à la" size="5"></span> tête, surtout en fin de journée.</span></div>
-    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Vous avez bon <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="appétit" size="9"></span> ?</span></div>
+    <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Bonjour docteur. Je suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="épuisée|fatiguée|crevée"><option value="">—</option><option>appétit</option><option>reposez</option><option>épuisée</option></select></span> depuis un mois. Je dors, mais ça ne change rien.</span></div>
+    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Vous avez de la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fièvre"><option value="">—</option><option>appétit</option><option>analyse</option><option>fièvre</option></select></span> ?</span></div>
+    <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Non. Mais j'ai souvent mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à la"><option value="">—</option><option>aux</option><option>à l'</option><option>à la</option></select></span> tête, surtout en fin de journée.</span></div>
+    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Vous avez bon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="appétit"><option value="">—</option><option>reposez</option><option>appétit</option><option>analyse</option></select></span> ?</span></div>
     <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Pas vraiment. Et j'ai perdu trois kilos sans le vouloir.</span></div>
-    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Bon. On va faire une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="analyse|prise" size="9"></span> de sang pour y voir clair. Je vous fais une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ordonnance" size="12"></span>.</span></div>
+    <div class="rep"><span class="qui">Le médecin</span><span class="dit">Bon. On va faire une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="analyse|prise"><option value="">—</option><option>analyse</option><option>appétit</option><option>fièvre</option></select></span> de sang pour y voir clair. Je vous fais une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ordonnance"><option value="">—</option><option>appétit</option><option>analyse</option><option>ordonnance</option></select></span>.</span></div>
     <div class="rep"><span class="qui">Mme Adjani</span><span class="dit">Et en attendant ?</span></div>
-    <div class="rep"><span class="qui">Le médecin</span><span class="dit">En attendant, vous vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="reposez" size="9"></span>. Vraiment. Revenez vendredi avec les résultats et ça <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ira" size="6"></span> mieux.</span></div>
+    <div class="rep"><span class="qui">Le médecin</span><span class="dit">En attendant, vous vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="reposez"><option value="">—</option><option>épuisée</option><option>appétit</option><option>reposez</option></select></span>. Vraiment. Revenez vendredi avec les résultats et ça <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ira"><option value="">—</option><option>iront</option><option>irons</option><option>ira</option></select></span> mieux.</span></div>
     </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour, asseyez-vous. Qu'est-ce qui vous amène ? Bonjour docteur. Je suis épuisée depuis un mois. Je dors, mais ça ne change rien. Vous avez de la fièvre ? Non. Mais j'ai souvent mal à la tête, surtout en fin de journée. Vous avez bon appétit ? Pas vraiment. Et j'ai perdu trois kilos sans le vouloir. Bon. On va faire une analyse de sang pour y voir clair. Je vous fais une ordonnance. Et en attendant ? En attendant, vous vous reposez. Vraiment. Revenez vendredi avec les résultats et ça ira mieux." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter la consultation</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -587,18 +600,18 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
   <div class="dial">
     <div class="lieu">📱 Message vocal à une amie</div><div class="dial-txt" hidden>
-    <div class="rep"><span class="qui">Zoé</span><span class="dit">Coucou ! Je te préviens, j'annule ce soir. Je suis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="malade" size="8"></span>.</span></div>
-    <div class="rep"><span class="qui">Zoé</span><span class="dit">J'ai 38,5 de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fièvre" size="8"></span> et mal <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="à la" size="5"></span> gorge depuis hier.</span></div>
-    <div class="rep"><span class="qui">Zoé</span><span class="dit">Je vais <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="consulter" size="10"></span> demain matin si ça ne passe pas. Bisous, désolée !</span></div>
+    <div class="rep"><span class="qui">Zoé</span><span class="dit">Coucou ! Je te préviens, j'annule ce soir. Je suis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="malade"><option value="">—</option><option>fièvre</option><option>malade</option><option>mine</option></select></span>.</span></div>
+    <div class="rep"><span class="qui">Zoé</span><span class="dit">J'ai 38,5 de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fièvre"><option value="">—</option><option>malade</option><option>pâle</option><option>fièvre</option></select></span> et mal <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="à la"><option value="">—</option><option>à</option><option>aux</option><option>à la</option></select></span> gorge depuis hier.</span></div>
+    <div class="rep"><span class="qui">Zoé</span><span class="dit">Je vais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="consulter"><option value="">—</option><option>malade</option><option>consulter</option><option>fièvre</option></select></span> demain matin si ça ne passe pas. Bisous, désolée !</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Coucou ! Je te préviens, j'annule ce soir. Je suis malade. J'ai trente-huit cinq de fièvre et mal à la gorge depuis hier. Je vais consulter demain matin si ça ne passe pas. Bisous, désolée !" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="dial">
     <div class="lieu">☕ Deux collègues, lundi matin</div><div class="dial-txt" hidden>
-    <div class="rep"><span class="qui">Hugo</span><span class="dit">Ça va ? Tu as l'air d'aller <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mieux" size="8"></span>.</span></div>
+    <div class="rep"><span class="qui">Hugo</span><span class="dit">Ça va ? Tu as l'air d'aller <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mieux"><option value="">—</option><option>meilleure</option><option>plus bon</option><option>mieux</option></select></span>.</span></div>
     <div class="rep"><span class="qui">Samia</span><span class="dit">Beaucoup mieux, oui. J'ai dormi dix heures samedi.</span></div>
-    <div class="rep"><span class="qui">Hugo</span><span class="dit">Ça se voit, tu as bonne <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mine" size="7"></span>.</span></div>
-    <div class="rep"><span class="qui">Samia</span><span class="dit">Le médecin m'a dit que je <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="manquais|manque" size="10"></span> simplement de sommeil. Rien de grave.</span></div>
-    <div class="rep"><span class="qui">Hugo</span><span class="dit">Tant mieux ! Tu nous as fait peur, tu étais toute <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pâle" size="7"></span> la semaine dernière.</span></div>
+    <div class="rep"><span class="qui">Hugo</span><span class="dit">Ça se voit, tu as bonne <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mine"><option value="">—</option><option>pâle</option><option>mine</option><option>fièvre</option></select></span>.</span></div>
+    <div class="rep"><span class="qui">Samia</span><span class="dit">Le médecin m'a dit que je <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="manquais|manque"><option value="">—</option><option>manquait</option><option>manquaient</option><option>manquais</option></select></span> simplement de sommeil. Rien de grave.</span></div>
+    <div class="rep"><span class="qui">Hugo</span><span class="dit">Tant mieux ! Tu nous as fait peur, tu étais toute <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pâle"><option value="">—</option><option>mine</option><option>pâle</option><option>fièvre</option></select></span> la semaine dernière.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Ça va ? Tu as l'air d'aller mieux. Beaucoup mieux, oui. J'ai dormi dix heures samedi. Ça se voit, tu as bonne mine. Le médecin m'a dit que je manquais simplement de sommeil. Rien de grave. Tant mieux ! Tu nous as fait peur, tu étais toute pâle la semaine dernière." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -804,6 +817,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){ return root.querySelectorAll(".q, .blank"); }
 
@@ -811,7 +834,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -886,6 +909,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -897,7 +921,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1473,7 +1497,7 @@ if(ta) ta.addEventListener("input", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -478,14 +491,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le nom de la personne.</p>
 <div class="card" id="bB" data-bloc>
 <div class="liste">
-<div class="q" data-note="un(e) bénévole">&hellip;fait du bénévolat&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un bénévole|bénévole|une bénévole" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un voleur">&hellip;a commis un vol&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un voleur|voleur|une voleuse" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un cambrioleur">&hellip;a commis un cambriolage&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un cambrioleur|cambrioleur" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un meurtrier">&hellip;a commis un meurtre&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un meurtrier|meurtrier" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un agresseur">&hellip;a agressé quelqu'un&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un agresseur|agresseur" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un policier">&hellip;fait partie de la police&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un policier|policier|une policière" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une victime">&hellip;a subi un vol ou une agression&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une victime|victime" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un chômeur">&hellip;n'a pas de travail et en cherche&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un chômeur|chômeur|une chômeuse" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="un(e) bénévole">&hellip;fait du bénévolat&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un bénévole|bénévole|une bénévole"><option value="">—</option><option>un policier</option><option>une victime</option><option>un bénévole</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un voleur">&hellip;a commis un vol&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un voleur|voleur|une voleuse"><option value="">—</option><option>un chômeur</option><option>un policier</option><option>un voleur</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un cambrioleur">&hellip;a commis un cambriolage&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un cambrioleur|cambrioleur"><option value="">—</option><option>un cambrioleur</option><option>un agresseur</option><option>un meurtrier</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un meurtrier">&hellip;a commis un meurtre&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un meurtrier|meurtrier"><option value="">—</option><option>un agresseur</option><option>un policier</option><option>un meurtrier</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un agresseur">&hellip;a agressé quelqu'un&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un agresseur|agresseur"><option value="">—</option><option>un agresseur</option><option>un meurtrier</option><option>un policier</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un policier">&hellip;fait partie de la police&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un policier|policier|une policière"><option value="">—</option><option>un bénévole</option><option>un policier</option><option>une victime</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une victime">&hellip;a subi un vol ou une agression&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une victime|victime"><option value="">—</option><option>un bénévole</option><option>un policier</option><option>une victime</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un chômeur">&hellip;n'a pas de travail et en cherche&nbsp;? &rarr; <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un chômeur|chômeur|une chômeuse"><option value="">—</option><option>un voleur</option><option>un chômeur</option><option>une victime</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bB" type="button">Vérifier</button><button class="btn" data-reset="bB" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -523,13 +536,13 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bE" data-bloc>
 <div class="liste">
-<div class="q" data-note="voler / déclarer un vol">On m'a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="volé" size="6" autocomplete="off" spellcheck="false"></span> mon téléphone mobile&nbsp;! Je vais <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="déclarer" size="10" autocomplete="off" spellcheck="false"></span> le vol au commissariat.<div class="vd"></div></div>
-<div class="q" data-note="faire du bénévolat">Pauline a décidé de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="faire" size="6" autocomplete="off" spellcheck="false"></span> du bénévolat dans une association de quartier.<div class="vd"></div></div>
-<div class="q" data-note="échapper à">Heureusement, Antoinette a réussi à <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="échapper" size="10" autocomplete="off" spellcheck="false"></span> à une agression.<div class="vd"></div></div>
-<div class="q" data-note="arrêter / être arrêté">Le voleur a été <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="arrêté" size="8" autocomplete="off" spellcheck="false"></span> par les policiers le jour même.<div class="vd"></div></div>
-<div class="q" data-note="cambrioler">La maison de Solange a été <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cambriolée" size="11" autocomplete="off" spellcheck="false"></span>&nbsp;: tous les objets de valeur ont disparu.<div class="vd"></div></div>
-<div class="q" data-note="se plaindre de">Les Français <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="se plaignent|se plaignent." size="13" autocomplete="off" spellcheck="false"></span> souvent de la baisse du niveau des élèves.<div class="vd"></div></div>
-<div class="q" data-note="remédier à">On cherche des solutions pour <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="remédier" size="9" autocomplete="off" spellcheck="false"></span> à la pollution des villes.<div class="vd"></div></div>
+<div class="q" data-note="voler / déclarer un vol">On m'a <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="volé"><option value="">—</option><option>faire</option><option>volé</option><option>arrêté</option></select></span> mon téléphone mobile&nbsp;! Je vais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="déclarer"><option value="">—</option><option>remédier</option><option>échapper</option><option>déclarer</option></select></span> le vol au commissariat.<div class="vd"></div></div>
+<div class="q" data-note="faire du bénévolat">Pauline a décidé de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faire"><option value="">—</option><option>faire</option><option>volé</option><option>arrêté</option></select></span> du bénévolat dans une association de quartier.<div class="vd"></div></div>
+<div class="q" data-note="échapper à">Heureusement, Antoinette a réussi à <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="échapper"><option value="">—</option><option>échapper</option><option>déclarer</option><option>remédier</option></select></span> à une agression.<div class="vd"></div></div>
+<div class="q" data-note="arrêter / être arrêté">Le voleur a été <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="arrêté"><option value="">—</option><option>faire</option><option>arrêté</option><option>volé</option></select></span> par les policiers le jour même.<div class="vd"></div></div>
+<div class="q" data-note="cambrioler">La maison de Solange a été <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cambriolée"><option value="">—</option><option>cambriolée</option><option>remédier</option><option>déclarer</option></select></span>&nbsp;: tous les objets de valeur ont disparu.<div class="vd"></div></div>
+<div class="q" data-note="se plaindre de">Les Français <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="se plaignent|se plaignent."><option value="">—</option><option>cambriolée</option><option>échapper</option><option>se plaignent</option></select></span> souvent de la baisse du niveau des élèves.<div class="vd"></div></div>
+<div class="q" data-note="remédier à">On cherche des solutions pour <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="remédier"><option value="">—</option><option>remédier</option><option>échapper</option><option>déclarer</option></select></span> à la pollution des villes.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -538,30 +551,30 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128110; Commissariat de police &middot; 18 h</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Le policier</span><span class="dit">Bonjour. Vous venez pour quoi&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">On m'a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="volé" size="6" autocomplete="off" spellcheck="false"></span> mon portefeuille dans le bus. Je viens <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="déclarer" size="10" autocomplete="off" spellcheck="false"></span> le vol.</span></div>
-<div class="rep"><span class="qui">Le policier</span><span class="dit">Vous avez vu le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="voleur" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">De dos seulement. Il est descendu à l'arrêt suivant&nbsp;: impossible de le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rattraper" size="10" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">On m'a <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="volé"><option value="">—</option><option>arrêtez</option><option>volé</option><option>victime</option></select></span> mon portefeuille dans le bus. Je viens <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="déclarer"><option value="">—</option><option>déclarer</option><option>bancaire</option><option>victime</option></select></span> le vol.</span></div>
+<div class="rep"><span class="qui">Le policier</span><span class="dit">Vous avez vu le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="voleur"><option value="">—</option><option>bancaire</option><option>voleur</option><option>rattraper</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">De dos seulement. Il est descendu à l'arrêt suivant&nbsp;: impossible de le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rattraper"><option value="">—</option><option>bancaire</option><option>formulaire</option><option>rattraper</option></select></span>.</span></div>
 <div class="rep"><span class="qui">Le policier</span><span class="dit">Qu'est-ce qu'il y avait dedans&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">Ma carte <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bancaire|bleue" size="9" autocomplete="off" spellcheck="false"></span> &mdash; j'ai déjà fait opposition &mdash; et mes papiers.</span></div>
-<div class="rep"><span class="qui">Le policier</span><span class="dit">Bien. Vous êtes la troisième <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="victime" size="9" autocomplete="off" spellcheck="false"></span> cette semaine sur cette ligne.</span></div>
-<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">Et vous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="arrêtez" size="8" autocomplete="off" spellcheck="false"></span> ces gens&nbsp;?</span></div>
-<div class="rep"><span class="qui">Le policier</span><span class="dit">Parfois. Nous avons des caméras&nbsp;: on va regarder. Remplissez ce <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="formulaire|document" size="11" autocomplete="off" spellcheck="false"></span>, s'il vous plaît.</span></div>
+<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">Ma carte <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bancaire|bleue"><option value="">—</option><option>déclarer</option><option>victime</option><option>bancaire</option></select></span> &mdash; j'ai déjà fait opposition &mdash; et mes papiers.</span></div>
+<div class="rep"><span class="qui">Le policier</span><span class="dit">Bien. Vous êtes la troisième <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="victime"><option value="">—</option><option>victime</option><option>arrêtez</option><option>bancaire</option></select></span> cette semaine sur cette ligne.</span></div>
+<div class="rep"><span class="qui">Mme Olivier</span><span class="dit">Et vous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="arrêtez"><option value="">—</option><option>victime</option><option>arrêtez</option><option>bancaire</option></select></span> ces gens&nbsp;?</span></div>
+<div class="rep"><span class="qui">Le policier</span><span class="dit">Parfois. Nous avons des caméras&nbsp;: on va regarder. Remplissez ce <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="formulaire|document"><option value="">—</option><option>rattraper</option><option>bancaire</option><option>formulaire</option></select></span>, s'il vous plaît.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour. Vous venez pour quoi ? On m'a volé mon portefeuille dans le bus. Je viens déclarer le vol. Vous avez vu le voleur ? De dos seulement. Il est descendu à l'arrêt suivant : impossible de le rattraper. Qu'est-ce qu'il y avait dedans ? Ma carte bancaire, j'ai déjà fait opposition, et mes papiers. Bien. Vous êtes la troisième victime cette semaine sur cette ligne. Et vous arrêtez ces gens ? Parfois. Nous avons des caméras : on va regarder. Remplissez ce formulaire, s'il vous plaît." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Discussion et bénévolat</h2>
 <p class="lead">8 points &middot; Deux conversations autour des sujets de société.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#127869;&#65039; Dîner entre amis, fin de soirée</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Paul</span><span class="dit">Tu as vu les chiffres du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="chômage" size="9" autocomplete="off" spellcheck="false"></span> ce matin&nbsp;?</span></div>
-<div class="rep"><span class="qui">Léa</span><span class="dit">Oui. Mais le vrai sujet, pour moi, ce sont les changements <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="climatiques" size="12" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Paul</span><span class="dit">Les deux sont liés&nbsp;: la crise <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="économique" size="11" autocomplete="off" spellcheck="false"></span> empêche d'investir dans les énergies <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="renouvelables" size="14" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Léa</span><span class="dit">Possible. Mais une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réforme" size="9" autocomplete="off" spellcheck="false"></span> efficace coûte toujours cher au départ.</span></div>
+<div class="rep"><span class="qui">Paul</span><span class="dit">Tu as vu les chiffres du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="chômage"><option value="">—</option><option>réforme</option><option>chômage</option><option>bénévolat</option></select></span> ce matin&nbsp;?</span></div>
+<div class="rep"><span class="qui">Léa</span><span class="dit">Oui. Mais le vrai sujet, pour moi, ce sont les changements <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="climatiques"><option value="">—</option><option>humanitaire</option><option>climatiques</option><option>économique</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Paul</span><span class="dit">Les deux sont liés&nbsp;: la crise <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="économique"><option value="">—</option><option>humanitaire</option><option>bénévolat</option><option>économique</option></select></span> empêche d'investir dans les énergies <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="renouvelables"><option value="">—</option><option>climatiques</option><option>humanitaire</option><option>renouvelables</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Léa</span><span class="dit">Possible. Mais une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réforme"><option value="">—</option><option>chômage</option><option>bénévolat</option><option>réforme</option></select></span> efficace coûte toujours cher au départ.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu as vu les chiffres du chômage ce matin ? Oui. Mais le vrai sujet, pour moi, ce sont les changements climatiques. Les deux sont liés : la crise économique empêche d'investir dans les énergies renouvelables. Possible. Mais une réforme efficace coûte toujours cher au départ." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#129309; Au local de l'association, le samedi</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Fatou</span><span class="dit">Ça fait longtemps que tu es <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bénévole" size="9" autocomplete="off" spellcheck="false"></span> ici&nbsp;?</span></div>
-<div class="rep"><span class="qui">Marc</span><span class="dit">Trois ans. Je ne suis pas payé, bien sûr&nbsp;: c'est du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bénévolat" size="11" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Fatou</span><span class="dit">Ça fait longtemps que tu es <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bénévole"><option value="">—</option><option>économique</option><option>climatiques</option><option>bénévole</option></select></span> ici&nbsp;?</span></div>
+<div class="rep"><span class="qui">Marc</span><span class="dit">Trois ans. Je ne suis pas payé, bien sûr&nbsp;: c'est du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bénévolat"><option value="">—</option><option>économique</option><option>bénévolat</option><option>climatiques</option></select></span>.</span></div>
 <div class="rep"><span class="qui">Fatou</span><span class="dit">Et vous faites quoi exactement&nbsp;?</span></div>
-<div class="rep"><span class="qui">Marc</span><span class="dit">De l'aide aux devoirs, et un peu de travail <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="humanitaire" size="12" autocomplete="off" spellcheck="false"></span> avec une autre association.</span></div>
+<div class="rep"><span class="qui">Marc</span><span class="dit">De l'aide aux devoirs, et un peu de travail <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="humanitaire"><option value="">—</option><option>humanitaire</option><option>climatiques</option><option>économique</option></select></span> avec une autre association.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Ça fait longtemps que tu es bénévole ici ? Trois ans. Je ne suis pas payé, bien sûr : c'est du bénévolat. Et vous faites quoi exactement ? De l'aide aux devoirs, et un peu de travail humanitaire avec une autre association." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -739,6 +752,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -750,7 +773,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -825,6 +848,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -836,7 +860,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1363,7 +1387,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

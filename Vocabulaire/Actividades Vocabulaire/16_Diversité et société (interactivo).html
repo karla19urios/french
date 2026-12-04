@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -512,14 +525,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le mot qui manque.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="provinciaux — ou simplement : ils habitent en province">Ils ne sont pas parisiens, ils viennent de Bourgogne&nbsp;: ils sont <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="provinciaux|en province" size="13" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la synagogue">Elle est juive&nbsp;: elle va à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="synagogue" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="athées">Mes amis ne sont pas croyants, ils sont <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="athées" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la double nationalité">Ryan a la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="double nationalité|double" size="17" autocomplete="off" spellcheck="false"></span> française et irlandaise.<div class="vd"></div></div>
-<div class="q" data-note="francophone">Elle est née en Afrique, mais sa langue est le français&nbsp;: elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="francophone" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le Maghreb = l'Afrique du Nord">Il est né en France de parents maghrébins&nbsp;: ses parents sont originaires du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Maghreb|Maghreb." size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la laïcité">En France, la séparation des Églises et de l'État s'appelle la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="laïcité" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le temple">Un protestant va au <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="temple" size="8" autocomplete="off" spellcheck="false"></span>, un catholique à l'église.<div class="vd"></div></div>
+<div class="q" data-note="provinciaux — ou simplement : ils habitent en province">Ils ne sont pas parisiens, ils viennent de Bourgogne&nbsp;: ils sont <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="provinciaux|en province"><option value="">—</option><option>provinciaux</option><option>francophone</option><option>athées</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la synagogue">Elle est juive&nbsp;: elle va à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="synagogue"><option value="">—</option><option>laïcité</option><option>synagogue</option><option>temple</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="athées">Mes amis ne sont pas croyants, ils sont <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="athées"><option value="">—</option><option>provinciaux</option><option>athées</option><option>francophone</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la double nationalité">Ryan a la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="double nationalité|double"><option value="">—</option><option>double nationalité</option><option>synagogue</option><option>laïcité</option></select></span> française et irlandaise.<div class="vd"></div></div>
+<div class="q" data-note="francophone">Elle est née en Afrique, mais sa langue est le français&nbsp;: elle est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="francophone"><option value="">—</option><option>provinciaux</option><option>francophone</option><option>athées</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le Maghreb = l'Afrique du Nord">Il est né en France de parents maghrébins&nbsp;: ses parents sont originaires du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Maghreb|Maghreb."><option value="">—</option><option>laïcité</option><option>Maghreb</option><option>temple</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la laïcité">En France, la séparation des Églises et de l'État s'appelle la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="laïcité"><option value="">—</option><option>temple</option><option>synagogue</option><option>laïcité</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le temple">Un protestant va au <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="temple"><option value="">—</option><option>laïcité</option><option>synagogue</option><option>temple</option></select></span>, un catholique à l'église.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -542,31 +555,31 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Complète la conversation, puis écoute-la.</p>
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#9749; Pause café, premier jour de travail</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Radu, c'est un prénom qu'on entend peu. Vous êtes d'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="origine" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Radu</span><span class="dit">Roumaine. J'ai la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="double" size="8" autocomplete="off" spellcheck="false"></span> nationalité&nbsp;: moitié français, moitié roumain.</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Radu, c'est un prénom qu'on entend peu. Vous êtes d'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="origine"><option value="">—</option><option>origine</option><option>réfugié</option><option>immigré</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Radu</span><span class="dit">Roumaine. J'ai la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="double"><option value="">—</option><option>asile</option><option>double</option><option>réfugié</option></select></span> nationalité&nbsp;: moitié français, moitié roumain.</span></div>
 <div class="rep"><span class="qui">Hélène</span><span class="dit">Vous êtes né ici&nbsp;?</span></div>
-<div class="rep"><span class="qui">Radu</span><span class="dit">Non, je suis arrivé à vingt ans pour travailler&nbsp;: j'étais <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="immigré" size="9" autocomplete="off" spellcheck="false"></span> comme beaucoup.</span></div>
-<div class="rep"><span class="qui">Radu</span><span class="dit">Puis j'ai fait les démarches&nbsp;: j'ai été <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="naturalisé" size="11" autocomplete="off" spellcheck="false"></span> il y a huit ans et j'ai obtenu la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="nationalité" size="12" autocomplete="off" spellcheck="false"></span> française.</span></div>
+<div class="rep"><span class="qui">Radu</span><span class="dit">Non, je suis arrivé à vingt ans pour travailler&nbsp;: j'étais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="immigré"><option value="">—</option><option>origine</option><option>immigré</option><option>réfugié</option></select></span> comme beaucoup.</span></div>
+<div class="rep"><span class="qui">Radu</span><span class="dit">Puis j'ai fait les démarches&nbsp;: j'ai été <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="naturalisé"><option value="">—</option><option>francophone</option><option>naturalisé</option><option>nationalité</option></select></span> il y a huit ans et j'ai obtenu la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nationalité"><option value="">—</option><option>francophone</option><option>nationalité</option><option>naturalisé</option></select></span> française.</span></div>
 <div class="rep"><span class="qui">Hélène</span><span class="dit">Et vous, Joseph&nbsp;?</span></div>
-<div class="rep"><span class="qui">Joseph</span><span class="dit">Moi, c'est différent&nbsp;: j'ai dû quitter mon pays. J'ai demandé et obtenu l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="asile" size="7" autocomplete="off" spellcheck="false"></span> politique.</span></div>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Vous êtes donc <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réfugié" size="9" autocomplete="off" spellcheck="false"></span> politique.</span></div>
-<div class="rep"><span class="qui">Joseph</span><span class="dit">Oui. J'ai fait mes études en Afrique <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="francophone" size="12" autocomplete="off" spellcheck="false"></span>, ça m'a beaucoup aidé ici.</span></div>
+<div class="rep"><span class="qui">Joseph</span><span class="dit">Moi, c'est différent&nbsp;: j'ai dû quitter mon pays. J'ai demandé et obtenu l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="asile"><option value="">—</option><option>asile</option><option>double</option><option>réfugié</option></select></span> politique.</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Vous êtes donc <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réfugié"><option value="">—</option><option>immigré</option><option>réfugié</option><option>origine</option></select></span> politique.</span></div>
+<div class="rep"><span class="qui">Joseph</span><span class="dit">Oui. J'ai fait mes études en Afrique <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="francophone"><option value="">—</option><option>nationalité</option><option>francophone</option><option>naturalisé</option></select></span>, ça m'a beaucoup aidé ici.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Radu, c'est un prénom qu'on entend peu. Vous êtes d'origine ? Roumaine. J'ai la double nationalité : moitié français, moitié roumain. Vous êtes né ici ? Non, je suis arrivé à vingt ans pour travailler : j'étais immigré comme beaucoup. Puis j'ai fait les démarches : j'ai été naturalisé il y a huit ans et j'ai obtenu la nationalité française. Et vous, Joseph ? Moi, c'est différent : j'ai dû quitter mon pays. J'ai demandé et obtenu l'asile politique. Vous êtes donc réfugié politique. Oui. J'ai fait mes études en Afrique francophone, ça m'a beaucoup aidé ici." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Paris, la province et le dimanche</h2>
 <p class="lead">8 points &middot; Deux conversations ordinaires.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#128646; Dans le train, Paris &ndash; Rennes</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Thérèse</span><span class="dit">Eh bien moi, je suis une petite <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="provinciale" size="11" autocomplete="off" spellcheck="false"></span>&nbsp;! J'habite à Paris, mais je ne suis pas parisienne.</span></div>
+<div class="rep"><span class="qui">Thérèse</span><span class="dit">Eh bien moi, je suis une petite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="provinciale"><option value="">—</option><option>provinciale</option><option>province</option><option>laïcité</option></select></span>&nbsp;! J'habite à Paris, mais je ne suis pas parisienne.</span></div>
 <div class="rep"><span class="qui">Un voisin</span><span class="dit">Vous êtes d'où&nbsp;?</span></div>
-<div class="rep"><span class="qui">Thérèse</span><span class="dit">De Bretagne. Je m'ennuie de ma <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="province" size="9" autocomplete="off" spellcheck="false"></span>, où la vie est plus <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="calme" size="7" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Un voisin</span><span class="dit">Aujourd'hui on dit plutôt « en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="région" size="8" autocomplete="off" spellcheck="false"></span> », vous savez.</span></div>
+<div class="rep"><span class="qui">Thérèse</span><span class="dit">De Bretagne. Je m'ennuie de ma <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="province"><option value="">—</option><option>mosquée</option><option>laïcité</option><option>province</option></select></span>, où la vie est plus <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="calme"><option value="">—</option><option>calme</option><option>athée</option><option>région</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Un voisin</span><span class="dit">Aujourd'hui on dit plutôt « en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="région"><option value="">—</option><option>église</option><option>région</option><option>calme</option></select></span> », vous savez.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Eh bien moi, je suis une petite provinciale ! J'habite à Paris, mais je ne suis pas parisienne. Vous êtes d'où ? De Bretagne. Je m'ennuie de ma province, où la vie est plus calme. Aujourd'hui on dit plutôt en région, vous savez." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#9962; Dimanche matin, dans l'immeuble</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Alya</span><span class="dit">Vous sortez tôt&nbsp;!</span></div>
-<div class="rep"><span class="qui">Mme Roche</span><span class="dit">Je vais à l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="église" size="8" autocomplete="off" spellcheck="false"></span>, comme tous les dimanches. Et vous&nbsp;?</span></div>
-<div class="rep"><span class="qui">Alya</span><span class="dit">Moi, je vais à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mosquée" size="9" autocomplete="off" spellcheck="false"></span> le vendredi. Mon mari, lui, est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="athée" size="7" autocomplete="off" spellcheck="false"></span>&nbsp;: il dort&nbsp;!</span></div>
-<div class="rep"><span class="qui">Mme Roche</span><span class="dit">En France, chacun fait comme il veut&nbsp;: c'est ça, la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="laïcité" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Mme Roche</span><span class="dit">Je vais à l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="église"><option value="">—</option><option>région</option><option>église</option><option>mosquée</option></select></span>, comme tous les dimanches. Et vous&nbsp;?</span></div>
+<div class="rep"><span class="qui">Alya</span><span class="dit">Moi, je vais à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mosquée"><option value="">—</option><option>mosquée</option><option>laïcité</option><option>province</option></select></span> le vendredi. Mon mari, lui, est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="athée"><option value="">—</option><option>calme</option><option>athée</option><option>région</option></select></span>&nbsp;: il dort&nbsp;!</span></div>
+<div class="rep"><span class="qui">Mme Roche</span><span class="dit">En France, chacun fait comme il veut&nbsp;: c'est ça, la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="laïcité"><option value="">—</option><option>mosquée</option><option>église</option><option>laïcité</option></select></span>.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Vous sortez tôt ! Je vais à l'église, comme tous les dimanches. Et vous ? Moi, je vais à la mosquée le vendredi. Mon mari, lui, est athée : il dort ! En France, chacun fait comme il veut : c'est ça, la laïcité." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -744,6 +757,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -755,7 +778,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -830,6 +853,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -841,7 +865,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1368,7 +1392,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

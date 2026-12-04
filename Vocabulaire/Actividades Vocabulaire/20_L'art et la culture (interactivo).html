@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -542,14 +555,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Une seule chose change à chaque fois.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="muet ≠ parlant">C'est un film parlant&nbsp;? &mdash; Non, c'est un film <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="muet" size="6" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="neuf ≠ d'occasion">Ce livre est d'occasion&nbsp;? &mdash; Non, il est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="neuf" size="6" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="v.o. ≠ v.f.">Le film est en version française&nbsp;? &mdash; Non, il est en version <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="originale" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une nouvelle = un récit très court">C'est un long roman&nbsp;? &mdash; Non, c'est une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="nouvelle" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="en noir et blanc">Le film est en couleur&nbsp;? &mdash; Non, il est en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="noir et blanc" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="inconnu ≠ célèbre">Cet écrivain est célèbre&nbsp;? &mdash; Non, il est totalement <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="inconnu" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="en mauvais état">Ce château est en bon état&nbsp;? &mdash; Non, il est en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mauvais état|mauvais" size="13" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="fermé ≠ ouvert au public">Le bâtiment est ouvert au public&nbsp;? &mdash; Non, il est habituellement <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fermé" size="7" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="muet ≠ parlant">C'est un film parlant&nbsp;? &mdash; Non, c'est un film <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="muet"><option value="">—</option><option>muet</option><option>fermé</option><option>inconnu</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="neuf ≠ d'occasion">Ce livre est d'occasion&nbsp;? &mdash; Non, il est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="neuf"><option value="">—</option><option>dix</option><option>neuf</option><option>sept</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="v.o. ≠ v.f.">Le film est en version française&nbsp;? &mdash; Non, il est en version <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="originale"><option value="">—</option><option>nouvelle</option><option>inconnu</option><option>originale</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une nouvelle = un récit très court">C'est un long roman&nbsp;? &mdash; Non, c'est une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nouvelle"><option value="">—</option><option>originale</option><option>inconnu</option><option>nouvelle</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="en noir et blanc">Le film est en couleur&nbsp;? &mdash; Non, il est en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="noir et blanc"><option value="">—</option><option>mauvais état</option><option>originale</option><option>noir et blanc</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="inconnu ≠ célèbre">Cet écrivain est célèbre&nbsp;? &mdash; Non, il est totalement <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="inconnu"><option value="">—</option><option>inconnu</option><option>nouvelle</option><option>fermé</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="en mauvais état">Ce château est en bon état&nbsp;? &mdash; Non, il est en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mauvais état|mauvais"><option value="">—</option><option>noir et blanc</option><option>originale</option><option>mauvais état</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="fermé ≠ ouvert au public">Le bâtiment est ouvert au public&nbsp;? &mdash; Non, il est habituellement <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fermé"><option value="">—</option><option>fermer</option><option>fermait</option><option>fermé</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -557,14 +570,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le mot qui manque.</p>
 <div class="card" id="bE" data-bloc>
 <div class="liste">
-<div class="q" data-note="la cinémathèque">Hier soir, nous avons vu un grand classique du cinéma à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cinémathèque" size="13" autocomplete="off" spellcheck="false"></span> de notre ville.<div class="vd"></div></div>
-<div class="q" data-note="les ciné-clubs">Beaucoup de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ciné-clubs|cinémathèques" size="12" autocomplete="off" spellcheck="false"></span> passent des films anciens de qualité.<div class="vd"></div></div>
-<div class="q" data-note="recevoir un prix littéraire">Ce romancier a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="reçu|obtenu" size="7" autocomplete="off" spellcheck="false"></span> le prix Goncourt pour son dernier livre.<div class="vd"></div></div>
-<div class="q" data-note="les bouquinistes">Les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bouquinistes" size="13" autocomplete="off" spellcheck="false"></span> vendent des livres d'occasion au bord de la Seine.<div class="vd"></div></div>
-<div class="q" data-note="réciter un poème appris par cœur">Le petit garçon va <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réciter" size="9" autocomplete="off" spellcheck="false"></span> un poème qu'il a appris par cœur.<div class="vd"></div></div>
-<div class="q" data-note="une exposition temporaire">Je suis allé à une exposition <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="temporaire" size="11" autocomplete="off" spellcheck="false"></span> dans une galerie d'art.<div class="vd"></div></div>
-<div class="q" data-note="ouvert au public">C'est dommage&nbsp;: ce château est privé, il n'est pas <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ouvert" size="8" autocomplete="off" spellcheck="false"></span> au public.<div class="vd"></div></div>
-<div class="q" data-note="restaurer">Ce village ancien doit être <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="restauré" size="9" autocomplete="off" spellcheck="false"></span>, car les maisons sont en mauvais état.<div class="vd"></div></div>
+<div class="q" data-note="la cinémathèque">Hier soir, nous avons vu un grand classique du cinéma à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cinémathèque"><option value="">—</option><option>bouquinistes</option><option>cinémathèque</option><option>temporaire</option></select></span> de notre ville.<div class="vd"></div></div>
+<div class="q" data-note="les ciné-clubs">Beaucoup de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ciné-clubs|cinémathèques"><option value="">—</option><option>temporaire</option><option>ciné-clubs</option><option>bouquinistes</option></select></span> passent des films anciens de qualité.<div class="vd"></div></div>
+<div class="q" data-note="recevoir un prix littéraire">Ce romancier a <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="reçu|obtenu"><option value="">—</option><option>recevoir</option><option>reçoit</option><option>reçu</option></select></span> le prix Goncourt pour son dernier livre.<div class="vd"></div></div>
+<div class="q" data-note="les bouquinistes">Les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bouquinistes"><option value="">—</option><option>cinémathèque</option><option>bouquinistes</option><option>temporaire</option></select></span> vendent des livres d'occasion au bord de la Seine.<div class="vd"></div></div>
+<div class="q" data-note="réciter un poème appris par cœur">Le petit garçon va <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réciter"><option value="">—</option><option>restauré</option><option>réciter</option><option>ouvert</option></select></span> un poème qu'il a appris par cœur.<div class="vd"></div></div>
+<div class="q" data-note="une exposition temporaire">Je suis allé à une exposition <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="temporaire"><option value="">—</option><option>restauré</option><option>bouquinistes</option><option>temporaire</option></select></span> dans une galerie d'art.<div class="vd"></div></div>
+<div class="q" data-note="ouvert au public">C'est dommage&nbsp;: ce château est privé, il n'est pas <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ouvert"><option value="">—</option><option>ouvrir</option><option>ouvert</option><option>ouvre</option></select></span> au public.<div class="vd"></div></div>
+<div class="q" data-note="restaurer">Ce village ancien doit être <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="restauré"><option value="">—</option><option>restauré</option><option>réciter</option><option>ouvert</option></select></span>, car les maisons sont en mauvais état.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -573,30 +586,30 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128218; Librairie de quartier &middot; samedi matin</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">La libraire</span><span class="dit">Bonjour&nbsp;! Je peux vous aider&nbsp;?</span></div>
-<div class="rep"><span class="qui">Joëlle</span><span class="dit">Oui, je cherche un livre de cet <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="écrivain" size="9" autocomplete="off" spellcheck="false"></span>, mais je ne sais pas lequel prendre.</span></div>
-<div class="rep"><span class="qui">La libraire</span><span class="dit">Si vous n'avez jamais rien lu de lui, commencez par ses <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="nouvelles" size="10" autocomplete="off" spellcheck="false"></span>&nbsp;: elles sont courtes.</span></div>
-<div class="rep"><span class="qui">Joëlle</span><span class="dit">Plutôt qu'un long <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="roman" size="7" autocomplete="off" spellcheck="false"></span>, oui, bonne idée.</span></div>
-<div class="rep"><span class="qui">La libraire</span><span class="dit">Et celui-ci a reçu un grand <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="prix" size="6" autocomplete="off" spellcheck="false"></span> littéraire l'année dernière.</span></div>
+<div class="rep"><span class="qui">Joëlle</span><span class="dit">Oui, je cherche un livre de cet <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="écrivain"><option value="">—</option><option>nouvelles</option><option>écrivain</option><option>milieu</option></select></span>, mais je ne sais pas lequel prendre.</span></div>
+<div class="rep"><span class="qui">La libraire</span><span class="dit">Si vous n'avez jamais rien lu de lui, commencez par ses <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nouvelles"><option value="">—</option><option>écrivain</option><option>milieu</option><option>nouvelles</option></select></span>&nbsp;: elles sont courtes.</span></div>
+<div class="rep"><span class="qui">Joëlle</span><span class="dit">Plutôt qu'un long <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="roman"><option value="">—</option><option>milieu</option><option>prix</option><option>roman</option></select></span>, oui, bonne idée.</span></div>
+<div class="rep"><span class="qui">La libraire</span><span class="dit">Et celui-ci a reçu un grand <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="prix"><option value="">—</option><option>prix</option><option>page</option><option>roman</option></select></span> littéraire l'année dernière.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour ! Je peux vous aider ? Oui, je cherche un livre de cet écrivain, mais je ne sais pas lequel prendre. Si vous n'avez jamais rien lu de lui, commencez par ses nouvelles : elles sont courtes. Plutôt qu'un long roman, oui, bonne idée. Et celui-ci a reçu un grand prix littéraire l'année dernière." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127979; Bibliothèque municipale, l'après-midi</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Alain</span><span class="dit">Je voudrais <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="emprunter" size="10" autocomplete="off" spellcheck="false"></span> cet ouvrage de philosophie.</span></div>
-<div class="rep"><span class="qui">Le bibliothécaire</span><span class="dit">Trois semaines. Où en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="êtes" size="6" autocomplete="off" spellcheck="false"></span>-vous de votre lecture précédente&nbsp;?</span></div>
-<div class="rep"><span class="qui">Alain</span><span class="dit">J'en suis à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="page" size="6" autocomplete="off" spellcheck="false"></span> quatre-vingt-dix, au <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="milieu" size="8" autocomplete="off" spellcheck="false"></span> d'un chapitre&nbsp;! Je la rapporte lundi.</span></div>
+<div class="rep"><span class="qui">Alain</span><span class="dit">Je voudrais <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="emprunter"><option value="">—</option><option>roman</option><option>emprunter</option><option>prix</option></select></span> cet ouvrage de philosophie.</span></div>
+<div class="rep"><span class="qui">Le bibliothécaire</span><span class="dit">Trois semaines. Où en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="êtes"><option value="">—</option><option>êtes</option><option>est</option><option>suis</option></select></span>-vous de votre lecture précédente&nbsp;?</span></div>
+<div class="rep"><span class="qui">Alain</span><span class="dit">J'en suis à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="page"><option value="">—</option><option>prix</option><option>roman</option><option>page</option></select></span> quatre-vingt-dix, au <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="milieu"><option value="">—</option><option>roman</option><option>milieu</option><option>écrivain</option></select></span> d'un chapitre&nbsp;! Je la rapporte lundi.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Je voudrais emprunter cet ouvrage de philosophie. Trois semaines. Où en êtes-vous de votre lecture précédente ? J'en suis à la page quatre-vingt-dix, au milieu d'un chapitre ! Je la rapporte lundi." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Cinéma et Journées du patrimoine</h2>
 <p class="lead">8 points &middot; Deux sorties du week-end.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#127909; Devant le cinéma, vendredi 20 h</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Gabriel</span><span class="dit">Le film est en v.o. ou en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="v.f.|version française|vf" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Colombe</span><span class="dit">En version <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="originale" size="10" autocomplete="off" spellcheck="false"></span>, sous-titrée. C'est toujours mieux.</span></div>
-<div class="rep"><span class="qui">Gabriel</span><span class="dit">D'accord. C'est un grand <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="classique" size="10" autocomplete="off" spellcheck="false"></span>, non&nbsp;? Il date de 1954.</span></div>
-<div class="rep"><span class="qui">Colombe</span><span class="dit">Oui, et il est en noir et <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="blanc" size="7" autocomplete="off" spellcheck="false"></span>. Le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cinéaste" size="9" autocomplete="off" spellcheck="false"></span> a tourné dix films, tous célèbres.</span></div>
+<div class="rep"><span class="qui">Gabriel</span><span class="dit">Le film est en v.o. ou en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="v.f.|version française|vf"><option value="">—</option><option>v.f.</option><option>blanc</option><option>époque</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Colombe</span><span class="dit">En version <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="originale"><option value="">—</option><option>classique</option><option>originale</option><option>cinéaste</option></select></span>, sous-titrée. C'est toujours mieux.</span></div>
+<div class="rep"><span class="qui">Gabriel</span><span class="dit">D'accord. C'est un grand <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="classique"><option value="">—</option><option>classique</option><option>originale</option><option>cinéaste</option></select></span>, non&nbsp;? Il date de 1954.</span></div>
+<div class="rep"><span class="qui">Colombe</span><span class="dit">Oui, et il est en noir et <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="blanc"><option value="">—</option><option>v.f.</option><option>ouverte</option><option>blanc</option></select></span>. Le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cinéaste"><option value="">—</option><option>originale</option><option>classique</option><option>cinéaste</option></select></span> a tourné dix films, tous célèbres.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Le film est en v.o. ou en version française ? En version originale, sous-titrée. C'est toujours mieux. D'accord. C'est un grand classique, non ? Il date de mille neuf cent cinquante-quatre. Oui, et il est en noir et blanc. Le cinéaste a tourné dix films, tous célèbres." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127984; Dimanche, Journées du patrimoine</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Colombe</span><span class="dit">On visite l'abbaye&nbsp;? Elle est <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ouverte" size="8" autocomplete="off" spellcheck="false"></span> au public ce week-end seulement.</span></div>
-<div class="rep"><span class="qui">Gabriel</span><span class="dit">Elle date de quelle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="époque|période" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Colombe</span><span class="dit">Du Moyen <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Âge|Age" size="5" autocomplete="off" spellcheck="false"></span>. Elle a été restaurée il y a deux ans.</span></div>
+<div class="rep"><span class="qui">Colombe</span><span class="dit">On visite l'abbaye&nbsp;? Elle est <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ouverte"><option value="">—</option><option>originale</option><option>ouverte</option><option>classique</option></select></span> au public ce week-end seulement.</span></div>
+<div class="rep"><span class="qui">Gabriel</span><span class="dit">Elle date de quelle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="époque|période"><option value="">—</option><option>v.f.</option><option>cinéaste</option><option>époque</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Colombe</span><span class="dit">Du Moyen <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Âge|Age"><option value="">—</option><option>v.f.</option><option>Âge</option><option>blanc</option></select></span>. Elle a été restaurée il y a deux ans.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="On visite l'abbaye ? Elle est ouverte au public ce week-end seulement. Elle date de quelle époque ? Du Moyen Âge. Elle a été restaurée il y a deux ans." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -774,6 +787,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -785,7 +808,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -860,6 +883,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -871,7 +895,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1398,7 +1422,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

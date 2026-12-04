@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -535,14 +548,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="faire du tourisme">Nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="faisons" size="8" autocomplete="off" spellcheck="false"></span> du tourisme tout le mois de juillet.<div class="vd"></div></div>
-<div class="q" data-note="ramasser des coquillages">Mes enfants <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="ramassent" size="10" autocomplete="off" spellcheck="false"></span> des coquillages sur la plage.<div class="vd"></div></div>
-<div class="q" data-note="savoir nager">Est-ce que ta fille sait <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="nager" size="7" autocomplete="off" spellcheck="false"></span> le crawl&nbsp;?<div class="vd"></div></div>
-<div class="q" data-note="passer ses vacances quelque part">Nos amis <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="passent" size="8" autocomplete="off" spellcheck="false"></span> leurs vacances à la montagne.<div class="vd"></div></div>
-<div class="q" data-note="se baigner">Hier, à la plage, l'eau n'était pas froide. Est-ce que vous vous êtes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="baignés|baignées" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?<div class="vd"></div></div>
-<div class="q" data-note="partir en vacances">La semaine prochaine, elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="part" size="6" autocomplete="off" spellcheck="false"></span> en vacances.<div class="vd"></div></div>
-<div class="q" data-note="planter le parasol">Il doit <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="planter|mettre" size="8" autocomplete="off" spellcheck="false"></span> le parasol dans le sable, sinon il va prendre un coup de soleil.<div class="vd"></div></div>
-<div class="q" data-note="changer de l'argent">Avant de partir à l'étranger, nous devons <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="changer" size="8" autocomplete="off" spellcheck="false"></span> de l'argent.<div class="vd"></div></div>
+<div class="q" data-note="faire du tourisme">Nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="faisons"><option value="">—</option><option>faites</option><option>font</option><option>faisons</option></select></span> du tourisme tout le mois de juillet.<div class="vd"></div></div>
+<div class="q" data-note="ramasser des coquillages">Mes enfants <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="ramassent"><option value="">—</option><option>ramassent</option><option>ramasse</option><option>ramassons</option></select></span> des coquillages sur la plage.<div class="vd"></div></div>
+<div class="q" data-note="savoir nager">Est-ce que ta fille sait <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="nager"><option value="">—</option><option>nager</option><option>planter</option><option>changer</option></select></span> le crawl&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="passer ses vacances quelque part">Nos amis <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="passent"><option value="">—</option><option>passe</option><option>passons</option><option>passent</option></select></span> leurs vacances à la montagne.<div class="vd"></div></div>
+<div class="q" data-note="se baigner">Hier, à la plage, l'eau n'était pas froide. Est-ce que vous vous êtes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="baignés|baignées"><option value="">—</option><option>changer</option><option>planter</option><option>baignés</option></select></span>&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="partir en vacances">La semaine prochaine, elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="part"><option value="">—</option><option>partent</option><option>part</option><option>partons</option></select></span> en vacances.<div class="vd"></div></div>
+<div class="q" data-note="planter le parasol">Il doit <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="planter|mettre"><option value="">—</option><option>changer</option><option>planter</option><option>baignés</option></select></span> le parasol dans le sable, sinon il va prendre un coup de soleil.<div class="vd"></div></div>
+<div class="q" data-note="changer de l'argent">Avant de partir à l'étranger, nous devons <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="changer"><option value="">—</option><option>planter</option><option>baignés</option><option>changer</option></select></span> de l'argent.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -565,31 +578,31 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Complète les deux scènes, puis écoute-les.</p>
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#127976; Réception de l'hôtel &middot; 15 h</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">Bonsoir, vous avez une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="réservation" size="12" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">M. Breton</span><span class="dit">Oui, au nom de Breton. Une chambre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="double" size="8" autocomplete="off" spellcheck="false"></span> pour trois nuits.</span></div>
-<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">C'est noté. En pension complète ou en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="demi-pension" size="13" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">Bonsoir, vous avez une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="réservation"><option value="">—</option><option>dépliants</option><option>bagages</option><option>réservation</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">M. Breton</span><span class="dit">Oui, au nom de Breton. Une chambre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="double"><option value="">—</option><option>région</option><option>double</option><option>bagages</option></select></span> pour trois nuits.</span></div>
+<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">C'est noté. En pension complète ou en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="demi-pension"><option value="">—</option><option>demi-pension</option><option>réservation</option><option>dépliants</option></select></span>&nbsp;?</span></div>
 <div class="rep"><span class="qui">M. Breton</span><span class="dit">Demi-pension. Le midi, nous sommes dehors.</span></div>
-<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">Parfait. Vos <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bagages" size="9" autocomplete="off" spellcheck="false"></span> sont dans la voiture&nbsp;? Je peux vous aider.</span></div>
-<div class="rep"><span class="qui">M. Breton</span><span class="dit">Merci. Il nous faudrait aussi un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="plan" size="6" autocomplete="off" spellcheck="false"></span> de la ville.</span></div>
+<div class="rep"><span class="qui">La réceptionniste</span><span class="dit">Parfait. Vos <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bagages"><option value="">—</option><option>double</option><option>région</option><option>bagages</option></select></span> sont dans la voiture&nbsp;? Je peux vous aider.</span></div>
+<div class="rep"><span class="qui">M. Breton</span><span class="dit">Merci. Il nous faudrait aussi un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="plan"><option value="">—</option><option>plan</option><option>carte</option><option>double</option></select></span> de la ville.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonsoir, vous avez une réservation ? Oui, au nom de Breton. Une chambre double pour trois nuits. C'est noté. En pension complète ou en demi-pension ? Demi-pension. Le midi, nous sommes dehors. Parfait. Vos bagages sont dans la voiture ? Je peux vous aider. Merci. Il nous faudrait aussi un plan de la ville." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#8505;&#65039; Office de tourisme, le lendemain matin</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">M. Breton</span><span class="dit">Bonjour&nbsp;! Qu'est-ce qu'il y a à voir dans la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="région" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">L'employée</span><span class="dit">Prenez ces <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dépliants|brochures" size="10" autocomplete="off" spellcheck="false"></span>, tout y est. Et voici une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="carte" size="7" autocomplete="off" spellcheck="false"></span> des petites routes.</span></div>
+<div class="rep"><span class="qui">M. Breton</span><span class="dit">Bonjour&nbsp;! Qu'est-ce qu'il y a à voir dans la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="région"><option value="">—</option><option>région</option><option>double</option><option>carte</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">L'employée</span><span class="dit">Prenez ces <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dépliants|brochures"><option value="">—</option><option>dépliants</option><option>réservation</option><option>bagages</option></select></span>, tout y est. Et voici une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="carte"><option value="">—</option><option>carte</option><option>double</option><option>plan</option></select></span> des petites routes.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour ! Qu'est-ce qu'il y a à voir dans la région ? Prenez ces dépliants, tout y est. Et voici une carte des petites routes." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> Une journée à la plage</h2>
 <p class="lead">8 points &middot; Deux moments : l'installation, puis la fin de l'après-midi.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#127958; 11 h &middot; on s'installe</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Nadia</span><span class="dit">On <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="s&#x27;installe|installe" size="10" autocomplete="off" spellcheck="false"></span> ici&nbsp;? Il y a de la place.</span></div>
-<div class="rep"><span class="qui">Jules</span><span class="dit">D'accord. Je plante le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="parasol" size="9" autocomplete="off" spellcheck="false"></span>, le soleil tape déjà fort.</span></div>
-<div class="rep"><span class="qui">Nadia</span><span class="dit">Les enfants&nbsp;! Crème <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="solaire" size="8" autocomplete="off" spellcheck="false"></span> avant tout le monde, personne ne bouge.</span></div>
-<div class="rep"><span class="qui">Jules</span><span class="dit">Et toi, Léo, tu mets ta <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bouée" size="7" autocomplete="off" spellcheck="false"></span> si tu vas dans l'eau.</span></div>
+<div class="rep"><span class="qui">Nadia</span><span class="dit">On <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="s&#x27;installe|installe"><option value="">—</option><option>s'installe</option><option>baigner</option><option>solaire</option></select></span> ici&nbsp;? Il y a de la place.</span></div>
+<div class="rep"><span class="qui">Jules</span><span class="dit">D'accord. Je plante le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="parasol"><option value="">—</option><option>baigner</option><option>parasol</option><option>solaire</option></select></span>, le soleil tape déjà fort.</span></div>
+<div class="rep"><span class="qui">Nadia</span><span class="dit">Les enfants&nbsp;! Crème <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="solaire"><option value="">—</option><option>baigner</option><option>parasol</option><option>solaire</option></select></span> avant tout le monde, personne ne bouge.</span></div>
+<div class="rep"><span class="qui">Jules</span><span class="dit">Et toi, Léo, tu mets ta <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bouée"><option value="">—</option><option>sable</option><option>vagues</option><option>bouée</option></select></span> si tu vas dans l'eau.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="On s'installe ici ? Il y a de la place. D'accord. Je plante le parasol, le soleil tape déjà fort. Les enfants ! Crème solaire avant tout le monde, personne ne bouge. Et toi, Léo, tu mets ta bouée si tu vas dans l'eau." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127774; 17 h &middot; on range les serviettes</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Nadia</span><span class="dit">Alors, l'eau était <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bonne" size="7" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Jules</span><span class="dit">Parfaite, mais il y avait des <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="vagues" size="7" autocomplete="off" spellcheck="false"></span>. Léo n'a pas voulu se <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="baigner" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Nadia</span><span class="dit">Il a fait trois châteaux de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sable" size="7" autocomplete="off" spellcheck="false"></span>, ça lui a suffi.</span></div>
+<div class="rep"><span class="qui">Nadia</span><span class="dit">Alors, l'eau était <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bonne"><option value="">—</option><option>sable</option><option>bonne</option><option>solaire</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Jules</span><span class="dit">Parfaite, mais il y avait des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="vagues"><option value="">—</option><option>baigner</option><option>sable</option><option>vagues</option></select></span>. Léo n'a pas voulu se <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="baigner"><option value="">—</option><option>solaire</option><option>baigner</option><option>parasol</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Nadia</span><span class="dit">Il a fait trois châteaux de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sable"><option value="">—</option><option>sable</option><option>bouée</option><option>bonne</option></select></span>, ça lui a suffi.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Alors, l'eau était bonne ? Parfaite, mais il y avait des vagues. Léo n'a pas voulu se baigner. Il a fait trois châteaux de sable, ça lui a suffi." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -767,6 +780,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -778,7 +801,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -853,6 +876,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -864,7 +888,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1391,7 +1415,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

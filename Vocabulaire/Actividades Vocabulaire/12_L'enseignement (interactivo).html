@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -546,14 +559,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le nom de l'objet, avec son article.</p>
 <div class="card" id="bC" data-bloc>
 <div class="liste">
-<div class="q" data-note="un classeur">On y met des feuilles perforées&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un classeur|le classeur" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une gomme">Elle sert à effacer le crayon&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une gomme|la gomme" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une règle">On l'utilise pour tracer un trait bien droit&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une règle|la règle" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un stylo-plume, avec sa cartouche d'encre">Il contient de l'encre et on écrit avec&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un stylo-plume|un stylo|le stylo-plume" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une trousse">Elle contient les crayons et les stylos&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une trousse|la trousse" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une calculette">Il permet de faire les calculs en cours de maths&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une calculette|une calculatrice|la calculette" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="des ciseaux">Ils servent à découper le papier&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="des ciseaux|les ciseaux" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un cartable">Il contient toutes les affaires de l'élève&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un cartable|le cartable" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="un classeur">On y met des feuilles perforées&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un classeur|le classeur"><option value="">—</option><option>des ciseaux</option><option>un cartable</option><option>un classeur</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une gomme">Elle sert à effacer le crayon&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une gomme|la gomme"><option value="">—</option><option>une règle</option><option>un cartable</option><option>une gomme</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une règle">On l'utilise pour tracer un trait bien droit&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une règle|la règle"><option value="">—</option><option>une gomme</option><option>une règle</option><option>un cartable</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un stylo-plume, avec sa cartouche d'encre">Il contient de l'encre et on écrit avec&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un stylo-plume|un stylo|le stylo-plume"><option value="">—</option><option>une calculette</option><option>une trousse</option><option>un stylo-plume</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une trousse">Elle contient les crayons et les stylos&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une trousse|la trousse"><option value="">—</option><option>un cartable</option><option>un classeur</option><option>une trousse</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une calculette">Il permet de faire les calculs en cours de maths&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une calculette|une calculatrice|la calculette"><option value="">—</option><option>un classeur</option><option>des ciseaux</option><option>une calculette</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="des ciseaux">Ils servent à découper le papier&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="des ciseaux|les ciseaux"><option value="">—</option><option>une trousse</option><option>un classeur</option><option>des ciseaux</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un cartable">Il contient toutes les affaires de l'élève&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un cartable|le cartable"><option value="">—</option><option>un cartable</option><option>un classeur</option><option>une trousse</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -591,14 +604,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Le vocabulaire de l'université. Écris le mot.</p>
 <div class="card" id="bF" data-bloc>
 <div class="liste">
-<div class="q" data-note="faire ses études">Après le bac, on s'inscrit à l'université pour faire ses <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="études" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la licence">Le premier diplôme universitaire, en trois ans, s'appelle la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="licence" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le master">Ensuite viennent deux années de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="master" size="8" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un mémoire">À la fin du master, on rédige un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mémoire" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le concours d'entrée">Pour devenir ingénieur, il faut réussir le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="concours" size="9" autocomplete="off" spellcheck="false"></span> d'entrée d'une grande école.<div class="vd"></div></div>
-<div class="q" data-note="redoubler">Zulma a été malade&nbsp;: elle n'a pas passé ses examens et doit <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="redoubler" size="10" autocomplete="off" spellcheck="false"></span> son année de master.<div class="vd"></div></div>
-<div class="q" data-note="le directeur de recherche">Chaque étudiant en thèse est suivi par un directeur de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="recherche" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un échange Erasmus">Tom part un semestre en Espagne&nbsp;: c'est un échange <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="Erasmus" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="faire ses études">Après le bac, on s'inscrit à l'université pour faire ses <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="études"><option value="">—</option><option>études</option><option>master</option><option>licence</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la licence">Le premier diplôme universitaire, en trois ans, s'appelle la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="licence"><option value="">—</option><option>mémoire</option><option>licence</option><option>études</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le master">Ensuite viennent deux années de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="master"><option value="">—</option><option>études</option><option>master</option><option>mémoire</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un mémoire">À la fin du master, on rédige un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mémoire"><option value="">—</option><option>licence</option><option>mémoire</option><option>master</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le concours d'entrée">Pour devenir ingénieur, il faut réussir le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="concours"><option value="">—</option><option>mémoire</option><option>recherche</option><option>concours</option></select></span> d'entrée d'une grande école.<div class="vd"></div></div>
+<div class="q" data-note="redoubler">Zulma a été malade&nbsp;: elle n'a pas passé ses examens et doit <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="redoubler"><option value="">—</option><option>recherche</option><option>redoubler</option><option>master</option></select></span> son année de master.<div class="vd"></div></div>
+<div class="q" data-note="le directeur de recherche">Chaque étudiant en thèse est suivi par un directeur de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="recherche"><option value="">—</option><option>redoubler</option><option>concours</option><option>recherche</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un échange Erasmus">Tom part un semestre en Espagne&nbsp;: c'est un échange <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="Erasmus"><option value="">—</option><option>Erasmus</option><option>mémoire</option><option>licence</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -606,33 +619,33 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Au secrétariat du collège, puis à la sortie.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#127979; Secrétariat du collège &middot; 1<sup>er</sup> septembre</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Bonjour. C'est pour une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="inscription" size="12" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">Oui, pour mon fils. Il entre en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sixième" size="8" autocomplete="off" spellcheck="false"></span>, il a onze ans.</span></div>
-<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Très bien. Il mangera à la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cantine" size="9" autocomplete="off" spellcheck="false"></span> ou il rentrera chez vous&nbsp;?</span></div>
-<div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">À la cantine. Et il faut acheter les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="livres" size="7" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Non, le collège les prête. Mais prévoyez un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cartable" size="9" autocomplete="off" spellcheck="false"></span> solide&nbsp;: ils sont lourds.</span></div>
+<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Bonjour. C'est pour une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="inscription"><option value="">—</option><option>récréation</option><option>cartable</option><option>inscription</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">Oui, pour mon fils. Il entre en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sixième"><option value="">—</option><option>cantine</option><option>livres</option><option>sixième</option></select></span>, il a onze ans.</span></div>
+<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Très bien. Il mangera à la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cantine"><option value="">—</option><option>sixième</option><option>livres</option><option>cantine</option></select></span> ou il rentrera chez vous&nbsp;?</span></div>
+<div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">À la cantine. Et il faut acheter les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="livres"><option value="">—</option><option>sixième</option><option>livres</option><option>cours</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">La secrétaire</span><span class="dit">Non, le collège les prête. Mais prévoyez un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cartable"><option value="">—</option><option>cartable</option><option>sixième</option><option>cantine</option></select></span> solide&nbsp;: ils sont lourds.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour. C'est pour une inscription ? Oui, pour mon fils. Il entre en sixième, il a onze ans. Très bien. Il mangera à la cantine ou il rentrera chez vous ? À la cantine. Et il faut acheter les livres ? Non, le collège les prête. Mais prévoyez un cartable solide : ils sont lourds." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#128682; 16 h 30, à la sortie</div><div class="dial-txt" hidden>
 <div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">Alors, cette première journée&nbsp;?</span></div>
-<div class="rep"><span class="qui">Théo</span><span class="dit">Longue. On a eu trois <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="cours" size="6" autocomplete="off" spellcheck="false"></span> et une seule <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="récréation" size="11" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Théo</span><span class="dit">Longue. On a eu trois <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="cours"><option value="">—</option><option>maths</option><option>livres</option><option>cours</option></select></span> et une seule <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="récréation"><option value="">—</option><option>inscription</option><option>cartable</option><option>récréation</option></select></span>.</span></div>
 <div class="rep"><span class="qui">Mme Lemaire</span><span class="dit">Et tes professeurs&nbsp;?</span></div>
-<div class="rep"><span class="qui">Théo</span><span class="dit">Celle de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="maths|mathématiques" size="8" autocomplete="off" spellcheck="false"></span> parle très vite. Les autres, ça va.</span></div>
+<div class="rep"><span class="qui">Théo</span><span class="dit">Celle de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="maths|mathématiques"><option value="">—</option><option>maths</option><option>cours</option><option>livres</option></select></span> parle très vite. Les autres, ça va.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Alors, cette première journée ? Longue. On a eu trois cours et une seule récréation. Et tes professeurs ? Celle de maths parle très vite. Les autres, ça va." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> À l'université</h2>
 <p class="lead">8 points &middot; Deux conversations d'étudiants.</p>
 <div class="card" id="bH" data-bloc>
 <div class="dial"><div class="lieu">&#127979; Couloir de la fac &middot; fin janvier</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Tu as fini tes <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="partiels" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Malik</span><span class="dit">Il m'en reste un. J'ai rendu mon <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dossier" size="9" autocomplete="off" spellcheck="false"></span> de sociologie hier soir, à minuit.</span></div>
-<div class="rep"><span class="qui">Inès</span><span class="dit">Et ton <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="exposé" size="8" autocomplete="off" spellcheck="false"></span> oral&nbsp;?</span></div>
-<div class="rep"><span class="qui">Malik</span><span class="dit">Fait lundi. Si j'ai la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="moyenne" size="9" autocomplete="off" spellcheck="false"></span>, je valide mon semestre.</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Tu as fini tes <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="partiels"><option value="">—</option><option>étranger</option><option>partiels</option><option>mémoire</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Malik</span><span class="dit">Il m'en reste un. J'ai rendu mon <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dossier"><option value="">—</option><option>moyenne</option><option>mémoire</option><option>dossier</option></select></span> de sociologie hier soir, à minuit.</span></div>
+<div class="rep"><span class="qui">Inès</span><span class="dit">Et ton <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="exposé"><option value="">—</option><option>dossier</option><option>moyenne</option><option>exposé</option></select></span> oral&nbsp;?</span></div>
+<div class="rep"><span class="qui">Malik</span><span class="dit">Fait lundi. Si j'ai la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="moyenne"><option value="">—</option><option>dossier</option><option>mémoire</option><option>moyenne</option></select></span>, je valide mon semestre.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu as fini tes partiels ? Il m'en reste un. J'ai rendu mon dossier de sociologie hier soir, à minuit. Et ton exposé oral ? Fait lundi. Si j'ai la moyenne, je valide mon semestre." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127891; Bureau du directeur de recherche &middot; juin</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Le directeur</span><span class="dit">Où en êtes-vous de votre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mémoire" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Malik</span><span class="dit">J'ai presque tout écrit. Il me reste la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bibliographie" size="14" autocomplete="off" spellcheck="false"></span>, et elle est longue.</span></div>
-<div class="rep"><span class="qui">Le directeur</span><span class="dit">Bien. Vous pensez continuer en <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="thèse|doctorat" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Malik</span><span class="dit">Peut-être. D'abord, je voudrais partir un semestre à l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="étranger" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
+<div class="rep"><span class="qui">Le directeur</span><span class="dit">Où en êtes-vous de votre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mémoire"><option value="">—</option><option>mémoire</option><option>dossier</option><option>moyenne</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Malik</span><span class="dit">J'ai presque tout écrit. Il me reste la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bibliographie"><option value="">—</option><option>bibliographie</option><option>étranger</option><option>partiels</option></select></span>, et elle est longue.</span></div>
+<div class="rep"><span class="qui">Le directeur</span><span class="dit">Bien. Vous pensez continuer en <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="thèse|doctorat"><option value="">—</option><option>exposé</option><option>thèse</option><option>mémoire</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Malik</span><span class="dit">Peut-être. D'abord, je voudrais partir un semestre à l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="étranger"><option value="">—</option><option>étranger</option><option>partiels</option><option>dossier</option></select></span>.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Où en êtes-vous de votre mémoire ? J'ai presque tout écrit. Il me reste la bibliographie, et elle est longue. Bien. Vous pensez continuer en thèse ? Peut-être. D'abord, je voudrais partir un semestre à l'étranger." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bH" type="button">Vérifier</button><button class="btn" data-reset="bH" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exI"><span class="n">9</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -810,6 +823,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -821,7 +844,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -896,6 +919,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -907,7 +931,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1434,7 +1458,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

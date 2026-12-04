@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -583,13 +596,13 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">7 points · La bonne structure. Écris <strong>est</strong>, <strong>a un</strong>, <strong>a une</strong>, <strong>a les</strong>, <strong>a de</strong> ou <strong>c'est une</strong>.</p>
 <div class="card" id="bD" data-bloc>
   <div class="liste">
-    <div class="q" data-note="être + adjectif."><span>Elle </span><input type="text" data-a="est" size="7"><span> vraiment très belle.</span><div class="vd"></div></div>
-    <div class="q" data-note="avoir + article défini + nom + adjectif : la structure par défaut pour les yeux."><span>Il </span><input type="text" data-a="a les" size="7"><span> yeux gris-vert.</span><div class="vd"></div></div>
-    <div class="q" data-note="avoir + un + adjectif + nom."><span>Elle </span><input type="text" data-a="a un" size="7"><span> très beau sourire.</span><div class="vd"></div></div>
-    <div class="q" data-note="⚠️ Au pluriel, « des » devient « de » devant l'adjectif : de beaux yeux."><span>Elle </span><input type="text" data-a="a de" size="7"><span> beaux yeux noirs.</span><div class="vd"></div></div>
-    <div class="q" data-note="c'est + un(e) + adjectif + aux + caractéristique."><span></span><input type="text" data-a="c'est une" size="10"><span> grande blonde aux cheveux bouclés.</span><div class="vd"></div></div>
-    <div class="q" data-note="avoir + le + nom + adjectif."><span>Son père </span><input type="text" data-a="a le" size="7"><span> teint très clair.</span><div class="vd"></div></div>
-    <div class="q" data-note="avoir + une + adjectif + nom."><span>Cette actrice </span><input type="text" data-a="a une" size="7"><span> beauté incroyable.</span><div class="vd"></div></div>
+    <div class="q" data-note="être + adjectif."><span>Elle </span><select class="pick vacio" data-a="est"><option value="">—</option><option>est</option><option>sont</option><option>sommes</option></select><span> vraiment très belle.</span><div class="vd"></div></div>
+    <div class="q" data-note="avoir + article défini + nom + adjectif : la structure par défaut pour les yeux."><span>Il </span><select class="pick vacio" data-a="a les"><option value="">—</option><option>ont les</option><option>est les</option><option>a les</option></select><span> yeux gris-vert.</span><div class="vd"></div></div>
+    <div class="q" data-note="avoir + un + adjectif + nom."><span>Elle </span><select class="pick vacio" data-a="a un"><option value="">—</option><option>ont un</option><option>a un</option><option>est un</option></select><span> très beau sourire.</span><div class="vd"></div></div>
+    <div class="q" data-note="⚠️ Au pluriel, « des » devient « de » devant l'adjectif : de beaux yeux."><span>Elle </span><select class="pick vacio" data-a="a de"><option value="">—</option><option>ont de</option><option>a de</option><option>est de</option></select><span> beaux yeux noirs.</span><div class="vd"></div></div>
+    <div class="q" data-note="c'est + un(e) + adjectif + aux + caractéristique."><span></span><select class="pick vacio" data-a="c'est une"><option value="">—</option><option>a une</option><option>c'est une</option><option>a les</option></select><span> grande blonde aux cheveux bouclés.</span><div class="vd"></div></div>
+    <div class="q" data-note="avoir + le + nom + adjectif."><span>Son père </span><select class="pick vacio" data-a="a le"><option value="">—</option><option>a le</option><option>ont le</option><option>est le</option></select><span> teint très clair.</span><div class="vd"></div></div>
+    <div class="q" data-note="avoir + une + adjectif + nom."><span>Cette actrice </span><select class="pick vacio" data-a="a une"><option value="">—</option><option>a une</option><option>ont une</option><option>est une</option></select><span> beauté incroyable.</span><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -599,15 +612,15 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
   <div class="dial">
     <div class="lieu">🚓 Commissariat · déposition d'un témoin</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">L'agent</span><span class="dit">Décrivez-le-moi. Grand ? Petit ?</span></div>
-    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Plutôt grand. Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mesure|mesurait|faisait|fait" size="9"></span> dans les 1 m 85, je dirais.</span></div>
+    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Plutôt grand. Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mesure|mesurait|faisait|fait"><option value="">—</option><option>mesurent</option><option>mesurons</option><option>mesure</option></select></span> dans les 1 m 85, je dirais.</span></div>
     <div class="rep"><span class="qui">L'agent</span><span class="dit">Les cheveux ?</span></div>
-    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="a les|avait les" size="8"></span> cheveux bruns, assez courts, avec la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="raie" size="7"></span> sur le côté.</span></div>
+    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="a les|avait les"><option value="">—</option><option>ont les</option><option>a les</option><option>est les</option></select></span> cheveux bruns, assez courts, avec la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="raie"><option value="">—</option><option>raie</option><option>grain</option><option>mat</option></select></span> sur le côté.</span></div>
     <div class="rep"><span class="qui">L'agent</span><span class="dit">Le visage ?</span></div>
-    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Un visage plutôt <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="carré|rond|allongé" size="9"></span>, le teint <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mat|clair|pâle" size="7"></span>. Et il portait une petite <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="barbe" size="8"></span>.</span></div>
+    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Un visage plutôt <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="carré|rond|allongé"><option value="">—</option><option>barbe</option><option>mat</option><option>carré</option></select></span>, le teint <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mat|clair|pâle"><option value="">—</option><option>raie</option><option>grain</option><option>mat</option></select></span>. Et il portait une petite <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="barbe"><option value="">—</option><option>barbe</option><option>grain</option><option>carré</option></select></span>.</span></div>
     <div class="rep"><span class="qui">L'agent</span><span class="dit">Des signes particuliers ?</span></div>
-    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Oui ! Un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="grain" size="7"></span> de beauté au-dessus de la lèvre, et il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="portait|porte" size="9"></span> des lunettes rondes.</span></div>
+    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Oui ! Un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="grain"><option value="">—</option><option>barbe</option><option>grain</option><option>raie</option></select></span> de beauté au-dessus de la lèvre, et il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="portait|porte"><option value="">—</option><option>portait</option><option>portaient</option><option>portais</option></select></span> des lunettes rondes.</span></div>
     <div class="rep"><span class="qui">L'agent</span><span class="dit">Parfait. Son âge, approximativement ?</span></div>
-    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="quarantaine|trentaine|cinquantaine" size="12"></span> d'années. Mais il ne faisait pas son âge, peut-être moins.</span></div>
+    <div class="rep"><span class="qui">Le témoin</span><span class="dit">Une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="quarantaine|trentaine|cinquantaine"><option value="">—</option><option>grain</option><option>barbe</option><option>quarantaine</option></select></span> d'années. Mais il ne faisait pas son âge, peut-être moins.</span></div>
     </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Décrivez-le-moi. Grand ? Petit ? Plutôt grand. Il mesure dans les un mètre quatre-vingt-cinq, je dirais. Les cheveux ? Il a les cheveux bruns, assez courts, avec la raie sur le côté. Le visage ? Un visage plutôt carré, le teint mat. Et il portait une petite barbe. Des signes particuliers ? Oui ! Un grain de beauté au-dessus de la lèvre, et il portait des lunettes rondes. Parfait. Son âge, approximativement ? Une quarantaine d'années. Mais il ne faisait pas son âge, peut-être moins." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter la déposition</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -619,18 +632,18 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
   <div class="dial">
     <div class="lieu">💇 Chez le coiffeur</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Le coiffeur</span><span class="dit">Alors, qu'est-ce qu'on fait aujourd'hui ?</span></div>
-    <div class="rep"><span class="qui">Cliente</span><span class="dit">J'en ai assez des cheveux <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="longs" size="7"></span>. Je voudrais quelque chose de court.</span></div>
-    <div class="rep"><span class="qui">Le coiffeur</span><span class="dit">Un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="carré" size="7"></span> ? Ça irait très bien avec votre visage.</span></div>
-    <div class="rep"><span class="qui">Cliente</span><span class="dit">Pourquoi pas. Et une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="frange" size="8"></span>, vous en pensez quoi ?</span></div>
-    <div class="rep"><span class="qui">Le coiffeur</span><span class="dit">Franchement ? Je garderais la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="raie" size="6"></span> sur le côté. C'est plus doux.</span></div>
+    <div class="rep"><span class="qui">Cliente</span><span class="dit">J'en ai assez des cheveux <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="longs"><option value="">—</option><option>longs</option><option>carré</option><option>frange</option></select></span>. Je voudrais quelque chose de court.</span></div>
+    <div class="rep"><span class="qui">Le coiffeur</span><span class="dit">Un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="carré"><option value="">—</option><option>carré</option><option>longs</option><option>raie</option></select></span> ? Ça irait très bien avec votre visage.</span></div>
+    <div class="rep"><span class="qui">Cliente</span><span class="dit">Pourquoi pas. Et une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="frange"><option value="">—</option><option>longs</option><option>carré</option><option>frange</option></select></span>, vous en pensez quoi ?</span></div>
+    <div class="rep"><span class="qui">Le coiffeur</span><span class="dit">Franchement ? Je garderais la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="raie"><option value="">—</option><option>carré</option><option>raie</option><option>longs</option></select></span> sur le côté. C'est plus doux.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Alors, qu'est-ce qu'on fait aujourd'hui ? J'en ai assez des cheveux longs. Je voudrais quelque chose de court. Un carré ? Ça irait très bien avec votre visage. Pourquoi pas. Et une frange, vous en pensez quoi ? Franchement ? Je garderais la raie sur le côté. C'est plus doux." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="dial">
     <div class="lieu">☕ On attend quelqu'un à la gare</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Malik</span><span class="dit">Tu la reconnaîtras comment ? Tu ne l'as jamais vue.</span></div>
-    <div class="rep"><span class="qui">Élodie</span><span class="dit">Elle m'a dit : « <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="c'est une|je suis une" size="10"></span> petite rousse <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="aux" size="5"></span> cheveux frisés ».</span></div>
+    <div class="rep"><span class="qui">Élodie</span><span class="dit">Elle m'a dit : « <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="c'est une|je suis une"><option value="">—</option><option>frange</option><option>c'est une</option><option>longs</option></select></span> petite rousse <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="aux"><option value="">—</option><option>à</option><option>au</option><option>aux</option></select></span> cheveux frisés ».</span></div>
     <div class="rep"><span class="qui">Malik</span><span class="dit">Ah, ça aide. Autre chose ?</span></div>
-    <div class="rep"><span class="qui">Élodie</span><span class="dit">Elle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="porte" size="7"></span> des lunettes rouges, apparemment. Impossible de la rater.</span></div>
+    <div class="rep"><span class="qui">Élodie</span><span class="dit">Elle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="porte"><option value="">—</option><option>portent</option><option>portons</option><option>porte</option></select></span> des lunettes rouges, apparemment. Impossible de la rater.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Tu la reconnaîtras comment ? Tu ne l'as jamais vue. Elle m'a dit : c'est une petite rousse aux cheveux frisés. Ah, ça aide. Autre chose ? Elle porte des lunettes rouges, apparemment. Impossible de la rater." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -836,6 +849,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){ return root.querySelectorAll(".q, .blank"); }
 
@@ -843,7 +866,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -918,6 +941,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -929,7 +953,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1507,7 +1531,7 @@ if(ta) ta.addEventListener("input", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

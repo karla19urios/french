@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -545,12 +558,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points · Complète la chaîne. Ce sont les phrases qu'on entend au journal de 20 h.</p>
 <div class="card" id="bD" data-bloc>
   <div class="liste">
-    <div class="q" data-note="Les gaz à effet de serre → le réchauffement."><span>Les émissions de gaz à effet de serre provoquent le </span><input type="text" data-a="réchauffement climatique|réchauffement" size="20"><div class="vd"></div></div>
-    <div class="q" data-note="Il fait plus chaud → la glace fond."><span>À cause du réchauffement, on observe la </span><input type="text" data-a="fonte des glaciers|fonte des glaces|fonte" size="18"><span> des glaciers.</span><div class="vd"></div></div>
-    <div class="q" data-note="Trois jours de pluie battante → la rivière déborde."><span>De fortes précipitations ont provoqué une </span><input type="text" data-a="inondation" size="13"><span> dans la vallée.</span><div class="vd"></div></div>
-    <div class="q" data-note="Un séisme sous la mer → une énorme vague."><span>Le séisme sous-marin a déclenché un </span><input type="text" data-a="tsunami|raz-de-marée" size="14"><div class="vd"></div></div>
-    <div class="q" data-note="On coupe les forêts → les animaux perdent leur habitat."><span>La </span><input type="text" data-a="déforestation" size="14"><span> menace directement la biodiversité.</span><div class="vd"></div></div>
-    <div class="q" data-note="Un pétrolier accidenté → du pétrole partout dans la mer."><span>Le naufrage du pétrolier a causé une </span><input type="text" data-a="marée noire" size="14"><div class="vd"></div></div>
+    <div class="q" data-note="Les gaz à effet de serre → le réchauffement."><span>Les émissions de gaz à effet de serre provoquent le </span><select class="pick vacio" data-a="réchauffement climatique|réchauffement"><option value="">—</option><option>marée noire</option><option>réchauffement climatique</option><option>fonte des glaciers</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Il fait plus chaud → la glace fond."><span>À cause du réchauffement, on observe la </span><select class="pick vacio" data-a="fonte des glaciers|fonte des glaces|fonte"><option value="">—</option><option>fonte des glaciers</option><option>réchauffement climatique</option><option>marée noire</option></select><span> des glaciers.</span><div class="vd"></div></div>
+    <div class="q" data-note="Trois jours de pluie battante → la rivière déborde."><span>De fortes précipitations ont provoqué une </span><select class="pick vacio" data-a="inondation"><option value="">—</option><option>inondation</option><option>déforestation</option><option>tsunami</option></select><span> dans la vallée.</span><div class="vd"></div></div>
+    <div class="q" data-note="Un séisme sous la mer → une énorme vague."><span>Le séisme sous-marin a déclenché un </span><select class="pick vacio" data-a="tsunami|raz-de-marée"><option value="">—</option><option>tsunami</option><option>inondation</option><option>déforestation</option></select><div class="vd"></div></div>
+    <div class="q" data-note="On coupe les forêts → les animaux perdent leur habitat."><span>La </span><select class="pick vacio" data-a="déforestation"><option value="">—</option><option>inondation</option><option>tsunami</option><option>déforestation</option></select><span> menace directement la biodiversité.</span><div class="vd"></div></div>
+    <div class="q" data-note="Un pétrolier accidenté → du pétrole partout dans la mer."><span>Le naufrage du pétrolier a causé une </span><select class="pick vacio" data-a="marée noire"><option value="">—</option><option>marée noire</option><option>réchauffement climatique</option><option>inondation</option></select><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -559,10 +572,10 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bE" data-bloc>
   <div class="dial">
     <div class="lieu">📻 Flash info · 13 h</div><div class="dial-txt" hidden>
-    <p style="margin:.2em 0 .8em">Un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="séisme|tremblement de terre" size="16"></span> de magnitude 6,4 a <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="secoué" size="9"></span> la côte est de l'île cette nuit à 3 h 12.</p>
-    <p style="margin:.2em 0 .8em">On ne déplore aucune <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="victime" size="9"></span>, mais les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dégâts" size="9"></span> sont importants : deux ponts sont coupés et l'électricité manque dans trois villages.</p>
-    <p style="margin:.2em 0 .8em">Par précaution, les autorités ont décidé d'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="évacuer" size="9"></span> les habitants du littoral : un risque de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="tsunami|raz-de-marée" size="14"></span> n'est pas écarté.</p>
-    <p style="margin:.2em 0 0">Les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="secours" size="9"></span> sont sur place depuis six heures du matin. Les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="sinistrés" size="11"></span> sont accueillis dans le gymnase municipal.</p>
+    <p style="margin:.2em 0 .8em">Un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="séisme|tremblement de terre"><option value="">—</option><option>dégâts</option><option>séisme</option><option>victime</option></select></span> de magnitude 6,4 a <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="secoué"><option value="">—</option><option>tsunami</option><option>évacuer</option><option>secoué</option></select></span> la côte est de l'île cette nuit à 3 h 12.</p>
+    <p style="margin:.2em 0 .8em">On ne déplore aucune <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="victime"><option value="">—</option><option>victime</option><option>secours</option><option>évacuer</option></select></span>, mais les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dégâts"><option value="">—</option><option>séisme</option><option>dégâts</option><option>victime</option></select></span> sont importants : deux ponts sont coupés et l'électricité manque dans trois villages.</p>
+    <p style="margin:.2em 0 .8em">Par précaution, les autorités ont décidé d'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="évacuer"><option value="">—</option><option>évacuer</option><option>secours</option><option>victime</option></select></span> les habitants du littoral : un risque de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="tsunami|raz-de-marée"><option value="">—</option><option>tsunami</option><option>secours</option><option>victime</option></select></span> n'est pas écarté.</p>
+    <p style="margin:.2em 0 0">Les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="secours"><option value="">—</option><option>tsunami</option><option>évacuer</option><option>secours</option></select></span> sont sur place depuis six heures du matin. Les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="sinistrés"><option value="">—</option><option>secours</option><option>sinistrés</option><option>évacuer</option></select></span> sont accueillis dans le gymnase municipal.</p>
     </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Un séisme de magnitude six virgule quatre a secoué la côte est de l'île cette nuit à trois heures douze. On ne déplore aucune victime, mais les dégâts sont importants : deux ponts sont coupés et l'électricité manque dans trois villages. Par précaution, les autorités ont décidé d'évacuer les habitants du littoral : un risque de tsunami n'est pas écarté. Les secours sont sur place depuis six heures du matin. Les sinistrés sont accueillis dans le gymnase municipal." data-rate="0.92" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le flash</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -575,19 +588,19 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
     <div class="lieu">♻️ Dans la cuisine d'une colocation</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Nour</span><span class="dit">Attends — le pot de yaourt, tu le mets où ?</span></div>
     <div class="rep"><span class="qui">Tom</span><span class="dit">Euh… à la poubelle ?</span></div>
-    <div class="rep"><span class="qui">Nour</span><span class="dit">Non ! Il faut le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="trier" size="8"></span> : plastique dans le bac jaune.</span></div>
+    <div class="rep"><span class="qui">Nour</span><span class="dit">Non ! Il faut le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="trier"><option value="">—</option><option>épuise</option><option>paysage</option><option>trier</option></select></span> : plastique dans le bac jaune.</span></div>
     <div class="rep"><span class="qui">Tom</span><span class="dit">Franchement, tu crois que ça change quelque chose ?</span></div>
-    <div class="rep"><span class="qui">Nour</span><span class="dit">Tout seul, non. Mais si tout l'immeuble <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="recycle|trie" size="10"></span>, oui. C'est comme l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="empreinte" size="11"></span> carbone : c'est la somme qui compte.</span></div>
+    <div class="rep"><span class="qui">Nour</span><span class="dit">Tout seul, non. Mais si tout l'immeuble <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="recycle|trie"><option value="">—</option><option>recyclent</option><option>recyclons</option><option>recycle</option></select></span>, oui. C'est comme l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="empreinte"><option value="">—</option><option>éoliennes</option><option>centrale</option><option>empreinte</option></select></span> carbone : c'est la somme qui compte.</span></div>
     <div class="rep"><span class="qui">Tom</span><span class="dit">D'accord, d'accord. Bac jaune.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Attends, le pot de yaourt, tu le mets où ? Euh… à la poubelle ? Non ! Il faut le trier : plastique dans le bac jaune. Franchement, tu crois que ça change quelque chose ? Tout seul, non. Mais si tout l'immeuble recycle, oui. C'est comme l'empreinte carbone : c'est la somme qui compte. D'accord, d'accord. Bac jaune." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="dial">
     <div class="lieu">🏘️ Réunion de quartier : un projet d'éoliennes</div><div class="dial-txt" hidden>
-    <div class="rep"><span class="qui">M. Royer</span><span class="dit">Quatre <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="éoliennes" size="11"></span> à deux kilomètres du village ? C'est non.</span></div>
-    <div class="rep"><span class="qui">Mme Diallo</span><span class="dit">Vous préférez quoi ? Une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="centrale" size="10"></span> nucléaire ?</span></div>
+    <div class="rep"><span class="qui">M. Royer</span><span class="dit">Quatre <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="éoliennes"><option value="">—</option><option>éoliennes</option><option>empreinte</option><option>centrale</option></select></span> à deux kilomètres du village ? C'est non.</span></div>
+    <div class="rep"><span class="qui">Mme Diallo</span><span class="dit">Vous préférez quoi ? Une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="centrale"><option value="">—</option><option>paysage</option><option>empreinte</option><option>centrale</option></select></span> nucléaire ?</span></div>
     <div class="rep"><span class="qui">M. Royer</span><span class="dit">Je préfère qu'on consomme moins, tout simplement.</span></div>
-    <div class="rep"><span class="qui">Mme Diallo</span><span class="dit">D'accord avec vous. Mais en attendant, les énergies <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="renouvelables" size="14"></span>, c'est la seule solution qui n'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="épuise" size="9"></span> pas les ressources.</span></div>
-    <div class="rep"><span class="qui">M. Royer</span><span class="dit">Mmh. Et le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="paysage" size="9"></span>, on en parle ?</span></div>
+    <div class="rep"><span class="qui">Mme Diallo</span><span class="dit">D'accord avec vous. Mais en attendant, les énergies <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="renouvelables"><option value="">—</option><option>éoliennes</option><option>renouvelables</option><option>empreinte</option></select></span>, c'est la seule solution qui n'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="épuise"><option value="">—</option><option>paysage</option><option>trier</option><option>épuise</option></select></span> pas les ressources.</span></div>
+    <div class="rep"><span class="qui">M. Royer</span><span class="dit">Mmh. Et le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="paysage"><option value="">—</option><option>paysage</option><option>épuise</option><option>centrale</option></select></span>, on en parle ?</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Quatre éoliennes à deux kilomètres du village ? C'est non. Vous préférez quoi ? Une centrale nucléaire ? Je préfère qu'on consomme moins, tout simplement. D'accord avec vous. Mais en attendant, les énergies renouvelables, c'est la seule solution qui n'épuise pas les ressources. Mmh. Et le paysage, on en parle ?" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -793,6 +806,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){ return root.querySelectorAll(".q, .blank"); }
 
@@ -800,7 +823,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -875,6 +898,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -886,7 +910,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1461,7 +1485,7 @@ if(ta) ta.addEventListener("input", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

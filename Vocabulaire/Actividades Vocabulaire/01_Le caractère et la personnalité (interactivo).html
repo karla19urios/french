@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -582,14 +595,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points · Écris l'adjectif contraire, au masculin singulier.</p>
 <div class="card" id="bC" data-bloc>
   <div class="liste">
-    <div class="q" data-note="Le préfixe mal- inverse le sens."><span>honnête ≠ </span><input type="text" data-a="malhonnête"><div class="vd"></div></div>
-    <div class="q" data-note="Même logique : mal- + adroit."><span>adroit ≠ </span><input type="text" data-a="maladroit"><div class="vd"></div></div>
-    <div class="q" data-note="Ici c'est im- devant p."><span>patient ≠ </span><input type="text" data-a="impatient"><div class="vd"></div></div>
-    <div class="q" data-note="Et im- devant p encore."><span>poli ≠ </span><input type="text" data-a="impoli"><div class="vd"></div></div>
-    <div class="q" data-note="anti- + sympathique."><span>sympathique ≠ </span><input type="text" data-a="antipathique"><div class="vd"></div></div>
-    <div class="q" data-note="Pas de préfixe : un mot complètement différent."><span>travailleur ≠ </span><input type="text" data-a="paresseux"><div class="vd"></div></div>
-    <div class="q" data-note="« dur » marche aussi pour une personne sévère."><span>doux ≠ </span><input type="text" data-a="dur"><div class="vd"></div></div>
-    <div class="q" data-note="in- + discret, avec un e accent grave au féminin : indiscrète."><span>discret ≠ </span><input type="text" data-a="indiscret"><div class="vd"></div></div>
+    <div class="q" data-note="Le préfixe mal- inverse le sens."><span>honnête ≠ </span><select class="pick vacio" data-a="malhonnête"><option value="">—</option><option>malhonnête</option><option>indiscret</option><option>impatient</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Même logique : mal- + adroit."><span>adroit ≠ </span><select class="pick vacio" data-a="maladroit"><option value="">—</option><option>paresseux</option><option>maladroit</option><option>indiscret</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Ici c'est im- devant p."><span>patient ≠ </span><select class="pick vacio" data-a="impatient"><option value="">—</option><option>paresseux</option><option>impatient</option><option>indiscret</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Et im- devant p encore."><span>poli ≠ </span><select class="pick vacio" data-a="impoli"><option value="">—</option><option>dur</option><option>maladroit</option><option>impoli</option></select><div class="vd"></div></div>
+    <div class="q" data-note="anti- + sympathique."><span>sympathique ≠ </span><select class="pick vacio" data-a="antipathique"><option value="">—</option><option>antipathique</option><option>malhonnête</option><option>indiscret</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Pas de préfixe : un mot complètement différent."><span>travailleur ≠ </span><select class="pick vacio" data-a="paresseux"><option value="">—</option><option>paresseux</option><option>impatient</option><option>indiscret</option></select><div class="vd"></div></div>
+    <div class="q" data-note="« dur » marche aussi pour une personne sévère."><span>doux ≠ </span><select class="pick vacio" data-a="dur"><option value="">—</option><option>dur</option><option>impoli</option><option>indiscret</option></select><div class="vd"></div></div>
+    <div class="q" data-note="in- + discret, avec un e accent grave au féminin : indiscrète."><span>discret ≠ </span><select class="pick vacio" data-a="indiscret"><option value="">—</option><option>indiscrets</option><option>indiscrète</option><option>indiscret</option></select><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bC" type="button">Vérifier</button><button class="btn" data-reset="bC" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -598,12 +611,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points · Dis la même chose, mais poliment, avec une négation. Exemple : <em>Il est bête.</em> → <em>Il <strong>n'est pas très intelligent</strong>.</em></p>
 <div class="card" id="bD" data-bloc>
   <div class="liste">
-    <div class="q" data-note="On nie la qualité contraire."><span>Elle est paresseuse. → Elle </span><input type="text" data-a="n'est pas très travailleuse|n'est pas travailleuse|n'est pas très courageuse" size="28"><div class="vd"></div></div>
-    <div class="q" data-note="« manquer de » est parfait ici."><span>Il est impatient. → Il </span><input type="text" data-a="manque de patience|n'est pas très patient" size="28"><div class="vd"></div></div>
-    <div class="q" data-note="Ne manque pas de + nom = la qualité est bien là."><span>Elle est très courageuse. → Elle </span><input type="text" data-a="ne manque pas de courage" size="28"><div class="vd"></div></div>
-    <div class="q" data-note="« du tout » renforce la négation."><span>Il est vraiment antipathique. → Il </span><input type="text" data-a="n'est pas sympathique du tout|n'est pas du tout sympathique" size="28"><div class="vd"></div></div>
-    <div class="q" data-note="Astuce : nier le défaut, c'est faire un compliment prudent."><span>Elle est généreuse. → Elle </span><input type="text" data-a="n'est pas égoïste|ne manque pas de générosité" size="28"><div class="vd"></div></div>
-    <div class="q" data-note="Attention à l'accord : intelligente."><span>Elle est bête. → Elle </span><input type="text" data-a="n'est pas très intelligente|manque d'intelligence" size="28"><div class="vd"></div></div>
+    <div class="q" data-note="On nie la qualité contraire."><span>Elle est paresseuse. → Elle </span><select class="pick vacio" data-a="n'est pas très travailleuse|n'est pas travailleuse|n'est pas très courageuse"><option value="">—</option><option>n'est pas très travailleuse</option><option>ne sont pas très travailleuse</option><option>n'a pas très travailleuse</option></select><div class="vd"></div></div>
+    <div class="q" data-note="« manquer de » est parfait ici."><span>Il est impatient. → Il </span><select class="pick vacio" data-a="manque de patience|n'est pas très patient"><option value="">—</option><option>manquent de patience</option><option>manquons de patience</option><option>manque de patience</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Ne manque pas de + nom = la qualité est bien là."><span>Elle est très courageuse. → Elle </span><select class="pick vacio" data-a="ne manque pas de courage"><option value="">—</option><option>n'est pas sympathique du tout</option><option>ne manque pas de courage</option><option>n'est pas très travailleuse</option></select><div class="vd"></div></div>
+    <div class="q" data-note="« du tout » renforce la négation."><span>Il est vraiment antipathique. → Il </span><select class="pick vacio" data-a="n'est pas sympathique du tout|n'est pas du tout sympathique"><option value="">—</option><option>ne sont pas sympathique du tout</option><option>n'a pas sympathique du tout</option><option>n'est pas sympathique du tout</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Astuce : nier le défaut, c'est faire un compliment prudent."><span>Elle est généreuse. → Elle </span><select class="pick vacio" data-a="n'est pas égoïste|ne manque pas de générosité"><option value="">—</option><option>n'est pas égoïste</option><option>ne sont pas égoïste</option><option>n'a pas égoïste</option></select><div class="vd"></div></div>
+    <div class="q" data-note="Attention à l'accord : intelligente."><span>Elle est bête. → Elle </span><select class="pick vacio" data-a="n'est pas très intelligente|manque d'intelligence"><option value="">—</option><option>ne sont pas très intelligente</option><option>n'est pas très intelligente</option><option>n'a pas très intelligente</option></select><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -634,23 +647,23 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
   <div class="dial">
     <div class="lieu">☕ À la machine à café, un lundi matin</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Sofia</span><span class="dit">Alors, le nouveau stagiaire, il donne quoi ?</span></div>
-    <div class="rep"><span class="qui">Karim</span><span class="dit">Franchement, bien. Il arrive avant tout le monde, il est très <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="travailleur" size="12"></span>.</span></div>
+    <div class="rep"><span class="qui">Karim</span><span class="dit">Franchement, bien. Il arrive avant tout le monde, il est très <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="travailleur"><option value="">—</option><option>indiscrète</option><option>organisé</option><option>travailleur</option></select></span>.</span></div>
     <div class="rep"><span class="qui">Sofia</span><span class="dit">Et avec les clients ?</span></div>
-    <div class="rep"><span class="qui">Karim</span><span class="dit">Un peu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="timide" size="10"></span> au téléphone, mais ça viendra. Il a quand même le sens du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="contact" size="10"></span>.</span></div>
+    <div class="rep"><span class="qui">Karim</span><span class="dit">Un peu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="timide"><option value="">—</option><option>timide</option><option>humour</option><option>bavard</option></select></span> au téléphone, mais ça viendra. Il a quand même le sens du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="contact"><option value="">—</option><option>contact</option><option>discret</option><option>humour</option></select></span>.</span></div>
     <div class="rep"><span class="qui">Sofia</span><span class="dit">Et son bureau ? J'ai vu des papiers partout…</span></div>
-    <div class="rep"><span class="qui">Karim</span><span class="dit">Ah, ça… Disons qu'il n'est pas très <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="organisé" size="12"></span> ! Mais il ne manque pas de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bonne volonté|volonté|motivation" size="14"></span>.</span></div>
+    <div class="rep"><span class="qui">Karim</span><span class="dit">Ah, ça… Disons qu'il n'est pas très <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="organisé"><option value="">—</option><option>organisé</option><option>organiser</option><option>organisait</option></select></span> ! Mais il ne manque pas de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bonne volonté|volonté|motivation"><option value="">—</option><option>bonne volonté</option><option>travailleur</option><option>indiscrète</option></select></span>.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Alors, le nouveau stagiaire, il donne quoi ? Franchement, bien. Il arrive avant tout le monde, il est très travailleur. Et avec les clients ? Un peu timide au téléphone, mais ça viendra. Il a quand même le sens du contact. Et son bureau ? J'ai vu des papiers partout… Ah, ça… Disons qu'il n'est pas très organisé ! Mais il ne manque pas de bonne volonté." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 
   <div class="dial">
     <div class="lieu">🏠 Deux amies cherchent une colocataire</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">Léa</span><span class="dit">Celle d'hier soir, qu'est-ce que tu en as pensé ?</span></div>
-    <div class="rep"><span class="qui">Chloé</span><span class="dit">Sympa ! Elle a beaucoup d'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="humour" size="10"></span>, on a ri pendant deux heures.</span></div>
-    <div class="rep"><span class="qui">Léa</span><span class="dit">Oui, mais elle a posé trois questions sur mon salaire… Un peu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="indiscrète" size="12"></span>, non ?</span></div>
+    <div class="rep"><span class="qui">Chloé</span><span class="dit">Sympa ! Elle a beaucoup d'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="humour"><option value="">—</option><option>bavard</option><option>timide</option><option>humour</option></select></span>, on a ri pendant deux heures.</span></div>
+    <div class="rep"><span class="qui">Léa</span><span class="dit">Oui, mais elle a posé trois questions sur mon salaire… Un peu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="indiscrète"><option value="">—</option><option>travailleur</option><option>indiscrète</option><option>organisé</option></select></span>, non ?</span></div>
     <div class="rep"><span class="qui">Chloé</span><span class="dit">C'est vrai. Et l'autre candidat, le grand ?</span></div>
-    <div class="rep"><span class="qui">Léa</span><span class="dit">Lui, il est d'un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="calme" size="10"></span> ! Il n'a presque rien dit.</span></div>
-    <div class="rep"><span class="qui">Chloé</span><span class="dit">Trop <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="discret|calme|silencieux" size="10"></span> pour une coloc, tu crois ?</span></div>
-    <div class="rep"><span class="qui">Léa</span><span class="dit">Peut-être. Moi, je préfère quelqu'un de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="bavard|sociable|ouvert" size="12"></span> — au moins, on sait ce qu'il pense !</span></div>
+    <div class="rep"><span class="qui">Léa</span><span class="dit">Lui, il est d'un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="calme"><option value="">—</option><option>timide</option><option>bavard</option><option>calme</option></select></span> ! Il n'a presque rien dit.</span></div>
+    <div class="rep"><span class="qui">Chloé</span><span class="dit">Trop <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="discret|calme|silencieux"><option value="">—</option><option>contact</option><option>discret</option><option>bavard</option></select></span> pour une coloc, tu crois ?</span></div>
+    <div class="rep"><span class="qui">Léa</span><span class="dit">Peut-être. Moi, je préfère quelqu'un de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="bavard|sociable|ouvert"><option value="">—</option><option>bavard</option><option>humour</option><option>timide</option></select></span> — au moins, on sait ce qu'il pense !</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Celle d'hier soir, qu'est-ce que tu en as pensé ? Sympa ! Elle a beaucoup d'humour, on a ri pendant deux heures. Oui, mais elle a posé trois questions sur mon salaire… Un peu indiscrète, non ? C'est vrai. Et l'autre candidat, le grand ? Lui, il est d'un calme ! Il n'a presque rien dit. Trop discret pour une coloc, tu crois ? Peut-être. Moi, je préfère quelqu'un de bavard — au moins, on sait ce qu'il pense !" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 
@@ -860,6 +873,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){ return root.querySelectorAll(".q, .blank"); }
 
@@ -867,7 +890,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -942,6 +965,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -953,7 +977,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1534,7 +1558,7 @@ if(ta) ta.addEventListener("input", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

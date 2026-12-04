@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -514,14 +527,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le verbe qui convient, conjugué.</p>
 <div class="card" id="bD" data-bloc>
 <div class="liste">
-<div class="q" data-note="mettre une chaîne / regarder une chaîne">Quelle chaîne est-ce que tu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="mets|regardes" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?<div class="vd"></div></div>
-<div class="q" data-note="baisser le son">Impossible de dormir&nbsp;! Est-ce que vous pouvez <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="baisser" size="8" autocomplete="off" spellcheck="false"></span> le son de votre téléviseur&nbsp;?<div class="vd"></div></div>
-<div class="q" data-note="devant la télévision">Mon grand-père passe ses journées devant la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="télévision|télé" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="⚠️ des stations de radio, pas des chaînes">Quelles sont vos <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="stations" size="9" autocomplete="off" spellcheck="false"></span> de radio favorites&nbsp;?<div class="vd"></div></div>
-<div class="q" data-note="éteindre ≠ allumer">Avant de se coucher, Émilie <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="éteint" size="8" autocomplete="off" spellcheck="false"></span> la télévision.<div class="vd"></div></div>
-<div class="q" data-note="une antenne parabolique = une parabole">Pour avoir accès à cette chaîne, il vous faut une antenne <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="parabolique" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="écouter la radio, regarder la télé">Le matin, nous <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="écoutons" size="9" autocomplete="off" spellcheck="false"></span> les émissions politiques à la radio.<div class="vd"></div></div>
-<div class="q" data-note="un feuilleton = une série">Je ne veux pas rater le dernier épisode de ce <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="feuilleton|film|série" size="10" autocomplete="off" spellcheck="false"></span>&nbsp;!<div class="vd"></div></div>
+<div class="q" data-note="mettre une chaîne / regarder une chaîne">Quelle chaîne est-ce que tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="mets|regardes"><option value="">—</option><option>met</option><option>mettent</option><option>mets</option></select></span>&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="baisser le son">Impossible de dormir&nbsp;! Est-ce que vous pouvez <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="baisser"><option value="">—</option><option>feuilleton</option><option>baisser</option><option>parabolique</option></select></span> le son de votre téléviseur&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="devant la télévision">Mon grand-père passe ses journées devant la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="télévision|télé"><option value="">—</option><option>feuilleton</option><option>parabolique</option><option>télévision</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="⚠️ des stations de radio, pas des chaînes">Quelles sont vos <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="stations"><option value="">—</option><option>feuilleton</option><option>télévision</option><option>stations</option></select></span> de radio favorites&nbsp;?<div class="vd"></div></div>
+<div class="q" data-note="éteindre ≠ allumer">Avant de se coucher, Émilie <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="éteint"><option value="">—</option><option>éteint</option><option>éteignent</option><option>éteignons</option></select></span> la télévision.<div class="vd"></div></div>
+<div class="q" data-note="une antenne parabolique = une parabole">Pour avoir accès à cette chaîne, il vous faut une antenne <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="parabolique"><option value="">—</option><option>télévision</option><option>feuilleton</option><option>parabolique</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="écouter la radio, regarder la télé">Le matin, nous <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="écoutons"><option value="">—</option><option>écoute</option><option>écoutons</option><option>écoutent</option></select></span> les émissions politiques à la radio.<div class="vd"></div></div>
+<div class="q" data-note="un feuilleton = une série">Je ne veux pas rater le dernier épisode de ce <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="feuilleton|film|série"><option value="">—</option><option>télévision</option><option>parabolique</option><option>feuilleton</option></select></span>&nbsp;!<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -529,14 +542,14 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Écris le mot, avec son article.</p>
 <div class="card" id="bE" data-bloc>
 <div class="liste">
-<div class="q" data-note="un bouquet numérique">Cela permet de recevoir des dizaines de chaînes&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un bouquet numérique|le bouquet numérique" size="18" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le son, le volume">Je le baisse pour ne pas gêner les voisins&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le son|le volume" size="9" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="le journal télévisé">Nous le regardons tous les soirs, pour avoir des nouvelles du monde&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="le journal télévisé|le journal|les informations" size="17" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un caméscope">Nous l'utilisons pour filmer un mariage&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un caméscope|le caméscope" size="12" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="la télécommande">J'appuie sur cet objet pour zapper&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="la télécommande|une télécommande" size="14" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="une série, un feuilleton">Nous en avons déjà vu quatre épisodes&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="une série|un feuilleton|la série" size="11" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un lecteur-graveur DVD">Il nous permet de regarder et d'enregistrer des DVD&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un lecteur-graveur DVD|un lecteur DVD|le lecteur DVD" size="18" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
-<div class="q" data-note="un casque">On les met sur les oreilles&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="un casque|le casque" size="10" autocomplete="off" spellcheck="false"></span>.<div class="vd"></div></div>
+<div class="q" data-note="un bouquet numérique">Cela permet de recevoir des dizaines de chaînes&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un bouquet numérique|le bouquet numérique"><option value="">—</option><option>un bouquet numérique</option><option>le journal télévisé</option><option>un lecteur-graveur DVD</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le son, le volume">Je le baisse pour ne pas gêner les voisins&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le son|le volume"><option value="">—</option><option>une série</option><option>le son</option><option>un casque</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="le journal télévisé">Nous le regardons tous les soirs, pour avoir des nouvelles du monde&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="le journal télévisé|le journal|les informations"><option value="">—</option><option>un bouquet numérique</option><option>un lecteur-graveur DVD</option><option>le journal télévisé</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un caméscope">Nous l'utilisons pour filmer un mariage&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un caméscope|le caméscope"><option value="">—</option><option>un caméscope</option><option>une série</option><option>un casque</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="la télécommande">J'appuie sur cet objet pour zapper&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="la télécommande|une télécommande"><option value="">—</option><option>un caméscope</option><option>un casque</option><option>la télécommande</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="une série, un feuilleton">Nous en avons déjà vu quatre épisodes&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="une série|un feuilleton|la série"><option value="">—</option><option>une série</option><option>un casque</option><option>le son</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un lecteur-graveur DVD">Il nous permet de regarder et d'enregistrer des DVD&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un lecteur-graveur DVD|un lecteur DVD|le lecteur DVD"><option value="">—</option><option>un bouquet numérique</option><option>le journal télévisé</option><option>un lecteur-graveur DVD</option></select></span>.<div class="vd"></div></div>
+<div class="q" data-note="un casque">On les met sur les oreilles&nbsp;: <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="un casque|le casque"><option value="">—</option><option>une série</option><option>un casque</option><option>le son</option></select></span>.<div class="vd"></div></div>
 </div>
 <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -544,29 +557,29 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">8 points &middot; Complète la scène, puis écoute-la.</p>
 <div class="card" id="bF" data-bloc>
 <div class="dial"><div class="lieu">&#128250; Salon &middot; 20 h 45</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Rachid</span><span class="dit">Tu as vu le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="programme" size="10" autocomplete="off" spellcheck="false"></span> de ce soir&nbsp;?</span></div>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Pas encore. Passe-moi la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="télécommande" size="13" autocomplete="off" spellcheck="false"></span>, s'il te plaît.</span></div>
-<div class="rep"><span class="qui">Rachid</span><span class="dit">Il y a un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="documentaire" size="13" autocomplete="off" spellcheck="false"></span> sur l'Islande à vingt et une heures.</span></div>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Sur quelle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="chaîne" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Rachid</span><span class="dit">La cinquième. Mais sur la première, c'est le dernier épisode de ta <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="série|feuilleton" size="9" autocomplete="off" spellcheck="false"></span>.</span></div>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Ah non, je ne veux pas le rater&nbsp;! Et arrête de <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="zapper" size="8" autocomplete="off" spellcheck="false"></span>, tu me fatigues.</span></div>
-<div class="rep"><span class="qui">Rachid</span><span class="dit">D'accord. Mais tu <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="baisses" size="8" autocomplete="off" spellcheck="false"></span> un peu le son&nbsp;: il est onze heures bientôt.</span></div>
-<div class="rep"><span class="qui">Hélène</span><span class="dit">Je mets le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="casque" size="8" autocomplete="off" spellcheck="false"></span>, comme ça personne ne dit rien.</span></div>
+<div class="rep"><span class="qui">Rachid</span><span class="dit">Tu as vu le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="programme"><option value="">—</option><option>programme</option><option>chaîne</option><option>documentaire</option></select></span> de ce soir&nbsp;?</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Pas encore. Passe-moi la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="télécommande"><option value="">—</option><option>documentaire</option><option>programme</option><option>télécommande</option></select></span>, s'il te plaît.</span></div>
+<div class="rep"><span class="qui">Rachid</span><span class="dit">Il y a un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="documentaire"><option value="">—</option><option>documentaire</option><option>télécommande</option><option>programme</option></select></span> sur l'Islande à vingt et une heures.</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Sur quelle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="chaîne"><option value="">—</option><option>chaîne</option><option>casque</option><option>zapper</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Rachid</span><span class="dit">La cinquième. Mais sur la première, c'est le dernier épisode de ta <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="série|feuilleton"><option value="">—</option><option>zapper</option><option>série</option><option>casque</option></select></span>.</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Ah non, je ne veux pas le rater&nbsp;! Et arrête de <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="zapper"><option value="">—</option><option>casque</option><option>zapper</option><option>chaîne</option></select></span>, tu me fatigues.</span></div>
+<div class="rep"><span class="qui">Rachid</span><span class="dit">D'accord. Mais tu <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="baisses"><option value="">—</option><option>baisses</option><option>baisse</option><option>baissent</option></select></span> un peu le son&nbsp;: il est onze heures bientôt.</span></div>
+<div class="rep"><span class="qui">Hélène</span><span class="dit">Je mets le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="casque"><option value="">—</option><option>chaîne</option><option>zapper</option><option>casque</option></select></span>, comme ça personne ne dit rien.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu as vu le programme de ce soir ? Pas encore. Passe-moi la télécommande, s'il te plaît. Il y a un documentaire sur l'Islande à vingt et une heures. Sur quelle chaîne ? La cinquième. Mais sur la première, c'est le dernier épisode de ta série. Ah non, je ne veux pas le rater ! Et arrête de zapper, tu me fatigues. D'accord. Mais tu baisses un peu le son : il est onze heures bientôt. Je mets le casque, comme ça personne ne dit rien." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exG"><span class="n">7</span> En voiture, puis chez le vendeur</h2>
 <p class="lead">8 points &middot; Deux scènes autour du son.</p>
 <div class="card" id="bG" data-bloc>
 <div class="dial"><div class="lieu">&#128663; Sur l'autoroute, 7 h du matin</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Tu peux mettre l'<span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="autoradio" size="10" autocomplete="off" spellcheck="false"></span>&nbsp;? On va écouter les informations.</span></div>
-<div class="rep"><span class="qui">Clara</span><span class="dit">Quelle <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="station" size="9" autocomplete="off" spellcheck="false"></span>&nbsp;?</span></div>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Celle du matin, avec les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="interviews|débats" size="10" autocomplete="off" spellcheck="false"></span> politiques.</span></div>
-<div class="rep"><span class="qui">Clara</span><span class="dit">D'accord, mais pas trop <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="fort" size="6" autocomplete="off" spellcheck="false"></span>, j'ai mal dormi.</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Tu peux mettre l'<span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="autoradio"><option value="">—</option><option>enceintes</option><option>interviews</option><option>autoradio</option></select></span>&nbsp;? On va écouter les informations.</span></div>
+<div class="rep"><span class="qui">Clara</span><span class="dit">Quelle <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="station"><option value="">—</option><option>casque</option><option>station</option><option>volume</option></select></span>&nbsp;?</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Celle du matin, avec les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="interviews|débats"><option value="">—</option><option>interviews</option><option>enceintes</option><option>autoradio</option></select></span> politiques.</span></div>
+<div class="rep"><span class="qui">Clara</span><span class="dit">D'accord, mais pas trop <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="fort"><option value="">—</option><option>casque</option><option>fort</option><option>volume</option></select></span>, j'ai mal dormi.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Tu peux mettre l'autoradio ? On va écouter les informations. Quelle station ? Celle du matin, avec les interviews politiques. D'accord, mais pas trop fort, j'ai mal dormi." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="dial"><div class="lieu">&#127911; Magasin de hi-fi, l'après-midi</div><div class="dial-txt" hidden>
-<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Vous cherchez une chaîne <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="hi-fi" size="6" autocomplete="off" spellcheck="false"></span> complète&nbsp;?</span></div>
-<div class="rep"><span class="qui">Yann</span><span class="dit">Oui&nbsp;: un ampli et deux <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="enceintes|haut-parleurs" size="11" autocomplete="off" spellcheck="false"></span>, de bonne qualité.</span></div>
-<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Et pour écouter la nuit, je vous conseille un <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="casque" size="8" autocomplete="off" spellcheck="false"></span>&nbsp;: vous réglez le <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="volume|son" size="8" autocomplete="off" spellcheck="false"></span> comme vous voulez.</span></div>
+<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Vous cherchez une chaîne <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="hi-fi"><option value="">—</option><option>volume</option><option>casque</option><option>hi-fi</option></select></span> complète&nbsp;?</span></div>
+<div class="rep"><span class="qui">Yann</span><span class="dit">Oui&nbsp;: un ampli et deux <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="enceintes|haut-parleurs"><option value="">—</option><option>autoradio</option><option>enceintes</option><option>interviews</option></select></span>, de bonne qualité.</span></div>
+<div class="rep"><span class="qui">Le vendeur</span><span class="dit">Et pour écouter la nuit, je vous conseille un <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="casque"><option value="">—</option><option>volume</option><option>casque</option><option>station</option></select></span>&nbsp;: vous réglez le <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="volume|son"><option value="">—</option><option>casque</option><option>station</option><option>volume</option></select></span> comme vous voulez.</span></div>
 </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Vous cherchez une chaîne hi-fi complète ? Oui : un ampli et deux enceintes, de bonne qualité. Et pour écouter la nuit, je vous conseille un casque : vous réglez le volume comme vous voulez." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">&#128264; Écouter la scène</button></div><div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
 <div class="cmd"><button class="btn primary" data-check="bG" type="button">Vérifier</button><button class="btn" data-reset="bG" type="button">&#8634; Effacer</button><span class="bloc-score"></span></div></div>
 <h2 class="sec" id="exH"><span class="n">8</span> Qu'est-ce que tu dis&nbsp;?</h2>
@@ -744,6 +757,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){
   return Array.prototype.filter.call(root.querySelectorAll(".q, .blank"), function(el){
@@ -755,7 +778,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -830,6 +853,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -841,7 +865,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1368,7 +1392,7 @@ if(tgl) tgl.addEventListener("click", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){

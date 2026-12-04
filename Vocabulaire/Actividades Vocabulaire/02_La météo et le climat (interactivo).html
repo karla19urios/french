@@ -309,6 +309,19 @@ input[type=text]{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:8p
 input[type=text]:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0,35,149,.12)}
 input.ok{border-color:var(--ok);background:var(--okbg)}
 input.bad{border-color:var(--ko);background:var(--kobg)}
+/* el hueco con opciones: se elige, no se adivina. Mismo aspecto que la casilla de escribir. */
+select.pick{font:inherit;font-size:.95rem;padding:6px 26px 6px 10px;border-radius:8px;border:1px solid var(--border);
+   background:var(--card-2);color:var(--text);transition:.15s;cursor:pointer;max-width:100%;
+   -webkit-appearance:none;appearance:none;
+   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+   background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+   background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.pick:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(55,142,246,.12)}
+select.pick:hover{border-color:var(--bleu)}
+select.pick.vacio{color:var(--muted)}
+select.pick.ok{border-color:var(--ok);background-color:var(--okbg)}
+select.pick.bad{border-color:var(--ko);background-color:var(--kobg)}
+select.pick option{background:var(--card);color:var(--text)}
 .q,.blank{padding:11px 0;border-bottom:1px solid var(--border)}
 .q:last-child,.blank:last-child{border-bottom:none}
 .q{counter-increment:qq;position:relative;padding-left:2.1em}
@@ -569,12 +582,12 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <p class="lead">6 points · Du plus faible au plus fort. Complète avec le mot qui manque.</p>
 <div class="card" id="bD" data-bloc>
   <div class="liste">
-    <div class="q" data-note="bruine → averse → pluie battante"><span>la bruine &lt; une averse &lt; une pluie </span><input type="text" data-a="battante" size="12"><div class="vd"></div></div>
-    <div class="q" data-note="brise → rafale → tempête"><span>une brise &lt; une </span><input type="text" data-a="rafale" size="10"><span> &lt; une tempête</span><div class="vd"></div></div>
-    <div class="q" data-note="frais → froid → un froid de canard (familier)"><span>il fait frais &lt; il fait froid &lt; il fait un froid de </span><input type="text" data-a="canard" size="10"><div class="vd"></div></div>
-    <div class="q" data-note="doux → chaud → caniculaire"><span>il fait doux &lt; il fait chaud &lt; il fait une chaleur </span><input type="text" data-a="insupportable|torride|caniculaire" size="14"><div class="vd"></div></div>
-    <div class="q" data-note="la brume est légère, le brouillard est épais"><span>la </span><input type="text" data-a="brume" size="8"><span> &lt; le brouillard épais</span><div class="vd"></div></div>
-    <div class="q" data-note="quelques flocons → une bonne chute → une tempête de neige"><span>quelques flocons &lt; une chute de neige &lt; une </span><input type="text" data-a="tempête de neige|tempête" size="16"><div class="vd"></div></div>
+    <div class="q" data-note="bruine → averse → pluie battante"><span>la bruine &lt; une averse &lt; une pluie </span><select class="pick vacio" data-a="battante"><option value="">—</option><option>rafale</option><option>canard</option><option>battante</option></select><div class="vd"></div></div>
+    <div class="q" data-note="brise → rafale → tempête"><span>une brise &lt; une </span><select class="pick vacio" data-a="rafale"><option value="">—</option><option>rafale</option><option>canard</option><option>brume</option></select><span> &lt; une tempête</span><div class="vd"></div></div>
+    <div class="q" data-note="frais → froid → un froid de canard (familier)"><span>il fait frais &lt; il fait froid &lt; il fait un froid de </span><select class="pick vacio" data-a="canard"><option value="">—</option><option>rafale</option><option>canard</option><option>brume</option></select><div class="vd"></div></div>
+    <div class="q" data-note="doux → chaud → caniculaire"><span>il fait doux &lt; il fait chaud &lt; il fait une chaleur </span><select class="pick vacio" data-a="insupportable|torride|caniculaire"><option value="">—</option><option>insupportable</option><option>battante</option><option>rafale</option></select><div class="vd"></div></div>
+    <div class="q" data-note="la brume est légère, le brouillard est épais"><span>la </span><select class="pick vacio" data-a="brume"><option value="">—</option><option>brume</option><option>rafale</option><option>canard</option></select><span> &lt; le brouillard épais</span><div class="vd"></div></div>
+    <div class="q" data-note="quelques flocons → une bonne chute → une tempête de neige"><span>quelques flocons &lt; une chute de neige &lt; une </span><select class="pick vacio" data-a="tempête de neige|tempête"><option value="">—</option><option>insupportable</option><option>battante</option><option>tempête de neige</option></select><div class="vd"></div></div>
   </div>
   <div class="cmd"><button class="btn primary" data-check="bD" type="button">Vérifier</button><button class="btn" data-reset="bD" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
 </div>
@@ -583,10 +596,10 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
 <div class="card" id="bE" data-bloc>
   <div class="dial">
     <div class="lieu">📻 Bulletin de 7 h 20 · jeudi 14 mars</div><div class="dial-txt" hidden>
-    <p style="margin:.2em 0 .8em">Bonjour à tous. Ce matin, les <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="brumes|brouillards" size="10"></span> matinales couvrent encore les vallées, mais elles se dissiperont avant dix heures. L'après-midi, le ciel sera <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dégagé" size="10"></span> sur la moitié nord, avec de belles <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="éclaircies|éclaircie" size="12"></span>.</p>
-    <p style="margin:.2em 0 .8em">Attention sur la côte : le vent va se <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="lever" size="8"></span> en fin de matinée, avec des <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="rafales" size="10"></span> pouvant atteindre 80 kilomètres par heure.</p>
-    <p style="margin:.2em 0 .8em">Côté températures, on annonce une légère <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="hausse" size="9"></span> : 14 degrés à Lille, 19 à Bordeaux — des valeurs <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="supérieures" size="12"></span> aux normales de saison.</p>
-    <p style="margin:.2em 0 0">Demain, le temps se <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dégrade|dégradera" size="11"></span> : de fortes précipitations sont à prévoir sur tout le pays. Bonne journée !</p>
+    <p style="margin:.2em 0 .8em">Bonjour à tous. Ce matin, les <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="brumes|brouillards"><option value="">—</option><option>hausse</option><option>dégagé</option><option>brumes</option></select></span> matinales couvrent encore les vallées, mais elles se dissiperont avant dix heures. L'après-midi, le ciel sera <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dégagé"><option value="">—</option><option>hausse</option><option>brumes</option><option>dégagé</option></select></span> sur la moitié nord, avec de belles <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="éclaircies|éclaircie"><option value="">—</option><option>supérieures</option><option>rafales</option><option>éclaircies</option></select></span>.</p>
+    <p style="margin:.2em 0 .8em">Attention sur la côte : le vent va se <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="lever"><option value="">—</option><option>lever</option><option>hausse</option><option>brumes</option></select></span> en fin de matinée, avec des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="rafales"><option value="">—</option><option>dégrade</option><option>brumes</option><option>rafales</option></select></span> pouvant atteindre 80 kilomètres par heure.</p>
+    <p style="margin:.2em 0 .8em">Côté températures, on annonce une légère <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="hausse"><option value="">—</option><option>dégagé</option><option>brumes</option><option>hausse</option></select></span> : 14 degrés à Lille, 19 à Bordeaux — des valeurs <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="supérieures"><option value="">—</option><option>éclaircies</option><option>dégrade</option><option>supérieures</option></select></span> aux normales de saison.</p>
+    <p style="margin:.2em 0 0">Demain, le temps se <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dégrade|dégradera"><option value="">—</option><option>dégrade</option><option>rafales</option><option>dégagé</option></select></span> : de fortes précipitations sont à prévoir sur tout le pays. Bonne journée !</p>
     </div><div style="margin-top:10px"><button class="audio" type="button" data-say="Bonjour à tous. Ce matin, les brumes matinales couvrent encore les vallées, mais elles se dissiperont avant dix heures. L'après-midi, le ciel sera dégagé sur la moitié nord, avec de belles éclaircies. Attention sur la côte : le vent va se lever en fin de matinée, avec des rafales pouvant atteindre quatre-vingts kilomètres par heure. Côté températures, on annonce une légère hausse : quatorze degrés à Lille, dix-neuf à Bordeaux, des valeurs supérieures aux normales de saison. Demain, le temps se dégrade : de fortes précipitations sont à prévoir sur tout le pays. Bonne journée !" data-rate="0.92" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le bulletin</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bE" type="button">Vérifier</button><button class="btn" data-reset="bE" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -598,19 +611,19 @@ textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(0
   <div class="dial">
     <div class="lieu">🥖 À la boulangerie, un matin de novembre</div><div class="dial-txt" hidden>
     <div class="rep"><span class="qui">La boulangère</span><span class="dit">Bonjour ! Alors, il fait un temps de chien, hein ?</span></div>
-    <div class="rep"><span class="qui">Client</span><span class="dit">Ah oui ! Il <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="pleut" size="8"></span> depuis trois jours sans s'arrêter.</span></div>
-    <div class="rep"><span class="qui">La boulangère</span><span class="dit">Et ce matin, vous avez vu ? Il y avait du <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="givre|verglas" size="9"></span> sur toutes les voitures.</span></div>
-    <div class="rep"><span class="qui">Client</span><span class="dit">J'ai gratté le pare-brise pendant un quart d'heure ! Mais bon, on annonce une <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="éclaircie|hausse|amélioration" size="12"></span> pour le week-end.</span></div>
-    <div class="rep"><span class="qui">La boulangère</span><span class="dit">On verra bien. Le temps est tellement <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="changeant|incertain" size="11"></span> en ce moment…</span></div>
+    <div class="rep"><span class="qui">Client</span><span class="dit">Ah oui ! Il <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="pleut"><option value="">—</option><option>pleut</option><option>geler</option><option>dégrade</option></select></span> depuis trois jours sans s'arrêter.</span></div>
+    <div class="rep"><span class="qui">La boulangère</span><span class="dit">Et ce matin, vous avez vu ? Il y avait du <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="givre|verglas"><option value="">—</option><option>météo</option><option>givre</option><option>averses</option></select></span> sur toutes les voitures.</span></div>
+    <div class="rep"><span class="qui">Client</span><span class="dit">J'ai gratté le pare-brise pendant un quart d'heure ! Mais bon, on annonce une <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="éclaircie|hausse|amélioration"><option value="">—</option><option>éclaircie</option><option>changeant</option><option>dégrade</option></select></span> pour le week-end.</span></div>
+    <div class="rep"><span class="qui">La boulangère</span><span class="dit">On verra bien. Le temps est tellement <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="changeant|incertain"><option value="">—</option><option>changeant</option><option>éclaircie</option><option>dégrade</option></select></span> en ce moment…</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Bonjour ! Alors, il fait un temps de chien, hein ? Ah oui ! Il pleut depuis trois jours sans s'arrêter. Et ce matin, vous avez vu ? Il y avait du givre sur toutes les voitures. J'ai gratté le pare-brise pendant un quart d'heure ! Mais bon, on annonce une éclaircie pour le week-end. On verra bien. Le temps est tellement changeant en ce moment…" style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="dial">
     <div class="lieu">📱 Deux amis organisent une randonnée</div><div class="dial-txt" hidden>
-    <div class="rep"><span class="qui">Yanis</span><span class="dit">Alors, on part dimanche ou pas ? T'as regardé la <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="météo" size="8"></span> ?</span></div>
-    <div class="rep"><span class="qui">Inès</span><span class="dit">Oui. Le matin ça va, mais à partir de midi ils prévoient des <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="averses|orages|précipitations" size="12"></span>.</span></div>
+    <div class="rep"><span class="qui">Yanis</span><span class="dit">Alors, on part dimanche ou pas ? T'as regardé la <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="météo"><option value="">—</option><option>météo</option><option>givre</option><option>dégrade</option></select></span> ?</span></div>
+    <div class="rep"><span class="qui">Inès</span><span class="dit">Oui. Le matin ça va, mais à partir de midi ils prévoient des <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="averses|orages|précipitations"><option value="">—</option><option>dégrade</option><option>givre</option><option>averses</option></select></span>.</span></div>
     <div class="rep"><span class="qui">Yanis</span><span class="dit">Fortes ?</span></div>
-    <div class="rep"><span class="qui">Inès</span><span class="dit">Courtes mais violentes. Et en altitude, il va <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="geler" size="8"></span> la nuit, donc ça risque de glisser.</span></div>
-    <div class="rep"><span class="qui">Yanis</span><span class="dit">Bon. On part tôt, alors — et on redescend avant que le temps se <span class="blank" style="display:inline;padding:0;border:none"><input type="text" data-a="dégrade|gâte" size="10"></span>.</span></div>
+    <div class="rep"><span class="qui">Inès</span><span class="dit">Courtes mais violentes. Et en altitude, il va <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="geler"><option value="">—</option><option>pleut</option><option>geler</option><option>dégrade</option></select></span> la nuit, donc ça risque de glisser.</span></div>
+    <div class="rep"><span class="qui">Yanis</span><span class="dit">Bon. On part tôt, alors — et on redescend avant que le temps se <span class="blank" style="display:inline;padding:0;border:none"><select class="pick vacio" data-a="dégrade|gâte"><option value="">—</option><option>dégrade</option><option>averses</option><option>météo</option></select></span>.</span></div>
     </div><div style="margin-top:8px"><button class="audio" type="button" data-say="Alors, on part dimanche ou pas ? T'as regardé la météo ? Oui. Le matin ça va, mais à partir de midi ils prévoient des averses. Fortes ? Courtes mais violentes. Et en altitude, il va geler la nuit, donc ça risque de glisser. Bon. On part tôt, alors, et on redescend avant que le temps se dégrade." style="width:auto;height:auto;border-radius:99px;padding:5px 13px;font-size:.84rem">🔊 Écouter le dialogue</button></div>
   <div class="dial-cmd"><button class="btn dial-ver" type="button">&#128065;&#65039; Voir le texte</button></div></div>
   <div class="cmd"><button class="btn primary" data-check="bF" type="button">Vérifier</button><button class="btn" data-reset="bF" type="button">↺ Effacer</button><span class="bloc-score"></span></div>
@@ -816,6 +829,16 @@ document.addEventListener("click", function(e){
   if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
 });
 
+/* al elegir en un hueco, se quita la corrección anterior: igual que con las fichas */
+document.addEventListener("change", function(e){
+  var s = e.target;
+  if(!s || s.tagName !== "SELECT" || !s.hasAttribute("data-a")) return;
+  s.classList.remove("ok","bad");
+  s.classList.toggle("vacio", !s.value);
+  var it = s.closest(".q, .blank");
+  if(it){ var v = it.querySelector(".vd"); if(v) v.classList.remove("show"); }
+});
+
 /* ---------- correction ---------- */
 function itemsOf(root){ return root.querySelectorAll(".q, .blank"); }
 
@@ -823,7 +846,7 @@ function corrigeBloc(root){
   var bons = 0, total = 0;
   Array.prototype.forEach.call(itemsOf(root), function(it){
     var vd = it.querySelector(".vd");
-    var champs = it.querySelectorAll("input[type=text][data-a]");
+    var champs = it.querySelectorAll("input[type=text][data-a], select[data-a]");
     var opts = it.querySelector(".opts");
     var msgs = [];
     var tousBons = true, repondu = false;
@@ -898,6 +921,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
     var root = document.getElementById(id);
     if(!root) return;
     Array.prototype.forEach.call(root.querySelectorAll("input[type=text]"), function(i){ i.value=""; i.classList.remove("ok","bad"); });
+    Array.prototype.forEach.call(root.querySelectorAll("select[data-a]"), function(s){ s.value=""; s.classList.remove("ok","bad"); s.classList.add("vacio"); });
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function(b){ b.classList.remove("sel","ok","bad"); });
     Array.prototype.forEach.call(root.querySelectorAll(".vd"), function(v){ v.classList.remove("show","bad"); v.textContent=""; });
     var out = root.querySelector(".bloc-score"); if(out) out.textContent = "";
@@ -909,7 +933,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function
 document.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   var inp = e.target;
-  if(!inp || inp.tagName !== "INPUT") return;
+  if(!inp || (inp.tagName !== "INPUT" && inp.tagName !== "SELECT")) return;
   var bloc = inp.closest("[data-bloc]");
   if(!bloc) return;
   var b = document.querySelector('[data-check="' + bloc.id + '"]');
@@ -1482,7 +1506,7 @@ if(ta) ta.addEventListener("input", function(){
   function attendu(it){
     var a = it.getAttribute("data-answer");
     if(a) return a;
-    var i = it.querySelector("input[type=text][data-a]");
+    var i = it.querySelector("input[type=text][data-a], select[data-a]");
     return i ? i.getAttribute("data-a").split("|")[0] : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function(btn){
