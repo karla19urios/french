@@ -471,9 +471,12 @@ async function essai(origin, env, body) {
     return reply(origin, 200, { data });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return reply(origin, 429, { code: "rate_limited" });
-    if (e instanceof Anthropic.APIError) return reply(origin, 502, { code: "upstream" });
+    if (e instanceof Anthropic.APIError) {
+      return reply(origin, 502, { code: "upstream", status: e.status,
+                                  detail: String((e && e.message) || "").slice(0, 400) });
+    }
     console.log("essai:", String(e));
-    return reply(origin, 500, { code: "server_error" });
+    return reply(origin, 500, { code: "server_error", detail: String(e).slice(0, 300) });
   }
 }
 
