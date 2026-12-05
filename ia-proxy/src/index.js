@@ -457,12 +457,9 @@ async function essai(origin, env, body) {
       model: MODEL_CHAT,
       max_tokens: ESSAI_MAX_TOKENS,
       system: SYSTEM_ESSAI,
-      messages: [
-        { role: "user", content: prompt },
-        { role: "assistant", content: "{" },      // il continue le JSON : pas de préambule
-      ],
+      messages: [{ role: "user", content: prompt }],
     });
-    let texto = "{";
+    let texto = "";
     for (const b of res.content) if (b.type === "text") texto += b.text;
     const data = extractJson(texto);
     if (!data || typeof data !== "object") {
