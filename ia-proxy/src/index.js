@@ -418,7 +418,7 @@ const ESSAI_TACHES = [
   { e: "Tâche 1 · Entretien", q: "Présentez-vous : votre parcours, votre travail et vos projets au Canada." },
 ];
 const ESSAI_MAX_CHARS = 2000;
-const ESSAI_MAX_TOKENS = 1100;
+const ESSAI_MAX_TOKENS = 2000;
 const ESSAI_MIN_MOTS = 20;
 
 const SYSTEM_ESSAI =
@@ -457,12 +457,17 @@ async function essai(origin, env, body) {
       model: MODEL_CHAT,
       max_tokens: ESSAI_MAX_TOKENS,
       system: SYSTEM_ESSAI,
-      messages: [{ role: "user", content: prompt }],
+      messages: [
+        { role: "user", content: prompt },
+        { role: "assistant", content: "{" },      // il continue le JSON : pas de préambule
+      ],
     });
-    let texto = "";
+    let texto = "{";
     for (const b of res.content) if (b.type === "text") texto += b.text;
     const data = extractJson(texto);
-    if (!data || typeof data !== "object") return reply(origin, 200, { code: "invalid_json" });
+    if (!data || typeof data !== "object") {
+      return reply(origin, 200, { code: "invalid_json", detail: texto.slice(0, 400) });
+    }
     return reply(origin, 200, { data });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return reply(origin, 429, { code: "rate_limited" });
