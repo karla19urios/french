@@ -444,12 +444,13 @@ async function essai(origin, env, body) {
   const prompt =
     "Tâche (" + t.e + ") : " + t.q + "\n" +
     "Réponse du candidat, entre les balises :\n<reponse>\n" + texte + "\n</reponse>\n\n" +
-    "Écris toutes les explications en " + LANG_NAME[lang] + ". Garde les exemples français en français.\n" +
     'Rends uniquement cet objet JSON : {"level": niveau CECR avec son équivalent NCLC, ' +
     'par exemple "B1 · NCLC 5", "strengths": [2 ou 3 points courts], ' +
     '"fixes": [jusqu\'à 4 objets {"wrong": les mots exacts de la réponse, "right": le français corrigé, ' +
     '"why": une raison courte}], "improved": une version améliorée de la réponse, en français naturel, ' +
-    "un niveau au-dessus (120 mots au plus), \"tip\": une seule étape concrète pour la suite}";
+    "un niveau au-dessus (120 mots au plus), \"tip\": une seule étape concrète pour la suite}\n\n" +
+    "IMPORTANT : « strengths », « why » et « tip » s'écrivent en " + LANG_NAME[lang] +
+    ", pas en français. Seuls « right » et « improved » sont en français.";
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   try {
@@ -463,19 +464,15 @@ async function essai(origin, env, body) {
     for (const b of res.content) if (b.type === "text") texto += b.text;
     const data = extractJson(texto);
     if (!data || typeof data !== "object") {
-      return reply(origin, 200, { code: "invalid_json", stop: res.stop_reason,
-                                  salida: res.usage && res.usage.output_tokens,
-                                  detail: texto.slice(-300) });
+      console.log("essai: json illisible,", res.stop_reason);
+      return reply(origin, 200, { code: "invalid_json" });
     }
     return reply(origin, 200, { data });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return reply(origin, 429, { code: "rate_limited" });
-    if (e instanceof Anthropic.APIError) {
-      return reply(origin, 502, { code: "upstream", status: e.status,
-                                  detail: String((e && e.message) || "").slice(0, 400) });
-    }
-    console.log("essai:", String(e));
-    return reply(origin, 500, { code: "server_error", detail: String(e).slice(0, 300) });
+    console.log("essai:", String((e && e.message) || e));
+    if (e instanceof Anthropic.APIError) return reply(origin, 502, { code: "upstream" });
+    return reply(origin, 500, { code: "server_error" });
   }
 }
 
