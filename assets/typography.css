@@ -104,3 +104,8 @@ footer, .hero-inner, .navpills, main:has(.grid) { max-width: min(1760px, 100%) !
   table:not(.plans):not(.att):not(.match) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   h1, h2, h3, h4 { overflow-wrap: break-word; flex-wrap: wrap; }
 }
+
+/* footer: legal notice links */
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.2rem; width: 100%; flex-basis: 100%; margin-top: .9rem; font-size: .82rem; }
+.legal-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.legal-links a:hover { color: #378EF6; }

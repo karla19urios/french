@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordelle — Aviso legal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
+<style>
+
+  :root{
+    /* Color: same tricolor system used across the Nordelle course pages */
+    --bleu:#393B66;
+    --rouge:#378EF6;
+    --bg:#EAF2FE;
+    --paper:#ffffff;
+    --paper-2:#F5F9FF;
+    --ink:#393B66;
+    --ink-soft:#646363;
+    --line:#D5E3F8;
+    --accent:#378EF6;
+    --accent-ink:#393B66;
+    --gold:#8A6A22;
+    --gold-bg:#fbf1dc;
+    --shadow: 0 1px 2px rgba(57,59,102,.06), 0 8px 24px -12px rgba(57,59,102,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1D1F3A;
+      --paper:#2A2C50;
+      --paper-2:#31345E;
+      --ink:#F4F6FF;
+      --ink-soft:#B8B8B8;
+      --line:#3F4278;
+      --accent:#378EF6;
+      --accent-ink:#7DB6FA;
+      --gold:#e3b563;
+      --gold-bg:#332710;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1D1F3A;
+    --paper:#2A2C50;
+    --paper-2:#31345E;
+    --ink:#F4F6FF;
+    --ink-soft:#B8B8B8;
+    --line:#3F4278;
+    --accent:#378EF6;
+    --accent-ink:#7DB6FA;
+    --gold:#e3b563;
+    --gold-bg:#332710;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+
+  /* Layout: tricolor hero + sticky language/section pills + one long column of clause cards, one language visible at a time */
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg); color:var(--ink);
+    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px)); padding-bottom:70px;}
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; color:var(--ink);}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  .stripe{height:7px; background:linear-gradient(90deg, var(--bleu) 33%, #ffffff 33%, #ffffff 66%, var(--rouge) 66%);}
+
+  .hero{
+    background: linear-gradient(180deg, #393B66 0%, #1D1F3A 100%);
+    color:#f3f5ff;
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 34px);
+    padding-bottom:26px;
+  }
+  .hero-inner{max-width:820px; margin:0 auto; padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));}
+  .hero .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#A9CFFB;}
+  .hero h1{font-size:clamp(26px,4.4vw,38px); font-weight:600; color:#fff; letter-spacing:-.01em; margin-top:6px;}
+  .hero p.sub{color:#D5E3F8; font-size:15px; max-width:60ch; margin-top:10px;}
+
+  .lang-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;}
+  .lang-btn{
+    font:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+    border:1.5px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#eef1ff;
+    border-radius:999px; padding:8px 16px;
+  }
+  .lang-btn.active{background:#fff; color:#393B66; border-color:#fff;}
+
+  .nav-wrap{position:sticky; top:env(safe-area-inset-top,0px); z-index:30; background:var(--bg); padding:12px 0; border-bottom:1px solid var(--line);}
+  .nav-pills{display:flex; gap:7px; flex-wrap:wrap; max-width:820px; margin:0 auto; padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));}
+  .nav-pill{
+    font:inherit; font-size:12.5px; font-weight:600; color:var(--ink-soft);
+    background:var(--paper); border:1.5px solid var(--line); border-radius:999px;
+    padding:7px 13px; cursor:pointer; text-decoration:none; white-space:nowrap;
+  }
+  .nav-pill:hover{border-color:var(--accent); color:var(--accent-ink);}
+
+  section.legalsec{margin-top:36px; scroll-margin-top:60px;}
+  .sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:14px;}
+  .sec-num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--accent-ink); font-weight:600;}
+  section.legalsec h2{font-size:21px;}
+
+  .clause{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; box-shadow:var(--shadow);}
+  .clause h3{font-size:14.5px; font-weight:700; margin-bottom:4px; color:var(--ink);}
+  .clause p{margin:0; font-size:14.5px; color:var(--ink);}
+  .clause p + p{margin-top:8px;}
+  mark.todo{
+    background:var(--gold-bg); color:var(--gold); border-radius:4px; padding:0 4px;
+    font-family:'IBM Plex Mono',monospace; font-size:.92em; font-weight:600;
+  }
+
+  .meta-line{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); margin-top:6px;}
+
+  .todo-banner{
+    background:var(--gold-bg); border:1px solid var(--gold); border-radius:12px; padding:16px 20px; margin:26px 0;
+  }
+  .todo-banner h3{font-family:'Fraunces',serif; font-size:16px; color:var(--ink); margin-bottom:6px;}
+  .todo-banner p{font-size:13.5px; color:var(--ink); margin:0 0 8px;}
+  .todo-banner ul{margin:0; padding-left:20px; font-size:13.5px; color:var(--ink);}
+  .todo-banner li{margin-bottom:3px;}
+
+  .short-grid{display:flex; flex-direction:column; gap:8px;}
+
+  footer.foot{text-align:center; color:var(--ink-soft); font-size:12px; margin-top:40px; font-family:'IBM Plex Mono',monospace;}
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+
+  .back{display:inline-block;color:#D5E3F8;font-size:13.5px;font-weight:600;text-decoration:none;margin-bottom:14px}
+  .back:hover{color:#fff;text-decoration:underline}
+  .clause p{overflow-wrap:anywhere}
+  .wrap{padding-bottom:90px}
+</style>
+<link rel="stylesheet" href="assets/typography.css?v=5">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="hero">
+  <div class="hero-inner">
+    <a id="backLink" class="back" href="index.html">←</a>
+    <p class="eyebrow">Nordelle</p>
+    <h1 id="pageTitle"></h1>
+    <p class="sub" id="pageSub"></p>
+    <div class="lang-row" id="langRow"></div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-pills" id="navPills"></div>
+</div>
+
+<div class="wrap" id="content"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  function esc(s){
+    return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  // wraps bracketed placeholders like [domicilio] or [fecha] so unfinished fields stand out
+  function markTodos(s){
+    return esc(s).replace(/\[([^\]]+)\]/g, '<mark class="todo">[$1]</mark>');
+  }
+  function clauseHtml(item){
+    return '<div class="clause"><h3>'+esc(item.h)+'</h3><p>'+markTodos(item.p)+(item.p2 ? '</p><p>'+markTodos(item.p2) : '')+'</p></div>';
+  }
+
+  /* ===== Content: Nordelle legal notice (ES / FR / EN) ===== */
+
+  var DATA = {
+
+    es: {
+      label: "Español",
+      pageTitle: "Nordelle, aviso legal y condiciones del sitio",
+      pageSub: "Aviso legal, propiedad intelectual, aviso de privacidad y condiciones de compra del sitio karla19urios.github.io/french.",
+      navLabels: ["Aviso legal", "Propiedad intelectual", "Privacidad", "Compra y reembolsos"],
+      sections: [
+        {
+          title: "Aviso legal y términos de uso",
+          items: [
+            {h:"Quién opera Nordelle.", p:"Nordelle es una plataforma de aprendizaje de francés operada por Karla Fernanda Uriostegui Arteaga, persona física con domicilio en México. Sitio web https://karla19urios.github.io/french/index.html. Contacto karlauriostegui.ua@gmail.com. Última actualización 5 de diciembre de 2026."},
+            {h:"Qué encontrarás en el sitio.", p:"Nordelle ofrece lecciones, ejercicios interactivos y recursos de preparación para el TEF Canada y el TCF Canada. La preparación es independiente de la CCI Paris Île-de-France y de France Éducation international. Los resultados y correcciones de práctica te orientan en tu aprendizaje. Las calificaciones oficiales las determinan las entidades examinadoras."},
+            {h:"Tu acceso.", p:"Los recursos públicos están disponibles desde sus páginas. Si un recurso requiere cuenta, tu acceso es personal y debes mantener el control de tu cuenta. Para reportar un acceso que no reconoces, recuperar el acceso o solicitar el cierre de tu cuenta, escríbenos al correo de contacto. Si el cierre afecta un curso vigente, te informaremos antes de confirmarlo."},
+            {h:"Uso del sitio.", p:"Puedes estudiar con los materiales conforme a la licencia indicada abajo. Usa solo las funciones y los recursos disponibles para tu cuenta. Se prohíbe suplantar a otra persona, acceder sin autorización a cuentas ajenas o interferir con el servicio. Si se restringe tu acceso por un incumplimiento, puedes pedir una revisión por correo."},
+            {h:"Tus aportaciones.", p:"Conservas los derechos que te corresponden sobre tus textos y otras aportaciones originales. Autorizas a Nordelle a utilizar lo que envíes en la medida necesaria para prestarte la actividad o corrección solicitada. Cualquier publicación de tus aportaciones con fines promocionales se solicitará por separado."},
+            {h:"Tutor de IA.", p:"El tutor genera respuestas que pueden contener errores. Utilízalas como práctica y revisa las correcciones importantes. Evita compartir contraseñas, documentos, datos financieros o datos personales de otras personas."},
+            {h:"Cambios y consultas.", p:"La versión vigente estará disponible en el sitio. Los cambios se aplican hacia adelante y respetan las condiciones de tus compras previas y tus derechos legales. Puedes escribirnos para solicitar ayuda o presentar una reclamación."}
+          ]
+        },
+        {
+          title: "Propiedad intelectual y permisos",
+          items: [
+            {h:"Materiales de Nordelle.", p:"Los derechos sobre los contenidos originales protegidos pertenecen a Karla Fernanda Uriostegui Arteaga cuando es su titular. Los contenidos identificados como pertenecientes a terceros se rigen por sus respectivas licencias."},
+            {h:"Qué puedes hacer.", p:"Puedes consultar los recursos a los que tengas acceso, descargar o imprimir las fichas habilitadas para tu estudio personal y compartir enlaces a páginas públicas. Conserva los créditos y avisos en las copias autorizadas."},
+            {h:"Cuándo necesitas permiso.", p:"Salvo autorización escrita del titular o excepción prevista por la ley, se prohíbe redistribuir o republicar los archivos, revender los recursos, ponerlos a disposición de otras personas en grupos o plataformas, o incorporarlos a cursos que distribuyas. El acceso a un módulo privado es personal e intransferible."},
+            {h:"Permisos y reclamaciones.", p:"Escribe a karlauriostegui.ua@gmail.com para pedir un permiso de reutilización o reportar una posible infracción. Incluye el enlace, el recurso y una descripción del uso o del problema."},
+          ]
+        },
+        {
+          title: "Aviso de privacidad",
+          items: [
+            {h:"Responsable.", p:"Karla Fernanda Uriostegui Arteaga es responsable del tratamiento de los datos personales de Nordelle. Contacto karlauriostegui.ua@gmail.com. Última actualización 5 de diciembre de 2026."},
+            {h:"Contacto y soporte.", p:"Cuando nos escribes, usamos el correo y los datos que incluyes en tu mensaje para responderte y dar seguimiento a tu consulta."},
+            {h:"Ejercicios y preferencias.", p:"El sitio guarda en el almacenamiento local del navegador las preferencias y el progreso de los ejercicios, incluidos los errores marcados. El tutor guarda mensajes recientes en el almacenamiento de sesión y conserva algunas preferencias localmente. Puedes borrar estos datos desde la configuración de tu navegador."},
+            {h:"Tutor y micrófono.", p:"Cuando envías un mensaje, el tutor transmite al servicio que genera la respuesta tu mensaje, el idioma, el título y la URL de la página y parte del historial reciente. Si activas el micrófono, el reconocimiento de voz del navegador transcribe lo que dices y el tutor envía la transcripción para responder. Puedes practicar por escrito o cambiar el permiso de micrófono desde el navegador."},
+            {h:"Tus derechos.", p:"Puedes solicitar acceso, rectificación, cancelación u oposición, revocar el consentimiento cuando proceda o limitar el uso o divulgación de tus datos. Escribe a karlauriostegui.ua@gmail.com con tu nombre, un medio para responderte, una descripción de tu solicitud y los datos a los que se refiere. Si es necesario, te indicaremos cómo acreditar tu identidad o representación de forma segura y responderemos dentro de los plazos aplicables."},
+            {h:"Cambios al aviso.", p:"La versión vigente estará disponible en https://karla19urios.github.io/french/aviso-legal.html."}
+          ]
+        },
+        {
+          title: "Condiciones de compra y reembolsos",
+          items: [
+            {h:"Proveedor.", p:"Karla Fernanda Uriostegui Arteaga, quien opera Nordelle, en México, correo karlauriostegui.ua@gmail.com."},
+            {h:"Precio y entrega.", p:"Antes de pagar verás qué incluye el curso, el precio total con los cargos aplicables, la moneda, los medios de pago, el momento de activación y la duración del acceso. Podrás revisar los datos del pedido antes de confirmarlo. Al confirmarse el pago, recibirás un comprobante en el correo que proporcionaste. Para solicitar una factura o reportar un error, escríbenos con tu referencia de compra."},
+            {h:"Pago único.", p:"Si seleccionas un curso de pago único, se realiza un solo cobro por el periodo de acceso mostrado antes de la compra."},
+            {h:"Cancelaciones y reembolsos.", p:"Escríbenos con tu referencia de compra si quieres cancelar, si tienes un cobro duplicado o si el acceso no se habilita como se ofreció. Te informaremos de la resolución y, cuando proceda un reembolso, de su plazo y medio. Se respetarán tus derechos de revocación, cancelación y reembolso conforme a la legislación aplicable."}
+          ]
+        }
+      ]
+    },
+
+    fr: {
+      label: "Français",
+      pageTitle: "Nordelle, mentions légales et conditions du site",
+      pageSub: "Mentions légales, propriété intellectuelle, avis de confidentialité et conditions d'achat du site karla19urios.github.io/french.",
+      navLabels: ["Mentions légales", "Propriété intellectuelle", "Confidentialité", "Achat et remboursements"],
+      sections: [
+        {
+          title: "Mentions légales et conditions d'utilisation",
+          items: [
+            {h:"Exploitante du site.", p:"Nordelle est une plateforme d'apprentissage du français exploitée par Karla Fernanda Uriostegui Arteaga, à titre individuel et domiciliée au Mexique. Site web https://karla19urios.github.io/french/index.html. Contact karlauriostegui.ua@gmail.com. Dernière mise à jour le 5 décembre 2026."},
+            {h:"Ressources pédagogiques.", p:"Nordelle propose des leçons, des exercices interactifs et des ressources de préparation au TEF Canada et au TCF Canada. La préparation est indépendante de la CCI Paris Île-de-France et de France Éducation international. Les exercices et les corrections vous aident à évaluer vos progrès. Les organismes d'examen établissent les résultats officiels."},
+            {h:"Votre accès.", p:"Les ressources publiques sont accessibles depuis leurs pages. Si une ressource exige un compte, votre accès est personnel. Pour signaler une connexion inconnue, récupérer votre accès ou demander la fermeture de votre compte, écrivez-nous. Si la fermeture a un effet sur un cours auquel vous avez toujours accès, nous vous en informerons avant de la confirmer."},
+            {h:"Utilisation du site.", p:"Vous pouvez étudier à l'aide des ressources dans les conditions indiquées ci-dessous. Utilisez uniquement les ressources et fonctionnalités auxquelles votre compte donne accès. Il est interdit d'usurper l'identité d'une autre personne, d'accéder à un compte sans autorisation ou de perturber le service. Si votre accès est restreint en raison d'un manquement, vous pouvez demander une révision par courriel."},
+            {h:"Vos contributions.", p:"Vous conservez vos droits sur vos productions originales. Vous autorisez Nordelle à traiter ce que vous transmettez dans la mesure nécessaire à l'activité ou à la correction demandée. Nous demanderons une autorisation distincte avant toute publication à des fins promotionnelles."},
+            {h:"Tuteur IA.", p:"Les réponses du tuteur peuvent comporter des erreurs. Utilisez-les pour vous exercer et vérifiez les corrections importantes. Évitez de transmettre des mots de passe, des documents, des données financières ou les renseignements personnels d'autres personnes."},
+            {h:"Modifications et questions.", p:"La version en vigueur sera accessible sur le site. Les modifications valent pour l'avenir et respectent les conditions de vos achats antérieurs et vos droits légaux. Écrivez-nous pour demander de l'aide ou faire une réclamation."}
+          ]
+        },
+        {
+          title: "Propriété intellectuelle et autorisations",
+          items: [
+            {h:"Droits sur les ressources.", p:"Les droits sur les contenus originaux protégés appartiennent à Karla Fernanda Uriostegui Arteaga lorsqu'elle en est titulaire. Les éléments provenant de tiers restent soumis à leurs licences."},
+            {h:"Utilisation personnelle.", p:"Vous pouvez consulter les ressources auxquelles vous avez accès, télécharger ou imprimer les fiches prévues à cet effet pour votre étude personnelle et partager les liens vers les pages publiques. Conservez les crédits et les mentions de droits sur les copies autorisées."},
+            {h:"Autorisation.", p:"Sauf accord écrit du titulaire ou exception légale, il est interdit de redistribuer ou de republier les fichiers, de les revendre, de les mettre à la disposition d'autres personnes dans un groupe ou sur une plateforme, ou de les intégrer à un cours que vous diffusez. L'accès aux modules privés est personnel et non transférable."},
+            {h:"Demandes.", p:"Pour demander une autorisation ou signaler une atteinte présumée, écrivez à karlauriostegui.ua@gmail.com en précisant le lien, la ressource et l'objet de votre demande."},
+          ]
+        },
+        {
+          title: "Avis de confidentialité",
+          items: [
+            {h:"Responsable.", p:"Karla Fernanda Uriostegui Arteaga est responsable du traitement des renseignements personnels de Nordelle. Contact karlauriostegui.ua@gmail.com. Dernière mise à jour le 5 décembre 2026."},
+            {h:"Contact et assistance.", p:"Si vous nous écrivez, nous utilisons votre adresse de courriel et les renseignements que vous fournissez pour traiter votre demande et en assurer le suivi."},
+            {h:"Exercices et préférences.", p:"Le site conserve dans le stockage local de votre navigateur vos préférences et votre progression, y compris les erreurs relevées. Le tuteur conserve les messages récents dans le stockage de session et certaines préférences dans le stockage local. Vous pouvez effacer ces données dans les réglages du navigateur."},
+            {h:"Tuteur et microphone.", p:"Lorsque vous envoyez un message, le tuteur transmet au service qui génère la réponse votre message, la langue, le titre et l'adresse de la page et une partie de l'historique récent. Si vous activez le microphone, la reconnaissance vocale du navigateur transcrit vos propos et le tuteur envoie la transcription pour vous répondre. Vous pouvez écrire ou modifier l'autorisation du microphone dans le navigateur."},
+            {h:"Vos droits.", p:"Vous pouvez demander l'accès, la rectification, la suppression ou l'arrêt de certains traitements, retirer votre consentement lorsque cela s'applique ou demander de limiter l'utilisation ou la communication de vos renseignements. Écrivez à karlauriostegui.ua@gmail.com avec votre nom, un moyen de vous répondre et une description de votre demande. Si nécessaire, nous vous indiquerons comment établir votre identité ou votre qualité pour agir. Nous répondrons dans les délais applicables."},
+            {h:"Mises à jour.", p:"La version en vigueur sera accessible à https://karla19urios.github.io/french/aviso-legal.html."}
+          ]
+        },
+        {
+          title: "Conditions d'achat et remboursements",
+          items: [
+            {h:"Vendeuse.", p:"Karla Fernanda Uriostegui Arteaga, exploitante de Nordelle, au Mexique, courriel karlauriostegui.ua@gmail.com."},
+            {h:"Prix et accès.", p:"Avant de payer, vous verrez le contenu de l'offre, le prix total et les frais applicables, la devise, les moyens de paiement et les modalités et la durée de l'accès. Vous pourrez vérifier votre commande avant de la confirmer. Une fois le paiement confirmé, vous recevrez un justificatif à l'adresse de courriel fournie. Pour demander une facture ou signaler une erreur, écrivez-nous avec votre référence de commande."},
+            {h:"Achat unique.", p:"Si vous choisissez un cours avec paiement unique, le prix est débité une seule fois pour la durée d'accès indiquée avant l'achat."},
+            {h:"Annulation et remboursements.", p:"Écrivez-nous avec votre référence si vous souhaitez annuler, si vous constatez un double débit ou si l'accès annoncé ne vous est pas fourni. Nous vous indiquerons la suite donnée et, le cas échéant, le délai et le mode de remboursement. Vos droits de rétractation, d'annulation et de remboursement prévus par la loi sont préservés."}
+          ]
+        }
+      ]
+    },
+
+    en: {
+      label: "English",
+      pageTitle: "Nordelle, legal notice and site terms",
+      pageSub: "Legal notice, intellectual property, privacy notice and purchase terms for karla19urios.github.io/french.",
+      navLabels: ["Legal notice", "Intellectual property", "Privacy", "Purchase and refunds"],
+      sections: [
+        {
+          title: "Legal notice and terms of use",
+          items: [
+            {h:"Who operates Nordelle.", p:"Nordelle is a French-language learning platform operated by Karla Fernanda Uriostegui Arteaga as an individual domiciled in Mexico. Website https://karla19urios.github.io/french/index.html. Contact karlauriostegui.ua@gmail.com. Last updated 5 December 2026."},
+            {h:"Learning resources.", p:"Nordelle offers lessons, interactive exercises and preparation materials for TEF Canada and TCF Canada. It provides independent preparation and is unaffiliated with the Paris Île-de-France Chamber of Commerce and Industry or France Éducation international. Practice scores and feedback help you assess your learning. The examining bodies determine official results."},
+            {h:"Your access.", p:"Public resources are available from their respective pages. If a resource requires an account, your access is personal and you are responsible for keeping control of your account. Contact us if you notice a sign-in you do not recognize, need to recover access or want to close your account. If closing your account affects a course you can still access, we will explain the effect before confirming the closure."},
+            {h:"Use of the website.", p:"You may study with the materials under the license below. Use the features and resources available to your account. You may not impersonate someone else, access another person's account without permission or interfere with the service. If your access is restricted because of a breach of these terms, you may ask us to review the decision by email."},
+            {h:"Your submissions.", p:"You keep the rights you hold in your original writing and other submissions. You allow Nordelle to use what you submit to the extent needed to provide the activity or feedback you request. We will ask separately for permission to publish your submissions for promotional purposes."},
+            {h:"AI tutor.", p:"The tutor's replies can contain errors. Use them for practice and verify important feedback. Avoid sharing passwords, documents, financial details or other people's personal information."},
+            {h:"Changes and questions.", p:"The current version of these terms will be available on the website. Changes apply going forward and respect the terms of previous purchases and your legal rights. Contact us for assistance or to make a complaint."}
+          ]
+        },
+        {
+          title: "Intellectual property and permissions",
+          items: [
+            {h:"Rights in the materials.", p:"Karla Fernanda Uriostegui Arteaga owns the rights in Nordelle's protected original materials where she is the rights holder. Third-party materials are subject to their respective licenses."},
+            {h:"Personal study.", p:"You may view the resources you have access to, download or print worksheets made available for personal study and share links to public pages. Keep any credits and copyright notices on authorized copies."},
+            {h:"When permission is required.", p:"Except with the rights holder's written permission or where permitted by law, you may not republish or redistribute files, resell materials, share them with others through groups or platforms, or include them in courses you distribute. Access to private modules is personal and nontransferable."},
+            {h:"Permissions and reports.", p:"To request reuse permission or report a potential infringement, write to karlauriostegui.ua@gmail.com. Include the link, the resource and a description of your intended use or concern."},
+          ]
+        },
+        {
+          title: "Privacy notice",
+          items: [
+            {h:"Who is responsible.", p:"Karla Fernanda Uriostegui Arteaga is responsible for Nordelle's processing of personal information. Contact karlauriostegui.ua@gmail.com. Last updated 5 December 2026."},
+            {h:"Contact and support.", p:"When you contact us, we use your email address and the information in your message to respond and follow up on your request."},
+            {h:"Exercises and preferences.", p:"Your browser's local storage keeps preferences and exercise progress, including marked mistakes. The tutor stores recent messages in session storage and saves some preferences locally. You can clear this information in your browser settings."},
+            {h:"Tutor and microphone.", p:"When you send a message, the tutor sends your message, the language, the page title and URL, and part of the recent conversation history to the service that generates the reply. If you enable the microphone, your browser's speech recognition transcribes what you say and the tutor sends the transcription to generate a reply. You can type instead or change the microphone permission in your browser."},
+            {h:"Your rights.", p:"You may request access to, correction or deletion of your information, object to processing, withdraw consent where applicable or ask to limit use or disclosure. Email karlauriostegui.ua@gmail.com with your name, a way to contact you, a description of your request and the data it concerns. If necessary, we will explain how to verify your identity or authority to act securely. We will respond within the applicable time limits."},
+            {h:"Changes.", p:"The current notice will be available at https://karla19urios.github.io/french/aviso-legal.html."}
+          ]
+        },
+        {
+          title: "Purchase and refund terms",
+          items: [
+            {h:"Seller.", p:"Karla Fernanda Uriostegui Arteaga, operating Nordelle, in Mexico, email karlauriostegui.ua@gmail.com."},
+            {h:"Price and access.", p:"Before you pay, you can see what the course includes, the total price and applicable charges, the currency, the payment methods, when access starts and how long it lasts. You can review your order before confirming. Once your payment is confirmed, we send a receipt to the email address you provided. To request an invoice or report an error, contact us with your order reference."},
+            {h:"One-time purchase.", p:"If you choose a one-time purchase, you are charged once for the access period shown before purchase."},
+            {h:"Cancellation and refunds.", p:"Contact us with your order reference if you want to cancel, find a duplicate charge or do not receive access as offered. We will tell you how we resolved your request and, when a refund applies, how and when it will be issued. Your statutory withdrawal, cancellation and refund rights are preserved."}
+          ]
+        }
+      ]
+    }
+  };
+
+  var LANG_ORDER = ["es","fr","en"];
+  var currentLang = "es";
+  try{ var saved = localStorage.getItem("fr-course-lang"); if(saved) currentLang = DATA[saved] ? saved : "en"; }catch(e){}
+
+  function renderLangRow(){
+    var row = document.getElementById('langRow');
+    row.innerHTML = LANG_ORDER.map(function(code){
+      return '<button type="button" class="lang-btn'+(code===currentLang?' active':'')+'" data-lang="'+code+'">'+DATA[code].label+'</button>';
+    }).join('');
+    row.querySelectorAll('.lang-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ setLang(btn.dataset.lang); });
+    });
+  }
+
+  function renderNav(){
+    var d = DATA[currentLang];
+    var nav = document.getElementById('navPills');
+    nav.innerHTML = d.sections.map(function(sec, i){
+      return '<a class="nav-pill" href="#sec-'+i+'">'+esc(d.navLabels[i])+'</a>';
+    }).join('');
+  }
+
+  function renderContent(){
+    var d = DATA[currentLang];
+    document.getElementById('pageTitle').textContent = d.pageTitle;
+    document.getElementById('pageSub').textContent = d.pageSub;
+
+    var html = '';
+    d.sections.forEach(function(sec, i){
+      html += '<section class="legalsec" id="sec-'+i+'">';
+      html += '<div class="sec-head"><span class="sec-num">'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(sec.title)+'</h2></div>';
+      if(sec.note){ html += '<p class="meta-line">'+esc(sec.note)+'</p>'; }
+      html += '<div class="short-grid">';
+      sec.items.forEach(function(item){ html += clauseHtml(item); });
+      html += '</div></section>';
+    });
+
+    document.getElementById('content').innerHTML = html;
+  }
+
+  function setLang(code){
+    if(!DATA[code]) return;
+    currentLang = code;
+    try{ localStorage.setItem("fr-course-lang", code); }catch(e){}
+    renderLangRow();
+    renderNav();
+    renderContent();
+    var back = {es:'← Volver al sitio', fr:'← Retour au site', en:'← Back to the site'};
+    document.getElementById('backLink').textContent = back[code];
+    document.documentElement.lang = code;
+  }
+
+  setLang(currentLang);
+  function toHash(){ var el = location.hash && document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); }
+  toHash(); window.addEventListener('load', toHash);
+})();
+</script>
+
+
+</body>
+</html>

@@ -21,6 +21,12 @@
   /* Textes communs à toutes les activités : portail d'accès, boutons, en-têtes.
      Chaque page n'a plus qu'à déclarer ce qui lui est propre. */
   var BASE = {
+    /* pied de page : liens légaux */
+    "Mentions légales et conditions d'utilisation": { es: "Aviso legal y términos de uso", en: "Legal notice and terms of use", de: "Impressum und Nutzungsbedingungen", zh: "法律声明与使用条款", ko: "법적 고지 및 이용 약관" },
+    "Propriété intellectuelle": { es: "Propiedad intelectual", en: "Intellectual property", de: "Geistiges Eigentum", zh: "知识产权", ko: "지식재산권" },
+    "Avis de confidentialité": { es: "Aviso de privacidad", en: "Privacy notice", de: "Datenschutzhinweis", zh: "隐私声明", ko: "개인정보 처리방침" },
+    "Conditions d'achat": { es: "Condiciones de compra", en: "Purchase terms", de: "Kaufbedingungen", zh: "购买条款", ko: "구매 조건" },
+    "Contact": { es: "Contacto", en: "Contact", de: "Kontakt", zh: "联系方式", ko: "문의" },
     /* portail d'accès */
     "🇫🇷 Welcome to your French learning journey": { es: "🇫🇷 Te damos la bienvenida a tu aprendizaje del francés", fr: "🇫🇷 Bienvenue dans votre apprentissage du français" },
     "Accès réservé": { es: "Acceso reservado", en: "Restricted access" },
