@@ -20,8 +20,13 @@ Cette étape crée une identité chez Google au nom du cours ; je ne la fais pas
    (« Cours de français »), ton adresse comme contact. Publier.
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID**
    - Type : **Web application**
-   - **Authorized JavaScript origins** : `https://karla19urios.github.io`
-     (c'est la seule qui compte ; pas de barre oblique à la fin)
+   - **Authorized JavaScript origins** : les trois, une par ligne, sans barre
+     oblique à la fin —
+     `https://nordelle.com`, `https://www.nordelle.com`
+     et `https://karla19urios.github.io` tant que l'ancienne adresse sert encore.
+     Google n'accepte le bouton que depuis une origine inscrite ici : s'il en
+     manque une, le bouton ne s'affiche pas sur cette adresse-là, sans erreur
+     visible.
    - Pas besoin de *redirect URI* : le bouton rend un jeton, pas une redirection.
 4. Copier l'**identifiant du client**. Il ressemble à
    `123456789-abcdefg.apps.googleusercontent.com`.

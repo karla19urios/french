@@ -18,7 +18,10 @@ const MODEL_CHAT = "claude-haiku-5-5";
 const CHAT_MAX_TOKENS = 1200;   // a tutor's answer, not an essay
 const CHAT_HISTORY = 6;         // turns kept, oldest dropped
 const MAX_QUESTION_CHARS = 2000;
-const ALLOWED_ORIGINS = ["https://karla19urios.github.io", "http://localhost:8000"];
+// Le domaine propre et l'ancienne adresse vivent ensemble : tant que les liens
+// des 106 pages pointent encore vers github.io, les deux doivent répondre.
+const ALLOWED_ORIGINS = ["https://nordelle.com", "https://www.nordelle.com",
+                         "https://karla19urios.github.io", "http://localhost:8000"];
 const MAX_PROMPT_CHARS = 12000;
 const MAX_QUERY_CHARS = 6000;
 const KB_RESULTS = 12;          // excerpts sent to Claude
