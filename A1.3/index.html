@@ -156,7 +156,39 @@ a.learn-cta:focus-visible,.learn-btn:focus-visible{outline:3px solid #7DB6FA;out
 </style>
 </head>
 <body>
-<style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
+<style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}
+/* clôture du niveau : le quiz de révision */
+.exam-cta{position:relative;overflow:hidden;max-width:1060px;margin:18px auto 0;
+  padding:clamp(28px,4.4vw,44px) clamp(22px,5vw,48px);border-radius:32px;border:1px solid var(--border);
+  background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  box-shadow:0 18px 44px rgba(10,11,26,.18)}
+.exam-cta::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;
+  background:linear-gradient(180deg,#393B66,#378EF6)}
+.exam-txt{flex:1 1 320px;min-width:0}
+.exam-kicker{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rouge)}
+.exam-cta h2{margin:.35rem 0 .5rem;font-size:clamp(1.35rem,3vw,1.9rem)}
+.exam-cta p.exam-sub{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.exam-btn{display:inline-flex;align-items:center;gap:.65rem;background:#2E2D2D;color:#fff;font-weight:600;
+  font-size:clamp(.95rem,1.5vw,1.05rem);letter-spacing:.09em;text-transform:uppercase;padding:1.05rem 2.1rem;
+  border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(10,11,26,.3);
+  transition:transform .2s ease, background .2s ease}
+.exam-btn:hover{transform:translateY(-2px) scale(1.03);background:#393B66}
+.exam-btn:focus-visible{outline:3px solid #7DB6FA;outline-offset:4px}
+/* plusieurs quiz pour un même niveau */
+.exam-list{max-width:1060px;margin:18px auto 0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.exam-item{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
+  padding:22px 24px;border-radius:24px;border:1px solid var(--border);background:var(--card);
+  text-decoration:none;color:inherit;box-shadow:0 10px 28px rgba(10,11,26,.12);
+  transition:transform .2s ease, box-shadow .2s ease}
+.exam-item::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;
+  background:linear-gradient(180deg,#393B66,#378EF6)}
+.exam-item:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,11,26,.2)}
+.exam-item .exam-kicker{color:var(--rouge)}
+.exam-item h3{margin:0;font-size:1.05rem;line-height:1.35}
+.exam-item p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.exam-item .exam-go{margin-top:2px;font-weight:700;font-size:.85rem;color:var(--bleu,#378EF6)}
+</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
     <div style="height:8px;border-radius:8px;background:linear-gradient(90deg,#378EF6 33%,#ffffff 33%,#ffffff 66%,#393B66 66%);margin-bottom:2rem;"></div>
@@ -279,12 +311,28 @@ a.learn-cta:focus-visible,.learn-btn:focus-visible{outline:3px solid #7DB6FA;out
     </span>
     <span class="learn-btn"><span>Cliquez ici</span><span class="learn-arrow" aria-hidden="true">→</span></span>
   </a>
+
+  <section class="exam-cta">
+    <div class="exam-txt">
+      <p class="exam-kicker">Pour finir le niveau</p>
+      <h2>Quiz de révision A1.3</h2>
+      <p class="exam-sub">Les sept leçons du niveau en un seul examen : 42 questions notées (écouter, lire, écrire), l'oral en entraînement, et les audios dans une vraie voix québécoise. Note de passage : 70 %.</p>
+    </div>
+    <a class="exam-btn" href="quiz.html"><span>Commencer le quiz</span><span class="learn-arrow" aria-hidden="true">→</span></a>
+  </section>
+
 </main>
 
 <footer>Site local généré pour consulter les fichiers du cours A1.3</footer>
 <script src="../assets/i18n.js?v=6"></script>
 <script>
 I18N.add({
+"Pour finir le niveau":{"es": "Para cerrar el nivel", "en": "To finish the level"},
+"Pour réviser":{"es": "Para repasar", "en": "To revise"},
+"Commencer le quiz":{"es": "Empezar el quiz", "en": "Start the quiz"},
+"Commencer →":{"es": "Empezar →", "en": "Start →"},
+"Quiz de révision A1.3":{"es": "Quiz de repaso A1.3", "en": "A1.3 revision quiz"},
+"Les sept leçons du niveau en un seul examen : 42 questions notées (écouter, lire, écrire), l'oral en entraînement, et les audios dans une vraie voix québécoise. Note de passage : 70 %.":{"es": "Las siete lecciones del nivel en un solo examen: 42 preguntas con nota (escuchar, leer, escribir), la parte oral como entrenamiento y los audios en una voz quebequesa de verdad. Nota de aprobación: 70 %.", "en": "The seven lessons of the level in a single exam: 42 graded questions (listening, reading, writing), speaking as practice, and the audio in a real Quebec voice. Pass mark: 70%."},
 "On va apprendre !":{"es": "¡Vamos a aprender!", "en": "Let's learn!"},
 "Cliquez ici":{"es": "Haz clic aquí", "en": "Click here"},
 "🇫🇷 Français A1.3":{"es": "🇫🇷 Francés A1.3", "en": "🇫🇷 French A1.3"},
