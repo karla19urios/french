@@ -418,7 +418,7 @@ const ESSAI_TACHES = [
   { e: "Tâche 1 · Entretien", q: "Présentez-vous : votre parcours, votre travail et vos projets au Canada." },
 ];
 const ESSAI_MAX_CHARS = 2000;
-const ESSAI_MAX_TOKENS = 2000;
+const ESSAI_MAX_TOKENS = 4000;
 const ESSAI_MIN_MOTS = 20;
 
 const SYSTEM_ESSAI =
@@ -463,7 +463,9 @@ async function essai(origin, env, body) {
     for (const b of res.content) if (b.type === "text") texto += b.text;
     const data = extractJson(texto);
     if (!data || typeof data !== "object") {
-      return reply(origin, 200, { code: "invalid_json", detail: texto.slice(0, 400) });
+      return reply(origin, 200, { code: "invalid_json", stop: res.stop_reason,
+                                  salida: res.usage && res.usage.output_tokens,
+                                  detail: texto.slice(-300) });
     }
     return reply(origin, 200, { data });
   } catch (e) {
