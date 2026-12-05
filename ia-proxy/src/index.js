@@ -20,7 +20,7 @@ const CHAT_HISTORY = 6;         // turns kept, oldest dropped
 const MAX_QUESTION_CHARS = 2000;
 // Le domaine propre et l'ancienne adresse vivent ensemble : tant que les liens
 // des 106 pages pointent encore vers github.io, les deux doivent répondre.
-const ALLOWED_ORIGINS = ["https://nordelle.com", "https://www.nordelle.com",
+const ALLOWED_ORIGINS = ["https://nordellefr.com", "https://www.nordellefr.com",
                          "https://karla19urios.github.io", "http://localhost:8000"];
 const MAX_PROMPT_CHARS = 12000;
 const MAX_QUERY_CHARS = 6000;

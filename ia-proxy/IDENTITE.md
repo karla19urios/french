@@ -22,7 +22,7 @@ Cette étape crée une identité chez Google au nom du cours ; je ne la fais pas
    - Type : **Web application**
    - **Authorized JavaScript origins** : les trois, une par ligne, sans barre
      oblique à la fin —
-     `https://nordelle.com`, `https://www.nordelle.com`
+     `https://nordellefr.com`, `https://www.nordellefr.com`
      et `https://karla19urios.github.io` tant que l'ancienne adresse sert encore.
      Google n'accepte le bouton que depuis une origine inscrite ici : s'il en
      manque une, le bouton ne s'affiche pas sur cette adresse-là, sans erreur
