@@ -38,9 +38,11 @@
   /* ---------- ouvrir la page ---------- */
 
   var abierto = false;
+  var jetonActual = null;
   function abre(ficha) {
     abierto = true;
     window.__ALUMNA = { nombre: ficha.nombre, codigo: ficha.codigo };
+    jetonActual = ficha.sesion || leeLocal(LLAVE_JETON) || null;
     // le portail de la page accepte un code connu : on le lui donne et il
     // s'ouvre tout seul, avec son suivi intact.
     ponSesion(LLAVE_PORTON, ficha.codigo + "|" + ficha.pin);
@@ -59,6 +61,7 @@
       aseguraSuivi(ficha.codigo);
       ponSalida(ficha);
     });
+    sincroniza(ficha.codigo);
   }
 
   function cuandoListo(fn) {
@@ -97,7 +100,114 @@
       f.reviewed[ejercicio] = true;
       f.wrong[ejercicio] = fallos || [];
       guarda(d);
+      encola({ via: via, titulo: document.title, total: marcas,
+               ejercicio: ejercicio, fallos: fallos || [] });
     };
+  }
+
+  /* ---------- le même suivi, mais gardé sur le serveur ----------
+   *
+   * localStorage reste la vérité de l'instant : il est instantané et il marche
+   * hors ligne. Le serveur en est la copie durable — c'est lui qui suivra
+   * l'élève d'un téléphone à un ordinateur, et qui survivra au changement de
+   * domaine, où localStorage, lui, serait reparti de zéro.
+   *
+   * On ne perd jamais rien : à l'ouverture on mélange les deux côtés exercice
+   * par exercice, et ce que le serveur ignore encore part dans la file.
+   */
+
+  var cola = [];                 // exercices en attente d'envoi
+  var TOPE_COLA = 1200;
+  var temporizador = null;
+
+  function llaveProg(codigo) { return "progress_" + codigo; }
+  function cargaProg(codigo) {
+    try { return JSON.parse(leeLocal(llaveProg(codigo)) || "{}"); } catch (e) { return {}; }
+  }
+
+  function encola(item) {
+    if (!jetonActual) return;
+    cola.push(item);
+    if (cola.length > TOPE_COLA) cola = cola.slice(-TOPE_COLA);
+    if (temporizador) clearTimeout(temporizador);
+    temporizador = setTimeout(vacia, 1500);    // on groupe : un envoi, pas dix
+  }
+
+  function vacia() {
+    temporizador = null;
+    if (!jetonActual || !cola.length) return;
+    var lote = cola.slice(0, 100);
+    cola = cola.slice(100);
+    pide("auth_progreso_guardar", { sesion: jetonActual, lote: lote }).then(function (r) {
+      if (r && r.code === "sin_sesion") {       // le jeton a expiré : on arrête là
+        jetonActual = null; cola = [];
+        return;
+      }
+      if (!r || !r.data) {                      // panne ou coupure : on garde pour plus tard
+        cola = lote.concat(cola).slice(0, TOPE_COLA);
+        return;
+      }
+      if (cola.length) vacia();
+    });
+  }
+
+  /* L'onglet se ferme : sendBeacon part même pendant le déchargement. */
+  function alCerrar() {
+    if (!jetonActual || !cola.length) return;
+    var cuerpo = JSON.stringify({
+      mode: "auth_progreso_guardar", sesion: jetonActual, lote: cola.slice(0, 100),
+    });
+    try {
+      if (navigator.sendBeacon &&
+          navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=UTF-8" }))) {
+        cola = cola.slice(100);
+      }
+    } catch (e) {}
+  }
+  window.addEventListener("pagehide", alCerrar);
+
+  /* Les deux côtés, fondus exercice par exercice. Rend ce qui manque au serveur. */
+  function fusiona(codigo, remoto) {
+    var local = cargaProg(codigo), cambio = false, falta = [], via, ej;
+    for (via in remoto) {
+      var r = remoto[via], l = local[via];
+      if (!l) {
+        l = local[via] = { title: r.title || "", total: r.total || 0, reviewed: {}, wrong: {} };
+        cambio = true;
+      }
+      if (!l.reviewed) { l.reviewed = {}; cambio = true; }
+      if (!l.wrong) { l.wrong = {}; cambio = true; }
+      if (!l.title && r.title) { l.title = r.title; cambio = true; }
+      if (!l.total && r.total) { l.total = r.total; cambio = true; }
+      for (ej in (r.reviewed || {})) {
+        if (!l.reviewed[ej]) {
+          l.reviewed[ej] = true;
+          l.wrong[ej] = (r.wrong || {})[ej] || [];
+          cambio = true;
+        }
+      }
+    }
+    for (via in local) {
+      var li = local[via], ri = remoto[via];
+      for (ej in (li.reviewed || {})) {
+        if (!ri || !(ri.reviewed || {})[ej]) {
+          falta.push({ via: via, titulo: li.title || "", total: li.total || 0,
+                       ejercicio: ej, fallos: (li.wrong || {})[ej] || [] });
+        }
+      }
+    }
+    if (cambio) ponLocal(llaveProg(codigo), JSON.stringify(local));
+    return falta;
+  }
+
+  function sincroniza(codigo) {
+    if (!jetonActual) return;
+    pide("auth_progreso_leer", { sesion: jetonActual }).then(function (r) {
+      if (!r || !r.data || !r.data.progreso) return;
+      var falta = fusiona(codigo, r.data.progreso);
+      for (var i = 0; i < falta.length && cola.length < TOPE_COLA; i++) cola.push(falta[i]);
+      if (cola.length) vacia();
+    });
   }
 
   /* ---------- sortir ---------- */
@@ -116,6 +226,7 @@
     a.addEventListener("mouseenter", function () { a.style.opacity = "1"; });
     a.addEventListener("mouseleave", function () { a.style.opacity = ".45"; });
     a.addEventListener("click", function () {
+      alCerrar();                                  // ce qui attendait encore
       var j = leeLocal(LLAVE_JETON);
       quitaLocal(LLAVE_JETON); quitaSesion(LLAVE_FICHA); quitaSesion(LLAVE_PORTON);
       if (j) pide("auth_salir", { sesion: j });

@@ -85,6 +85,48 @@ npx wrangler d1 execute french --remote --command \
 
 ---
 
+## L'avancement, maintenant qu'il est gardé
+
+Avant, tout l'avancement vivait dans le navigateur de l'élève, sous son code.
+Deux conséquences : sur son téléphone elle repartait de zéro, et le jour où le
+site change de domaine, **tout serait effacé** — le navigateur range ces
+données par domaine, et `cours.com` n'est pas `karla19urios.github.io`.
+C'est pour cette raison qu'il fallait le faire avant d'acheter le domaine.
+
+Maintenant la base garde une copie. Le navigateur reste la vérité de l'instant
+— instantané, et il marche même hors ligne — et le serveur la copie durable.
+À chaque ouverture de leçon, les deux côtés sont mélangés exercice par
+exercice : rien n'écrase rien, et un exercice coché d'un côté apparaît de
+l'autre. La toute première fois, l'avancement déjà présent dans le navigateur
+de chaque élève remonte tout seul.
+
+Deux tables :
+
+| | ce qu'elle garde |
+|---|---|
+| `progreso` | l'état, une ligne par leçon — la même forme que le navigateur gardait |
+| `intento` | l'histoire, une ligne par exercice coché, jamais effacée |
+
+C'est `intento` qui permettra de dire « tu as eu 60 % sur ce thème, revois-le ».
+
+```
+npx wrangler d1 execute french --remote --command \
+  "SELECT via, COUNT(*) intentos, \
+          ROUND(100.0 * SUM(CASE WHEN fallos = 0 THEN 1 ELSE 0 END) / COUNT(*)) pct \
+     FROM intento WHERE alumno_id = 1 GROUP BY via ORDER BY pct"
+```
+
+Tant que la base n'existe pas, rien de tout cela ne tourne : le navigateur
+garde l'avancement comme avant, exactement comme avant.
+
+**`estudiantes.html` ne voit pas encore cette copie.** Ta page de suivi lit le
+navigateur — le tien —, donc elle ne montre que ce que tu as fait toi. C'est la
+prochaine étape, et elle demande une décision : te donner une ligne à toi dans
+`alumno`, marquée professeure, pour que la page puisse demander au serveur
+l'avancement de tout le monde.
+
+---
+
 ## Ce qu'il reste à faire, et qui compte
 
 **Les codes sont encore écrits dans le source des 158 pages.** N'importe quelle

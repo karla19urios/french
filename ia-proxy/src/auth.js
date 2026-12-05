@@ -173,3 +173,116 @@ export async function sale(env, body) {
   try { await env.DB.prepare("DELETE FROM sesion WHERE expira <= datetime('now')").run(); } catch (e) {}
   return { data: { ok: true } };
 }
+
+/* ---------- l'avancement : il vit ici, plus seulement dans le navigateur ----------
+ *
+ * On fusionne, on n'écrase jamais : chaque exercice coché s'ajoute à ce qui est
+ * déjà là. Deux appareils peuvent écrire sans que l'un perde le travail de
+ * l'autre, et un vieux navigateur qui remonte son localStorage ne défait rien.
+ */
+
+const TOPE_LOTE = 100;        // exercices par requête
+const TOPE_VIA = 300;         // longueur du chemin d'une leçon
+const TOPE_EJ = 120;          // longueur de l'identifiant d'un exercice
+const TOPE_FALLOS = 20;       // réponses fausses gardées pour un exercice
+const TOPE_TEXTO = 200;
+
+function recorta(v, n) {
+  return typeof v === "string" ? v.trim().slice(0, n) : "";
+}
+function objeto(s) {
+  try {
+    const o = JSON.parse(s || "{}");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch (e) { return {}; }
+}
+function listaFallos(v) {
+  if (!Array.isArray(v)) return [];
+  return v.slice(0, TOPE_FALLOS).map((x) => recorta(x == null ? "" : String(x), 120));
+}
+
+/** L'élève derrière un jeton de session, ou null. Une seule requête. */
+async function porJeton(env, jeton) {
+  if (!/^[0-9a-f]{64}$/.test(typeof jeton === "string" ? jeton : "")) return null;
+  const fila = await env.DB.prepare(
+    `SELECT a.id FROM sesion s JOIN alumno a ON a.id = s.alumno_id
+      WHERE s.hash = ?1 AND s.expira > datetime('now') AND a.estado <> 'baja'`)
+    .bind(await sha256(jeton)).first();
+  return fila || null;
+}
+
+/** Tout ce que l'élève a déjà fait, dans la forme exacte que les pages lisent. */
+export async function leeProgreso(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const a = await porJeton(env, body.sesion);
+  if (!a) return { code: "sin_sesion" };
+  const r = await env.DB.prepare(
+    "SELECT via, titulo, total, hechos, fallos FROM progreso WHERE alumno_id = ?1")
+    .bind(a.id).all();
+  const progreso = {};
+  for (const f of r.results || []) {
+    progreso[f.via] = {
+      title: f.titulo || "",
+      total: f.total || 0,
+      reviewed: objeto(f.hechos),
+      wrong: objeto(f.fallos),
+    };
+  }
+  return { data: { progreso } };
+}
+
+/** Un lot d'exercices cochés : l'état fusionné, et une ligne d'histoire chacun. */
+export async function guardaProgreso(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const a = await porJeton(env, body.sesion);
+  if (!a) return { code: "sin_sesion" };
+  const lote = Array.isArray(body.lote) ? body.lote.slice(0, TOPE_LOTE) : [];
+  if (!lote.length) return { data: { ok: true, guardados: 0 } };
+
+  // une seule écriture par leçon, même si vingt exercices arrivent ensemble
+  const porVia = new Map();
+  const historia = [];
+  for (const it of lote) {
+    if (!it || typeof it !== "object") continue;
+    const via = recorta(it.via, TOPE_VIA);
+    const ej = recorta(it.ejercicio, TOPE_EJ);
+    if (!via || !ej) continue;
+    let g = porVia.get(via);
+    if (!g) { g = { titulo: "", total: 0, hechos: {}, fallos: {} }; porVia.set(via, g); }
+    const t = recorta(it.titulo, TOPE_TEXTO);
+    if (t) g.titulo = t;
+    const n = Number(it.total);
+    if (Number.isFinite(n) && n > 0 && n < 10000) g.total = Math.max(g.total, Math.floor(n));
+    const malas = listaFallos(it.fallos);
+    g.hechos[ej] = true;
+    g.fallos[ej] = malas;
+    historia.push([via, ej, malas]);
+  }
+  if (!porVia.size) return { data: { ok: true, guardados: 0 } };
+
+  // json_patch fusionne les deux objets côté base : pas de lecture d'abord,
+  // donc deux appareils qui écrivent en même temps ne se perdent pas.
+  const estado = env.DB.prepare(
+    `INSERT INTO progreso (alumno_id, via, titulo, total, hechos, fallos, visto)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, datetime('now'))
+     ON CONFLICT(alumno_id, via) DO UPDATE SET
+       titulo = CASE WHEN ?3 <> '' THEN ?3 ELSE titulo END,
+       total  = max(total, ?4),
+       hechos = json_patch(hechos, ?5),
+       fallos = json_patch(fallos, ?6),
+       visto  = datetime('now')`);
+  const apunte = env.DB.prepare(
+    "INSERT INTO intento (alumno_id, via, ejercicio, fallos, errores) VALUES (?1, ?2, ?3, ?4, ?5)");
+
+  const ordenes = [];
+  for (const [via, g] of porVia) {
+    ordenes.push(estado.bind(a.id, via, g.titulo, g.total,
+      JSON.stringify(g.hechos), JSON.stringify(g.fallos)));
+  }
+  for (const [via, ej, malas] of historia) {
+    ordenes.push(apunte.bind(a.id, via, ej, malas.length,
+      malas.length ? JSON.stringify(malas) : null));
+  }
+  await env.DB.batch(ordenes);
+  return { data: { ok: true, guardados: historia.length } };
+}

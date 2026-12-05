@@ -418,7 +418,8 @@ export default {
     // arrivent à chaque page, et une élève qui ouvre six leçons ne doit pas se
     // retrouver sans tuteur. Ce qui coûte ou se devine — le jeton Google et le
     // code à relier — passe bien par le limiteur.
-    const sinCuota = body.mode === "auth_config" || body.mode === "auth_sesion";
+    const sinCuota = body.mode === "auth_config" || body.mode === "auth_sesion" ||
+                     body.mode === "auth_progreso_leer" || body.mode === "auth_progreso_guardar";
 
     // per-visitor limit (Cloudflare rate-limiting binding, see wrangler.toml)
     if (env.LIMITER && !sinCuota) {
@@ -436,6 +437,8 @@ export default {
         auth_google: () => auth.entraGoogle(env, body),
         auth_vincular: () => auth.vincula(env, body),
         auth_salir: () => auth.sale(env, body),
+        auth_progreso_leer: () => auth.leeProgreso(env, body),
+        auth_progreso_guardar: () => auth.guardaProgreso(env, body),
       };
       const ruta = rutas[body.mode];
       if (!ruta) return reply(origin, 400, { code: "bad_request" });

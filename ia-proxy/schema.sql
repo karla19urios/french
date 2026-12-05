@@ -29,6 +29,40 @@ CREATE TABLE IF NOT EXISTS sesion (
 CREATE INDEX IF NOT EXISTS sesion_alumno ON sesion(alumno_id);
 CREATE INDEX IF NOT EXISTS sesion_expira ON sesion(expira);
 
+-- ---------------------------------------------------------------------------
+-- L'avancement. Phase 1b : il vit ici, plus seulement dans le navigateur.
+--
+-- Deux tables, deux usages :
+--   progreso : l'état, une ligne par leçon. C'est la forme exacte que
+--              localStorage gardait déjà, pour que rien d'autre ne change.
+--   intento  : l'histoire, une ligne par exercice coché, jamais effacée.
+--              C'est elle qui permettra de dire « tu as eu 60 % ici, revois-le ».
+-- ---------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS progreso (
+  alumno_id INTEGER NOT NULL REFERENCES alumno(id) ON DELETE CASCADE,
+  via       TEXT    NOT NULL,                      -- le chemin de la leçon, décodé
+  titulo    TEXT    NOT NULL DEFAULT '',
+  total     INTEGER NOT NULL DEFAULT 0,            -- exercices que porte la page
+  hechos    TEXT    NOT NULL DEFAULT '{}',         -- { "ex-3": true, ... }
+  fallos    TEXT    NOT NULL DEFAULT '{}',         -- { "ex-3": ["sa", "ses"], ... }
+  visto     TEXT    NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (alumno_id, via)
+);
+CREATE INDEX IF NOT EXISTS progreso_visto ON progreso(alumno_id, visto);
+
+CREATE TABLE IF NOT EXISTS intento (
+  id        INTEGER PRIMARY KEY,
+  alumno_id INTEGER NOT NULL REFERENCES alumno(id) ON DELETE CASCADE,
+  via       TEXT    NOT NULL,
+  ejercicio TEXT    NOT NULL,
+  fallos    INTEGER NOT NULL DEFAULT 0,            -- combien de réponses fausses
+  errores   TEXT,                                  -- lesquelles, en JSON
+  cuando    TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS intento_alumno ON intento(alumno_id, cuando);
+CREATE INDEX IF NOT EXISTS intento_leccion ON intento(alumno_id, via);
+
 -- Les 63 élèves d'aujourd'hui, telles qu'elles sont dans estudiantes.html.
 INSERT OR IGNORE INTO alumno (nombre, codigo, pin) VALUES
   ('Abdulaziz G.', 'H4KTNR', '7392'),
