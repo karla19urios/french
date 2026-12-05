@@ -13,3 +13,18 @@ simple = { limit = 8, period = 60 }
 
 # The API key is NOT stored here. Set it once as a secret:
 #   npx wrangler secret put ANTHROPIC_API_KEY
+
+# --- Identité des élèves (fase 1) -------------------------------------------
+# Tant que ces deux lignes sont commentées, le Worker répond « pas configuré »
+# aux routes auth_* et le site continue de marcher au code. Rien ne casse.
+#
+#   1. npx wrangler d1 create french
+#   2. coller l'identifiant rendu dans database_id ci-dessous, et décommenter
+#   3. npx wrangler d1 execute french --remote --file=ia-proxy/schema.sql
+#   4. dans le tableau de bord Cloudflare, variable GOOGLE_CLIENT_ID
+#      (l'identifiant du client OAuth, voir ia-proxy/IDENTITE.md)
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "french"
+# database_id = "colle-l-identifiant-ici"
