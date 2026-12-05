@@ -10,7 +10,9 @@
   var me = document.currentScript;
   var BASE = (me && me.src ? me.src : location.href).replace(/[^\/]*$/, "") + "tts/";
   var manifest = null;
-  fetch(BASE + "manifest.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(m){ manifest = m; }).catch(function(){});
+  // no-cache : el navegador revalida el manifiesto antes de usarlo. Sin esto, un alumno
+  // que ya tenía la página en caché seguía sin oír los MP3 nuevos.
+  fetch(BASE + "manifest.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(m){ manifest = m; }).catch(function(){});
 
   // same steps as norm() in tts-build/generate.py: decode HTML entities (some lessons double-escape them),
   // drop leftover tags and circled numbers, collapse whitespace
