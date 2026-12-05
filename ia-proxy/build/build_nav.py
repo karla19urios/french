@@ -16,7 +16,8 @@ BASE = "https://karla19urios.github.io/french/"
 N = lambda s: unicodedata.normalize("NFC", s)
 
 # el archivo de marcadores exportado del navegador que quedó suelto entre las lecciones
-FUERA = {"A1.2/Grammaire A1.2/Verbes présent.html"}
+FUERA = {"A1.2/Grammaire A1.2/Verbes présent.html",
+         "A1.1/lectures.html", "A1.1/audios.html"}
 
 
 def seccion(rel):

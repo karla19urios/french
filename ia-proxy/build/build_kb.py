@@ -7,6 +7,9 @@ import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 N = lambda s: unicodedata.normalize("NFC", s)
 files = subprocess.run(["git","-c","core.quotepath=off","ls-files","*.html"],cwd=ROOT,capture_output=True,text=True).stdout.splitlines()
+# Páginas retirées du site : le fichier reste, mais le tuteur ne doit plus y renvoyer.
+FUERA = {"A1.1/lectures.html", "A1.1/audios.html"}
+files = [f for f in files if N(f) not in FUERA]
 SKIP_TAGS = {"script","style","noscript","svg","template","select","option","button","nav","footer"}
 class P(HTMLParser):
     def __init__(s):
