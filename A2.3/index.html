@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français A2.3</title>
+<style>
+  :root{
+    --bleu:#393B66;
+    --blanc:#ffffff;
+    --rouge:#378EF6;
+    --bg:#EAF2FE;
+    --card:#ffffff;
+    --text:#393B66;
+    --muted:#646363;
+    --border:#D5E3F8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bleu:#378EF6;--rouge:#7DB6FA;
+      --bg:#1D1F3A;
+      --card:#2A2C50;
+      --text:#F4F6FF;
+      --muted:#B8B8B8;
+      --border:#3F4278;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  header.flag{
+    background:linear-gradient(90deg, var(--bleu) 33%, var(--blanc) 33%, var(--blanc) 66%, var(--rouge) 66%);
+    height:8px;
+    width:100%;
+  }
+  .hero{
+    padding:3.5rem 1.5rem 2rem;
+    text-align:center;
+  }
+  .hero h1{
+    margin:0 0 .5rem;
+    font-size:2.4rem;
+    letter-spacing:-0.02em;
+  }
+  .hero p{
+    margin:0;
+    color:var(--muted);
+    font-size:1.05rem;
+  }
+  .back-link{
+    display:block;
+    text-align:center;
+    margin-top:1.2rem;
+    font-size:.85rem;
+    color:var(--muted);
+    text-decoration:none;
+  }
+  .back-link:hover{ color:var(--bleu); }
+  main{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 1.5rem 3rem;
+  }
+  .section-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:1.2rem;
+  }
+  .section-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.6rem;
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+    text-decoration:none;
+    color:var(--text);
+    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .section-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:4px;
+    background:linear-gradient(90deg, var(--bleu) 33%, var(--blanc) 33%, var(--blanc) 66%, var(--rouge) 66%);
+  }
+  .section-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(0,0,0,.1);
+    border-color:var(--bleu);
+  }
+  .section-card .icon{
+    font-size:2.2rem;
+    line-height:1;
+  }
+  .section-card h2{
+    margin:0;
+    font-size:1.3rem;
+  }
+  .section-card p{
+    margin:0;
+    color:var(--muted);
+    font-size:.92rem;
+    line-height:1.4;
+  }
+  .section-card .count{
+    margin-top:.4rem;
+    font-size:.75rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--bleu);
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.8rem;
+    padding:1.5rem;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="../assets/typography.css?v=4">
+<style>
+/* big "Let's learn!" call to action — Nordelle brand style */
+.learn-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(22px,3.4vw,38px);max-width:1060px;margin:18px auto 0;padding:clamp(44px,7vw,96px) clamp(20px,5vw,72px);
+  border-radius:40px;text-decoration:none;border:1px solid var(--border);
+  background:linear-gradient(158deg,#2A2C50 0%,#393B66 52%,#1D1F3A 100%);
+  box-shadow:0 26px 60px rgba(10,11,26,.45);transition:transform .22s ease, box-shadow .22s ease}
+.learn-cta::before,.learn-cta::after{content:"";position:absolute;background:#378EF6}
+.learn-cta::before{top:0;left:0;width:48%;height:46%;clip-path:polygon(0 0,100% 0,0 100%);opacity:.9}
+.learn-cta::after{right:0;bottom:0;width:44%;height:48%;clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.55}
+a.learn-cta:hover{transform:translateY(-4px);box-shadow:0 34px 72px rgba(10,11,26,.55)}
+a.learn-cta:focus-visible,.learn-btn:focus-visible{outline:3px solid #7DB6FA;outline-offset:4px}
+.learn-panel{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:100%;
+  background:#fff;border-radius:32px;padding:clamp(28px,4.4vw,52px) clamp(24px,6vw,72px);box-shadow:0 14px 40px rgba(10,11,26,.3)}
+.learn-title{font-weight:800;color:#393B66;font-size:clamp(2.4rem,7.4vw,5rem);line-height:1.02;
+  letter-spacing:-.025em;text-align:center}
+.learn-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.learn-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.65rem;background:#2E2D2D;color:#fff;
+  font-weight:600;font-size:clamp(.95rem,1.5vw,1.08rem);letter-spacing:.09em;text-transform:uppercase;
+  padding:1.05rem 2.2rem;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(10,11,26,.38);
+  transition:transform .2s ease, background .2s ease}
+.learn-btn:hover,a.learn-cta:hover .learn-btn{transform:translateY(-2px) scale(1.03);background:#393B66}
+.learn-arrow{transition:transform .2s ease}
+.learn-btn:hover .learn-arrow,a.learn-cta:hover .learn-arrow{transform:translateX(4px)}
+@media (max-width:560px){.learn-cta::before{width:62%;height:36%}.learn-cta::after{width:58%;height:38%}}
+</style>
+</head>
+<body>
+<style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}
+/* clôture du niveau : le quiz de révision */
+.exam-cta{position:relative;overflow:hidden;max-width:1060px;margin:18px auto 0;
+  padding:clamp(28px,4.4vw,44px) clamp(22px,5vw,48px);border-radius:32px;border:1px solid var(--border);
+  background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  box-shadow:0 18px 44px rgba(10,11,26,.18)}
+.exam-cta::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;
+  background:linear-gradient(180deg,#393B66,#378EF6)}
+.exam-txt{flex:1 1 320px;min-width:0}
+.exam-kicker{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rouge)}
+.exam-cta h2{margin:.35rem 0 .5rem;font-size:clamp(1.35rem,3vw,1.9rem)}
+.exam-cta p.exam-sub{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.exam-btn{display:inline-flex;align-items:center;gap:.65rem;background:#2E2D2D;color:#fff;font-weight:600;
+  font-size:clamp(.95rem,1.5vw,1.05rem);letter-spacing:.09em;text-transform:uppercase;padding:1.05rem 2.1rem;
+  border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(10,11,26,.3);
+  transition:transform .2s ease, background .2s ease}
+.exam-btn:hover{transform:translateY(-2px) scale(1.03);background:#393B66}
+.exam-btn:focus-visible{outline:3px solid #7DB6FA;outline-offset:4px}
+/* plusieurs quiz pour un même niveau */
+.exam-list{max-width:1060px;margin:18px auto 0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.exam-item{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
+  padding:22px 24px;border-radius:24px;border:1px solid var(--border);background:var(--card);
+  text-decoration:none;color:inherit;box-shadow:0 10px 28px rgba(10,11,26,.12);
+  transition:transform .2s ease, box-shadow .2s ease}
+.exam-item::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;
+  background:linear-gradient(180deg,#393B66,#378EF6)}
+.exam-item:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,11,26,.2)}
+.exam-item .exam-kicker{color:var(--rouge)}
+.exam-item h3{margin:0;font-size:1.05rem;line-height:1.35}
+.exam-item p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.exam-item .exam-go{margin-top:2px;font-weight:700;font-size:.85rem;color:var(--bleu,#378EF6)}
+</style>
+<div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
+  <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
+    <div style="height:8px;border-radius:8px;background:linear-gradient(90deg,#378EF6 33%,#ffffff 33%,#ffffff 66%,#393B66 66%);margin-bottom:2rem;"></div>
+    <img src="../assets/persona/sourire_s.png" alt="Karla" style="width:168px;height:auto;margin:0 0 1.2rem;display:inline-block;filter:drop-shadow(0 16px 32px rgba(10,11,26,.6));">
+    <h1 style="margin:0 0 .7rem;font-size:2.6rem;line-height:1.15;letter-spacing:-.01em;color:#F4F6FF;">&#127467;&#127479; Welcome to your French learning journey</h1>
+    <p style="margin:0 0 1rem;color:#7DB6FA;font-size:1.15rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">Accès réservé</p>
+    <p style="margin:0 0 2.2rem;color:#B8B8B8;font-size:1.3rem;line-height:1.4;">Entre ton code et ton PIN pour accéder au site.</p>
+    <input id="site-gate-code" type="text" placeholder="Code (ex. A1B2C3)" autocomplete="off" spellcheck="false" maxlength="6" style="width:100%;box-sizing:border-box;padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;border:1px solid #3F4278;background:#2A2C50;color:#F4F6FF;font-size:1.4rem;text-transform:uppercase;">
+    <input id="site-gate-pin" type="text" inputmode="numeric" placeholder="PIN (4 chiffres)" autocomplete="off" maxlength="4" style="width:100%;box-sizing:border-box;padding:1.1rem 1.2rem;margin-bottom:1.3rem;border-radius:12px;border:1px solid #3F4278;background:#2A2C50;color:#F4F6FF;font-size:1.4rem;">
+    <button id="site-gate-btn" type="button" style="width:100%;padding:1.15rem;border:none;border-radius:999px;background:#378EF6;color:#fff;font-weight:800;font-size:1.3rem;cursor:pointer;">Entrer</button>
+    <p id="site-gate-err" style="display:none;margin:1rem 0 0;color:#ff8a94;font-size:1.05rem;text-align:center;">Code ou PIN incorrect.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var CODES = [["H4KTNR", "7392"], ["MX72QB", "4815"], ["P9RZKD", "2637"], ["T3NHXQ", "9184"], ["K6WYPZ", "5723"], ["D8MRTX", "3946"], ["Q2VNHB", "6258"], ["Z7XKPM", "8471"], ["R5TQWN", "2963"], ["B4HXZK", "7154"], ["N9QMRT", "3827"], ["W3ZKVH", "6492"], ["X8PNQD", "1758"], ["K5TRZM", "4926"], ["F3RGXK", "4521"], ["H7WQXB", "8317"], ["M2VNKT", "5749"], ["G8VNKR", "6284"], ["Q9ZRHX", "2681"], ["P7BMRZ", "7547"], ["V6XPTM", "3097"], ["T4KPMB", "9375"], ["D6XQNZ", "3164"], ["R8HWKT", "7852"], ["N3PZMQ", "4297"], ["K7VXRT", "6538"], ["Z2QHNB", "9146"], ["X5TMWK", "2879"], ["B9RNZQ", "5327"], ["K3WXNQ", "5716"], ["H3PKXT", "8654"], ["N4TVXK", "8420"], ["M8QWZH", "1739"], ["T6NRVK", "4285"], ["D9ZXHQ", "7913"], ["K4WMTB", "3568"], ["P7RNQZ", "9284"], ["X9HKVT", "6417"], ["Q3TZMB", "2795"], ["P4WKBG", "7254"], ["N7WPKR", "8462"], ["H2VXQT", "5931"], ["P2MZGZ", "5426"], ["Z6RNHK", "3748"], ["M9TXPQ", "6285"], ["K8ZWNR", "4172"], ["B5QHTX", "9536"], ["R3PVKZ", "1864"], ["T9NWMH", "7295"], ["X4RQBK", "3612"], ["H6ZTVN", "8457"], ["Q8MKRX", "2748"], ["D2WNHZ", "9163"], ["K9TXBQ", "5827"], ["N6RVMZ", "4739"], ["GSP1A6", "1402"], ["J51PHH", "6607"], ["7SVS5C", "3510"], ["F4DNJZ", "5082"], ["P9TXXP", "9537"], ["M4RNJG", "2407"], ["D6HWJM", "2630"], ["FZDDUX", "8764"]];
+  var KEY = "frenchSiteAuth_v2";
+  function ok(code, pin){
+    for(var i=0;i<CODES.length;i++){ if(CODES[i][0]===code && CODES[i][1]===pin) return true; }
+    return false;
+  }
+  function unlock(){
+    var g = document.getElementById("site-gate-overlay");
+    if(g) g.remove();
+    document.documentElement.classList.add("site-gate-unlocked");
+    document.documentElement.style.overflow = "";
+  }
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch(e){}
+  if(saved){
+    var parts = saved.split("|");
+    if(parts.length === 2 && ok(parts[0], parts[1])){
+      unlock();
+    }
+  }
+  if(document.getElementById("site-gate-overlay")){
+    document.documentElement.style.overflow = "hidden";
+    document.getElementById("site-gate-btn").addEventListener("click", function(){
+      var code = document.getElementById("site-gate-code").value.trim().toUpperCase();
+      var pin = document.getElementById("site-gate-pin").value.trim();
+      if(ok(code, pin)){
+        try{ sessionStorage.setItem(KEY, code + "|" + pin); }catch(e){}
+        unlock();
+      } else {
+        document.getElementById("site-gate-err").style.display = "block";
+      }
+    });
+    document.getElementById("site-gate-pin").addEventListener("keydown", function(e){
+      if(e.key === "Enter") document.getElementById("site-gate-btn").click();
+    });
+    document.getElementById("site-gate-code").addEventListener("keydown", function(e){
+      if(e.key === "Enter") document.getElementById("site-gate-pin").focus();
+    });
+  }
+
+  function __gtCode(){
+    try{
+      var s = sessionStorage.getItem(KEY);
+      if(!s) return null;
+      var p = s.split("|");
+      return (p.length===2 && ok(p[0], p[1])) ? p[0] : null;
+    }catch(e){ return null; }
+  }
+  function __gtKey(){
+    var p = location.pathname;
+    try{ p = decodeURIComponent(p); }catch(e){}
+    return p;
+  }
+  function __gtLoad(){
+    var code = __gtCode();
+    if(!code) return null;
+    try{
+      var raw = localStorage.getItem("progress_" + code);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function __gtSave(data){
+    var code = __gtCode();
+    if(!code) return;
+    try{ localStorage.setItem("progress_" + code, JSON.stringify(data)); }catch(e){}
+  }
+  function __gtInit(){
+    var total = document.querySelectorAll("[data-check]").length;
+    if(total === 0) return;
+    var data = __gtLoad();
+    if(!data) return;
+    var key = __gtKey();
+    if(!data[key]) data[key] = {title: document.title, total: total, reviewed: {}, wrong: {}};
+    data[key].title = document.title;
+    data[key].total = total;
+    __gtSave(data);
+  }
+  window.__gtMark = function(exerciseId, wrongList){
+    var data = __gtLoad();
+    if(!data) return;
+    var key = __gtKey();
+    if(!data[key]) data[key] = {title: document.title, total: document.querySelectorAll("[data-check]").length, reviewed: {}, wrong: {}};
+    data[key].reviewed[exerciseId] = true;
+    data[key].wrong[exerciseId] = wrongList || [];
+    __gtSave(data);
+  };
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", __gtInit);
+  } else {
+    __gtInit();
+  }
+})();
+</script>
+<header class="flag"></header>
+<div class="hero">
+  <h1>🇫🇷 Français A2.3</h1>
+  <p>Grammaire — l'imparfait et le passé composé</p>
+  <a class="back-link" href="../A2/index.html">← Français A2</a>
+</div>
+
+<main>
+  <div class="learn-cta">
+    <span class="learn-panel">
+      <span class="learn-title">On va apprendre !</span>
+    </span>
+    <span class="learn-row">
+      <a class="learn-btn" href="grammaire.html"><span>Grammaire</span><span class="learn-arrow" aria-hidden="true">→</span></a>
+    </span>
+  </div>
+
+  <section class="exam-cta">
+    <div class="exam-txt">
+      <p class="exam-kicker">Pour finir la section</p>
+      <h2>Quiz de révision A2.3</h2>
+      <p class="exam-sub">Les deux leçons de la section en un seul examen : 42 questions notées (écouter, lire, écrire), l'oral en entraînement, et les audios dans une vraie voix québécoise. Note de passage : 70 %.</p>
+    </div>
+    <a class="exam-btn" href="quiz.html"><span>Commencer le quiz</span><span class="learn-arrow" aria-hidden="true">→</span></a>
+  </section>
+
+</main>
+
+<footer>Site local généré pour consulter les fichiers du cours A2.3</footer>
+<script src="../assets/i18n.js?v=6"></script>
+<script>
+I18N.add({
+"🇫🇷 Français A2.3":{"es": "🇫🇷 Francés A2.3", "en": "🇫🇷 French A2.3"},
+"Grammaire — l'imparfait et le passé composé":{"es": "Gramática — l'imparfait et le passé composé", "en": "Grammar — l'imparfait et le passé composé"},
+"← Français A2":{"es": "← Francés A2", "en": "← French A2"},
+"On va apprendre !":{"es": "¡Vamos a aprender!", "en": "Let's learn!"},
+"Grammaire":{"es": "Gramática", "en": "Grammar"},
+"Pour finir la section":{"es": "Para cerrar la sección", "en": "To finish the section"},
+"Quiz de révision A2.3":{"es": "Quiz de repaso A2.3", "en": "A2.3 revision quiz"},
+"Les deux leçons de la section en un seul examen : 42 questions notées (écouter, lire, écrire), l'oral en entraînement, et les audios dans une vraie voix québécoise. Note de passage : 70 %.":{"es": "Las dos lecciones de la sección en un solo examen: 42 preguntas con nota (escuchar, leer, escribir), la parte oral como entrenamiento y los audios en una voz quebequesa de verdad. Nota de aprobación: 70 %.", "en": "The two lessons of the section in a single exam: 42 graded questions (listening, reading, writing), speaking as practice, and the audio in a real Quebec voice. Pass mark: 70%."},
+"Commencer le quiz":{"es": "Empezar el quiz", "en": "Start the quiz"},
+"Site local généré pour consulter les fichiers du cours A2.3":{"es": "Sitio del curso para consultar los materiales de A2.3", "en": "Course site for browsing the A2.3 class materials"}
+});
+</script>
+<script src="../assets/ia-tutor.js?v=27"></script>
+</body>
+</html>
