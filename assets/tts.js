@@ -66,6 +66,42 @@
 
   var cur = null;          // {audio, u, len, offset}
   var recent = [];         // long texts recently played from an MP3 (for "play from here" in the players)
+  var cad = null;          // texto largo leído por la voz del navegador, frase a frase
+
+  // La voz del navegador corta los textos largos a media lectura. Cuando no hay MP3,
+  // el texto se parte en frases y se leen una detrás de otra: el que llamó a speak()
+  // sigue recibiendo un solo start y un solo end, como si fuera una sola lectura.
+  function trozos(t){
+    var out = [], re = /[^.!?\u2026]+[.!?\u2026]*\s*/g, m;
+    while((m = re.exec(t))){
+      var s = m[0];
+      if(out.length && (out[out.length - 1].length + s.length) < 170) out[out.length - 1] += s;
+      else out.push(s);
+    }
+    out = out.filter(function(s){ return s.trim(); });
+    return out;
+  }
+
+  function encadena(u, t){
+    var partes = trozos(t);
+    if(partes.length < 2) return false;
+    var c = {u: u, i: 0, partes: partes, vivo: true, leido: 0};
+    cad = c;
+    (function siguiente(){
+      if(!c.vivo || cad !== c) return;
+      if(c.i >= c.partes.length){ cad = null; fire(u, "end", {charIndex: t.length, elapsedTime: 0}); return; }
+      var trozo = c.partes[c.i++];
+      var v = new SpeechSynthesisUtterance(trozo);
+      v.lang = u.lang; v.rate = u.rate; v.pitch = u.pitch; v.volume = u.volume;
+      if(u.voice) v.voice = u.voice;
+      if(c.i === 1) v.onstart = function(){ fire(u, "start", {charIndex: 0}); };
+      else fire(u, "boundary", {charIndex: c.leido, name: "word"});
+      v.onend = function(){ c.leido += trozo.length; siguiente(); };
+      v.onerror = function(){ c.leido += trozo.length; siguiente(); };
+      nativeSpeak(v);
+    })();
+    return true;
+  }
 
   function fire(u, type, extra){
     try{
@@ -123,8 +159,10 @@
   ss.speak = function(u){
     var t = norm(u && u.text);
     if(u && t && /&[#a-zA-Z0-9]+;|[\u2460-\u24ff]|<\/?[a-zA-Z][^>]*>/.test(u.text)){ try{ u.text = t; }catch(e){} }   // the device voice should not read "&nbsp;" either
-    if(!t || !manifest){ return nativeSpeak(u); }
+    if(!t){ return nativeSpeak(u); }
+    if(!manifest){ return encadena(u, t) ? undefined : nativeSpeak(u); }
     if(cur) finish("end");
+    if(cad){ cad.vivo = false; cad = null; }
     var key = cyrb53(t);
     if(manifest[key]){
       if(t.length > 120){ recent = recent.filter(function(x){ return x.t !== t; }); recent.unshift({t: t, k: key}); recent.length = Math.min(recent.length, 8); }
@@ -137,9 +175,9 @@
         return play(u, recent[i].k, full.length, (full.length - t.length) / full.length);
       }
     }
-    return nativeSpeak(u);
+    return encadena(u, t) ? undefined : nativeSpeak(u);
   };
-  ss.cancel = function(){ if(cur) finish("end"); nativeCancel(); };
+  ss.cancel = function(){ if(cur) finish("end"); if(cad){ cad.vivo = false; cad = null; } nativeCancel(); };
   ss.pause = function(){ if(cur){ cur.paused = true; try{ cur.audio.pause(); }catch(e){} fire(cur.u, "pause"); } else nativePause(); };
   ss.resume = function(){ if(cur){ cur.paused = false; try{ cur.audio.play(); }catch(e){} fire(cur.u, "resume"); } else nativeResume(); };
   try{
