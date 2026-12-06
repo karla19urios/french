@@ -107,7 +107,27 @@ async function abreSesion(db, alumnoId) {
 const ficha = (a, jeton, env) => ({
   codigo: a.codigo, pin: a.pin, nombre: a.nombre, estado: a.estado, sesion: jeton,
   correo: a.email || "", profesora: esProfesora(env, a.email),
+  plan: a.plan || "",
 });
+
+/* Les plans vendus. La même liste qu'assets/planes.js côté site : si l'une
+ * change, l'autre doit changer avec. Une chaîne vide = aucun plan, et alors
+ * rien n'est caché (la professeure, et les élèves d'avant les plans). */
+export const PLANES = ["mobilite", "nclc7", "tef-express", "tcf-express", "general"];
+
+/* La colonne `plan` est arrivée après la base. On l'ajoute une fois par
+ * isolate, sans bruit : si elle existe déjà, SQLite refuse et c'est très
+ * bien. Rien d'autre ne dépend du résultat. */
+let colonnePlan = null;
+export function aseguraPlan(db) {
+  if (!colonnePlan) {
+    colonnePlan = db
+      .prepare("ALTER TABLE alumno ADD COLUMN plan TEXT NOT NULL DEFAULT ''")
+      .run()
+      .then(() => true, () => true);
+  }
+  return colonnePlan;
+}
 
 /* ---------- la professeure ----------
  *
@@ -179,6 +199,7 @@ export function configurado(env) {
 
 /** Qui suis-je, d'après le jeton gardé par le navigateur. Aucun aller-retour Google. */
 export async function sesion(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   const jeton = typeof body.sesion === "string" ? body.sesion : "";
   if (!/^[0-9a-f]{64}$/.test(jeton)) return { code: "sin_sesion" };
@@ -215,6 +236,7 @@ async function renueva(db, jeton) {
  * une fois reliées, elles ne les revoient jamais.
  */
 export async function entraGoogle(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   const claims = await verificaGoogle(body.credential, env.GOOGLE_CLIENT_ID);
   if (!claims) return { code: "token_invalido" };
@@ -279,6 +301,7 @@ export async function entraGoogle(env, body) {
 
 /** Une seule fois par élève : son ancien code + PIN relie son compte Google. */
 export async function vincula(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   const claims = await verificaGoogle(body.credential, env.GOOGLE_CLIENT_ID);
   if (!claims) return { code: "token_invalido" };
@@ -306,6 +329,7 @@ export async function vincula(env, body) {
  *  sera relié à Google, d'effacer les soixante-trois codes du source des pages.
  */
 export async function entraCodigo(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   const codigo = String(body.codigo || "").trim().toUpperCase();
   const pin = String(body.pin || "").trim();
@@ -321,6 +345,7 @@ export async function entraCodigo(env, body) {
 /** Deuxième temps de la première visite : elle a dit son nom, on l'inscrit.
  *  C'est ici — et nulle part ailleurs — qu'une élève naît toute seule. */
 export async function registraAlumna(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   if (!registroAbierto(env)) return { code: "registro_cerrado" };
 
@@ -536,6 +561,7 @@ async function profesora(env, jeton) {
 
 /** Toutes les élèves, avec ce que chacune a fait. Une page, trois requêtes. */
 export async function listaAlumnas(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
 
@@ -648,6 +674,24 @@ export async function cambiaEstado(env, body) {
   return { data: { ok: true, id, estado } };
 }
 
+/** Dire quel plan une élève a acheté — donc ce que son menu lui ouvre.
+ *  Une chaîne vide retire le plan : le menu redevient entier. C'est ce qu'on
+ *  met pour la professeure et pour les élèves arrivées avant les plans. */
+export async function cambiaPlan(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const prof = await profesora(env, body.sesion);
+  if (!prof) return { code: "sin_permiso" };
+  await aseguraPlan(env.DB);
+
+  const id = Number(body.id);
+  const plan = String(body.plan || "").trim();
+  if (!Number.isInteger(id)) return { code: "bad_request" };
+  if (plan !== "" && !PLANES.includes(plan)) return { code: "plan_desconocido" };
+
+  await env.DB.prepare("UPDATE alumno SET plan = ?1 WHERE id = ?2").bind(plan, id).run();
+  return { data: { ok: true, id, plan } };
+}
+
 /** Effacer les visiteuses, pour qu'elles repassent par la porte et disent
  *  leur nom. Deux temps : sans `confirmar`, on répond seulement qui part et
  *  ce qui part avec — c'est ce que la professeure lit avant de dire oui.
@@ -693,13 +737,14 @@ export async function purgaVisitantes(env, body) {
 
 /** Le détail d'une élève : leçon par leçon, ce qui est fait et ce qui a raté. */
 export async function detalleAlumna(env, body) {
+  if (env && env.DB) await aseguraPlan(env.DB);
   if (!configurado(env)) return { code: "auth_no_configurado" };
   if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
 
   const id = Number(body.id);
   if (!Number.isInteger(id)) return { code: "bad_request" };
   const a = await env.DB.prepare(
-    "SELECT id, nombre, email, estado, google_sub, ultimo_acceso FROM alumno WHERE id = ?1")
+    "SELECT id, nombre, email, estado, plan, google_sub, ultimo_acceso FROM alumno WHERE id = ?1")
     .bind(id).first();
   if (!a) return { code: "no_existe" };
 
@@ -728,6 +773,7 @@ export async function detalleAlumna(env, body) {
     data: {
       alumna: {
         id: a.id, nombre: a.nombre, correo: a.email || "", estado: a.estado,
+        plan: a.plan || "",
         enlazada: Boolean(a.google_sub), acceso: a.ultimo_acceso || "",
         nivel: lecciones.length ? nivelDe(lecciones[0].via) : "",
         alto: nivelMasAlto(lecciones.map((l) => nivelDe(l.via))),

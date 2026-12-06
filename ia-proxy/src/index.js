@@ -572,6 +572,7 @@ export default {
         auth_ia: () => auth.leeIA(env, body),
         auth_alta: () => auth.altaAlumna(env, body),
         auth_estado: () => auth.cambiaEstado(env, body),
+        auth_plan: () => auth.cambiaPlan(env, body),
         auth_purga: () => auth.purgaVisitantes(env, body),
       };
       const ruta = rutas[body.mode];

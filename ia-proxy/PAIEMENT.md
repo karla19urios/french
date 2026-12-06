@@ -78,6 +78,20 @@ Puis, dans ce lien, **ajoute un champ personnalisé** :
 
 Sans ce champ, tout marche quand même, mais sur l'adresse de la carte.
 
+Et **un lien par plan**, avec sa métadonnée. Toujours dans le lien :
+*Advanced options* → *Metadata* → une seule ligne :
+
+| clé | valeur |
+|---|---|
+| `plan` | l'un de : `mobilite` · `nclc7` · `tef-express` · `tcf-express` · `general` |
+
+C'est elle qui décide ce que l'élève verra en entrant. Écrite autrement — une
+faute de frappe, un plan qui n'existe pas — elle est ignorée : l'élève entre,
+voit toute la plateforme, et tu corriges son plan depuis ton tableau.
+
+Si un lien est déjà créé et que tu ne veux pas y toucher, il y a l'autre
+chemin : `STRIPE_PLANES` à l'étape 5.
+
 ### 4. L'avis de paiement
 Stripe → *Developers* → *Webhooks* → *Add endpoint*.
 
@@ -95,10 +109,15 @@ Workers → `french-ia` → Settings → Variables and Secrets.
 |---|---|---|
 | `STRIPE_WEBHOOK_SECRET` | **Secret** | le `whsec_…` de l'étape 4 |
 | `STRIPE_PAGO_URL` | Variable | l'adresse du lien de paiement |
+| `STRIPE_PLANES` | Variable | *(facultatif)* `{"plink_xxx": "tef-express", "plink_yyy": "nclc7"}` |
 
 `STRIPE_WEBHOOK_SECRET` est un **secret**, pas une variable : c'est lui qui
 distingue un vrai avis de Stripe d'un faux. Quiconque l'a peut s'inscrire au
 cours sans payer.
+
+`STRIPE_PLANES` ne sert que si tu n'as pas mis la métadonnée `plan` sur le
+lien. La métadonnée l'emporte toujours. Mal écrit, ce réglage est ignoré
+sans rien casser.
 
 ### 6. Essayer avec de la fausse monnaie
 Stripe a un **mode test** : bascule l'interrupteur en haut du tableau, refais

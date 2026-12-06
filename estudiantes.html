@@ -449,6 +449,7 @@
       <p class="greeting" id="detNombre"></p>
       <p class="obj-text" id="detResumen"></p>
       <div id="detEstados" style="margin:0 0 1.2rem"></div>
+      <div id="detPlan" style="margin:0 0 1.4rem"></div>
       <div id="detLecciones"></div>
       <div class="obj-label" style="margin-top:1.6rem">Ses échanges avec l'IA</div>
       <div id="detIA"></div>
@@ -649,6 +650,7 @@
         caja.appendChild(it);
       });
       pintaEstados(a);
+      pintaPlan(a);
       pintaIA(id);
       $("profDetalle").classList.add("show");
       $("profDetalle").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -685,6 +687,44 @@
       });
       caja.appendChild(b);
     });
+  }
+
+  /* Le plan acheté, donc ce que son menu lui ouvre. « Aucun » rend la
+     plateforme entière : c'est l'état des élèves arrivées avant les plans.
+     Les identifiants sont les mêmes que dans assets/planes.js. */
+  var PLANES_LISTA = [
+    ["", "Aucun (tout)"],
+    ["mobilite", "Mobilité francophone · NCLC 5"],
+    ["nclc7", "Objectif NCLC 7"],
+    ["tef-express", "TEF Canada Express"],
+    ["tcf-express", "TCF Canada Express"],
+    ["general", "General French · A1\u2013B2"],
+  ];
+
+  function pintaPlan(a) {
+    var caja = $("detPlan");
+    caja.innerHTML = '<div class="obj-label" style="margin-bottom:.5rem">Son plan</div>';
+    var sel = document.createElement("select");
+    sel.style.cssText = "font:inherit;padding:.5rem .7rem;border-radius:10px;" +
+      "border:1.5px solid var(--border);background:var(--card);color:inherit;max-width:100%";
+    PLANES_LISTA.forEach(function (par) {
+      var o = document.createElement("option");
+      o.value = par[0]; o.textContent = par[1];
+      if ((a.plan || "") === par[0]) o.selected = true;
+      sel.appendChild(o);
+    });
+    var dit = document.createElement("span");
+    dit.style.cssText = "margin-left:.7rem;font-size:.88rem;opacity:.75";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      dit.textContent = "\u2026";
+      api("auth_plan", { id: a.id, plan: v }).then(function (r) {
+        if (r && r.data) { a.plan = v; dit.textContent = "\u2713 enregistr\u00e9"; }
+        else { dit.textContent = "\u2717 non enregistr\u00e9"; sel.value = a.plan || ""; }
+      });
+    });
+    caja.appendChild(sel);
+    caja.appendChild(dit);
   }
 
   /* Ce qu'elle a demandé à l'IA, et ce que l'IA lui a répondu. C'est là que

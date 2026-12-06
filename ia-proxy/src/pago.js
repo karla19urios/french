@@ -9,6 +9,8 @@
  * adresse, un montant et un identifiant.
  */
 
+import { PLANES, aseguraPlan } from "./auth.js";
+
 const TOLERANCIA = 300;        // secondes : un avis plus vieux est rejeté
 
 export function pagoConfigurado(env) {
@@ -96,6 +98,27 @@ export function correoDe(sesion) {
   return normCorreo(sesion && sesion.customer_details && sesion.customer_details.email);
 }
 
+/** Quel plan a-t-elle acheté ?
+ *
+ *  Deux chemins, dans cet ordre. Le premier : une métadonnée `plan` posée sur
+ *  le lien de paiement dans Stripe — c'est le plus simple, elle la pose une
+ *  fois en créant le lien. Le second, pour les liens déjà créés : une table
+ *  { "plink_xxx": "tef-express" } rangée dans STRIPE_PLANES, du côté de
+ *  Cloudflare. Rien ne correspond : aucun plan, et le menu reste entier.
+ *  Un plan inventé n'est jamais accepté — seuls ceux de la liste passent. */
+export function planDe(sesion, env) {
+  const meta = (sesion && sesion.metadata) || {};
+  const direct = String(meta.plan || "").trim().toLowerCase();
+  if (PLANES.includes(direct)) return direct;
+  try {
+    const tabla = JSON.parse((env && env.STRIPE_PLANES) || "{}");
+    const v = String(tabla[String(sesion && sesion.payment_link || "")] || "")
+                .trim().toLowerCase();
+    if (PLANES.includes(v)) return v;
+  } catch (e) { /* table mal écrite : on fait comme s'il n'y en avait pas */ }
+  return "";
+}
+
 export function nombreDe(sesion) {
   const campos = (sesion && sesion.custom_fields) || [];
   for (const c of campos) {
@@ -120,11 +143,17 @@ async function aseguraTabla(db) {
        nombre    TEXT NOT NULL DEFAULT '',
        importe   INTEGER NOT NULL DEFAULT 0,
        moneda    TEXT NOT NULL DEFAULT '',
+       plan      TEXT,
        alumno_id INTEGER,
        cuando    TEXT NOT NULL DEFAULT (datetime('now'))
      )`).run();
   await db.prepare(
     "CREATE INDEX IF NOT EXISTS compra_email ON compra(email)").run();
+  /* `plan` est arrivé après la table : on l'ajoute si elle est plus vieille.
+     Déjà là, SQLite refuse, et c'est la bonne réponse. */
+  try {
+    await db.prepare("ALTER TABLE compra ADD COLUMN plan TEXT").run();
+  } catch (e) { /* la colonne existe */ }
   tablaLista = true;
 }
 
@@ -178,16 +207,18 @@ export async function recibeStripe(request, env) {
   if (sesion.payment_status !== "paid") return new Response("ok", { status: 200 });
 
   const correo = correoDe(sesion);
+  const plan = planDe(sesion, env);
   await aseguraTabla(env.DB);
+  await aseguraPlan(env.DB);        // la colonne `plan` d'alumno
 
   /* La barrière contre le double. Stripe renvoie le même avis quand il n'est
      pas sûr d'avoir été entendu ; la clé primaire fait que le deuxième ne
      s'écrit pas, et on s'arrête là. */
   const puesto = await env.DB.prepare(
-    `INSERT OR IGNORE INTO compra (evento, sesion, email, nombre, importe, moneda)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6)`)
+    `INSERT OR IGNORE INTO compra (evento, sesion, email, nombre, importe, moneda, plan)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`)
     .bind(evento.id, recorta(sesion.id, 80), correo, nombreDe(sesion),
-          Number(sesion.amount_total) || 0, recorta(sesion.currency, 8)).run();
+          Number(sesion.amount_total) || 0, recorta(sesion.currency, 8), plan).run();
   if (!puesto || !puesto.meta || puesto.meta.changes !== 1) {
     return new Response("ok", { status: 200 });        // déjà traité
   }
@@ -202,14 +233,21 @@ export async function recibeStripe(request, env) {
   let fila = await env.DB.prepare("SELECT * FROM alumno WHERE lower(email) = ?1")
                          .bind(correo).first();
   if (fila) {
-    await env.DB.prepare("UPDATE alumno SET estado = 'activo' WHERE id = ?1")
-                .bind(fila.id).run();
+    /* Elle existait déjà : on rouvre, et on ne remplace son plan que si cet
+       achat en nomme un — sinon un achat sans plan effacerait le sien. */
+    if (plan) {
+      await env.DB.prepare("UPDATE alumno SET estado = 'activo', plan = ?2 WHERE id = ?1")
+                  .bind(fila.id, plan).run();
+    } else {
+      await env.DB.prepare("UPDATE alumno SET estado = 'activo' WHERE id = ?1")
+                  .bind(fila.id).run();
+    }
   } else {
     const nombre = nombreDe(sesion) || correo.split("@")[0];
     try {
       await env.DB.prepare(
-        "INSERT INTO alumno (nombre, codigo, pin, email) VALUES (?1, ?2, ?3, ?4)")
-        .bind(nombre.slice(0, 120), await codigoLibre(env.DB), pinNuevo(), correo).run();
+        "INSERT INTO alumno (nombre, codigo, pin, email, plan) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(nombre.slice(0, 120), await codigoLibre(env.DB), pinNuevo(), correo, plan).run();
     } catch (e) {
       /* deux avis au même instant : la contrainte d'unicité a parlé */
     }

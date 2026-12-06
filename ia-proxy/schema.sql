@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS alumno (
   google_sub    TEXT             UNIQUE,   -- identifiant Google, rempli au premier lien
   email         TEXT             UNIQUE,
   estado        TEXT    NOT NULL DEFAULT 'activo',   -- activo | pausa | baja
+  plan          TEXT    NOT NULL DEFAULT '',         -- mobilite | nclc7 | tef-express | tcf-express | general
   alta          TEXT    NOT NULL DEFAULT (datetime('now')),
   ultimo_acceso TEXT
 );
