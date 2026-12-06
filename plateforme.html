@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Matériel de cours : le portail ne le cache qu'avec du CSS, donc on le dit aussi aux moteurs. -->
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français — Accueil</title>
+<style>
+  :root{
+    --bleu:#393B66;
+    --blanc:#ffffff;
+    --rouge:#378EF6;
+    --bg:#EAF2FE;
+    --card:#ffffff;
+    --text:#393B66;
+    --muted:#646363;
+    --border:#D5E3F8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bleu:#378EF6;--rouge:#7DB6FA;
+      --bg:#1D1F3A;
+      --card:#2A2C50;
+      --text:#F4F6FF;
+      --muted:#B8B8B8;
+      --border:#3F4278;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  header.flag{
+    background:linear-gradient(90deg, var(--bleu) 33%, var(--blanc) 33%, var(--blanc) 66%, var(--rouge) 66%);
+    height:8px;
+    width:100%;
+  }
+  .hero{
+    padding:3.5rem 1.5rem 1rem;
+    text-align:center;
+  }
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:1.6rem;
+    flex-wrap:wrap;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .hero-photo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    border:3px solid var(--card);
+    box-shadow:0 0 0 3px var(--bleu), 0 0 0 6px var(--blanc), 0 0 0 9px var(--rouge);
+  }
+  .hero-text{
+    text-align:left;
+    flex:1 1 300px;
+    min-width:0;
+  }
+  .hero h1{
+    margin:0 0 .5rem;
+    font-size:2.4rem;
+    letter-spacing:-0.02em;
+  }
+  .hero p{
+    margin:0;
+    color:var(--muted);
+    font-size:1.05rem;
+  }
+  @media (max-width:520px){
+    .hero-inner{ flex-direction:column; }
+    .hero-text{ text-align:center; }
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:1rem 1.5rem 3rem;
+  }
+  section.block{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.8rem;
+    margin-top:1.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  section.block::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:4px;
+    background:linear-gradient(90deg, var(--bleu) 33%, var(--blanc) 33%, var(--blanc) 66%, var(--rouge) 66%);
+  }
+  section.block h2{
+    margin:0 0 .3rem;
+    font-size:1.4rem;
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+  section.block .step{
+    font-size:.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--bleu);
+    margin-bottom:.4rem;
+  }
+  ul.rules{
+    margin:1rem 0 0;
+    padding:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:.7rem;
+  }
+  ul.rules li{
+    display:flex;
+    gap:.7rem;
+    align-items:flex-start;
+    font-size:.95rem;
+    line-height:1.5;
+    color:var(--text);
+  }
+  ul.rules li .n{
+    flex:0 0 auto;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--bleu);
+    color:#fff;
+    font-size:.78rem;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .expect-list{
+    margin:1rem 0 0;
+    padding:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+  }
+  .expect-list li{
+    font-size:.95rem;
+    line-height:1.5;
+    color:var(--text);
+    padding-left:1.2rem;
+    position:relative;
+  }
+  .expect-list li::before{
+    content:"→";
+    position:absolute;
+    left:0;
+    color:var(--bleu);
+    font-weight:700;
+  }
+  .ready-block{
+    text-align:center;
+  }
+  .ready-block p{
+    color:var(--muted);
+    font-size:.95rem;
+    margin:.4rem 0 1.4rem;
+  }
+  .start-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    background:var(--bleu);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1rem;
+    padding:.9rem 2rem;
+    border-radius:999px;
+    transition:transform .14s ease, background .14s ease;
+  }
+  .start-btn:hover{
+    background:var(--rouge);
+    transform:translateY(-2px);
+  }
+  .block-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    background:var(--bleu);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:.92rem;
+    padding:.7rem 1.5rem;
+    border-radius:999px;
+    margin-top:1rem;
+    transition:transform .14s ease, background .14s ease;
+  }
+  .block-btn:hover{
+    background:var(--rouge);
+    transform:translateY(-2px);
+  }
+  .block-btn.disabled{
+    background:var(--border);
+    color:var(--muted);
+    pointer-events:none;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.8rem;
+    padding:1.5rem;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="assets/typography.css?v=5">
+</head>
+<body>
+<script src="assets/auth.js?v=2"></script>
+<style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
+<div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
+  <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
+    <div style="height:8px;border-radius:8px;background:linear-gradient(90deg,#378EF6 33%,#ffffff 33%,#ffffff 66%,#393B66 66%);margin-bottom:2rem;"></div>
+    <img src="assets/persona/sourire_s.png" alt="Karla" style="width:168px;height:auto;margin:0 0 1.2rem;display:inline-block;filter:drop-shadow(0 16px 32px rgba(10,11,26,.6));">
+    <h1 style="margin:0 0 .7rem;font-size:2.6rem;line-height:1.15;letter-spacing:-.01em;color:#F4F6FF;">&#127467;&#127479; Welcome to your French learning journey</h1>
+    <p style="margin:0 0 1rem;color:#7DB6FA;font-size:1.15rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">Accès réservé</p>
+    <p style="margin:0 0 2.2rem;color:#B8B8B8;font-size:1.3rem;line-height:1.4;">Entre ton code et ton PIN pour accéder au site.</p>
+    <input id="site-gate-code" type="text" placeholder="Code (ex. A1B2C3)" autocomplete="off" spellcheck="false" maxlength="6" style="width:100%;box-sizing:border-box;padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;border:1px solid #3F4278;background:#2A2C50;color:#F4F6FF;font-size:1.4rem;text-transform:uppercase;">
+    <input id="site-gate-pin" type="text" inputmode="numeric" placeholder="PIN (4 chiffres)" autocomplete="off" maxlength="4" style="width:100%;box-sizing:border-box;padding:1.1rem 1.2rem;margin-bottom:1.3rem;border-radius:12px;border:1px solid #3F4278;background:#2A2C50;color:#F4F6FF;font-size:1.4rem;">
+    <button id="site-gate-btn" type="button" style="width:100%;padding:1.15rem;border:none;border-radius:999px;background:#378EF6;color:#fff;font-weight:800;font-size:1.3rem;cursor:pointer;">Entrer</button>
+    <p id="site-gate-err" style="display:none;margin:1rem 0 0;color:#ff8a94;font-size:1.05rem;text-align:center;">Code ou PIN incorrect.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var CODES = [["H4KTNR", "7392"], ["MX72QB", "4815"], ["P9RZKD", "2637"], ["T3NHXQ", "9184"], ["K6WYPZ", "5723"], ["D8MRTX", "3946"], ["Q2VNHB", "6258"], ["Z7XKPM", "8471"], ["R5TQWN", "2963"], ["B4HXZK", "7154"], ["N9QMRT", "3827"], ["W3ZKVH", "6492"], ["X8PNQD", "1758"], ["K5TRZM", "4926"], ["F3RGXK", "4521"], ["H7WQXB", "8317"], ["M2VNKT", "5749"], ["G8VNKR", "6284"], ["Q9ZRHX", "2681"], ["P7BMRZ", "7547"], ["V6XPTM", "3097"], ["T4KPMB", "9375"], ["D6XQNZ", "3164"], ["R8HWKT", "7852"], ["N3PZMQ", "4297"], ["K7VXRT", "6538"], ["Z2QHNB", "9146"], ["X5TMWK", "2879"], ["B9RNZQ", "5327"], ["K3WXNQ", "5716"], ["H3PKXT", "8654"], ["N4TVXK", "8420"], ["M8QWZH", "1739"], ["T6NRVK", "4285"], ["D9ZXHQ", "7913"], ["K4WMTB", "3568"], ["P7RNQZ", "9284"], ["X9HKVT", "6417"], ["Q3TZMB", "2795"], ["P4WKBG", "7254"], ["N7WPKR", "8462"], ["H2VXQT", "5931"], ["P2MZGZ", "5426"], ["Z6RNHK", "3748"], ["M9TXPQ", "6285"], ["K8ZWNR", "4172"], ["B5QHTX", "9536"], ["R3PVKZ", "1864"], ["T9NWMH", "7295"], ["X4RQBK", "3612"], ["H6ZTVN", "8457"], ["Q8MKRX", "2748"], ["D2WNHZ", "9163"], ["K9TXBQ", "5827"], ["N6RVMZ", "4739"], ["GSP1A6", "1402"], ["J51PHH", "6607"], ["7SVS5C", "3510"], ["F4DNJZ", "5082"], ["P9TXXP", "9537"], ["M4RNJG", "2407"], ["D6HWJM", "2630"], ["FZDDUX", "8764"]];
+  var KEY = "frenchSiteAuth_v2";
+  function ok(code, pin){
+    for(var i=0;i<CODES.length;i++){ if(CODES[i][0]===code && CODES[i][1]===pin) return true; }
+    return false;
+  }
+  function unlock(){
+    var g = document.getElementById("site-gate-overlay");
+    if(g) g.remove();
+    document.documentElement.classList.add("site-gate-unlocked");
+    document.documentElement.style.overflow = "";
+  }
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch(e){}
+  if(saved){
+    var parts = saved.split("|");
+    if(parts.length === 2 && ok(parts[0], parts[1])){
+      unlock();
+    }
+  }
+  if(document.getElementById("site-gate-overlay")){
+    document.documentElement.style.overflow = "hidden";
+    document.getElementById("site-gate-btn").addEventListener("click", function(){
+      var code = document.getElementById("site-gate-code").value.trim().toUpperCase();
+      var pin = document.getElementById("site-gate-pin").value.trim();
+      if(ok(code, pin)){
+        try{ sessionStorage.setItem(KEY, code + "|" + pin); }catch(e){}
+        unlock();
+      } else {
+        document.getElementById("site-gate-err").style.display = "block";
+      }
+    });
+    document.getElementById("site-gate-pin").addEventListener("keydown", function(e){
+      if(e.key === "Enter") document.getElementById("site-gate-btn").click();
+    });
+    document.getElementById("site-gate-code").addEventListener("keydown", function(e){
+      if(e.key === "Enter") document.getElementById("site-gate-pin").focus();
+    });
+  }
+
+  function __gtCode(){
+    try{
+      var s = sessionStorage.getItem(KEY);
+      if(!s) return null;
+      var p = s.split("|");
+      return (p.length===2 && ok(p[0], p[1])) ? p[0] : null;
+    }catch(e){ return null; }
+  }
+  function __gtKey(){
+    var p = location.pathname;
+    try{ p = decodeURIComponent(p); }catch(e){}
+    return p;
+  }
+  function __gtLoad(){
+    var code = __gtCode();
+    if(!code) return null;
+    try{
+      var raw = localStorage.getItem("progress_" + code);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function __gtSave(data){
+    var code = __gtCode();
+    if(!code) return;
+    try{ localStorage.setItem("progress_" + code, JSON.stringify(data)); }catch(e){}
+  }
+  function __gtInit(){
+    var total = document.querySelectorAll("[data-check]").length;
+    if(total === 0) return;
+    var data = __gtLoad();
+    if(!data) return;
+    var key = __gtKey();
+    if(!data[key]) data[key] = {title: document.title, total: total, reviewed: {}, wrong: {}};
+    data[key].title = document.title;
+    data[key].total = total;
+    __gtSave(data);
+  }
+  window.__gtMark = function(exerciseId, wrongList){
+    var data = __gtLoad();
+    if(!data) return;
+    var key = __gtKey();
+    if(!data[key]) data[key] = {title: document.title, total: document.querySelectorAll("[data-check]").length, reviewed: {}, wrong: {}};
+    data[key].reviewed[exerciseId] = true;
+    data[key].wrong[exerciseId] = wrongList || [];
+    __gtSave(data);
+  };
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", __gtInit);
+  } else {
+    __gtInit();
+  }
+})();
+</script>
+<header class="flag"></header>
+<div class="hero">
+  <div class="hero-inner">
+    <img class="hero-photo" src="img/karla.jpg" alt="Karla">
+    <div class="hero-text">
+      <h1>🇫🇷 Welcome to your French learning journey</h1>
+      <p>Un site pour apprendre le français, à ton rythme</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="block">
+    <div class="step">1 · Learning Rules</div>
+    <h2>📋 Learning Rules</h2>
+    <a class="block-btn" href="learning-rules.html">Lire →</a>
+  </section>
+
+  <section class="block">
+    <div class="step">2 · What to Expect</div>
+    <h2>🔍 What to Expect</h2>
+    <a class="block-btn" href="what-to-expect.html">Lire →</a>
+  </section>
+
+  <section class="block ready-block">
+    <div class="step">3 · Ready to Learn</div>
+    <h2>🚀 Ready to Learn</h2>
+    <p>Choose your level and start exploring the lessons.</p>
+    <a class="start-btn" href="niveaux.html">Commencer → </a>
+  </section>
+</main>
+
+<footer>Site local généré pour consulter les fichiers de cours de français<nav class="legal-links"><a href="aviso-legal.html#sec-0">Mentions légales et conditions d'utilisation</a><a href="aviso-legal.html#sec-1">Propriété intellectuelle</a><a href="aviso-legal.html#sec-2">Avis de confidentialité</a><a href="aviso-legal.html#sec-3">Conditions d'achat</a><a href="mailto:karlauriostegui.ua@gmail.com">Contact</a></nav></footer>
+<script src="assets/i18n.js?v=7"></script>
+<script>
+I18N.add({
+"Un site pour apprendre le français, à ton rythme":{es:"Un sitio para aprender francés, a tu ritmo",en:"A site to learn French, at your own pace"},
+"1 · Learning Rules":{es:"1 · Reglas de aprendizaje",fr:"1 · Les règles d'apprentissage"},
+"📋 Learning Rules":{es:"📋 Reglas de aprendizaje",fr:"📋 Les règles d'apprentissage"},
+"2 · What to Expect":{es:"2 · Qué esperar",fr:"2 · À quoi s'attendre"},
+"🔍 What to Expect":{es:"🔍 Qué esperar",fr:"🔍 À quoi s'attendre"},
+"3 · Ready to Learn":{es:"3 · Listo para aprender",fr:"3 · Prêt à apprendre"},
+"🚀 Ready to Learn":{es:"🚀 Listo para aprender",fr:"🚀 Prêt à apprendre"},
+"Choose your level and start exploring the lessons.":{es:"Elige tu nivel y empieza a explorar las lecciones.",fr:"Choisissez votre niveau et commencez à explorer les leçons."},
+"Lire →":{es:"Leer →",en:"Read →"},
+"Commencer →":{es:"Empezar →",en:"Start →"},
+"Site local généré pour consulter les fichiers de cours de français":{es:"Sitio del curso para consultar los materiales de francés",en:"Course site for browsing the French class materials"}
+});
+</script>
+
+<script src="assets/ia-tutor.js?v=27"></script>
+</body>
+</html>

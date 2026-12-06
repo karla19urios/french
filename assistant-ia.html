@@ -773,7 +773,7 @@
           '<button class="ai-btn ghost" type="button" data-sol="' + ei + '">Voir les réponses</button>' +
           '<span class="ai-score" data-score="' + ei + '"></span></div></div>';
       }).join("");
-      var lec = list(d.lecons_du_site).filter(function(l){ return l && /^https:\/\/karla19urios\.github\.io\/french\//.test(String(l.url || "")); });
+      var lec = list(d.lecons_du_site).filter(function(l){ return l && /^https:\/\/(?:nordellefr\.com|karla19urios\.github\.io\/french)\//.test(String(l.url || "")); });
       if(lec.length) h += '<h3>📚 Leçons du site à revoir</h3><ul class="ai-list">' + lec.map(function(l){ return '<li><a href="' + esc(l.url) + '" style="font-weight:700;color:var(--rouge)">' + esc(l.titre || l.url) + '</a>' + (l.pourquoi ? ' — ' + esc(l.pourquoi) : '') + '</li>'; }).join("") + '</ul>';
       $("aiCorrection").innerHTML = h;
       wireExercices($("aiCorrection"));

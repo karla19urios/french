@@ -47,7 +47,7 @@ function tokens(text) {
 function pageIndex(url) {
   if (!url) return -1;
   const norm = (u) => {
-    try { return decodeURIComponent(new URL(u, "https://karla19urios.github.io/").pathname); }
+    try { return decodeURIComponent(new URL(u, "https://nordellefr.com/").pathname); }
     catch (e) { return String(u); }
   };
   const want = norm(url);

@@ -1,0 +1,7 @@
+# Le matériel de cours porte son propre noindex, page par page.
+# On laisse donc explorer : une page bloquée ici ne pourrait pas être lue,
+# et son noindex ne serait jamais vu.
+User-agent: *
+Allow: /
+
+Sitemap: https://nordellefr.com/sitemap.xml
