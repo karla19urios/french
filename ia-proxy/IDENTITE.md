@@ -108,13 +108,19 @@ Une élève qui ouvre cette page, elle, ne voit que le sien. La liste des
 soixante-trois noms, codes et PIN qui vivait dans le source de cette page a
 disparu : elle n'y est plus.
 
-## Le coin du compte
+## Le tiroir du compte
 
-En haut à droite de chaque page, sous le sélecteur de langue, une pastille
-ronde avec l'initiale. On clique : son nom, son adresse Google, et deux
-gestes — **Mon progrès**, qui mène à sa page de suivi, et **Fermer la
-session**. Sur la page de suivi elle-même, le premier disparaît : il
-mènerait là où on est déjà.
+En haut à gauche de chaque page, trois traits. On clique, un tiroir glisse
+depuis le bord : son nom, son adresse Google, et deux gestes — **Mon
+progrès**, qui mène à sa page de suivi, et **Fermer la session**. Sur la
+page de suivi elle-même, le premier disparaît : il mènerait là où on est
+déjà. Le voile derrière, la touche Échap ou les trois traits le referment.
+
+Le haut des pages ne nous appartient pas : les leçons y posent leur barre de
+score, le site y fixe le sélecteur de langue, les annexes leur lien de
+retour. Les trois traits mesurent ce qui est déjà là, à gauche, et se rangent
+juste en dessous — d'une page à l'autre ils ne tombent pas tous à la même
+hauteur, et c'est voulu.
 
 Fermer la session efface le jeton gardé sur l'appareil, prévient le serveur
 qui supprime la session, et dit à Google de ne pas la reconnecter toute

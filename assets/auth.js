@@ -224,18 +224,19 @@
 
   /* ---------- sortir ---------- */
 
-  /* ---------- le coin du compte ----------
+  /* ---------- le tiroir du compte ----------
    *
-   * Une pastille en haut à droite, et dessous le panneau que tout le monde
-   * connaît : son nom, son adresse, puis deux gestes — aller voir où elle en
-   * est, ou fermer la session. Rien de plus : ce n'est pas un réglage, c'est
-   * un rappel de qui est connecté sur cet écran.
+   * En haut à gauche, trois traits ; on clique, un tiroir glisse depuis le
+   * bord — son nom, son adresse, puis deux gestes : aller voir où elle en
+   * est, ou fermer la session.
    *
-   * Les pages de leçon sont blanches ; le panneau l'est aussi, et se lit tout
-   * aussi bien sur les pages sombres du site.
+   * Pourquoi un tiroir et pas une bulle : les pages de leçon ont déjà une
+   * barre chargée en haut, et un panneau qui descend d'un coin se pose
+   * forcément sur quelque chose. Celui-ci vient du bord, par-dessus un
+   * voile, et ne dispute sa place à rien.
    */
 
-  var T_COIN = { progreso: "Mon progrès", salir: "Fermer la session" };
+  var T_COIN = { progreso: "Mon progrès", salir: "Fermer la session", menu: "Menu" };
 
   function traduceCoin() {
     if (!window.I18N || !window.I18N.add) return;
@@ -261,34 +262,52 @@
   var DIBUJOS = {
     progreso: "M4 19h16M7.5 16V9.5M12 16V5M16.5 16v-4.5",
     salir: "M9 4.5H5.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H9M15.5 15.5l3.5-3.5-3.5-3.5M19 12H9",
+    menu: "M4 7h16M4 12h16M4 17h16",
   };
 
-  function filaCoin(etiqueta, trazo) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.style.cssText = "display:flex;align-items:center;gap:1rem;width:100%;box-sizing:border-box;" +
-      "padding:1rem 1.25rem;border:none;background:#fff;color:#1F1F1F;cursor:pointer;" +
-      "font:400 1rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left";
-    b.addEventListener("mouseenter", function () { b.style.background = "#F1F3F9"; });
-    b.addEventListener("mouseleave", function () { b.style.background = "#fff"; });
-
+  function trazoSVG(d, tamano, color) {
     var ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     ico.setAttribute("viewBox", "0 0 24 24");
-    ico.setAttribute("width", "22"); ico.setAttribute("height", "22");
+    ico.setAttribute("width", tamano); ico.setAttribute("height", tamano);
     ico.setAttribute("aria-hidden", "true");
     ico.setAttribute("fill", "none");
-    ico.setAttribute("stroke", "#5F6368");
+    ico.setAttribute("stroke", color);
     ico.setAttribute("stroke-width", "1.7");
     ico.setAttribute("stroke-linecap", "round");
     ico.setAttribute("stroke-linejoin", "round");
-    ico.style.cssText = "flex:0 0 22px";
     var tr = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    tr.setAttribute("d", trazo);
+    tr.setAttribute("d", d);
     ico.appendChild(tr);
+    return ico;
+  }
 
+  function filaCajon(etiqueta, trazo) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "display:flex;align-items:center;gap:1.5rem;width:100%;box-sizing:border-box;" +
+      "padding:0 .9rem;height:44px;border:none;border-radius:10px;background:transparent;" +
+      "color:#F1F1F1;cursor:pointer;text-align:left;" +
+      "font:400 .95rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    b.addEventListener("mouseenter", function () { b.style.background = "#272727"; });
+    b.addEventListener("mouseleave", function () { b.style.background = "transparent"; });
+    b.addEventListener("focus", function () { b.style.background = "#272727"; });
+    b.addEventListener("blur", function () { b.style.background = "transparent"; });
+    var ico = trazoSVG(trazo, "22", "#F1F1F1");
+    ico.style.cssText = "flex:0 0 22px";
     var txt = document.createElement("span");
     txt.textContent = etiqueta;                 // seul ce nœud-ci est traduit
     b.appendChild(ico); b.appendChild(txt);
+    return b;
+  }
+
+  function botonTresTrazos(etiqueta) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", etiqueta);
+    b.style.cssText = "width:40px;height:40px;border-radius:50%;cursor:pointer;padding:0;" +
+      "display:flex;align-items:center;justify-content:center;box-sizing:border-box;" +
+      "border:1px solid rgba(255,255,255,.16);background:rgba(15,15,15,.82);color:#F1F1F1";
+    b.appendChild(trazoSVG(DIBUJOS.menu, "22", "#F1F1F1"));
     return b;
   }
 
@@ -296,78 +315,72 @@
     if (document.getElementById("auth-rincon")) return;
     if (!document.body) return;
 
+    /* les trois traits, en haut à gauche */
     var raiz = document.createElement("div");
     raiz.id = "auth-rincon";
-    raiz.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483100;" +
+    raiz.style.cssText = "position:fixed;top:12px;left:12px;z-index:2147483100;" +
+      "font:400 1rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    var abrir = botonTresTrazos(T_COIN.menu);
+    abrir.setAttribute("aria-haspopup", "true");
+    abrir.setAttribute("aria-expanded", "false");
+    abrir.title = ficha.nombre || "";
+    raiz.appendChild(abrir);
+
+    /* le voile */
+    var velo = document.createElement("div");
+    velo.hidden = true;
+    velo.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483150";
+
+    /* le tiroir */
+    var cajon = document.createElement("div");
+    cajon.id = "auth-cajon";
+    cajon.setAttribute("role", "dialog");
+    cajon.setAttribute("aria-modal", "true");
+    cajon.setAttribute("aria-label", ficha.nombre || "Compte");
+    cajon.hidden = true;
+    cajon.style.cssText = "position:fixed;top:0;left:0;bottom:0;width:min(270px,82vw);" +
+      "box-sizing:border-box;background:#0F0F0F;color:#F1F1F1;z-index:2147483200;" +
+      "padding:12px;overflow-y:auto;box-shadow:2px 0 24px rgba(0,0,0,.5);" +
       "font:400 1rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
 
-    /* la pastille */
-    var pastilla = document.createElement("button");
-    pastilla.type = "button";
-    pastilla.setAttribute("aria-haspopup", "true");
-    pastilla.setAttribute("aria-expanded", "false");
-    pastilla.setAttribute("aria-label", ficha.nombre || "Compte");
-    pastilla.title = ficha.nombre || "";
-    pastilla.textContent = inicialDe(ficha.nombre);
-    pastilla.style.cssText = "width:36px;height:36px;border-radius:50%;border:2px solid #fff;" +
-      "background:#378EF6;color:#fff;font:600 1rem/1 inherit;cursor:pointer;padding:0;" +
-      "display:flex;align-items:center;justify-content:center;box-sizing:border-box;" +
-      "box-shadow:0 2px 8px rgba(10,11,26,.28)";
+    var cerrarTrazos = botonTresTrazos(T_COIN.menu);
+    cerrarTrazos.style.border = "none";
+    cerrarTrazos.style.background = "transparent";
+    cerrarTrazos.style.margin = "0 0 .6rem";
 
-    /* le panneau */
-    var panel = document.createElement("div");
-    panel.hidden = true;
-    panel.style.cssText = "position:absolute;top:44px;right:0;width:min(330px,calc(100vw - 24px));" +
-      "background:#F1F3F9;border-radius:20px;padding:8px;box-sizing:border-box;" +
-      "box-shadow:0 10px 36px rgba(10,11,26,.3);color:#1F1F1F";
-
-    var cruz = document.createElement("button");
-    cruz.type = "button";
-    cruz.setAttribute("aria-label", "Fermer");
-    cruz.textContent = "\u2715";
-    cruz.style.cssText = "display:block;margin:0 0 4px auto;width:30px;height:30px;border:none;" +
-      "border-radius:50%;background:transparent;color:#5F6368;font:400 1rem/1 inherit;cursor:pointer";
-    cruz.addEventListener("mouseenter", function () { cruz.style.background = "#E2E6F0"; });
-    cruz.addEventListener("mouseleave", function () { cruz.style.background = "transparent"; });
-
-    var cabeza = document.createElement("div");
-    cabeza.style.cssText = "background:#fff;border-radius:14px;padding:1.3rem 1.25rem;" +
-      "display:flex;align-items:center;gap:1rem;margin:0 0 8px";
+    /* qui est connectée : la même ligne que partout, avatar, nom, adresse */
+    var quien = document.createElement("div");
+    quien.style.cssText = "display:flex;align-items:center;gap:.85rem;padding:.3rem .9rem 1rem";
     var disco = document.createElement("div");
     disco.setAttribute("aria-hidden", "true");
     disco.textContent = inicialDe(ficha.nombre);
-    /* « line-height: 56px » ne centre pas : dans une ligne, c'est la ligne de
-       base de la police qui décide, et la lettre monte. On laisse la boîte
-       faire le travail — c'est le seul centrage qui tient dans n'importe
-       quelle police héritée de la page. */
-    disco.style.cssText = "flex:0 0 56px;width:56px;height:56px;border-radius:50%;" +
-      "background:#378EF6;color:#fff;font:600 1.5rem/1 inherit;" +
+    /* « line-height » ne centre pas : dans une ligne, c'est la ligne de base
+       de la police qui décide, et la lettre monte. La boîte, elle, centre. */
+    disco.style.cssText = "flex:0 0 40px;width:40px;height:40px;border-radius:50%;" +
+      "background:#378EF6;color:#fff;font:600 1.1rem/1 inherit;" +
       "display:flex;align-items:center;justify-content:center";
-    var quien = document.createElement("div");
-    quien.style.cssText = "min-width:0";
+    var textos = document.createElement("div");
+    textos.style.cssText = "min-width:0";
     var nom = document.createElement("div");
     nom.textContent = ficha.nombre || "";
-    nom.style.cssText = "font-size:1.25rem;font-weight:500;overflow:hidden;" +
+    nom.style.cssText = "font-size:1rem;font-weight:500;overflow:hidden;" +
       "text-overflow:ellipsis;white-space:nowrap";
     var sous = document.createElement("div");
     sous.textContent = ficha.correo || ficha.codigo || "";
-    sous.style.cssText = "font-size:.9rem;color:#5F6368;overflow:hidden;" +
+    sous.style.cssText = "font-size:.82rem;color:#AAA;overflow:hidden;" +
       "text-overflow:ellipsis;white-space:nowrap";
-    quien.appendChild(nom); quien.appendChild(sous);
-    cabeza.appendChild(disco); cabeza.appendChild(quien);
+    textos.appendChild(nom); textos.appendChild(sous);
+    quien.appendChild(disco); quien.appendChild(textos);
 
-    var cuerpo = document.createElement("div");
-    cuerpo.style.cssText = "background:#fff;border-radius:14px;overflow:hidden";
+    var raya = document.createElement("div");
+    raya.style.cssText = "height:1px;background:#303030;margin:0 0 .6rem";
 
-    var verProgreso = filaCoin(T_COIN.progreso, DIBUJOS.progreso);
+    var verProgreso = filaCajon(T_COIN.progreso, DIBUJOS.progreso);
     verProgreso.addEventListener("click", function () {
       location.href = "/estudiantes.html";
     });
 
-    var raya = document.createElement("div");
-    raya.style.cssText = "height:1px;background:#E6E9F2;margin:0 1.25rem";
-
-    var cerrar = filaCoin(T_COIN.salir, DIBUJOS.salir);
+    var cerrar = filaCajon(T_COIN.salir, DIBUJOS.salir);
     cerrar.addEventListener("click", function () {
       cerrar.disabled = true;
       alCerrar();                                  // ce qui attendait encore
@@ -382,60 +395,75 @@
       location.reload();
     });
 
+    cajon.appendChild(cerrarTrazos);
+    cajon.appendChild(quien);
+    cajon.appendChild(raya);
     /* Sur la page de suivi elle-même, « Mon progrès » mènerait ici : on l'ôte
        plutôt que de proposer une porte qui ne mène nulle part. */
-    if (!/estudiantes\.html$/.test(location.pathname)) {
-      cuerpo.appendChild(verProgreso);
-      cuerpo.appendChild(raya);
-    }
-    cuerpo.appendChild(cerrar);
-    panel.appendChild(cruz);
-    panel.appendChild(cabeza);
-    panel.appendChild(cuerpo);
+    if (!/estudiantes\.html$/.test(location.pathname)) cajon.appendChild(verProgreso);
+    cajon.appendChild(cerrar);
 
-    function muestra(abrir) {
-      panel.hidden = !abrir;
-      pastilla.setAttribute("aria-expanded", abrir ? "true" : "false");
-      if (abrir) (cuerpo.firstChild || pastilla).focus();
+    function muestra(abre) {
+      cajon.hidden = !abre;
+      velo.hidden = !abre;
+      abrir.setAttribute("aria-expanded", abre ? "true" : "false");
+      if (abre) cerrarTrazos.focus(); else abrir.focus();
     }
-    cruz.addEventListener("click", function () { muestra(false); pastilla.focus(); });
-    pastilla.addEventListener("click", function (e) {
-      e.stopPropagation();
-      muestra(panel.hidden);
-    });
-    document.addEventListener("click", function (e) {
-      if (!panel.hidden && !raiz.contains(e.target)) muestra(false);
-    });
+    abrir.addEventListener("click", function (e) { e.stopPropagation(); muestra(cajon.hidden); });
+    cerrarTrazos.addEventListener("click", function () { muestra(false); });
+    velo.addEventListener("click", function () { muestra(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !panel.hidden) { muestra(false); pastilla.focus(); }
+      if (e.key === "Escape" && !cajon.hidden) muestra(false);
     });
 
-    raiz.appendChild(pastilla);
-    raiz.appendChild(panel);
     document.body.appendChild(raiz);
+    document.body.appendChild(velo);
+    document.body.appendChild(cajon);
     coloca(raiz);
     traduceCoin();
 
     window.addEventListener("resize", vigilaRincon);
-    document.addEventListener("click", vigilaRincon);   // un clic sur « DE » l'élargit
     setTimeout(vigilaRincon, 400);
     setTimeout(vigilaRincon, 1500);
   }
 
-  /* Le coin haut-droit est déjà occupé, deux fois : le sélecteur de langue y
-     est posé par-dessus tout, et la barre de la leçon y met son bouton de
-     thème. On ne se glisse pas entre les deux — on descend d'un cran, sous
-     le sélecteur, contre le bord droit, où il n'y a jamais rien. */
+  /* Le haut de la page ne nous appartient pas : les leçons y posent une barre
+     collante avec le score, le site y fixe le sélecteur de langue. On mesure
+     ce qui est déjà là, à gauche, et on se range juste en dessous. */
   function coloca(raiz) {
-    var sw = document.getElementById("i18n-switch");
-    var r = sw && sw.getBoundingClientRect();
-    raiz.style.right = "12px";
-    raiz.style.top = (r && r.width ? Math.round(r.bottom + 8) : 12) + "px";
+    raiz.style.left = "12px";
+    raiz.style.top = (bajoLoQueGene() || 12) + "px";
   }
 
-  /* Le sélecteur est parfois posé après nous, et il change de largeur quand
-     on change de langue. On remesure à chaque fois que l'écran bouge, et une
-     fois de plus un instant plus tard. */
+  function bajoLoQueGene() {
+    var abajo = 0;
+    var todos;
+    try { todos = document.body.querySelectorAll("*"); } catch (e) { return 0; }
+    var tope = Math.min(todos.length, 1500);
+    for (var i = 0; i < tope; i++) {
+      var e = todos[i];
+      if (e === raizDelCoin(e)) continue;
+      var est;
+      try { est = window.getComputedStyle(e); } catch (x) { continue; }
+      if (est.position !== "fixed" && est.position !== "sticky") continue;
+      var r = e.getBoundingClientRect();
+      if (!r.height || r.top > 90 || r.bottom <= 0) continue;
+      if (r.left > 320) continue;                 // à droite : ce n'est pas notre bord
+      if (r.bottom > abajo) abajo = r.bottom;
+    }
+    return abajo ? Math.round(abajo + 8) : 0;
+  }
+
+  /* nos propres éléments ne doivent pas se mesurer eux-mêmes */
+  function raizDelCoin(e) {
+    var p = e;
+    while (p) {
+      if (p.id === "auth-rincon" || p.id === "auth-cajon") return e;
+      p = p.parentNode;
+    }
+    return null;
+  }
+
   function vigilaRincon() {
     var raiz = document.getElementById("auth-rincon");
     if (raiz) coloca(raiz);
