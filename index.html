@@ -1,6 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title data-t="title">Nordelle · French with Karla</title>
 <meta name="description" content="Private French tutoring for the TEF and TCF Canada exams. Structured lessons from A1 to B2 and free AI feedback on your speaking, with Karla Uriostegui, DALF C1.">
 <link rel="canonical" href="https://nordellefr.com/">
+<link rel="alternate" hreflang="es" href="https://nordellefr.com/es/">
+<link rel="alternate" hreflang="en" href="https://nordellefr.com/en/">
+<link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/">
+<link rel="alternate" hreflang="de" href="https://nordellefr.com/de/">
+<link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://nordellefr.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nordelle">
 <meta property="og:url" content="https://nordellefr.com/">
@@ -1381,7 +1388,7 @@ var I18N={"fr": {"lang_name": "Français", "title": "Nordelle · Le français av
     sel.value=l;
     try{ localStorage.setItem('nordelle-lang',l); }catch(e){}
   }
-  sel.addEventListener('change',function(){ apply(sel.value); });
+  sel.addEventListener('change',function(){ location.href='/'+sel.value+'/'; });
   var NAMES={fr:'Français',en:'English',es:'Español',de:'Deutsch',ko:'한국어',zh:'中文'};
   var mq=window.matchMedia?window.matchMedia('(max-width:600px)'):null;
   function labels(){ [].forEach.call(sel.options,function(o){ o.textContent=(mq&&mq.matches)?o.value.toUpperCase():NAMES[o.value]; }); }

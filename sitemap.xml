@@ -1,11 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Seules les deux pages publiques. Le reste du site est en noindex. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- La page de vente, dans ses six langues, et la page légale.
+     Le reste du site est en noindex : il est derrière un code.
+     Chaque adresse déclare ses cinq sœurs, pour que Google serve
+     l'espagnole à qui cherche en espagnol, et non l'anglaise. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nordellefr.com/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/es/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/en/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/de/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/ko/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
+  </url>
+  <url>
+    <loc>https://nordellefr.com/zh/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://nordellefr.com/es/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://nordellefr.com/en/"/>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://nordellefr.com/fr/"/>
+      <xhtml:link rel="alternate" hreflang="de" href="https://nordellefr.com/de/"/>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://nordellefr.com/ko/"/>
+      <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nordellefr.com/zh/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://nordellefr.com/"/>
   </url>
   <url>
     <loc>https://nordellefr.com/aviso-legal.html</loc>
