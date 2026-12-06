@@ -34,7 +34,7 @@ GOOGLE_CLIENT_ID = "543836135525-sscmbh9dfaiuh3n0qq6s2e9qgi8aep06.apps.googleuse
 # posée à la main dans le tableau de bord n'est pas garantie de survivre au
 # prochain déploiement depuis GitHub. Elle doit donc être déclarée ici.
 #
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "french"
-# database_id = "colle-l-identifiant-ici"
+[[d1_databases]]
+binding = "DB"
+database_name = "french"
+database_id = "efe04718-1b20-4a1c-9df7-1826235cb74c"
