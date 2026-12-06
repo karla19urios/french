@@ -139,14 +139,6 @@ export function registroAbierto(env) {
   return v === "si" || v === "sí" || v === "yes" || v === "true" || v === "1";
 }
 
-/* Google ne promet pas toujours un nom. L'adresse en tient lieu, amputée de
-   ce qui suit l'arobase : « marie.dupont@gmail.com » donne « marie.dupont ». */
-function nombreDe(claims, correo) {
-  const n = typeof claims.name === "string" ? claims.name.trim() : "";
-  if (n) return n.slice(0, 120);
-  return (correo.split("@")[0] || "Sans nom").slice(0, 120);
-}
-
 /* Un code et un PIN pour une élève qui n'en aura jamais besoin : la table les
    exige, et ils restent le dépannage du jour où Google ne répond pas. */
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // sans I, O, 0 ni 1
@@ -236,21 +228,13 @@ export async function entraGoogle(env, body) {
                        .bind(claims.sub).first();
   }
 
-  /* Personne ne la connaît, mais la porte est ouverte : on l'inscrit et on
-     la laisse entrer. C'est le registre que la professeure a demandé — qui
-     est passé, et avec quelle adresse. */
+  /* Personne ne la connaît et la porte est ouverte : on ne l'inscrit pas en
+     silence, on lui demande son nom d'abord. Google donne parfois « tom.b »,
+     tiré de l'adresse, qui ne dirait rien à la professeure dans sa liste.
+     Rien n'est écrit tant qu'elle n'a pas répondu : une personne qui ferme
+     l'onglet ne laisse pas de fiche à moitié faite. */
   if (!fila && fiable && registroAbierto(env)) {
-    try {
-      await env.DB.prepare(
-        `INSERT INTO alumno (nombre, codigo, pin, google_sub, email, estado)
-         VALUES (?1, ?2, ?3, ?4, ?5, 'visitante')`)
-        .bind(nombreDe(claims, correo), await codigoLibre(env.DB), pinNuevo(), claims.sub, correo)
-        .run();
-    } catch (e) {
-      /* deux onglets ouverts en même temps : la ligne existe déjà, tant mieux */
-    }
-    fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
-                       .bind(claims.sub).first();
+    return { data: { estado: "nueva", nombre: claims.name || "", email: correo } };
   }
 
   if (!fila) {
@@ -308,6 +292,52 @@ export async function entraCodigo(env, body) {
   const fila = await env.DB.prepare("SELECT * FROM alumno WHERE codigo = ?1 AND pin = ?2")
                            .bind(codigo, pin).first();
   if (!fila) return { code: "codigo_incorrecto" };
+  if (fila.estado === "baja") return { code: "cuenta_inactiva" };
+  await visto(env.DB, fila.id);
+  return { data: ficha(fila, await abreSesion(env.DB, fila.id), env) };
+}
+
+/** Deuxième temps de la première visite : elle a dit son nom, on l'inscrit.
+ *  C'est ici — et nulle part ailleurs — qu'une élève naît toute seule. */
+export async function registraAlumna(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  if (!registroAbierto(env)) return { code: "registro_cerrado" };
+
+  const claims = await verificaGoogle(body.credential, env.GOOGLE_CLIENT_ID);
+  if (!claims) return { code: "token_invalido" };
+  const correo = normCorreo(claims.email);
+  if (!correo || !verificado(claims.email_verified)) return { code: "correo_sin_verificar" };
+
+  const nombre = recorta(body.nombre, 120);
+  if (nombre.length < 2) return { code: "falta_nombre" };
+
+  /* Entre sa question et sa réponse, elle a pu être inscrite ailleurs — un
+     second onglet, ou la professeure au même moment. On ouvre, on ne double
+     pas, et on garde le nom que la professeure avait mis. */
+  let fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
+                         .bind(claims.sub).first();
+  if (!fila) {
+    fila = await env.DB.prepare("SELECT * FROM alumno WHERE lower(email) = ?1")
+                       .bind(correo).first();
+    if (fila) {
+      await env.DB.prepare("UPDATE alumno SET google_sub = ?1 WHERE id = ?2")
+                  .bind(claims.sub, fila.id).run();
+    }
+  }
+
+  if (!fila) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO alumno (nombre, codigo, pin, google_sub, email) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(nombre, await codigoLibre(env.DB), pinNuevo(), claims.sub, correo).run();
+    } catch (e) {
+      /* course entre deux onglets : la ligne existe, on la relit */
+    }
+    fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
+                       .bind(claims.sub).first();
+    if (!fila) return { code: "server_error" };
+  }
+
   if (fila.estado === "baja") return { code: "cuenta_inactiva" };
   await visto(env.DB, fila.id);
   return { data: ficha(fila, await abreSesion(env.DB, fila.id), env) };

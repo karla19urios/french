@@ -550,6 +550,7 @@ export default {
         auth_google: () => auth.entraGoogle(env, body),
         auth_vincular: () => auth.vincula(env, body),
         auth_codigo: () => auth.entraCodigo(env, body),
+        auth_registrar: () => auth.registraAlumna(env, body),
         auth_salir: () => auth.sale(env, body),
         auth_progreso_leer: () => auth.leeProgreso(env, body),
         auth_progreso_guardar: () => auth.guardaProgreso(env, body),

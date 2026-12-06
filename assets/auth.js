@@ -258,6 +258,11 @@
     inactiva: "Ce compte n'est plus actif. Écris à ta professeure.",
     correoUsado: "Cette adresse Google est déjà utilisée par une autre élève.",
     sinRed: "Pas de connexion. Réessaie, ou entre avec ton code.",
+    bienvenida: "Bienvenue ! Sous quel nom veux-tu apparaître ?",
+    tuNombre: "Ton prénom et ton nom",
+    entrar: "Entrer",
+    faltaNombre: "Écris ton nom pour continuer.",
+    cerrado: "Les inscriptions sont fermées. Écris à ta professeure.",
   };
 
   function aviso(txt) {
@@ -342,6 +347,49 @@
     pide("auth_vincular", { credential: credencialEnMano, codigo: codigo, pin: pin }).then(recibe);
   }
 
+  /* Première visite, porte ouverte : elle a un compte Google valable, mais
+     aucune fiche. On réutilise le portail — pas de second écran à dessiner —
+     en changeant la case du code en case du nom. Rien n'est inscrit avant
+     qu'elle réponde. */
+  function pideNombre(sugerido) {
+    var caja = document.querySelector("#site-gate-overlay > div");
+    var zona = document.getElementById("auth-google-boton");
+    if (zona && zona.parentNode) zona.parentNode.style.display = "none";
+    var intro = caja && caja.querySelector("p:nth-of-type(2)");
+    if (intro) intro.textContent = T.bienvenida;
+
+    var pin = document.getElementById("site-gate-pin");
+    if (pin) pin.style.display = "none";
+
+    var campo = document.getElementById("site-gate-code");
+    if (campo) {
+      campo.placeholder = T.tuNombre;
+      campo.maxLength = 120;
+      campo.style.textTransform = "none";       // le code était en majuscules
+      campo.style.letterSpacing = "normal";
+      campo.value = sugerido || "";
+      campo.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); enviaNombre(); }
+      });
+    }
+
+    var btn = document.getElementById("site-gate-btn");
+    if (btn) {
+      btn.textContent = T.entrar;
+      var nuevo = btn.cloneNode(true);               // on détache le gestionnaire du portail
+      btn.parentNode.replaceChild(nuevo, btn);
+      nuevo.addEventListener("click", enviaNombre);
+    }
+    if (campo) { campo.focus(); campo.select(); }
+  }
+
+  function enviaNombre() {
+    var campo = document.getElementById("site-gate-code");
+    var nombre = ((campo && campo.value) || "").trim();
+    if (nombre.length < 2) { aviso(T.faltaNombre); if (campo) campo.focus(); return; }
+    pide("auth_registrar", { credential: credencialEnMano, nombre: nombre }).then(recibe);
+  }
+
   function llegaCredencial(resp) {
     credencialEnMano = resp && resp.credential;
     if (!credencialEnMano) return;
@@ -357,6 +405,7 @@
       if (d.porque) { try { console.log("auth: vincular —", d.porque); } catch (e) {} }
       return pideVincular(d.nombre);
     }
+    if (d && d.estado === "nueva") return pideNombre(d.nombre);
     if (d && d.codigo) {
       if (d.sesion) ponLocal(LLAVE_JETON, d.sesion);
       ponSesion(LLAVE_FICHA, JSON.stringify(d));
@@ -367,6 +416,9 @@
         : c === "ya_vinculado" ? T.yavinculado
         : c === "cuenta_inactiva" ? T.inactiva
         : c === "email_ya_usado" ? T.correoUsado
+        : c === "falta_nombre" ? T.faltaNombre
+        : c === "registro_cerrado" ? T.cerrado
+        : c === "correo_sin_verificar" ? T.cerrado
         : c === "sin_red" ? T.sinRed
         : T.sinRed);
   }

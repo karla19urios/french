@@ -38,9 +38,18 @@ seule. Il n'y a rien à préparer à la main.
 ## `REGISTRO_ABIERTO` — la porte grande ouverte
 
 Tant que le cours n'est pas en vente, **n'importe quel compte Google entre
-sans code**. On n'interdit rien, mais on inscrit : le nom et l'adresse que
-Google donne entrent dans la base, et la personne apparaît sur ton tableau,
-marquée *visiteuse*, avec le jour où elle est passée.
+sans code**. On n'interdit rien, mais on inscrit.
+
+À sa première visite, le portail lui demande une chose : **sous quel nom elle
+veut apparaître**. Le nom que Google donne est proposé d'avance — il suffit
+souvent de valider — mais elle peut le corriger, parce que Google renvoie
+parfois « tom.b », tiré de l'adresse, qui ne te dirait rien dans ta liste.
+Tant qu'elle n'a pas répondu, **rien n'est écrit** : qui ferme l'onglet à cet
+instant ne laisse pas de fiche à moitié faite.
+
+Une fois le nom donné, elle entre et apparaît sur ton tableau comme une élève
+ordinaire, avec le jour où elle est passée. Elle n'est plus marquée
+*visiteuse* : c'est toi qui poses cette étiquette, si tu veux la poser.
 
 Ce que cela veut dire, en clair : qui a le lien a tout le cours. Les pages
 sont en `noindex`, donc Google ne les propose à personne, mais un lien
@@ -68,7 +77,7 @@ Sur le tableau, clique un nom : quatre boutons.
 | | |
 |---|---|
 | **Élève** | elle a payé — c'est le passage que tu feras le jour de la vente |
-| **Visiteuse** | entrée toute seule, avant la vente |
+| **Visiteuse** | entrée toute seule, avant la vente — à poser à la main |
 | **En pause** | elle s'arrête un temps ; elle entre toujours |
 | **Sortie** | la porte se ferme tout de suite, même si sa session était ouverte |
 
