@@ -120,6 +120,16 @@ Fermer la session efface le jeton gardé sur l'appareil, prévient le serveur
 qui supprime la session, et dit à Google de ne pas la reconnecter toute
 seule au prochain chargement. Le portail revient.
 
+**C'est la seule chose qui la referme.** La session ne s'éteint pas d'elle-même
+au bout d'un temps : elle tient d'une visite à l'autre, d'un jour à l'autre,
+et se repousse à chaque passage. Elle ne cède qu'à ce bouton, ou à **Sortie**
+dans ton tableau, qui ferme toutes ses sessions sur-le-champ.
+
+Deux cas où elle redemandera quand même d'entrer, et qui ne dépendent pas de
+nous : si l'élève vide les données de son navigateur, et sur iPhone ou Safari,
+si elle ne revient pas sur le site pendant une semaine entière — Safari efface
+alors ce que les sites ont gardé. Une élève qui travaille reste connectée.
+
 Le coin remplace le petit « ⎋ » qui vivait en bas à gauche : il ne disait
 jamais *qui* était connecté, et sur un appareil partagé c'est la première
 chose à savoir. Le panneau est posé par `assets/auth.js`, donc il est sur

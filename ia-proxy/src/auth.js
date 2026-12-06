@@ -9,7 +9,13 @@
 
 const CERTS = "https://www.googleapis.com/oauth2/v3/certs";
 const EMISORES = ["accounts.google.com", "https://accounts.google.com"];
-const DIAS_SESION = 60;
+/* La session ne se referme pas toute seule : elle tient jusqu'à ce que
+   l'élève clique « Fermer la session », ou que la professeure la fasse
+   sortir. Dix ans, c'est la façon d'écrire « jamais » dans une colonne qui
+   demande une date — et RENUEVA_SI la repousse à chaque visite, pour que
+   les sessions ouvertes avant ce changement cessent de vieillir. */
+const DIAS_SESION = 3650;
+const RENUEVA_SI = 3285;                // il reste moins de neuf ans : on repousse
 const MARGEN_RELOJ = 300;               // secondes de tolérance sur exp/iat
 
 let cacheClaves = { claves: null, hasta: 0 };
@@ -182,7 +188,22 @@ export async function sesion(env, body) {
   if (!fila) return { code: "sin_sesion" };
   if (fila.estado === "baja") return { code: "cuenta_inactiva" };
   await visto(env.DB, fila.id);
+  await renueva(env.DB, jeton);
   return { data: ficha(fila, jeton, env) };
+}
+
+/** Repousser la date de fin à chaque visite — mais pas à chaque page : on
+ *  n'écrit que si l'échéance s'est rapprochée, donc au plus une fois par an. */
+async function renueva(db, jeton) {
+  try {
+    const hasta = new Date(Date.now() + DIAS_SESION * 86400000).toISOString();
+    const limite = new Date(Date.now() + RENUEVA_SI * 86400000).toISOString();
+    await db.prepare(
+      "UPDATE sesion SET expira = ?2 WHERE hash = ?1 AND expira < ?3")
+      .bind(await sha256(jeton), hasta, limite).run();
+  } catch (e) {
+    /* une session qui ne se renouvelle pas vaut mieux qu'une page qui casse */
+  }
 }
 
 /** Premier contact : le jeton Google.

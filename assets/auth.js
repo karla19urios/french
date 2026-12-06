@@ -310,8 +310,9 @@
     pastilla.title = ficha.nombre || "";
     pastilla.textContent = inicialDe(ficha.nombre);
     pastilla.style.cssText = "width:36px;height:36px;border-radius:50%;border:2px solid #fff;" +
-      "background:#378EF6;color:#fff;font:600 1rem/1 inherit;cursor:pointer;display:block;" +
-      "box-shadow:0 2px 8px rgba(10,11,26,.28);padding:0";
+      "background:#378EF6;color:#fff;font:600 1rem/1 inherit;cursor:pointer;padding:0;" +
+      "display:flex;align-items:center;justify-content:center;box-sizing:border-box;" +
+      "box-shadow:0 2px 8px rgba(10,11,26,.28)";
 
     /* le panneau */
     var panel = document.createElement("div");
@@ -335,8 +336,13 @@
     var disco = document.createElement("div");
     disco.setAttribute("aria-hidden", "true");
     disco.textContent = inicialDe(ficha.nombre);
-    disco.style.cssText = "flex:0 0 56px;height:56px;border-radius:50%;background:#378EF6;" +
-      "color:#fff;font:600 1.5rem/56px inherit;text-align:center";
+    /* « line-height: 56px » ne centre pas : dans une ligne, c'est la ligne de
+       base de la police qui décide, et la lettre monte. On laisse la boîte
+       faire le travail — c'est le seul centrage qui tient dans n'importe
+       quelle police héritée de la page. */
+    disco.style.cssText = "flex:0 0 56px;width:56px;height:56px;border-radius:50%;" +
+      "background:#378EF6;color:#fff;font:600 1.5rem/1 inherit;" +
+      "display:flex;align-items:center;justify-content:center";
     var quien = document.createElement("div");
     quien.style.cssText = "min-width:0";
     var nom = document.createElement("div");
