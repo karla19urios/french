@@ -186,6 +186,10 @@ section{margin-top:3rem}
 /* méthode */
 .formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .fcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px var(--shadow)}
+.ecoute-card{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;text-decoration:none;color:inherit;border-top:4px solid var(--bleu);transition:transform .15s ease,box-shadow .15s ease}
+.ecoute-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px var(--shadow)}
+.ecoute-card b{font-size:1.02rem;line-height:1.3}
+.ecoute-card .ec-n{color:var(--muted);font-size:.82rem;font-weight:600}
 .fcard h3{margin:0 0 .3rem;font-size:1.1rem}
 .fcard .sub{font-size:.85rem;color:var(--muted);margin:0 0 .9rem}
 .slot{border:1px solid var(--border);border-radius:12px;padding:.7rem .85rem;margin-bottom:8px;background:var(--bg)}
@@ -431,6 +435,7 @@ h3.blk{font-size:1.08rem;margin:2rem 0 .7rem;padding-bottom:.35rem;border-bottom
       <a href="#sujetsB">Sujets B</a>
       <a href="#entrainement">Entraînement</a>
       <a href="#grilles">Grilles d'évaluation</a>
+      <a href="#ecoute">Compréhension orale</a>
     </nav>
   </header>
 
@@ -633,6 +638,23 @@ h3.blk{font-size:1.08rem;margin:2rem 0 .7rem;padding-bottom:.35rem;border-bottom
     </div>
 
     <p class="note">Grille <b>pédagogique</b> : Le français des affaires ne publie pas sa grille interne. Elle reprend les critères annoncés pour l'épreuve d'expression orale (efficacité communicative, interaction, cohérence, lexique, morphosyntaxe, phonologie) et les descripteurs du CECRL. La tâche 2 pèse deux fois plus que la tâche 1 dans le calcul, comme dans la durée de l'épreuve (10 min contre 5). Les fourchettes suivent la correspondance <b>score TEF Canada → NCLC → CECRL</b> pour l'expression orale, sur 450 points.</p>
+  </section>
+
+  <section id="ecoute">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Compréhension orale</h2></div>
+    <p class="sec-sub">Dix épreuves d'écoute complètes, voix québécoises, deux écoutes par audio comme le jour de l'examen. Elles suivent le <b>format du TCF</b> (40 questions, trois familles, A1 → C2) : l'écoute elle-même — débit, accent, consignes orales — est le même entraînement pour le TEF, mais la structure des questions n'est pas celle de la compréhension orale du TEF. Choisissez un thème.</p>
+    <div class="two ecoute-grid">
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=1&amp;de=tef"><span class="pill">Épreuve 1</span><b>Vie quotidienne & voyages</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=2&amp;de=tef"><span class="pill">Épreuve 2</span><b>Travail & études</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=3&amp;de=tef"><span class="pill">Épreuve 3</span><b>Santé & sport</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=4&amp;de=tef"><span class="pill">Épreuve 4</span><b>Achats & consommation</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=5&amp;de=tef"><span class="pill">Épreuve 5</span><b>Technologie & médias</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=6&amp;de=tef"><span class="pill">Épreuve 6</span><b>Logement & quartier</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=7&amp;de=tef"><span class="pill">Épreuve 7</span><b>Loisirs & culture</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=8&amp;de=tef"><span class="pill">Épreuve 8</span><b>Environnement & météo</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=9&amp;de=tef"><span class="pill">Épreuve 9</span><b>Famille & relations</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+      <a class="fcard ecoute-card" href="tcf-comprehension-orale.html?examen=10&amp;de=tef"><span class="pill">Épreuve 10</span><b>Administration & services</b><span class="ec-n">40 questions · A1 → C2 · 2 écoutes</span></a>
+    </div>
   </section>
 
   <footer>

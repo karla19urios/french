@@ -268,7 +268,7 @@ footer b{color:var(--text)}
     <span class="eyebrow">TCF Canada · Compréhension orale</span>
     <h1>10 examens modèles — une seule écoute</h1>
     <p>Même format que l'épreuve officielle : <b>39-40 questions</b>, trois familles (image, réaction, document), progression <b>A1 → C2</b>. Contenu entièrement original. Voix québécoises : chaque personnage a sa propre voix, et un narrateur lit les lettres et les questions.</p>
-    <p style="margin-top:1rem"><a href="tcf.html" style="color:var(--accent);font-weight:700;text-decoration:none">← TCF examen</a></p>
+    <p style="margin-top:1rem"><a id="retour" href="tcf.html" style="color:var(--accent);font-weight:700;text-decoration:none">← TCF examen</a></p>
   </header>
 
   <section id="instructions">
@@ -742,8 +742,25 @@ function buildTabs(){
 document.getElementById('check').addEventListener('click', checkExam);
 document.getElementById('again').addEventListener('click', resetExam);
 
+/* On peut arriver ici depuis une autre page qu'un onglet : ?examen=3 ouvre
+   directement la troisième épreuve, et ?de=tef renvoie le bouton « retour »
+   vers la page d'où l'élève vient au lieu de tcf.html. */
+function examenDemande(){
+  const m = /(?:[?&]examen=|#examen-)(\d{1,2})/.exec(location.search + location.hash);
+  const n = m ? parseInt(m[1], 10) - 1 : 0;
+  return (n >= 0 && n < EXAMS.length) ? n : 0;
+}
+function ajusteRetour(){
+  if(!/[?&]de=tef\b/.test(location.search)) return;
+  const a = document.getElementById('retour');
+  if(!a) return;
+  a.setAttribute('href', 'tef-examen.html#ecoute');
+  a.textContent = '\u2190 TEF examen';
+}
+
 buildTabs();
-renderExam(0);
+renderExam(examenDemande());
+ajusteRetour();
 
 </script>
 
