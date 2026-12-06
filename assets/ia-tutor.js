@@ -391,6 +391,9 @@
       signal: abort.signal,
       body: JSON.stringify({
         mode: "chat",
+        /* Pour que la professeure retrouve l'échange sous le nom de l'élève.
+           Absent quand personne n'est entré : alors rien n'est gardé. */
+        sesion: (window.__AUTH && window.__AUTH.sesion()) || undefined,
         question: question,
         lang: lang(),
         page: { url: location.href, title: pageTitle() },

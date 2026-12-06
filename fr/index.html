@@ -1720,7 +1720,8 @@ var I18N={"fr": {"lang_name": "Français", "title": "Nordelle · Le français av
     fetch(ESSAI_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({mode:'essai',tache:S.task,texte:txt.slice(0,2000),lang:L()}),
+      body:JSON.stringify({mode:'essai',tache:S.task,texte:txt.slice(0,2000),lang:L(),
+      sesion:(window.__AUTH&&window.__AUTH.sesion())||undefined}),
       signal:ac.signal
     }).then(function(r){ return r.json(); }).then(function(r){
       S.busy=false;

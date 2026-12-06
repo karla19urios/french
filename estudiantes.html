@@ -450,6 +450,8 @@
       <p class="obj-text" id="detResumen"></p>
       <div id="detEstados" style="margin:0 0 1.2rem"></div>
       <div id="detLecciones"></div>
+      <div class="obj-label" style="margin-top:1.6rem">Ses échanges avec l'IA</div>
+      <div id="detIA"></div>
       <button class="logout-link" id="detVolver" type="button">← Toutes les élèves</button>
     </div>
   </div>
@@ -600,6 +602,7 @@
         + '<span class="ex-item-badge' + (a.completas > 0 ? " ok" : "") + '">' + esc(etiqueta) + "</span>"
         + "</div>"
         + '<div style="font-size:.9rem;opacity:.7;margin-top:.25rem">'
+        + (a.nivel ? "<b>" + esc(a.nivel) + "</b> · " : "")
         + a.lecciones + " leçon" + (a.lecciones === 1 ? "" : "s") + " ouverte" + (a.lecciones === 1 ? "" : "s")
         + " · " + a.hechos + " exercice" + (a.hechos === 1 ? "" : "s")
         + (a.ultima ? " · vue le " + esc(fecha(a.ultima)) : "")
@@ -617,6 +620,8 @@
       $("detNombre").textContent = a.nombre;
       var fin = ls.filter(function (l) { return l.completa; }).length;
       $("detResumen").textContent = (a.correo || "sans adresse inscrite")
+        + (a.nivel ? " · niveau " + a.nivel : "")
+        + (a.alto && a.alto !== a.nivel ? " (le plus haut touché : " + a.alto + ")" : "")
         + " · " + ls.length + " leçon" + (ls.length === 1 ? "" : "s") + " ouverte" + (ls.length === 1 ? "" : "s")
         + " · " + fin + " terminée" + (fin === 1 ? "" : "s")
         + (a.enlazada ? "" : " · n'est jamais entrée");
@@ -642,6 +647,7 @@
         caja.appendChild(it);
       });
       pintaEstados(a);
+      pintaIA(id);
       $("profDetalle").classList.add("show");
       $("profDetalle").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -676,6 +682,43 @@
         });
       });
       caja.appendChild(b);
+    });
+  }
+
+  /* Ce qu'elle a demandé à l'IA, et ce que l'IA lui a répondu. C'est là que
+     se voit ce qui bloque vraiment — mieux que dans n'importe quel score. */
+  var MODOS = { chat: "Assistant IA", essai: "Correction d'essai" };
+
+  function pintaIA(id) {
+    var caja = $("detIA");
+    caja.innerHTML = '<p class="obj-text pending">…</p>';
+    api("auth_ia", { id: id }).then(function (r) {
+      var ech = (r && r.data && r.data.echanges) || [];
+      if (!ech.length) {
+        caja.innerHTML = '<p class="obj-text pending">Elle n\'a pas encore parlé à l\'assistant.</p>';
+        return;
+      }
+      caja.innerHTML = "";
+      ech.forEach(function (e) {
+        var it = document.createElement("div");
+        it.className = "ex-item";
+        var donde = e.titulo || e.via || "";
+        it.innerHTML = '<div class="ex-item-head">'
+          + '<span class="ex-item-title">' + esc(MODOS[e.modo] || e.modo)
+          + (donde ? ' <span style="opacity:.6;font-weight:400">· ' + esc(donde) + "</span>" : "")
+          + "</span>"
+          + '<span class="ex-item-badge' + (e.nivel ? " ok" : "") + '">'
+          + esc(e.nivel || fecha(e.cuando)) + "</span></div>"
+          + '<div style="margin:.5rem 0 0;white-space:pre-wrap"><b>Elle&nbsp;:</b> '
+          + esc(e.pregunta) + "</div>"
+          + (e.respuesta
+              ? '<details style="margin-top:.4rem"><summary>Ce que l\'IA a répondu</summary>'
+                + '<div style="white-space:pre-wrap;margin-top:.4rem">' + esc(e.respuesta) + "</div></details>"
+              : "")
+          + (e.nivel ? '<div style="font-size:.85rem;opacity:.6;margin-top:.35rem">'
+                       + esc(fecha(e.cuando)) + "</div>" : "");
+        caja.appendChild(it);
+      });
     });
   }
 

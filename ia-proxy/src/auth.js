@@ -435,6 +435,27 @@ export async function guardaProgreso(env, body) {
  * qui devinerait le nom d'une route n'obtiendrait rien.
  */
 
+/* Le niveau n'a pas besoin d'être déclaré nulle part : il est écrit dans le
+   chemin de chaque leçon. « /B1.2/Actividades B1.2/06_Le-comparatif.html »
+   dit B1.2, et la leçon ouverte le plus récemment dit où elle en est. */
+const NIVEL_VIA = /^\/?((?:A1|A2|B1|B2)(?:\.\d+)?)\//;
+
+function nivelDe(via) {
+  const m = NIVEL_VIA.exec(String(via || ""));
+  if (m) return m[1];
+  if (/^\/?Workshops-C1-C2\//.test(via)) return "C1-C2";
+  if (/^\/?Workshops-B1-B2\//.test(via)) return "B1-B2";
+  return "";
+}
+
+/* A1 avant A1.1 avant A1.2 … avant B2.2 : l'ordre des chaînes s'en sort,
+   sauf que « A1 » doit précéder « A1.1 », ce qu'il fait déjà. */
+function nivelMasAlto(lista) {
+  let alto = "";
+  for (const n of lista) if (n && n > alto) alto = n;
+  return alto;
+}
+
 async function profesora(env, jeton) {
   if (!/^[0-9a-f]{64}$/.test(typeof jeton === "string" ? jeton : "")) return null;
   const fila = await env.DB.prepare(
@@ -450,7 +471,7 @@ export async function listaAlumnas(env, body) {
   if (!configurado(env)) return { code: "auth_no_configurado" };
   if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
 
-  const [gente, resumen, cuenta] = await Promise.all([
+  const [gente, resumen, cuenta, caminos] = await Promise.all([
     env.DB.prepare(
       `SELECT id, nombre, email, codigo, estado, google_sub, ultimo_acceso, alta
          FROM alumno ORDER BY nombre COLLATE NOCASE`).all(),
@@ -469,7 +490,21 @@ export async function listaAlumnas(env, body) {
               json_each(CASE WHEN json_valid(p.hechos) THEN p.hechos ELSE '{}' END) j
         WHERE substr(j.key, 1, 2) <> '__'
         GROUP BY p.alumno_id`).all(),
+    /* Toutes les leçons ouvertes, la plus récente d'abord : la première de
+       chaque élève donne son niveau du moment, et l'ensemble, son chemin. */
+    env.DB.prepare(
+      `SELECT alumno_id AS id, via FROM progreso ORDER BY alumno_id, visto DESC`).all(),
   ]);
+
+  const nivelAhora = new Map();
+  const nivelesDe = new Map();
+  for (const f of caminos.results || []) {
+    const n = nivelDe(f.via);
+    if (!n) continue;
+    if (!nivelAhora.has(f.id)) nivelAhora.set(f.id, n);
+    if (!nivelesDe.has(f.id)) nivelesDe.set(f.id, new Set());
+    nivelesDe.get(f.id).add(n);
+  }
 
   const porId = new Map();
   for (const f of resumen.results || []) porId.set(f.id, f);
@@ -493,6 +528,9 @@ export async function listaAlumnas(env, body) {
       ejercicios: r.ejercicios || 0,
       hechos: hechos.get(a.id) || 0,
       ultima: r.ultima || "",
+      nivel: nivelAhora.get(a.id) || "",
+      niveles: [...(nivelesDe.get(a.id) || [])].sort(),
+      alto: nivelMasAlto(nivelesDe.get(a.id) || []),
     };
   });
   return { data: { alumnas } };
@@ -580,8 +618,88 @@ export async function detalleAlumna(env, body) {
       alumna: {
         id: a.id, nombre: a.nombre, correo: a.email || "", estado: a.estado,
         enlazada: Boolean(a.google_sub), acceso: a.ultimo_acceso || "",
+        nivel: lecciones.length ? nivelDe(lecciones[0].via) : "",
+        alto: nivelMasAlto(lecciones.map((l) => nivelDe(l.via))),
       },
       lecciones,
     },
   };
+}
+
+/* ---------- ce que l'élève demande à l'IA, et ce que l'IA répond ----------
+ *
+ * La professeure veut lire les échanges : c'est là qu'on voit ce qui bloque
+ * vraiment, bien mieux que dans un score. On garde donc la question et la
+ * réponse, rattachées à l'élève.
+ *
+ * La table se crée toute seule à la première écriture. Pas de SQL à coller
+ * dans une console, pas de migration à lancer : le jour où le Worker se
+ * redéploie ailleurs, elle se refait pareil.
+ *
+ * Rien n'est gardé d'une visiteuse qui n'est pas entrée : sans session, on
+ * ne sait pas de qui il s'agit, et on n'écrit pas.
+ */
+
+const IA_PREGUNTA = 2000;
+const IA_RESPUESTA = 6000;
+let tablaIALista = false;
+
+async function aseguraTablaIA(db) {
+  if (tablaIALista) return;
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS ia (
+       id        INTEGER PRIMARY KEY,
+       alumno_id INTEGER NOT NULL REFERENCES alumno(id) ON DELETE CASCADE,
+       modo      TEXT    NOT NULL,              -- chat | essai
+       via       TEXT    NOT NULL DEFAULT '',
+       titulo    TEXT    NOT NULL DEFAULT '',
+       pregunta  TEXT    NOT NULL,
+       respuesta TEXT    NOT NULL DEFAULT '',
+       nivel     TEXT,                          -- pour essai : le niveau rendu
+       cuando    TEXT    NOT NULL DEFAULT (datetime('now'))
+     )`).run();
+  await db.prepare(
+    "CREATE INDEX IF NOT EXISTS ia_alumno ON ia(alumno_id, cuando)").run();
+  tablaIALista = true;
+}
+
+/** Appelée par les routes de l'IA. Silencieuse : un échange perdu ne doit
+ *  jamais empêcher une élève d'obtenir sa réponse. */
+export async function guardaIA(env, jeton, datos) {
+  if (!configurado(env)) return;
+  try {
+    const a = await porJeton(env, jeton);
+    if (!a) return;
+    const pregunta = recorta(datos.pregunta, IA_PREGUNTA);
+    if (!pregunta) return;
+    await aseguraTablaIA(env.DB);
+    await env.DB.prepare(
+      `INSERT INTO ia (alumno_id, modo, via, titulo, pregunta, respuesta, nivel)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`)
+      .bind(a.id,
+            recorta(datos.modo, 20) || "chat",
+            recorta(datos.via, TOPE_VIA),
+            recorta(datos.titulo, TOPE_TEXTO),
+            pregunta,
+            recorta(datos.respuesta, IA_RESPUESTA),
+            recorta(datos.nivel, 40) || null)
+      .run();
+  } catch (e) {
+    console.log("ia:", String(e));
+  }
+}
+
+/** Les échanges d'une élève, pour la professeure. Les plus récents d'abord. */
+export async function leeIA(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
+  const id = Number(body.id);
+  if (!Number.isInteger(id)) return { code: "bad_request" };
+
+  await aseguraTablaIA(env.DB);
+  const r = await env.DB.prepare(
+    `SELECT modo, via, titulo, pregunta, respuesta, nivel, cuando
+       FROM ia WHERE alumno_id = ?1 ORDER BY cuando DESC, id DESC LIMIT 60`)
+    .bind(id).all();
+  return { data: { echanges: r.results || [] } };
 }
