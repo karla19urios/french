@@ -98,9 +98,46 @@ async function abreSesion(db, alumnoId) {
   return jeton;
 }
 
-const ficha = (a, jeton) => ({
+const ficha = (a, jeton, env) => ({
   codigo: a.codigo, pin: a.pin, nombre: a.nombre, estado: a.estado, sesion: jeton,
+  correo: a.email || "", profesora: esProfesora(env, a.email),
 });
+
+/* ---------- la professeure ----------
+ *
+ * Elle n'est marquée nulle part dans la base : elle est l'adresse posée dans
+ * PROFESORA_EMAIL, du côté de Cloudflare. Rien de personnel ne traîne donc
+ * dans le dépôt, qui est public, et il n'y a aucune colonne à ajouter à la
+ * main. Changer d'adresse, c'est changer une variable.
+ */
+function normCorreo(v) { return typeof v === "string" ? v.trim().toLowerCase() : ""; }
+
+function esProfesora(env, correo) {
+  const suya = normCorreo(env && env.PROFESORA_EMAIL);
+  return Boolean(suya) && normCorreo(correo) === suya;
+}
+
+/* Un code et un PIN pour une élève qui n'en aura jamais besoin : la table les
+   exige, et ils restent le dépannage du jour où Google ne répond pas. */
+const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // sans I, O, 0 ni 1
+
+async function codigoLibre(db) {
+  for (let intento = 0; intento < 12; intento++) {
+    const b = new Uint8Array(6);
+    crypto.getRandomValues(b);
+    let c = "";
+    for (const x of b) c += ALFABETO[x % ALFABETO.length];
+    const ocupado = await db.prepare("SELECT 1 FROM alumno WHERE codigo = ?1").bind(c).first();
+    if (!ocupado) return c;
+  }
+  throw new Error("pas de code libre");
+}
+
+function pinNuevo() {
+  const b = new Uint32Array(1);
+  crypto.getRandomValues(b);
+  return String(1000 + (b[0] % 9000));
+}
 
 async function visto(db, id) {
   await db.prepare("UPDATE alumno SET ultimo_acceso = datetime('now') WHERE id = ?1").bind(id).run();
@@ -123,20 +160,58 @@ export async function sesion(env, body) {
   if (!fila) return { code: "sin_sesion" };
   if (fila.estado === "baja") return { code: "cuenta_inactiva" };
   await visto(env.DB, fila.id);
-  return { data: ficha(fila, jeton) };
+  return { data: ficha(fila, jeton, env) };
 }
 
-/** Premier contact : le jeton Google. Connue → on ouvre. Inconnue → il faut relier. */
+/** Premier contact : le jeton Google.
+ *
+ * Trois portes, dans cet ordre. Le compte déjà relié, c'est tous les jours.
+ * L'adresse inscrite par la professeure, c'est la première fois d'une élève
+ * nouvelle : elle n'a jamais de code à recopier. Le code et le PIN ne servent
+ * plus qu'aux élèves d'avant, dont l'adresse n'est pas encore dans la base —
+ * une fois reliées, elles ne les revoient jamais.
+ */
 export async function entraGoogle(env, body) {
   if (!configurado(env)) return { code: "auth_no_configurado" };
   const claims = await verificaGoogle(body.credential, env.GOOGLE_CLIENT_ID);
   if (!claims) return { code: "token_invalido" };
-  const fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
-                           .bind(claims.sub).first();
-  if (!fila) return { data: { estado: "vincular", nombre: claims.name || "", email: claims.email || "" } };
+
+  let fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
+                         .bind(claims.sub).first();
+
+  /* Google doit avoir vérifié l'adresse. Sans cette garde, il suffirait de se
+     déclarer une adresse pour entrer chez celle qui la porte. */
+  const correo = normCorreo(claims.email);
+  const fiable = Boolean(correo) && claims.email_verified === true;
+
+  if (!fila && fiable) {
+    fila = await env.DB.prepare(
+      "SELECT * FROM alumno WHERE lower(email) = ?1 AND google_sub IS NULL")
+      .bind(correo).first();
+    if (fila) {
+      await env.DB.prepare("UPDATE alumno SET google_sub = ?1 WHERE id = ?2")
+                  .bind(claims.sub, fila.id).run();
+      fila.google_sub = claims.sub;
+    }
+  }
+
+  /* La professeure : sa ligne se crée toute seule, pour qu'il n'y ait rien à
+     préparer à la main avant de pouvoir entrer la première fois. */
+  if (!fila && fiable && esProfesora(env, correo)) {
+    await env.DB.prepare(
+      "INSERT INTO alumno (nombre, codigo, pin, google_sub, email) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(claims.name || "Professeure", await codigoLibre(env.DB), pinNuevo(), claims.sub, correo)
+      .run();
+    fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
+                       .bind(claims.sub).first();
+  }
+
+  if (!fila) {
+    return { data: { estado: "vincular", nombre: claims.name || "", email: claims.email || "" } };
+  }
   if (fila.estado === "baja") return { code: "cuenta_inactiva" };
   await visto(env.DB, fila.id);
-  return { data: ficha(fila, await abreSesion(env.DB, fila.id)) };
+  return { data: ficha(fila, await abreSesion(env.DB, fila.id), env) };
 }
 
 /** Une seule fois par élève : son ancien code + PIN relie son compte Google. */
@@ -160,7 +235,24 @@ export async function vincula(env, body) {
   }
   await visto(env.DB, fila.id);
   const fresca = await env.DB.prepare("SELECT * FROM alumno WHERE id = ?1").bind(fila.id).first();
-  return { data: ficha(fresca, await abreSesion(env.DB, fila.id)) };
+  return { data: ficha(fresca, await abreSesion(env.DB, fila.id), env) };
+}
+
+/** Entrer avec le code et le PIN, mais vérifiés par la base et non par une
+ *  liste écrite dans la page. C'est ce qui permettra, le jour où tout le monde
+ *  sera relié à Google, d'effacer les soixante-trois codes du source des pages.
+ */
+export async function entraCodigo(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const codigo = String(body.codigo || "").trim().toUpperCase();
+  const pin = String(body.pin || "").trim();
+  if (!codigo || !pin) return { code: "codigo_incorrecto" };
+  const fila = await env.DB.prepare("SELECT * FROM alumno WHERE codigo = ?1 AND pin = ?2")
+                           .bind(codigo, pin).first();
+  if (!fila) return { code: "codigo_incorrecto" };
+  if (fila.estado === "baja") return { code: "cuenta_inactiva" };
+  await visto(env.DB, fila.id);
+  return { data: ficha(fila, await abreSesion(env.DB, fila.id), env) };
 }
 
 export async function sale(env, body) {
@@ -253,6 +345,10 @@ export async function guardaProgreso(env, body) {
     if (t) g.titulo = t;
     const n = Number(it.total);
     if (Number.isFinite(n) && n > 0 && n < 10000) g.total = Math.max(g.total, Math.floor(n));
+    /* Décocher : json_patch efface la clé qu'on lui donne à null. C'est le
+       « j'ai fini » qu'on retire, pour qu'un clic de travers se répare. */
+    if (it.hecho === false) { g.hechos[ej] = null; g.fallos[ej] = null; continue; }
+
     const malas = listaFallos(it.fallos);
     g.hechos[ej] = true;
     g.fallos[ej] = malas;
@@ -285,4 +381,166 @@ export async function guardaProgreso(env, body) {
   }
   await env.DB.batch(ordenes);
   return { data: { ok: true, guardados: historia.length } };
+}
+
+/* ---------- le tableau de la professeure ----------
+ *
+ * Elle voit ce que la base garde : qui a commencé quoi, qui a fini, qui ne
+ * s'est pas connectée depuis trois semaines. Et elle inscrit une nouvelle
+ * élève avec son nom et son adresse — pas de code à transmettre, pas de
+ * console à ouvrir.
+ *
+ * Chaque route vérifie elle-même que le jeton est bien le sien : une élève
+ * qui devinerait le nom d'une route n'obtiendrait rien.
+ */
+
+async function profesora(env, jeton) {
+  if (!/^[0-9a-f]{64}$/.test(typeof jeton === "string" ? jeton : "")) return null;
+  const fila = await env.DB.prepare(
+    `SELECT a.id, a.email FROM sesion s JOIN alumno a ON a.id = s.alumno_id
+      WHERE s.hash = ?1 AND s.expira > datetime('now') AND a.estado <> 'baja'`)
+    .bind(await sha256(jeton)).first();
+  if (!fila || !esProfesora(env, fila.email)) return null;
+  return fila;
+}
+
+/** Toutes les élèves, avec ce que chacune a fait. Une page, trois requêtes. */
+export async function listaAlumnas(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
+
+  const [gente, resumen, cuenta] = await Promise.all([
+    env.DB.prepare(
+      `SELECT id, nombre, email, codigo, estado, google_sub, ultimo_acceso, alta
+         FROM alumno ORDER BY nombre COLLATE NOCASE`).all(),
+    env.DB.prepare(
+      `SELECT alumno_id AS id, COUNT(*) AS lecciones, SUM(total) AS ejercicios,
+              MAX(visto) AS ultima,
+              SUM(CASE WHEN json_valid(hechos)
+                        AND json_extract(hechos, '$."__completa"') IS NOT NULL
+                       THEN 1 ELSE 0 END) AS completas
+         FROM progreso GROUP BY alumno_id`).all(),
+    /* Les exercices cochés, sans compter le « j'ai fini » de la leçon, qui
+       vit dans le même objet mais n'est pas un exercice. */
+    env.DB.prepare(
+      `SELECT p.alumno_id AS id, COUNT(*) AS n
+         FROM progreso p,
+              json_each(CASE WHEN json_valid(p.hechos) THEN p.hechos ELSE '{}' END) j
+        WHERE substr(j.key, 1, 2) <> '__'
+        GROUP BY p.alumno_id`).all(),
+  ]);
+
+  const porId = new Map();
+  for (const f of resumen.results || []) porId.set(f.id, f);
+  const hechos = new Map();
+  for (const f of cuenta.results || []) hechos.set(f.id, f.n || 0);
+
+  const alumnas = (gente.results || []).map((a) => {
+    const r = porId.get(a.id) || {};
+    return {
+      id: a.id,
+      nombre: a.nombre,
+      correo: a.email || "",
+      codigo: a.codigo,
+      estado: a.estado,
+      enlazada: Boolean(a.google_sub),
+      profesora: esProfesora(env, a.email),
+      alta: a.alta || "",
+      acceso: a.ultimo_acceso || "",
+      lecciones: r.lecciones || 0,
+      completas: r.completas || 0,
+      ejercicios: r.ejercicios || 0,
+      hechos: hechos.get(a.id) || 0,
+      ultima: r.ultima || "",
+    };
+  });
+  return { data: { alumnas } };
+}
+
+/** Une élève de plus : son nom et son adresse suffisent. */
+export async function altaAlumna(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
+
+  const nombre = recorta(body.nombre, TOPE_TEXTO);
+  const correo = normCorreo(body.correo);
+  if (!nombre) return { code: "falta_nombre" };
+  if (correo.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+    return { code: "correo_invalido" };
+  }
+  const ya = await env.DB.prepare("SELECT nombre FROM alumno WHERE lower(email) = ?1")
+                         .bind(correo).first();
+  if (ya) return { code: "correo_ya_inscrito", detail: ya.nombre };
+
+  const codigo = await codigoLibre(env.DB);
+  await env.DB.prepare("INSERT INTO alumno (nombre, codigo, pin, email) VALUES (?1, ?2, ?3, ?4)")
+              .bind(nombre, codigo, pinNuevo(), correo).run();
+  const f = await env.DB.prepare(
+    "SELECT id, nombre, email, codigo, estado FROM alumno WHERE lower(email) = ?1")
+    .bind(correo).first();
+  return { data: { id: f.id, nombre: f.nombre, correo: f.email, codigo: f.codigo, estado: f.estado } };
+}
+
+/** Mettre en pause, faire sortir, faire revenir. « baja » ferme les sessions. */
+export async function cambiaEstado(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const prof = await profesora(env, body.sesion);
+  if (!prof) return { code: "sin_permiso" };
+
+  const id = Number(body.id);
+  const estado = String(body.estado || "");
+  if (!Number.isInteger(id) || !["activo", "pausa", "baja"].includes(estado)) {
+    return { code: "bad_request" };
+  }
+  if (id === prof.id) return { code: "no_a_ti_misma" };
+
+  await env.DB.prepare("UPDATE alumno SET estado = ?1 WHERE id = ?2").bind(estado, id).run();
+  if (estado === "baja") {
+    await env.DB.prepare("DELETE FROM sesion WHERE alumno_id = ?1").bind(id).run();
+  }
+  return { data: { ok: true, id, estado } };
+}
+
+/** Le détail d'une élève : leçon par leçon, ce qui est fait et ce qui a raté. */
+export async function detalleAlumna(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  if (!(await profesora(env, body.sesion))) return { code: "sin_permiso" };
+
+  const id = Number(body.id);
+  if (!Number.isInteger(id)) return { code: "bad_request" };
+  const a = await env.DB.prepare(
+    "SELECT id, nombre, email, estado, google_sub, ultimo_acceso FROM alumno WHERE id = ?1")
+    .bind(id).first();
+  if (!a) return { code: "no_existe" };
+
+  const r = await env.DB.prepare(
+    `SELECT via, titulo, total, hechos, fallos, visto FROM progreso
+      WHERE alumno_id = ?1 ORDER BY visto DESC`).bind(id).all();
+
+  const lecciones = (r.results || []).map((f) => {
+    const h = objeto(f.hechos), mal = objeto(f.fallos);
+    const claves = Object.keys(h).filter((k) => k.slice(0, 2) !== "__");
+    let fallados = 0, errores = [];
+    for (const k of claves) {
+      const e = mal[k];
+      if (Array.isArray(e) && e.length) { fallados++; errores = errores.concat(e.slice(0, 6)); }
+    }
+    return {
+      via: f.via, titulo: f.titulo || "", total: f.total || 0,
+      hechos: claves.length, fallados,
+      errores: errores.slice(0, 24),
+      completa: Object.prototype.hasOwnProperty.call(h, "__completa"),
+      visto: f.visto || "",
+    };
+  });
+
+  return {
+    data: {
+      alumna: {
+        id: a.id, nombre: a.nombre, correo: a.email || "", estado: a.estado,
+        enlazada: Boolean(a.google_sub), acceso: a.ultimo_acceso || "",
+      },
+      lecciones,
+    },
+  };
 }

@@ -291,7 +291,7 @@
 <link rel="stylesheet" href="assets/typography.css?v=5">
 </head>
 <body>
-<script src="assets/auth.js?v=2"></script>
+<script src="assets/auth.js?v=3"></script>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -403,205 +403,318 @@
 </script>
 <header class="flag"></header>
 <div class="hero">
-  <h1>👥 Étudiants</h1>
-  <p>Consulte ton suivi avec ton code et ton PIN personnel — toi seul·e peux voir tes informations.</p>
+  <h1 id="tituloPagina">👥 Mon suivi</h1>
+  <p id="subtitulo">Ton avancement, tel que le serveur le garde — le même sur ton téléphone et sur ton ordinateur.</p>
   <a class="back-link" href="niveaux.html">← Niveaux</a>
 </div>
 
 <main>
-  <div class="card" id="loginCard">
-    <label for="codeInput">Ton code</label>
-    <input id="codeInput" type="text" placeholder="Ex. A1B2C3" autocomplete="off" spellcheck="false" maxlength="6">
-    <label for="pinInput">Ton PIN</label>
-    <input id="pinInput" type="text" inputmode="numeric" placeholder="4 chiffres" autocomplete="off" maxlength="4">
-    <button class="submit-btn" id="searchBtn" type="button">Voir mon suivi</button>
-    <p class="error-msg" id="errorMsg">Code ou PIN incorrect. Vérifie avec ta professeure.</p>
-    <p class="privacy-note">Tu ne peux voir que tes propres informations — aucune liste d'étudiants n'est jamais affichée.</p>
+  <div class="card" id="cargando">
+    <p class="obj-text pending">Un instant…</p>
   </div>
 
-  <div class="card result" id="resultCard">
+  <!-- ce que voit une élève : le sien, et rien d'autre -->
+  <div class="card result" id="miSuivi">
     <p class="greeting" id="resName"></p>
     <div class="progress-row">
-      <span class="lbl">Cours programmés</span>
+      <span class="lbl">Leçons terminées</span>
       <span class="val" id="resProgressVal"></span>
     </div>
     <div class="progress-bar"><i id="resProgressBar"></i></div>
     <div class="next-row" id="resNextRow"></div>
-    <div class="obj-label">Objectif</div>
-    <p class="obj-text" id="resObjective"></p>
-    <div class="obj-label">Progrès des exercices</div>
+    <div class="obj-label">Leçon par leçon</div>
     <div id="resExercises"></div>
-    <button class="logout-link" id="backBtn" type="button">← Chercher avec un autre code</button>
+  </div>
+
+  <!-- ce que voit la professeure : tout le monde -->
+  <div id="panelProf" hidden>
+    <div class="card">
+      <div class="obj-label">Inscrire une élève</div>
+      <p class="privacy-note" style="margin:.2rem 0 1rem">Son nom et son adresse Google. Elle entre avec cette adresse — il n'y a pas de code à lui transmettre.</p>
+      <label for="altaNombre">Son nom</label>
+      <input id="altaNombre" type="text" placeholder="Ex. Marie D." autocomplete="off">
+      <label for="altaCorreo">Son adresse Google</label>
+      <input id="altaCorreo" type="email" placeholder="ejemplo@gmail.com" autocomplete="off" spellcheck="false">
+      <button class="submit-btn" id="altaBtn" type="button">Inscrire</button>
+      <p class="error-msg" id="altaErr"></p>
+      <p class="obj-text" id="altaOk" style="display:none"></p>
+    </div>
+
+    <div class="card">
+      <div class="obj-label" id="profTitulo">Mes élèves</div>
+      <div id="profLista"></div>
+    </div>
+
+    <div class="card result" id="profDetalle">
+      <p class="greeting" id="detNombre"></p>
+      <p class="obj-text" id="detResumen"></p>
+      <div id="detLecciones"></div>
+      <button class="logout-link" id="detVolver" type="button">← Toutes les élèves</button>
+    </div>
   </div>
 </main>
 
 <footer>Site local généré pour consulter les fichiers de cours de français<nav class="legal-links"><a href="aviso-legal.html#sec-0">Mentions légales et conditions d'utilisation</a><a href="aviso-legal.html#sec-1">Propriété intellectuelle</a><a href="aviso-legal.html#sec-2">Avis de confidentialité</a><a href="aviso-legal.html#sec-3">Conditions d'achat</a><a href="mailto:karlauriostegui.ua@gmail.com">Contact</a></nav></footer>
 
 <script>
-const STUDENTS = [
-  {"name":"Abdulaziz G.","done":0,"total":10,"next":"-","code":"H4KTNR","pin":"7392"},
-  {"name":"Abhisbek","done":0,"total":0,"next":"-","code":"GSP1A6","pin":"1402"},
-  {"name":"Adrian C.","done":2,"total":9,"next":"Sep 5","code":"MX72QB","pin":"4815"},
-  {"name":"Alba L.","done":9,"total":9,"next":"Sep 6","code":"P9RZKD","pin":"2637"},
-  {"name":"Ana Luisa","done":0,"total":0,"next":"-","code":"M4RNJG","pin":"2407"},
-  {"name":"Andrei","done":0,"total":0,"next":"-","code":"D6HWJM","pin":"2630"},
-  {"name":"Anna D.","done":16,"total":16,"next":"Sep 6","code":"T3NHXQ","pin":"9184"},
-  {"name":"Anna M.","done":9,"total":14,"next":"Sep 6","code":"K6WYPZ","pin":"5723"},
-  {"name":"Anthony H.","done":0,"total":1,"next":"-","code":"D8MRTX","pin":"3946"},
-  {"name":"Antonia K.","done":6,"total":8,"next":"Sep 7","code":"Q2VNHB","pin":"6258"},
-  {"name":"Bernadetta A.","done":8,"total":10,"next":"Sep 5","code":"Z7XKPM","pin":"8471"},
-  {"name":"Denis F.","done":3.5,"total":5.5,"next":"Sep 9","code":"R5TQWN","pin":"2963"},
-  {"name":"Efren R.","done":19,"total":28,"next":"Sep 8","code":"B4HXZK","pin":"7154"},
-  {"name":"Elena B.","done":4,"total":4,"next":"Sep 8","code":"N9QMRT","pin":"3827"},
-  {"name":"Ella D.","done":4,"total":4,"next":"Sep 8","code":"W3ZKVH","pin":"6492"},
-  {"name":"Elvina","done":14,"total":27,"next":"Sep 4","code":"X8PNQD","pin":"1758"},
-  {"name":"Ernesto C.","done":4,"total":8,"next":"Sep 16","code":"K5TRZM","pin":"4926"},
-  {"name":"Fiorella G.","done":16,"total":16,"next":"Sep 9","code":"F3RGXK","pin":"4521"},
-  {"name":"Gillian R.","done":5,"total":7,"next":"Sep 8","code":"H7WQXB","pin":"8317"},
-  {"name":"Grace B.","done":11,"total":11,"next":"Sep 6","code":"M2VNKT","pin":"5749"},
-  {"name":"Guilherme S.","done":4,"total":6,"next":"-","code":"G8VNKR","pin":"6284"},
-  {"name":"Hannah R.","done":13,"total":13,"next":"Sep 5","code":"Q9ZRHX","pin":"2681"},
-  {"name":"Helena","done":0,"total":0,"next":"-","code":"P7BMRZ","pin":"7547"},
-  {"name":"Irina L.","done":3,"total":6,"next":"-","code":"V6XPTM","pin":"3097"},
-  {"name":"Ivan T.","done":5,"total":5,"next":"Sep 8","code":"T4KPMB","pin":"9375"},
-  {"name":"Jagjit S.","done":12,"total":12,"next":"Sep 7","code":"D6XQNZ","pin":"3164"},
-  {"name":"Jaime","done":2,"total":4,"next":"Sep 13","code":"R8HWKT","pin":"7852"},
-  {"name":"Jaiveer G.","done":14,"total":18,"next":"Sep 6","code":"N3PZMQ","pin":"4297"},
-  {"name":"Janice A.","done":6,"total":6,"next":"Sep 5","code":"K7VXRT","pin":"6538"},
-  {"name":"Joa L.","done":8,"total":8,"next":"Sep 10","code":"Z2QHNB","pin":"9146"},
-  {"name":"Joëlle","done":0,"total":0,"next":"-","code":"P9TXXP","pin":"9537"},
-  {"name":"Karen Daliana R.","done":6,"total":8,"next":"Sep 11","code":"X5TMWK","pin":"2879"},
-  {"name":"Karla G.","done":4,"total":4,"next":"Sep 10","code":"B9RNZQ","pin":"5327"},
-  {"name":"KOMALDEEP K.","done":2,"total":4,"next":"Sep 8","code":"K3WXNQ","pin":"5716"},
-  {"name":"Laura B.","done":1.5,"total":4,"next":"Sep 8","code":"H3PKXT","pin":"8654"},
-  {"name":"Louis","done":4,"total":4,"next":"Sep 14","code":"N4TVXK","pin":"8420"},
-  {"name":"Madelina R.","done":6,"total":6,"next":"Sep 8","code":"M8QWZH","pin":"1739"},
-  {"name":"Marcela Isabel M.","done":8,"total":8,"next":"Sep 5","code":"T6NRVK","pin":"4285"},
-  {"name":"Maria Jose R.","done":5,"total":6,"next":"Sep 6","code":"D9ZXHQ","pin":"7913"},
-  {"name":"Martina H.","done":0,"total":4,"next":"-","code":"K4WMTB","pin":"3568"},
-  {"name":"Mateo Emilio P.","done":1,"total":4,"next":"Sep 7","code":"P7RNQZ","pin":"9284"},
-  {"name":"Mon A.","done":0,"total":8,"next":"-","code":"X9HKVT","pin":"6417"},
-  {"name":"Muskan S.","done":0,"total":0,"next":"-","code":"FZDDUX","pin":"8764"},
-  {"name":"Natalie G.","done":3,"total":4,"next":"Sep 8","code":"Q3TZMB","pin":"2795"},
-  {"name":"Nausica","done":0,"total":0,"next":"-","code":"P4WKBG","pin":"7254"},
-  {"name":"Orvill A.","done":5,"total":13,"next":"Sep 5","code":"N7WPKR","pin":"8462"},
-  {"name":"Parambir Singh A.","done":0,"total":1,"next":"-","code":"H2VXQT","pin":"5931"},
-  {"name":"Pueblo","done":0,"total":0,"next":"-","code":"P2MZGZ","pin":"5426"},
-  {"name":"Rajni S.","done":13,"total":15,"next":"Sep 12","code":"Z6RNHK","pin":"3748"},
-  {"name":"Raye M.","done":0,"total":4,"next":"-","code":"M9TXPQ","pin":"6285"},
-  {"name":"Rubén","done":0,"total":0,"next":"-","code":"J51PHH","pin":"6607"},
-  {"name":"Sam","done":4,"total":8,"next":"-","code":"K8ZWNR","pin":"4172"},
-  {"name":"Sam H.","done":10,"total":15,"next":"Sep 8","code":"B5QHTX","pin":"9536"},
-  {"name":"Sandria","done":0,"total":0,"next":"-","code":"7SVS5C","pin":"3510"},
-  {"name":"Sherat","done":0,"total":0,"next":"-","code":"F4DNJZ","pin":"5082"},
-  {"name":"Silke D.","done":5,"total":5,"next":"-","code":"R3PVKZ","pin":"1864"},
-  {"name":"Sophia B.","done":0,"total":4,"next":"-","code":"T9NWMH","pin":"7295"},
-  {"name":"Srinath W.","done":5,"total":5,"next":"Sep 6","code":"X4RQBK","pin":"3612"},
-  {"name":"Stephen P.","done":0,"total":0,"next":"-","code":"H6ZTVN","pin":"8457"},
-  {"name":"Surya","done":4,"total":4,"next":"Sep 8","code":"Q8MKRX","pin":"2748"},
-  {"name":"UB","done":4.5,"total":4.5,"next":"Sep 5","code":"D2WNHZ","pin":"9163"},
-  {"name":"Valeria C.","done":4,"total":6,"next":"Sep 11","code":"K9TXBQ","pin":"5827"},
-  {"name":"Vipul","done":7,"total":13,"next":"Sep 10","code":"N6RVMZ","pin":"4739"}
-];
+/* Le suivi, lu là où il est vraiment gardé : le serveur.
+ *
+ * Avant, cette page portait les soixante-trois noms, codes et PIN dans son
+ * source — n'importe quelle élève pouvait tous les lire — et elle n'affichait
+ * que l'avancement du navigateur où elle était ouverte. Maintenant l'élève
+ * est celle que Google a reconnue, et son avancement la suit d'un appareil à
+ * l'autre. La professeure, elle, voit tout le monde, parce que son adresse
+ * est celle inscrite dans PROFESORA_EMAIL, du côté de Cloudflare.
+ */
+(function () {
+  "use strict";
 
-const codeInput = document.getElementById('codeInput');
-const pinInput = document.getElementById('pinInput');
-const searchBtn = document.getElementById('searchBtn');
-const errorMsg = document.getElementById('errorMsg');
-const loginCard = document.getElementById('loginCard');
-const resultCard = document.getElementById('resultCard');
+  var MARCA = "__completa";
+  var $ = function (id) { return document.getElementById(id); };
 
-function doSearch(){
-  errorMsg.classList.remove('show');
-  const code = codeInput.value.trim().toUpperCase();
-  const pin = pinInput.value.trim();
-  const match = STUDENTS.find(s => s.code === code && s.pin === pin);
-  if(!match){
-    errorMsg.classList.add('show');
-    return;
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
-  showResult(match);
-}
 
-function showResult(s){
-  document.getElementById('resName').textContent = 'Bonjour, ' + s.name.replace(/\.$/, '') + ' !';
-  document.getElementById('resProgressVal').textContent = s.done + ' / ' + s.total + ' cours programmés';
-  const pct = s.total > 0 ? Math.min(100, Math.round((s.done / s.total) * 100)) : 0;
-  document.getElementById('resProgressBar').style.width = pct + '%';
-  const nextRow = document.getElementById('resNextRow');
-  nextRow.innerHTML = s.next && s.next !== '-'
-    ? 'Prochaine leçon : <b>' + s.next + '</b>'
-    : 'Aucune leçon programmée pour le moment.';
-  const objEl = document.getElementById('resObjective');
-  objEl.textContent = 'À venir — ta professeure ajoutera bientôt ton objectif ici.';
-  objEl.classList.add('pending');
-  renderExercises(s);
-  loginCard.style.display = 'none';
-  resultCard.classList.add('show');
-}
-
-function escapeHtml(s){
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function renderExercises(s){
-  const box = document.getElementById('resExercises');
-  box.innerHTML = '';
-  let data = null;
-  try{
-    const raw = localStorage.getItem('progress_' + s.code);
-    data = raw ? JSON.parse(raw) : null;
-  }catch(e){}
-  const keys = data ? Object.keys(data) : [];
-  if(!keys.length){
-    box.innerHTML = '<p class="obj-text pending">Pas encore d\'exercices commencés.</p>';
-    return;
+  /* Les clés qui commencent par deux tirets bas ne sont pas des exercices :
+     « __completa » est le bouton de fin de leçon. On les compte à part. */
+  function ejercicios(hechos) {
+    return Object.keys(hechos || {}).filter(function (k) { return k.slice(0, 2) !== "__"; });
   }
-  keys.sort((a, b) => (data[a].title || a).localeCompare(data[b].title || b));
-  keys.forEach(k => {
-    const lesson = data[k];
-    const reviewed = lesson.reviewed || {};
-    const wrong = lesson.wrong || {};
-    const reviewedCount = Object.keys(reviewed).length;
-    const total = lesson.total || 0;
-    const done = total > 0 && reviewedCount >= total;
-    const badgeText = total > 0
-      ? (reviewedCount + '/' + total)
-      : (reviewedCount + (reviewedCount > 1 ? ' exercices' : ' exercice'));
-    const wrongEntries = [];
-    Object.keys(wrong).forEach(exId => {
-      (wrong[exId] || []).forEach(w => wrongEntries.push(w));
+
+  function fecha(v) {
+    if (!v) return "";
+    var d = new Date(String(v).replace(" ", "T") + (/[Zz]|[+-]\d\d:?\d\d$/.test(v) ? "" : "Z"));
+    if (isNaN(d)) return String(v).slice(0, 10);
+    return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function aviso(txt) {
+    $("cargando").innerHTML = '<p class="obj-text pending">' + esc(txt) + "</p>";
+    $("cargando").style.display = "";
+  }
+
+  /* Une élève entrée avec son code n'a pas de session Google, donc pas de
+     suivi à montrer. Sans ce bouton elle serait devant une porte fermée sans
+     poignée : on efface l'entrée par code et le portail revient, avec Google
+     en haut. */
+  function avisoConEntrada(txt) {
+    aviso(txt);
+    var b = document.createElement("button");
+    b.className = "submit-btn";
+    b.type = "button";
+    b.textContent = "Entrer avec Google";
+    b.addEventListener("click", function () {
+      try { sessionStorage.removeItem("frenchSiteAuth_v2"); } catch (e) {}
+      location.reload();
     });
-    const item = document.createElement('div');
-    item.className = 'ex-item';
-    let html = '<div class="ex-item-head">'
-      + '<span class="ex-item-title">' + escapeHtml(lesson.title || k) + '</span>'
-      + '<span class="ex-item-badge' + (done ? ' ok' : '') + '">' + escapeHtml(badgeText) + '</span>'
-      + '</div>';
-    if(wrongEntries.length){
-      html += '<details class="ex-item-wrong"><summary>' + wrongEntries.length
-        + (wrongEntries.length > 1 ? ' erreurs à revoir' : ' erreur à revoir') + '</summary><ul>'
-        + wrongEntries.map(w => '<li>' + escapeHtml(w) + '</li>').join('')
-        + '</ul></details>';
+    $("cargando").appendChild(b);
+  }
+
+  /* ---------- l'élève ---------- */
+
+  function pintaAlumna(ficha, progreso) {
+    $("cargando").style.display = "none";
+    $("miSuivi").classList.add("show");
+
+    var vias = Object.keys(progreso);
+    var terminadas = 0, hechos = 0, ultima = "";
+    vias.forEach(function (v) {
+      var l = progreso[v];
+      if ((l.reviewed || {})[MARCA]) terminadas++;
+      hechos += ejercicios(l.reviewed).length;
+    });
+
+    $("resName").textContent = "Bonjour, " + String(ficha.nombre || "").replace(/\.$/, "") + " !";
+    $("resProgressVal").textContent = terminadas + " / " + vias.length + " leçons ouvertes";
+    var pct = vias.length ? Math.round((terminadas / vias.length) * 100) : 0;
+    $("resProgressBar").style.width = pct + "%";
+    $("resNextRow").innerHTML = vias.length
+      ? hechos + (hechos === 1 ? " exercice fait" : " exercices faits") + " en tout."
+      : "Rien de commencé pour l'instant. Ouvre une leçon : tout se note ici tout seul.";
+
+    var caja = $("resExercises");
+    caja.innerHTML = "";
+    if (!vias.length) return;
+
+    vias.sort(function (a, b) {
+      return String(progreso[a].title || a).localeCompare(String(progreso[b].title || b));
+    });
+    vias.forEach(function (v) {
+      var l = progreso[v], rev = l.reviewed || {}, mal = l.wrong || {};
+      var lista = ejercicios(rev), total = l.total || 0;
+      var fin = Boolean(rev[MARCA]);
+      var insignia = fin ? "✓ terminée"
+                   : total ? lista.length + "/" + total
+                   : lista.length + (lista.length === 1 ? " exercice" : " exercices");
+      var fallos = [];
+      lista.forEach(function (k) { (mal[k] || []).forEach(function (w) { fallos.push(w); }); });
+
+      var it = document.createElement("div");
+      it.className = "ex-item";
+      var html = '<div class="ex-item-head">'
+        + '<span class="ex-item-title">' + esc(l.title || v) + "</span>"
+        + '<span class="ex-item-badge' + (fin ? " ok" : "") + '">' + esc(insignia) + "</span></div>";
+      if (fallos.length) {
+        html += '<details class="ex-item-wrong"><summary>' + fallos.length
+          + (fallos.length === 1 ? " erreur à revoir" : " erreurs à revoir") + "</summary><ul>"
+          + fallos.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("")
+          + "</ul></details>";
+      }
+      it.innerHTML = html;
+      caja.appendChild(it);
+    });
+  }
+
+  /* ---------- la professeure ---------- */
+
+  function pintaProfesora(alumnas) {
+    $("cargando").style.display = "none";
+    $("panelProf").hidden = false;
+    $("tituloPagina").textContent = "👥 Mes élèves";
+    $("subtitulo").textContent = "Ce que la base garde de chacune : ce qui est ouvert, ce qui est fini, et qui n'est pas revenue depuis longtemps.";
+
+    var activas = alumnas.filter(function (a) { return !a.profesora; });
+    $("profTitulo").textContent = "Mes élèves — " + activas.length;
+
+    var caja = $("profLista");
+    caja.innerHTML = "";
+    activas.sort(function (a, b) { return String(a.nombre).localeCompare(String(b.nombre)); });
+    activas.forEach(function (a) {
+      var it = document.createElement("div");
+      it.className = "ex-item";
+      it.style.cursor = "pointer";
+      var etiqueta = a.estado !== "activo" ? a.estado
+                   : a.enlazada ? (a.completas + " terminée" + (a.completas === 1 ? "" : "s"))
+                   : "jamais entrée";
+      it.innerHTML = '<div class="ex-item-head">'
+        + '<span class="ex-item-title">' + esc(a.nombre)
+        + (a.correo ? ' <span style="opacity:.6;font-weight:400">· ' + esc(a.correo) + "</span>" : "")
+        + "</span>"
+        + '<span class="ex-item-badge' + (a.completas > 0 ? " ok" : "") + '">' + esc(etiqueta) + "</span>"
+        + "</div>"
+        + '<div style="font-size:.9rem;opacity:.7;margin-top:.25rem">'
+        + a.lecciones + " leçon" + (a.lecciones === 1 ? "" : "s") + " ouverte" + (a.lecciones === 1 ? "" : "s")
+        + " · " + a.hechos + " exercice" + (a.hechos === 1 ? "" : "s")
+        + (a.ultima ? " · vue le " + esc(fecha(a.ultima)) : "")
+        + "</div>";
+      it.addEventListener("click", function () { abreDetalle(a.id); });
+      caja.appendChild(it);
+    });
+  }
+
+  function abreDetalle(id) {
+    api("auth_alumna", { id: id }).then(function (r) {
+      if (!r || !r.data) return;
+      var a = r.data.alumna, ls = r.data.lecciones || [];
+      $("detNombre").textContent = a.nombre;
+      var fin = ls.filter(function (l) { return l.completa; }).length;
+      $("detResumen").textContent = (a.correo || "sans adresse inscrite")
+        + " · " + ls.length + " leçon" + (ls.length === 1 ? "" : "s") + " ouverte" + (ls.length === 1 ? "" : "s")
+        + " · " + fin + " terminée" + (fin === 1 ? "" : "s")
+        + (a.enlazada ? "" : " · n'est jamais entrée");
+      var caja = $("detLecciones");
+      caja.innerHTML = ls.length ? "" : '<p class="obj-text pending">Rien de commencé.</p>';
+      ls.forEach(function (l) {
+        var it = document.createElement("div");
+        it.className = "ex-item";
+        var insignia = l.completa ? "✓ terminée"
+                     : l.total ? l.hechos + "/" + l.total
+                     : l.hechos + (l.hechos === 1 ? " exercice" : " exercices");
+        var html = '<div class="ex-item-head">'
+          + '<span class="ex-item-title">' + esc(l.titulo || l.via) + "</span>"
+          + '<span class="ex-item-badge' + (l.completa ? " ok" : "") + '">' + esc(insignia) + "</span></div>"
+          + '<div style="font-size:.9rem;opacity:.7;margin-top:.25rem">' + esc(fecha(l.visto)) + "</div>";
+        if (l.errores && l.errores.length) {
+          html += '<details class="ex-item-wrong"><summary>' + l.errores.length
+            + (l.errores.length === 1 ? " erreur" : " erreurs") + "</summary><ul>"
+            + l.errores.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("")
+            + "</ul></details>";
+        }
+        it.innerHTML = html;
+        caja.appendChild(it);
+      });
+      $("profDetalle").classList.add("show");
+      $("profDetalle").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function inscribe() {
+    var err = $("altaErr"), ok = $("altaOk");
+    err.classList.remove("show"); ok.style.display = "none";
+    var nombre = $("altaNombre").value.trim();
+    var correo = $("altaCorreo").value.trim();
+    if (!nombre || !correo) {
+      err.textContent = "Il faut le nom et l'adresse.";
+      err.classList.add("show");
+      return;
     }
-    item.innerHTML = html;
-    box.appendChild(item);
-  });
-}
+    $("altaBtn").disabled = true;
+    api("auth_alta", { nombre: nombre, correo: correo }).then(function (r) {
+      $("altaBtn").disabled = false;
+      if (r && r.data) {
+        ok.textContent = r.data.nombre + " est inscrite. Elle entre sur le site avec "
+                       + r.data.correo + ", sans code.";
+        ok.style.display = "";
+        $("altaNombre").value = ""; $("altaCorreo").value = "";
+        return carga();
+      }
+      var c = r && r.code;
+      err.textContent = c === "correo_invalido" ? "Cette adresse ne ressemble pas à une adresse."
+                      : c === "correo_ya_inscrito" ? "Cette adresse est déjà celle de " + (r.detail || "quelqu'un") + "."
+                      : c === "falta_nombre" ? "Il manque le nom."
+                      : c === "sin_permiso" ? "Ta session a expiré. Recharge la page."
+                      : "Ça n'a pas marché. Réessaie.";
+      err.classList.add("show");
+    });
+  }
 
-searchBtn.addEventListener('click', doSearch);
-[codeInput, pinInput].forEach(el => {
-  el.addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
-});
+  /* ---------- le fil ---------- */
 
-document.getElementById('backBtn').addEventListener('click', () => {
-  resultCard.classList.remove('show');
-  loginCard.style.display = '';
-  codeInput.value = '';
-  pinInput.value = '';
-  errorMsg.classList.remove('show');
-  codeInput.focus();
-});
+  var AUTH = null;
+
+  function api(modo, extra) {
+    var cuerpo = { sesion: AUTH.sesion() };
+    for (var k in extra) cuerpo[k] = extra[k];
+    return AUTH.pide(modo, cuerpo);
+  }
+
+  function carga() {
+    if (AUTH.ficha.profesora) {
+      return api("auth_alumnas", {}).then(function (r) {
+        if (r && r.data) return pintaProfesora(r.data.alumnas || []);
+        aviso(r && r.code === "sin_permiso"
+          ? "Ta session a expiré. Recharge la page."
+          : "Le serveur n'a pas répondu. Réessaie dans un instant.");
+      });
+    }
+    return api("auth_progreso_leer", {}).then(function (r) {
+      if (r && r.data) return pintaAlumna(AUTH.ficha, r.data.progreso || {});
+      aviso("Le serveur n'a pas répondu. Réessaie dans un instant.");
+    });
+  }
+
+  function arranca() {
+    AUTH = window.__AUTH;
+    if (!AUTH || !AUTH.sesion()) {
+      avisoConEntrada("Ton suivi est gardé sur le serveur, sous ton compte Google. "
+        + "Entre avec lui une fois, et tu le retrouveras partout — téléphone compris.");
+      return;
+    }
+    $("altaBtn").addEventListener("click", inscribe);
+    $("altaCorreo").addEventListener("keydown", function (e) { if (e.key === "Enter") inscribe(); });
+    $("detVolver").addEventListener("click", function () {
+      $("profDetalle").classList.remove("show");
+      $("profLista").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    carga();
+  }
+
+  if (window.__AUTH) arranca();
+  else document.addEventListener("auth:abierta", arranca, { once: true });
+})();
 </script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/ia-tutor.js?v=27"></script>

@@ -43,6 +43,18 @@
     abierto = true;
     window.__ALUMNA = { nombre: ficha.nombre, codigo: ficha.codigo };
     jetonActual = ficha.sesion || leeLocal(LLAVE_JETON) || null;
+
+    /* Ce dont la page de suivi a besoin pour parler au serveur elle-même.
+       L'événement sert aux pages chargées avant nous ; celles qui arrivent
+       après trouvent window.__AUTH déjà posé et n'attendent rien. */
+    window.__AUTH = {
+      ficha: ficha,
+      sesion: function () { return jetonActual; },
+      pide: pide,
+    };
+    try {
+      document.dispatchEvent(new CustomEvent("auth:abierta", { detail: ficha }));
+    } catch (e) {}
     // le portail de la page accepte un code connu : on le lui donne et il
     // s'ouvre tout seul, avec son suivi intact.
     ponSesion(LLAVE_PORTON, ficha.codigo + "|" + ficha.pin);
@@ -361,6 +373,9 @@
     try { abre(JSON.parse(guardada)); } catch (e) { quitaSesion(LLAVE_FICHA); }
   }
 
+  // 1b. la page n'a pas de portail du tout : on en pose un, identique
+  if (!abierto) construyePuerta();
+
   // 2. sinon, le jeton gardé depuis l'autre jour suffit : une requête, pas Google
   if (!abierto) {
     var jeton = leeLocal(LLAVE_JETON);
@@ -392,6 +407,223 @@
       var c = (r && r.data) || {};
       ponSesion(LLAVE_CONFIG, JSON.stringify(c));
       if (c.listo && c.client_id) cuandoListo(function () { pintaBoton(c.client_id); });
+    });
+  }
+
+  /* ---------- « J'ai fini cette leçon » ----------
+   *
+   * Les exercices se cochent tout seuls quand l'élève clique « Vérifier ».
+   * Mais une leçon n'est pas la somme de ses exercices : il faut pouvoir dire
+   * « c'est lu, c'est travaillé, je passe à la suite ». C'est ce bouton.
+   *
+   * Il s'écrit exactement là où s'écrivent les exercices, sous la clé
+   * « __completa ». Le serveur et les pages de suivi écartent les clés qui
+   * commencent par deux tirets bas : ce ne sont pas des exercices et elles ne
+   * doivent pas gonfler les comptes. Rien à ajouter dans la base.
+   *
+   * Il se décoche : un clic de travers se répare.
+   */
+
+  var MARCA = "__completa";
+
+  function viaActual() {
+    var v = location.pathname;
+    try { v = decodeURIComponent(v); } catch (e) {}
+    return v;
+  }
+
+  /* Une leçon est un fichier rangé dans un dossier d'un niveau. Les index qui
+     vivent à la racine du niveau — grammaire.html, quiz.html — n'en sont pas. */
+  function esLeccion() {
+    /* L'expression vit ici, et non dans une variable du module : cette
+       fonction est appelée depuis le haut du fichier, où un « var » déclaré
+       plus bas est encore vide — il n'y a que les fonctions qui remontent. */
+    var t = viaActual().replace(/^\/+/, "").split("/");
+    return t.length >= 3 && /^(A1|A2|B1|B2)(\.\d+)?$/.test(t[0]);
+  }
+
+  /* Le code sert de clé au suivi local. Il vient de notre session quand elle
+     est ouverte, sinon du portail de la page, pour l'élève qui entre encore
+     avec son code pendant la transition. */
+  function codigoActual() {
+    if (window.__ALUMNA && window.__ALUMNA.codigo) return window.__ALUMNA.codigo;
+    var v = leeSesion(LLAVE_PORTON);
+    return v ? String(v).split("|")[0] : null;
+  }
+
+  function cuantosEjercicios() { return document.querySelectorAll("[data-check]").length; }
+
+  function marcada(codigo) {
+    var f = cargaProg(codigo)[viaActual()];
+    return Boolean(f && f.reviewed && f.reviewed[MARCA]);
+  }
+
+  function marca(codigo, puesta) {
+    var via = viaActual(), d = cargaProg(codigo), f = d[via];
+    if (!f) {
+      f = d[via] = { title: document.title, total: cuantosEjercicios(), reviewed: {}, wrong: {} };
+    }
+    if (!f.reviewed) f.reviewed = {};
+    if (!f.wrong) f.wrong = {};
+    if (puesta) { f.reviewed[MARCA] = true; f.wrong[MARCA] = []; }
+    else { delete f.reviewed[MARCA]; delete f.wrong[MARCA]; }
+    ponLocal(llaveProg(codigo), JSON.stringify(d));
+  }
+
+  var T_FIN = { hacer: "J'ai fini cette leçon", hecho: "Leçon terminée" };
+
+  function traduceBoton() {
+    if (!window.I18N || !window.I18N.add) return;
+    window.I18N.add({
+      "J'ai fini cette leçon": {
+        es: "He terminado esta lección", en: "I've finished this lesson",
+        fr: "J'ai fini cette leçon", de: "Ich habe diese Lektion beendet",
+        ko: "이 과를 끝냈어요", zh: "我已学完这一课"
+      },
+      "Leçon terminée": {
+        es: "Lección terminada", en: "Lesson completed", fr: "Leçon terminée",
+        de: "Lektion abgeschlossen", ko: "완료한 과", zh: "本课已完成"
+      }
+    });
+  }
+
+  function montaCompletar() {
+    if (!esLeccion()) return false;
+    if (document.getElementById("auth-completar")) return true;
+    var codigo = codigoActual();
+    if (!codigo || !document.body) return false;
+
+    var caja = document.createElement("div");
+    caja.id = "auth-completar";
+    caja.style.cssText = "margin:3.2rem auto 2.6rem;padding:0 1rem;max-width:46rem;text-align:center";
+
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "font:600 1.05rem/1.3 inherit;padding:.85rem 1.7rem;border-radius:999px;" +
+      "cursor:pointer;border:1.5px solid currentColor;background:transparent;color:inherit;" +
+      "display:inline-flex;align-items:center;gap:.55rem;opacity:.75";
+    b.addEventListener("mouseenter", function () { b.style.opacity = "1"; });
+    b.addEventListener("mouseleave", function () { pinta(); });
+
+    /* La coche vit dans son propre élément : le traducteur remplace des textes
+       entiers, et « ✓ Leçon terminée » ne correspondrait à aucune entrée. */
+    var coche = document.createElement("span");
+    coche.setAttribute("aria-hidden", "true");
+    var texto = document.createElement("span");
+    b.appendChild(coche); b.appendChild(texto);
+
+    function pinta() {
+      var ok = marcada(codigo);
+      coche.textContent = ok ? "✓" : "";
+      coche.style.display = ok ? "" : "none";
+      texto.textContent = ok ? T_FIN.hecho : T_FIN.hacer;
+      b.style.opacity = ok ? "1" : ".75";
+      b.style.borderStyle = ok ? "solid" : "dashed";
+      b.setAttribute("aria-pressed", ok ? "true" : "false");
+    }
+
+    b.addEventListener("click", function () {
+      var ahora = !marcada(codigo);
+      marca(codigo, ahora);
+      pinta();
+      encola({ via: viaActual(), titulo: document.title, total: cuantosEjercicios(),
+               ejercicio: MARCA, fallos: [], hecho: ahora });
+    });
+
+    pinta();
+    caja.appendChild(b);
+    document.body.appendChild(caja);
+    traduceBoton();
+    return true;
+  }
+
+  /* Le portail de la page s'ouvre sans recharger : si l'élève entre son code
+     après le chargement, on attend que la porte s'ouvre pour poser le bouton. */
+  function vigilaCompletar() {
+    if (!esLeccion() || montaCompletar()) return;
+    var d = document.documentElement;
+    if (!window.MutationObserver) return;
+    var ojo = new MutationObserver(function () {
+      if (d.classList.contains("site-gate-unlocked") && montaCompletar()) ojo.disconnect();
+    });
+    ojo.observe(d, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(function () { ojo.disconnect(); }, 600000);
+  }
+
+  cuandoListo(vigilaCompletar);
+
+  /* ---------- la porte, pour les pages qui n'en avaient pas ----------
+   *
+   * Seize annexes de grammaire sont parties sans portail : le lien suffisait
+   * à les ouvrir. On construit ici le même portail que portent les autres
+   * pages, avec les mêmes identifiants, pour que tout le reste du fichier —
+   * le bouton Google, le lien du compte, les messages d'erreur — y travaille
+   * sans savoir qu'il n'était pas là.
+   *
+   * Une différence qui compte : le code n'est plus vérifié contre une liste
+   * écrite dans la page, mais par la base. Rien à lire dans le source.
+   */
+  function construyePuerta() {
+    if (document.getElementById("site-gate-overlay")) return;
+    if (!esLeccion() || !document.body) return;
+    var raiz = document.documentElement;
+    if (raiz.classList.contains("site-gate-unlocked")) return;
+
+    if (!document.getElementById("site-gate-style")) {
+      var st = document.createElement("style");
+      st.id = "site-gate-style";
+      st.textContent = "html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay)" +
+                       "{display:none!important}";
+      (document.head || raiz).appendChild(st);
+    }
+
+    var ov = document.createElement("div");
+    ov.id = "site-gate-overlay";
+    ov.style.cssText = "position:fixed;inset:0;z-index:999999;background:#171933;display:flex;" +
+      "align-items:flex-start;justify-content:center;font-family:-apple-system," +
+      "BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;";
+    ov.innerHTML =
+      '<div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">' +
+      '<div style="height:8px;border-radius:8px;background:linear-gradient(90deg,#378EF6 33%,' +
+        '#ffffff 33%,#ffffff 66%,#393B66 66%);margin-bottom:2rem;"></div>' +
+      '<img src="/assets/persona/sourire_s.png" alt="Karla" style="width:168px;height:auto;' +
+        'margin:0 0 1.2rem;display:inline-block;' +
+        'filter:drop-shadow(0 16px 32px rgba(10,11,26,.6));">' +
+      '<h1 style="margin:0 0 .7rem;font-size:2.6rem;line-height:1.15;letter-spacing:-.01em;' +
+        'color:#F4F6FF;">&#127467;&#127479; Welcome to your French learning journey</h1>' +
+      '<p style="margin:0 0 1rem;color:#7DB6FA;font-size:1.15rem;font-weight:800;' +
+        'letter-spacing:.04em;text-transform:uppercase;">Accès réservé</p>' +
+      '<p style="margin:0 0 2.2rem;color:#B8B8B8;font-size:1.3rem;line-height:1.4;">' +
+        'Entre avec ton compte Google.</p>' +
+      '<input id="site-gate-code" type="text" placeholder="Code (ex. A1B2C3)" autocomplete="off" ' +
+        'spellcheck="false" maxlength="6" style="width:100%;box-sizing:border-box;' +
+        'padding:1.1rem 1.2rem;margin-bottom:.9rem;border-radius:12px;border:1px solid #3F4278;' +
+        'background:#2A2C50;color:#F4F6FF;font-size:1.4rem;text-transform:uppercase;">' +
+      '<input id="site-gate-pin" type="text" inputmode="numeric" placeholder="PIN (4 chiffres)" ' +
+        'autocomplete="off" maxlength="4" style="width:100%;box-sizing:border-box;' +
+        'padding:1.1rem 1.2rem;margin-bottom:1.3rem;border-radius:12px;border:1px solid #3F4278;' +
+        'background:#2A2C50;color:#F4F6FF;font-size:1.4rem;">' +
+      '<button id="site-gate-btn" type="button" style="width:100%;padding:1.15rem;border:none;' +
+        'border-radius:999px;background:#378EF6;color:#fff;font-weight:800;font-size:1.3rem;' +
+        'cursor:pointer;">Entrer</button>' +
+      '<p id="site-gate-err" style="display:none;margin:1rem 0 0;color:#ff8a94;font-size:1.05rem;' +
+        'text-align:center;">Code ou PIN incorrect.</p>' +
+      '</div>';
+    document.body.appendChild(ov);
+    raiz.style.overflow = "hidden";
+
+    function entra() {
+      var c = (document.getElementById("site-gate-code") || {}).value || "";
+      var p = (document.getElementById("site-gate-pin") || {}).value || "";
+      if (!c || !p) return;
+      pide("auth_codigo", { codigo: c, pin: p }).then(recibe);
+    }
+    document.getElementById("site-gate-btn").addEventListener("click", entra);
+    document.getElementById("site-gate-pin").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") entra();
+    });
+    document.getElementById("site-gate-code").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") document.getElementById("site-gate-pin").focus();
     });
   }
 })();

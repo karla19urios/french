@@ -1,149 +1,105 @@
-# Identité des élèves — phase 1
+# Qui est qui, et qui a fait quoi
 
-« Continuer avec Google » au lieu d'un code à recopier. Le code et le PIN
-restent en dessous : ils servent à relier un compte Google à une élève la
-première fois, et de secours tant que tout le monde n'est pas passé.
+Le chemin d'une élève, du paiement à son suivi :
 
-**Tant que les deux réglages ci-dessous ne sont pas faits, rien ne change sur
-le site** : le Worker répond « pas configuré », le bouton ne s'affiche pas,
-le code continue de marcher. Il n'y a pas de moment où le site est cassé.
-
----
-
-## 1. Créer le client OAuth chez Google  *(à faire par Karla)*
-
-Cette étape crée une identité chez Google au nom du cours ; je ne la fais pas
-à ta place.
-
-1. <https://console.cloud.google.com/> → nouveau projet, par exemple `french`.
-2. **APIs & Services → OAuth consent screen** : type *External*, nom de l'app
-   (« Cours de français »), ton adresse comme contact. Publier.
-3. **APIs & Services → Credentials → Create credentials → OAuth client ID**
-   - Type : **Web application**
-   - **Authorized JavaScript origins** : les trois, une par ligne, sans barre
-     oblique à la fin —
-     `https://nordellefr.com`, `https://www.nordellefr.com`
-     et `https://karla19urios.github.io` tant que l'ancienne adresse sert encore.
-     Google n'accepte le bouton que depuis une origine inscrite ici : s'il en
-     manque une, le bouton ne s'affiche pas sur cette adresse-là, sans erreur
-     visible.
-   - Pas besoin de *redirect URI* : le bouton rend un jeton, pas une redirection.
-4. Copier l'**identifiant du client**. Il ressemble à
-   `123456789-abcdefg.apps.googleusercontent.com`.
-   Ce n'est pas un secret : il voyage dans la page. Le *client secret* affiché
-   à côté ne sert à rien ici — ne le mets nulle part.
-
-Puis, dans le tableau de bord Cloudflare → Workers → `french-ia` → Settings →
-Variables : ajouter **`GOOGLE_CLIENT_ID`** avec cette valeur. Variable normale,
-pas un secret.
-
-## 2. Créer la base
-
-```
-npx wrangler d1 create french
-```
-
-Coller l'identifiant rendu dans `wrangler.toml` (le bloc `[[d1_databases]]`,
-à décommenter), puis :
-
-```
-npx wrangler d1 execute french --remote --file=ia-proxy/schema.sql
-```
-
-Les 63 élèves d'aujourd'hui entrent avec leur nom, leur code et leur PIN.
-
-Pousser. Le Worker se redéploie, et le bouton apparaît.
-
----
-
-## Ce que vit une élève
-
-| | ce qu'elle voit |
+| | |
 |---|---|
-| 1re fois | « Continuer avec Google », puis une seule fois son ancien code et son PIN, pour relier |
-| ensuite | elle arrive, la page s'ouvre — sur son téléphone aussi |
-| après des semaines | pareil : le jeton dure 60 jours et se renouvelle |
+| 1 | elle paie *(pas encore branché — pour l'instant tu encaisses comme avant)* |
+| 2 | tu l'inscris sur **`estudiantes.html`** : son nom, son adresse Google |
+| 3 | elle entre sur le site avec cette adresse — **aucun code à lui transmettre** |
+| 4 | tout ce qu'elle fait se garde sous son nom, et tu le vois sur la même page |
 
-Son avancement ne bouge pas : il reste écrit sous son code, à l'endroit exact
-où il était. `estudiantes.html` continue de le lire sans rien changer.
-
-## Inscrire quelqu'un de nouveau
-
-Elle n'a pas d'ancien code, donc il faut lui en créer un — c'est la ligne qui
-la relie à son avancement :
-
-```
-npx wrangler d1 execute french --remote --command \
-  "INSERT INTO alumno (nombre, codigo, pin) VALUES ('Prénom N.', 'ABC123', '4821')"
-```
-
-Tu lui donnes ce code une seule fois, pour le lien. Après, Google suffit.
-
-Mettre quelqu'un en pause ou en sortie :
-
-```
-npx wrangler d1 execute french --remote --command \
-  "UPDATE alumno SET estado = 'baja' WHERE codigo = 'ABC123'"
-```
-
-`baja` ferme la porte tout de suite, même si la session était ouverte.
+Le code et le PIN ne sont plus la porte. Ils restent le dépannage des élèves
+d'avant, dont l'adresse n'est pas encore dans la base : elles entrent une
+dernière fois avec leur code, leur compte Google s'y attache, et elles ne les
+revoient jamais.
 
 ---
 
-## L'avancement, maintenant qu'il est gardé
+## Les deux réglages, côté Cloudflare
 
-Avant, tout l'avancement vivait dans le navigateur de l'élève, sous son code.
-Deux conséquences : sur son téléphone elle repartait de zéro, et le jour où le
-site change de domaine, **tout serait effacé** — le navigateur range ces
-données par domaine, et `cours.com` n'est pas `karla19urios.github.io`.
-C'est pour cette raison qu'il fallait le faire avant d'acheter le domaine.
+Workers → `french-ia` → Settings → **Variables and Secrets**. Variables
+normales, pas des secrets.
 
-Maintenant la base garde une copie. Le navigateur reste la vérité de l'instant
-— instantané, et il marche même hors ligne — et le serveur la copie durable.
-À chaque ouverture de leçon, les deux côtés sont mélangés exercice par
-exercice : rien n'écrase rien, et un exercice coché d'un côté apparaît de
-l'autre. La toute première fois, l'avancement déjà présent dans le navigateur
-de chaque élève remonte tout seul.
-
-Deux tables :
-
-| | ce qu'elle garde |
+| nom | valeur |
 |---|---|
-| `progreso` | l'état, une ligne par leçon — la même forme que le navigateur gardait |
-| `intento` | l'histoire, une ligne par exercice coché, jamais effacée |
+| `GOOGLE_CLIENT_ID` | déjà posé, dans `wrangler.toml` |
+| `PROFESORA_EMAIL` | **ton adresse Google** |
 
-C'est `intento` qui permettra de dire « tu as eu 60 % sur ce thème, revois-le ».
+`PROFESORA_EMAIL` est ce qui te distingue d'une élève. Elle n'est pas écrite
+dans le dépôt — qui est public — ni dans une colonne de la base : elle vit
+uniquement là. Tant qu'elle n'est pas posée, le site marche exactement comme
+avant, mais tu ne vois que ton propre suivi.
 
-```
-npx wrangler d1 execute french --remote --command \
-  "SELECT via, COUNT(*) intentos, \
-          ROUND(100.0 * SUM(CASE WHEN fallos = 0 THEN 1 ELSE 0 END) / COUNT(*)) pct \
-     FROM intento WHERE alumno_id = 1 GROUP BY via ORDER BY pct"
-```
+La première fois que tu entres avec cette adresse, ta ligne se crée toute
+seule. Il n'y a rien à préparer à la main.
 
-Tant que la base n'existe pas, rien de tout cela ne tourne : le navigateur
-garde l'avancement comme avant, exactement comme avant.
+## Ce que tu vois sur `estudiantes.html`
 
-**`estudiantes.html` ne voit pas encore cette copie.** Ta page de suivi lit le
-navigateur — le tien —, donc elle ne montre que ce que tu as fait toi. C'est la
-prochaine étape, et elle demande une décision : te donner une ligne à toi dans
-`alumno`, marquée professeure, pour que la page puisse demander au serveur
-l'avancement de tout le monde.
+Toutes tes élèves : ce qu'elles ont ouvert, ce qu'elles ont terminé, combien
+d'exercices, quand elles sont venues pour la dernière fois. Celles qui ne sont
+jamais entrées sont marquées. Clique sur un nom : ses leçons une par une, avec
+les réponses qu'elle a ratées.
+
+Et en haut, deux cases pour en inscrire une de plus.
+
+Une élève qui ouvre cette page, elle, ne voit que le sien. La liste des
+soixante-trois noms, codes et PIN qui vivait dans le source de cette page a
+disparu : elle n'y est plus.
+
+## « J'ai fini cette leçon »
+
+Au bas de chaque leçon de A1 à B2 — les 83 pages rangées dans les dossiers des
+niveaux, pas les index. Les exercices se cochent déjà tout seuls au
+« Vérifier » ; ce bouton dit autre chose : *c'est lu, c'est travaillé, je
+passe*. Il se décoche, pour réparer un clic de travers.
+
+Il s'écrit là où s'écrivent les exercices, sous la clé `__completa`. Le serveur
+et les pages de suivi écartent les clés qui commencent par deux tirets bas :
+elles ne sont pas des exercices et ne gonflent aucun compte. Il n'y a rien à
+ajouter dans la base.
+
+## Les annexes
+
+Seize annexes de grammaire étaient parties sans portail : le lien suffisait à
+les ouvrir, et elles sont dans un dépôt public. Elles en ont un maintenant,
+construit par `assets/auth.js` quand la page n'en porte pas.
+
+Ce portail-là vérifie le code **auprès de la base**, pas contre une liste
+écrite dans la page.
 
 ---
+
+## Inscrire, mettre en pause, faire sortir
+
+Inscrire : les deux cases en haut de `estudiantes.html`.
+
+Mettre en pause ou faire sortir : pas encore de bouton. La route existe côté
+serveur (`auth_estado`), il manque le geste dans la page. `baja` ferme les
+sessions ouvertes tout de suite.
 
 ## Ce qu'il reste à faire, et qui compte
 
-**Les codes sont encore écrits dans le source des 158 pages.** N'importe quelle
-élève peut les lire toutes. Tant que le code est le secours, ils doivent y
-rester. Quand tout le monde sera relié — la colonne `google_sub` remplie pour
-tout le monde — il faudra les enlever des pages et laisser Google seul maître
-de la porte. C'est le vrai bénéfice de l'opération, et il n'arrive qu'à ce
-moment-là.
+**Les codes sont encore écrits dans le source des pages de leçon.** Chaque
+page porte les soixante-trois codes et PIN ; n'importe quelle élève peut tous
+les lire. Tant que le code est le dépannage, ils doivent y rester.
 
-Requête pour savoir où on en est :
+Le jour où toutes seront reliées — la colonne `google_sub` remplie pour tout
+le monde, visible sur ton tableau — il faudra les effacer des pages et laisser
+Google seul maître de la porte. C'est le vrai bénéfice de l'opération, et il
+n'arrive qu'à ce moment-là. Le portail construit par `auth.js` montre déjà
+comment : il demande la base, et ne sait rien d'avance.
 
-```
-npx wrangler d1 execute french --remote --command \
-  "SELECT estado, COUNT(*) total, COUNT(google_sub) reliees FROM alumno GROUP BY estado"
-```
+## L'avancement, et pourquoi il est gardé deux fois
+
+Le navigateur reste la vérité de l'instant — instantané, et il marche hors
+ligne. Le serveur en est la copie durable : c'est lui qui suit l'élève d'un
+téléphone à un ordinateur. À chaque ouverture de leçon les deux côtés sont
+mélangés exercice par exercice : rien n'écrase rien.
+
+| | ce qu'elle garde |
+|---|---|
+| `progreso` | l'état, une ligne par leçon |
+| `intento` | l'histoire, une ligne par exercice coché, jamais effacée |
+
+C'est `intento` qui permettra de dire « tu as eu 60 % sur ce thème, revois-le ».
