@@ -111,10 +111,15 @@ disparu : elle n'y est plus.
 ## Le tiroir du compte
 
 En haut à gauche de chaque page, trois traits. On clique, un tiroir glisse
-depuis le bord : son nom, son adresse Google, et deux gestes — **Mon
-progrès**, qui mène à sa page de suivi, et **Fermer la session**. Sur la
-page de suivi elle-même, le premier disparaît : il mènerait là où on est
-déjà. Le voile derrière, la touche Échap ou les trois traits le referment.
+depuis le bord : son nom, son adresse Google, et trois gestes —
+**Mon apprentissage**, qui ramène à `plateforme.html`, **Mon progrès**, qui
+mène à sa page de suivi, et **Fermer la session**. Une ligne qui mènerait
+là où l'on se tient déjà ne s'affiche pas. Le voile derrière, la touche
+Échap ou les trois traits le referment.
+
+Soixante-trois pages n'avaient aucun lien de retour vers l'accueil des
+cours : on y entrait par un lien et on y restait. Le tiroir le donne aux
+cent soixante-seize d'un coup, sans toucher une seule page.
 
 Le haut des pages ne nous appartient pas : les leçons y posent leur barre de
 score, le site y fixe le sélecteur de langue, les annexes leur lien de

@@ -236,11 +236,16 @@
    * voile, et ne dispute sa place à rien.
    */
 
-  var T_COIN = { progreso: "Mon progrès", salir: "Fermer la session", menu: "Menu" };
+  var T_COIN = { aprende: "Mon apprentissage", progreso: "Mon progrès",
+                 salir: "Fermer la session", menu: "Menu" };
 
   function traduceCoin() {
     if (!window.I18N || !window.I18N.add) return;
     window.I18N.add({
+      "Mon apprentissage": {
+        es: "Mi aprendizaje", en: "My learning", fr: "Mon apprentissage",
+        de: "Mein Lernen", ko: "학습 홈", zh: "我的学习"
+      },
       "Mon progrès": {
         es: "Mi progreso", en: "My progress", fr: "Mon progrès",
         de: "Mein Fortschritt", ko: "내 학습 현황", zh: "我的学习进度"
@@ -260,6 +265,7 @@
   /* Des traits, pas des émojis : un émoji arrive en couleur, à une taille que
      le système choisit, et jure à côté du texte. */
   var DIBUJOS = {
+    aprende: "M3.5 10.5 12 4l8.5 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-6V20H4.5a1 1 0 0 1-1-1z",
     progreso: "M4 19h16M7.5 16V9.5M12 16V5M16.5 16v-4.5",
     salir: "M9 4.5H5.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H9M15.5 15.5l3.5-3.5-3.5-3.5M19 12H9",
     menu: "M4 7h16M4 12h16M4 17h16",
@@ -328,6 +334,7 @@
 
     /* le voile */
     var velo = document.createElement("div");
+    velo.id = "auth-velo";
     velo.hidden = true;
     velo.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483150";
 
@@ -375,6 +382,11 @@
     var raya = document.createElement("div");
     raya.style.cssText = "height:1px;background:#303030;margin:0 0 .6rem";
 
+    var volver = filaCajon(T_COIN.aprende, DIBUJOS.aprende);
+    volver.addEventListener("click", function () {
+      location.href = "/plateforme.html";
+    });
+
     var verProgreso = filaCajon(T_COIN.progreso, DIBUJOS.progreso);
     verProgreso.addEventListener("click", function () {
       location.href = "/estudiantes.html";
@@ -398,8 +410,10 @@
     cajon.appendChild(cerrarTrazos);
     cajon.appendChild(quien);
     cajon.appendChild(raya);
-    /* Sur la page de suivi elle-même, « Mon progrès » mènerait ici : on l'ôte
-       plutôt que de proposer une porte qui ne mène nulle part. */
+    /* Une porte qui mène là où l'on se tient déjà n'est pas une porte : sur la
+       page d'accueil des cours, et sur la page de suivi, on ôte la ligne qui
+       y renvoie. */
+    if (!/plateforme\.html$/.test(location.pathname)) cajon.appendChild(volver);
     if (!/estudiantes\.html$/.test(location.pathname)) cajon.appendChild(verProgreso);
     cajon.appendChild(cerrar);
 
@@ -442,26 +456,28 @@
     var tope = Math.min(todos.length, 1500);
     for (var i = 0; i < tope; i++) {
       var e = todos[i];
-      if (e === raizDelCoin(e)) continue;
+      if (esNuestro(e)) continue;
       var est;
       try { est = window.getComputedStyle(e); } catch (x) { continue; }
       if (est.position !== "fixed" && est.position !== "sticky") continue;
       var r = e.getBoundingClientRect();
       if (!r.height || r.top > 90 || r.bottom <= 0) continue;
       if (r.left > 320) continue;                 // à droite : ce n'est pas notre bord
+      /* Un voile ou un panneau qui tient toute la hauteur n'est pas une barre
+         du haut : s'en servir de repère nous enverrait au bas de l'écran. */
+      if (r.height > 200) continue;
       if (r.bottom > abajo) abajo = r.bottom;
     }
     return abajo ? Math.round(abajo + 8) : 0;
   }
 
-  /* nos propres éléments ne doivent pas se mesurer eux-mêmes */
-  function raizDelCoin(e) {
-    var p = e;
-    while (p) {
-      if (p.id === "auth-rincon" || p.id === "auth-cajon") return e;
-      p = p.parentNode;
+  /* Nos propres éléments ne doivent pas se mesurer eux-mêmes — le voile le
+     premier, qui couvre l'écran entier quand le tiroir est ouvert. */
+  function esNuestro(e) {
+    for (var p = e; p; p = p.parentNode) {
+      if (p.id === "auth-rincon" || p.id === "auth-cajon" || p.id === "auth-velo") return true;
     }
-    return null;
+    return false;
   }
 
   function vigilaRincon() {
