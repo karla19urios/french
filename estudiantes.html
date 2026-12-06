@@ -442,6 +442,7 @@
 
     <div class="card">
       <div class="obj-label" id="profTitulo">Mes élèves</div>
+      <div id="profPurga" style="display:none;margin:.2rem 0 1rem"></div>
       <div id="profLista"></div>
     </div>
 
@@ -583,6 +584,8 @@
     var visitas = activas.filter(function (a) { return a.estado === "visitante"; }).length;
     $("profTitulo").textContent = "Mes élèves — " + (activas.length - visitas)
       + (visitas ? " · " + visitas + " visiteuse" + (visitas === 1 ? "" : "s") : "");
+
+    montaPurga(visitas);
 
     var caja = $("profLista");
     caja.innerHTML = "";
@@ -750,6 +753,106 @@
                       : "Ça n'a pas marché. Réessaie.";
       err.classList.add("show");
     });
+  }
+
+  /* ---------- effacer les visiteuses ----------
+   *
+   * Une visiteuse effacée repasse par la porte en inconnue, et le portail lui
+   * demande son nom. C'est le seul moyen : tant que sa ligne existe, son
+   * adresse la fait entrer en silence.
+   *
+   * Deux temps, parce que c'est sans retour : le serveur dit d'abord qui part
+   * et ce que chacune perd, et rien n'est effacé avant un second clic. */
+
+  var avisoPurga = "";          // survit au rechargement de la liste, juste après
+
+  function montaPurga(visitas) {
+    var caja = $("profPurga");
+    caja.innerHTML = "";
+    caja.style.display = (visitas || avisoPurga) ? "block" : "none";
+    if (!visitas) {
+      /* La liste se redessine aussitôt après l'effacement et efface ce bloc
+         avec elle : le mot « c'est fait » se poserait et disparaîtrait dans
+         le même souffle. On le garde de côté pour le reposer ici. */
+      if (avisoPurga) { caja.textContent = avisoPurga; avisoPurga = ""; }
+      return;
+    }
+
+    var a = document.createElement("a");
+    a.href = "#";
+    a.textContent = "Effacer les visiteuses, pour qu'elles redonnent leur nom";
+    a.style.cssText = "color:#8FA7FF;font-size:.95rem;text-decoration:underline";
+    a.onclick = function (e) {
+      e.preventDefault();
+      a.textContent = "\u2026";
+      api("auth_purga", {}).then(function (r) {
+        if (!r || !r.data) { caja.textContent = "Le serveur n'a pas r\u00e9pondu."; return; }
+        pideConfirmacion(caja, r.data.lista || []);
+      });
+    };
+    caja.appendChild(a);
+  }
+
+  function pideConfirmacion(caja, lista) {
+    caja.innerHTML = "";
+    if (!lista.length) {
+      caja.textContent = "Aucune visiteuse \u00e0 effacer.";
+      return;
+    }
+
+    var p = document.createElement("p");
+    p.className = "obj-text";
+    p.style.margin = "0 0 .6rem";
+    p.innerHTML = "<strong>" + lista.length + " visiteuse"
+      + (lista.length === 1 ? "" : "s") + (lista.length === 1 ? " va" : " vont")
+      + " dispara\u00eetre</strong>, avec tout ce que la base garde d'elle"
+      + (lista.length === 1 ? "" : "s")
+      + " : le\u00e7ons ouvertes, exercices, questions pos\u00e9es \u00e0 l'IA. "
+      + "C'est sans retour.";
+    caja.appendChild(p);
+
+    var ul = document.createElement("ul");
+    ul.style.cssText = "margin:0 0 .8rem 1.1rem;padding:0;font-size:.95rem;line-height:1.6";
+    lista.forEach(function (v) {
+      var li = document.createElement("li");
+      li.innerHTML = esc(v.nombre)
+        + (v.email ? ' <span style="opacity:.6">\u00b7 ' + esc(v.email) + "</span>" : "")
+        + (v.lecciones
+            ? ' <span style="opacity:.6">\u00b7 ' + v.lecciones + " le\u00e7on"
+              + (v.lecciones === 1 ? "" : "s") + " ouverte" + (v.lecciones === 1 ? "" : "s")
+              + "</span>"
+            : ' <span style="opacity:.6">\u00b7 rien d\'ouvert</span>');
+      ul.appendChild(li);
+    });
+    caja.appendChild(ul);
+
+    var si = document.createElement("button");
+    si.type = "button";
+    si.className = "submit-btn";
+    si.textContent = "Oui, effacer";
+    si.style.cssText = "width:auto;padding:.6rem 1.2rem;margin:0 .6rem 0 0;background:#B4443C";
+    si.onclick = function () {
+      si.disabled = true;
+      si.textContent = "\u2026";
+      api("auth_purga", { confirmar: true }).then(function (r) {
+        if (!r || !r.data) { caja.textContent = "Le serveur n'a pas r\u00e9pondu."; return; }
+        avisoPurga = r.data.borradas + " effac\u00e9e"
+          + (r.data.borradas === 1 ? "" : "s")
+          + ". Elles redonneront leur nom en revenant.";
+        caja.textContent = avisoPurga;
+        carga();
+      });
+    };
+
+    var no = document.createElement("button");
+    no.type = "button";
+    no.textContent = "Annuler";
+    no.style.cssText = "background:none;border:none;color:#8FA7FF;cursor:pointer;" +
+                       "font-size:.95rem;text-decoration:underline;padding:0";
+    no.onclick = function () { montaPurga(lista.length); };
+
+    caja.appendChild(si);
+    caja.appendChild(no);
   }
 
   /* ---------- le fil ---------- */

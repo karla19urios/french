@@ -559,6 +559,7 @@ export default {
         auth_ia: () => auth.leeIA(env, body),
         auth_alta: () => auth.altaAlumna(env, body),
         auth_estado: () => auth.cambiaEstado(env, body),
+        auth_purga: () => auth.purgaVisitantes(env, body),
       };
       const ruta = rutas[body.mode];
       if (!ruta) return reply(origin, 400, { code: "bad_request" });

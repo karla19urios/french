@@ -83,6 +83,18 @@ Sur le tableau, clique un nom : quatre boutons.
 
 Le compte en haut de la liste les sépare : « Mes élèves — 12 · 40 visiteuses ».
 
+### Les effacer
+
+Sous ce compte, un lien : **« Effacer les visiteuses »**. Il sert à une chose
+— les faire repasser par la porte, pour qu'elles donnent leur nom. Tant que
+leur ligne existe, leur adresse les fait entrer en silence ; effacée, la
+suivante est une inconnue, et le portail lui demande son nom.
+
+Deux clics, parce que c'est sans retour. Le premier te montre qui part, avec
+ce que chacune perd — leçons ouvertes, exercices, questions posées à l'IA,
+tout s'en va avec la fiche. Le second efface. Ta propre ligne n'est jamais
+touchée, même si elle portait l'étiquette.
+
 ## Ce que tu vois sur `estudiantes.html`
 
 Toutes tes élèves : ce qu'elles ont ouvert, ce qu'elles ont terminé, combien

@@ -627,6 +627,49 @@ export async function cambiaEstado(env, body) {
   return { data: { ok: true, id, estado } };
 }
 
+/** Effacer les visiteuses, pour qu'elles repassent par la porte et disent
+ *  leur nom. Deux temps : sans `confirmar`, on répond seulement qui part et
+ *  ce qui part avec — c'est ce que la professeure lit avant de dire oui.
+ *
+ *  On nomme chaque table au lieu de s'en remettre à ON DELETE CASCADE : si
+ *  les clés étrangères étaient un jour désactivées, un effacement muet
+ *  laisserait derrière lui des lignes orphelines qu'aucune page ne montre. */
+export async function purgaVisitantes(env, body) {
+  if (!configurado(env)) return { code: "auth_no_configurado" };
+  const prof = await profesora(env, body.sesion);
+  if (!prof) return { code: "sin_permiso" };
+
+  const { results } = await env.DB.prepare(
+    `SELECT a.id, a.nombre, a.email, a.alta,
+            (SELECT COUNT(*) FROM progreso p WHERE p.alumno_id = a.id) AS lecciones
+       FROM alumno a
+      WHERE a.estado = 'visitante' AND a.id <> ?1
+      ORDER BY a.id`).bind(prof.id).all();
+  const lista = results || [];
+
+  if (!body.confirmar || !lista.length) {
+    return { data: { lista, borradas: 0 } };
+  }
+
+  const ids = lista.map((v) => v.id);
+  const marcas = ids.map((_, i) => "?" + (i + 1)).join(",");
+  for (const tabla of ["sesion", "progreso", "intento"]) {
+    await env.DB.prepare(`DELETE FROM ${tabla} WHERE alumno_id IN (${marcas})`)
+                .bind(...ids).run();
+  }
+  try {
+    await env.DB.prepare(`DELETE FROM ia WHERE alumno_id IN (${marcas})`)
+                .bind(...ids).run();
+  } catch (e) {
+    /* la table « ia » n'existe que si l'assistant a déjà servi une fois */
+  }
+  await env.DB.prepare(
+    `DELETE FROM alumno WHERE estado = 'visitante' AND id IN (${marcas})`)
+    .bind(...ids).run();
+
+  return { data: { lista, borradas: lista.length } };
+}
+
 /** Le détail d'une élève : leçon par leçon, ce qui est fait et ce qui a raté. */
 export async function detalleAlumna(env, body) {
   if (!configurado(env)) return { code: "auth_no_configurado" };
