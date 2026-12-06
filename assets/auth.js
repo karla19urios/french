@@ -350,7 +350,13 @@
 
   function recibe(r) {
     var d = r && r.data;
-    if (d && d.estado === "vincular") return pideVincular(d.nombre);
+    if (d && d.estado === "vincular") {
+      /* Si la porte est ouverte, personne ne devrait voir cet écran. Quand ça
+         arrive quand même, le serveur dit laquelle des conditions a manqué :
+         on le pose dans la console plutôt que sous les yeux de l'élève. */
+      if (d.porque) { try { console.log("auth: vincular —", d.porque); } catch (e) {} }
+      return pideVincular(d.nombre);
+    }
     if (d && d.codigo) {
       if (d.sesion) ponLocal(LLAVE_JETON, d.sesion);
       ponSesion(LLAVE_FICHA, JSON.stringify(d));
