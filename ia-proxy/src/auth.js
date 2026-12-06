@@ -79,7 +79,7 @@ export async function verificaGoogle(jwt, clientId) {
   if (!cuerpo.exp || cuerpo.exp + MARGEN_RELOJ < ahora) return null;
   if (cuerpo.iat && cuerpo.iat - MARGEN_RELOJ > ahora) return null;
   if (!cuerpo.sub) return null;
-  if (cuerpo.email && cuerpo.email_verified === false) return null;
+  if (cuerpo.email && (cuerpo.email_verified === false || cuerpo.email_verified === "false")) return null;
   return cuerpo;
 }
 
@@ -111,6 +111,12 @@ const ficha = (a, jeton, env) => ({
  * main. Changer d'adresse, c'est changer une variable.
  */
 function normCorreo(v) { return typeof v === "string" ? v.trim().toLowerCase() : ""; }
+
+/* Google annonce « adresse vérifiée » tantôt en booléen, tantôt en texte,
+   selon le chemin par lequel le jeton est passé. Exiger le booléen strict
+   renverrait l'élève vers l'écran du code, sans la moindre erreur visible :
+   on aurait cherché longtemps. */
+function verificado(v) { return v === true || v === "true"; }
 
 function esProfesora(env, correo) {
   const suya = normCorreo(env && env.PROFESORA_EMAIL);
@@ -206,7 +212,7 @@ export async function entraGoogle(env, body) {
   /* Google doit avoir vérifié l'adresse. Sans cette garde, il suffirait de se
      déclarer une adresse pour entrer chez celle qui la porte. */
   const correo = normCorreo(claims.email);
-  const fiable = Boolean(correo) && claims.email_verified === true;
+  const fiable = Boolean(correo) && verificado(claims.email_verified);
 
   if (!fila && fiable) {
     fila = await env.DB.prepare(
@@ -248,7 +254,18 @@ export async function entraGoogle(env, body) {
   }
 
   if (!fila) {
-    return { data: { estado: "vincular", nombre: claims.name || "", email: claims.email || "" } };
+    /* On ne devrait jamais arriver ici quand la porte est ouverte. Si ça
+       arrive, « porque » dit laquelle des trois conditions a manqué, au lieu
+       de nous laisser deviner devant un écran qui réclame un code. */
+    return { data: {
+      estado: "vincular",
+      nombre: claims.name || "",
+      email: claims.email || "",
+      porque: !correo ? "sin_correo"
+            : !verificado(claims.email_verified) ? "correo_sin_verificar"
+            : !registroAbierto(env) ? "registro_cerrado"
+            : "desconocido",
+    } };
   }
   if (fila.estado === "baja") return { code: "cuenta_inactiva" };
   await visto(env.DB, fila.id);
