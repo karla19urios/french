@@ -108,6 +108,23 @@ Une élève qui ouvre cette page, elle, ne voit que le sien. La liste des
 soixante-trois noms, codes et PIN qui vivait dans le source de cette page a
 disparu : elle n'y est plus.
 
+## Le coin du compte
+
+En haut à droite de chaque page, sous le sélecteur de langue, une pastille
+ronde avec l'initiale. On clique : son nom, son adresse Google, et deux
+gestes — **Mon progrès**, qui mène à sa page de suivi, et **Fermer la
+session**. Sur la page de suivi elle-même, le premier disparaît : il
+mènerait là où on est déjà.
+
+Fermer la session efface le jeton gardé sur l'appareil, prévient le serveur
+qui supprime la session, et dit à Google de ne pas la reconnecter toute
+seule au prochain chargement. Le portail revient.
+
+Le coin remplace le petit « ⎋ » qui vivait en bas à gauche : il ne disait
+jamais *qui* était connecté, et sur un appareil partagé c'est la première
+chose à savoir. Le panneau est posé par `assets/auth.js`, donc il est sur
+les 176 pages d'un coup — il n'y a rien à ajouter page par page.
+
 ## « J'ai fini cette leçon »
 
 Au bas de chaque leçon de A1 à B2 — les 83 pages rangées dans les dossiers des

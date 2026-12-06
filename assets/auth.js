@@ -71,7 +71,7 @@
       if (ov) ov.remove();
       document.documentElement.style.overflow = "";
       aseguraSuivi(ficha.codigo);
-      ponSalida(ficha);
+      ponRincon(ficha);
     });
     sincroniza(ficha.codigo);
   }
@@ -224,28 +224,215 @@
 
   /* ---------- sortir ---------- */
 
-  function ponSalida(ficha) {
-    if (document.getElementById("auth-salir")) return;
-    var a = document.createElement("button");
-    a.id = "auth-salir";
-    a.type = "button";
-    a.title = (ficha.nombre || "") + " — fermer la session";
-    a.textContent = "⎋";
-    a.setAttribute("aria-label", "Fermer la session");
-    a.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:2147482000;width:30px;height:30px;" +
-      "border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.14);" +
-      "color:inherit;font:600 14px/1 system-ui,sans-serif;cursor:pointer;opacity:.45";
-    a.addEventListener("mouseenter", function () { a.style.opacity = "1"; });
-    a.addEventListener("mouseleave", function () { a.style.opacity = ".45"; });
-    a.addEventListener("click", function () {
+  /* ---------- le coin du compte ----------
+   *
+   * Une pastille en haut à droite, et dessous le panneau que tout le monde
+   * connaît : son nom, son adresse, puis deux gestes — aller voir où elle en
+   * est, ou fermer la session. Rien de plus : ce n'est pas un réglage, c'est
+   * un rappel de qui est connecté sur cet écran.
+   *
+   * Les pages de leçon sont blanches ; le panneau l'est aussi, et se lit tout
+   * aussi bien sur les pages sombres du site.
+   */
+
+  var T_COIN = { progreso: "Mon progrès", salir: "Fermer la session" };
+
+  function traduceCoin() {
+    if (!window.I18N || !window.I18N.add) return;
+    window.I18N.add({
+      "Mon progrès": {
+        es: "Mi progreso", en: "My progress", fr: "Mon progrès",
+        de: "Mein Fortschritt", ko: "내 학습 현황", zh: "我的学习进度"
+      },
+      "Fermer la session": {
+        es: "Cerrar sesión", en: "Sign out", fr: "Fermer la session",
+        de: "Abmelden", ko: "로그아웃", zh: "退出登录"
+      }
+    });
+  }
+
+  function inicialDe(nombre) {
+    var t = String(nombre || "").trim();
+    return (t ? t[0] : "?").toUpperCase();
+  }
+
+  /* Des traits, pas des émojis : un émoji arrive en couleur, à une taille que
+     le système choisit, et jure à côté du texte. */
+  var DIBUJOS = {
+    progreso: "M4 19h16M7.5 16V9.5M12 16V5M16.5 16v-4.5",
+    salir: "M9 4.5H5.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H9M15.5 15.5l3.5-3.5-3.5-3.5M19 12H9",
+  };
+
+  function filaCoin(etiqueta, trazo) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "display:flex;align-items:center;gap:1rem;width:100%;box-sizing:border-box;" +
+      "padding:1rem 1.25rem;border:none;background:#fff;color:#1F1F1F;cursor:pointer;" +
+      "font:400 1rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left";
+    b.addEventListener("mouseenter", function () { b.style.background = "#F1F3F9"; });
+    b.addEventListener("mouseleave", function () { b.style.background = "#fff"; });
+
+    var ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    ico.setAttribute("viewBox", "0 0 24 24");
+    ico.setAttribute("width", "22"); ico.setAttribute("height", "22");
+    ico.setAttribute("aria-hidden", "true");
+    ico.setAttribute("fill", "none");
+    ico.setAttribute("stroke", "#5F6368");
+    ico.setAttribute("stroke-width", "1.7");
+    ico.setAttribute("stroke-linecap", "round");
+    ico.setAttribute("stroke-linejoin", "round");
+    ico.style.cssText = "flex:0 0 22px";
+    var tr = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    tr.setAttribute("d", trazo);
+    ico.appendChild(tr);
+
+    var txt = document.createElement("span");
+    txt.textContent = etiqueta;                 // seul ce nœud-ci est traduit
+    b.appendChild(ico); b.appendChild(txt);
+    return b;
+  }
+
+  function ponRincon(ficha) {
+    if (document.getElementById("auth-rincon")) return;
+    if (!document.body) return;
+
+    var raiz = document.createElement("div");
+    raiz.id = "auth-rincon";
+    raiz.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483100;" +
+      "font:400 1rem/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+
+    /* la pastille */
+    var pastilla = document.createElement("button");
+    pastilla.type = "button";
+    pastilla.setAttribute("aria-haspopup", "true");
+    pastilla.setAttribute("aria-expanded", "false");
+    pastilla.setAttribute("aria-label", ficha.nombre || "Compte");
+    pastilla.title = ficha.nombre || "";
+    pastilla.textContent = inicialDe(ficha.nombre);
+    pastilla.style.cssText = "width:36px;height:36px;border-radius:50%;border:2px solid #fff;" +
+      "background:#378EF6;color:#fff;font:600 1rem/1 inherit;cursor:pointer;display:block;" +
+      "box-shadow:0 2px 8px rgba(10,11,26,.28);padding:0";
+
+    /* le panneau */
+    var panel = document.createElement("div");
+    panel.hidden = true;
+    panel.style.cssText = "position:absolute;top:44px;right:0;width:min(330px,calc(100vw - 24px));" +
+      "background:#F1F3F9;border-radius:20px;padding:8px;box-sizing:border-box;" +
+      "box-shadow:0 10px 36px rgba(10,11,26,.3);color:#1F1F1F";
+
+    var cruz = document.createElement("button");
+    cruz.type = "button";
+    cruz.setAttribute("aria-label", "Fermer");
+    cruz.textContent = "\u2715";
+    cruz.style.cssText = "display:block;margin:0 0 4px auto;width:30px;height:30px;border:none;" +
+      "border-radius:50%;background:transparent;color:#5F6368;font:400 1rem/1 inherit;cursor:pointer";
+    cruz.addEventListener("mouseenter", function () { cruz.style.background = "#E2E6F0"; });
+    cruz.addEventListener("mouseleave", function () { cruz.style.background = "transparent"; });
+
+    var cabeza = document.createElement("div");
+    cabeza.style.cssText = "background:#fff;border-radius:14px;padding:1.3rem 1.25rem;" +
+      "display:flex;align-items:center;gap:1rem;margin:0 0 8px";
+    var disco = document.createElement("div");
+    disco.setAttribute("aria-hidden", "true");
+    disco.textContent = inicialDe(ficha.nombre);
+    disco.style.cssText = "flex:0 0 56px;height:56px;border-radius:50%;background:#378EF6;" +
+      "color:#fff;font:600 1.5rem/56px inherit;text-align:center";
+    var quien = document.createElement("div");
+    quien.style.cssText = "min-width:0";
+    var nom = document.createElement("div");
+    nom.textContent = ficha.nombre || "";
+    nom.style.cssText = "font-size:1.25rem;font-weight:500;overflow:hidden;" +
+      "text-overflow:ellipsis;white-space:nowrap";
+    var sous = document.createElement("div");
+    sous.textContent = ficha.correo || ficha.codigo || "";
+    sous.style.cssText = "font-size:.9rem;color:#5F6368;overflow:hidden;" +
+      "text-overflow:ellipsis;white-space:nowrap";
+    quien.appendChild(nom); quien.appendChild(sous);
+    cabeza.appendChild(disco); cabeza.appendChild(quien);
+
+    var cuerpo = document.createElement("div");
+    cuerpo.style.cssText = "background:#fff;border-radius:14px;overflow:hidden";
+
+    var verProgreso = filaCoin(T_COIN.progreso, DIBUJOS.progreso);
+    verProgreso.addEventListener("click", function () {
+      location.href = "/estudiantes.html";
+    });
+
+    var raya = document.createElement("div");
+    raya.style.cssText = "height:1px;background:#E6E9F2;margin:0 1.25rem";
+
+    var cerrar = filaCoin(T_COIN.salir, DIBUJOS.salir);
+    cerrar.addEventListener("click", function () {
+      cerrar.disabled = true;
       alCerrar();                                  // ce qui attendait encore
       var j = leeLocal(LLAVE_JETON);
       quitaLocal(LLAVE_JETON); quitaSesion(LLAVE_FICHA); quitaSesion(LLAVE_PORTON);
       if (j) pide("auth_salir", { sesion: j });
-      try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {}
+      try {
+        if (window.google && google.accounts && google.accounts.id) {
+          google.accounts.id.disableAutoSelect();
+        }
+      } catch (e) {}
       location.reload();
     });
-    document.body.appendChild(a);
+
+    /* Sur la page de suivi elle-même, « Mon progrès » mènerait ici : on l'ôte
+       plutôt que de proposer une porte qui ne mène nulle part. */
+    if (!/estudiantes\.html$/.test(location.pathname)) {
+      cuerpo.appendChild(verProgreso);
+      cuerpo.appendChild(raya);
+    }
+    cuerpo.appendChild(cerrar);
+    panel.appendChild(cruz);
+    panel.appendChild(cabeza);
+    panel.appendChild(cuerpo);
+
+    function muestra(abrir) {
+      panel.hidden = !abrir;
+      pastilla.setAttribute("aria-expanded", abrir ? "true" : "false");
+      if (abrir) (cuerpo.firstChild || pastilla).focus();
+    }
+    cruz.addEventListener("click", function () { muestra(false); pastilla.focus(); });
+    pastilla.addEventListener("click", function (e) {
+      e.stopPropagation();
+      muestra(panel.hidden);
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hidden && !raiz.contains(e.target)) muestra(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { muestra(false); pastilla.focus(); }
+    });
+
+    raiz.appendChild(pastilla);
+    raiz.appendChild(panel);
+    document.body.appendChild(raiz);
+    coloca(raiz);
+    traduceCoin();
+
+    window.addEventListener("resize", vigilaRincon);
+    document.addEventListener("click", vigilaRincon);   // un clic sur « DE » l'élargit
+    setTimeout(vigilaRincon, 400);
+    setTimeout(vigilaRincon, 1500);
+  }
+
+  /* Le coin haut-droit est déjà occupé, deux fois : le sélecteur de langue y
+     est posé par-dessus tout, et la barre de la leçon y met son bouton de
+     thème. On ne se glisse pas entre les deux — on descend d'un cran, sous
+     le sélecteur, contre le bord droit, où il n'y a jamais rien. */
+  function coloca(raiz) {
+    var sw = document.getElementById("i18n-switch");
+    var r = sw && sw.getBoundingClientRect();
+    raiz.style.right = "12px";
+    raiz.style.top = (r && r.width ? Math.round(r.bottom + 8) : 12) + "px";
+  }
+
+  /* Le sélecteur est parfois posé après nous, et il change de largeur quand
+     on change de langue. On remesure à chaque fois que l'écran bouge, et une
+     fois de plus un instant plus tard. */
+  function vigilaRincon() {
+    var raiz = document.getElementById("auth-rincon");
+    if (raiz) coloca(raiz);
   }
 
   /* ---------- le bouton Google dans le portail ---------- */
