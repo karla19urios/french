@@ -201,6 +201,7 @@
 </head>
 <body>
 <script src="assets/auth.js?v=10"></script>
+<script src="assets/planes.js?v=1"></script>
 <style id="site-gate-style">html:not(.site-gate-unlocked) body > *:not(#site-gate-overlay){display:none!important}</style>
 <div id="site-gate-overlay" style="position:fixed;inset:0;z-index:999999;background:#171933;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-y:auto;padding:3.5vh 0;">
   <div style="width:100%;max-width:480px;padding:0 1.4rem;text-align:center;">
@@ -322,25 +323,25 @@
   <div class="group">
     <h2 class="group-title">Niveaux CECR</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="a1">
     <div class="cefr-head">
       <h2>A1 — Débutant</h2>
     </div>
     <a class="exam-btn" href="A1/index.html">Ouvrir →</a>
   </section>
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="a2">
     <div class="cefr-head">
       <h2>A2 — Élémentaire</h2>
     </div>
     <a class="exam-btn" href="A2/index.html">Ouvrir →</a>
   </section>
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="b1">
     <div class="cefr-head">
       <h2>B1 — Intermédiaire</h2>
     </div>
     <a class="exam-btn" href="B1/index.html">Ouvrir →</a>
   </section>
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="b2">
     <div class="cefr-head">
       <h2>B2 — Intermédiaire avancé</h2>
     </div>
@@ -352,7 +353,7 @@
   <div class="group">
     <h2 class="group-title">Lexique</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="voc-b1b2 voc-c1c2">
     <div class="cefr-head">
       <h2>📚 Vocabulaire</h2>
     </div>
@@ -365,7 +366,7 @@
   <div class="group">
     <h2 class="group-title">Workshops-B1/B2</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="ws-b1b2">
     <div class="cefr-head">
       <h2>🗣️ Workshops B1/B2</h2>
     </div>
@@ -374,13 +375,19 @@
     </div>
   </div>
   <div class="group">
-    <h2 class="group-title">Assistant IA B1-B2</h2>
+    <h2 class="group-title">Assistant IA</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="ia-tef">
     <div class="cefr-head">
-      <h2>🤖 Assistant IA B1-B2</h2>
+      <h2>🤖 Assistant IA TEF</h2>
     </div>
-    <a class="exam-btn" href="assistant-ia.html?g=b1b2">Ouvrir →</a>
+    <a class="exam-btn" href="assistant-ia.html?g=tef">Ouvrir →</a>
+  </section>
+  <section class="cefr-block" data-mod="ia-tcf12">
+    <div class="cefr-head">
+      <h2>🤖 Assistant IA TCF</h2>
+    </div>
+    <a class="exam-btn" href="assistant-ia.html?g=tcf12">Ouvrir →</a>
   </section>
     </div>
   </div>
@@ -390,7 +397,7 @@
   <div class="group">
     <h2 class="group-title">Workshops-C1/C2</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="ws-c1c2">
     <div class="cefr-head">
       <h2>🎓 Workshops C1/C2</h2>
     </div>
@@ -401,7 +408,7 @@
   <div class="group">
     <h2 class="group-title">Assistant IA TCF C1-C2</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="ia-tcf3">
     <div class="cefr-head">
       <h2>🤖 Assistant IA TCF C1-C2</h2>
     </div>
@@ -414,13 +421,13 @@
   <div class="group">
     <h2 class="group-title">Préparation aux examens</h2>
     <div class="group-grid">
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="tef">
     <div class="cefr-head">
       <h2>🎙️ TEF examen</h2>
     </div>
     <a class="exam-btn" href="tef-examen.html">Ouvrir →</a>
   </section>
-  <section class="cefr-block">
+  <section class="cefr-block" data-mod="tcf">
     <div class="cefr-head">
       <h2>📝 TCF examen</h2>
     </div>
@@ -434,9 +441,10 @@
 <script src="assets/i18n.js?v=7"></script>
 <script>
 I18N.add({
-"🤖 Assistant IA B1-B2":{es:"🤖 Asistente IA B1-B2",en:"🤖 AI assistant B1-B2"},
+"🤖 Assistant IA TEF":{es:"🤖 Asistente IA TEF",en:"🤖 AI assistant TEF"},
+"🤖 Assistant IA TCF":{es:"🤖 Asistente IA TCF",en:"🤖 AI assistant TCF"},
 "🤖 Assistant IA TCF C1-C2":{es:"🤖 Asistente IA TCF C1-C2",en:"🤖 AI assistant TCF C1-C2"},
-"Assistant IA B1-B2":{es:"Asistente IA B1-B2",en:"AI assistant B1-B2"},
+"Assistant IA":{es:"Asistente IA",en:"AI assistant"},
 "Assistant IA TCF C1-C2":{es:"Asistente IA TCF C1-C2",en:"AI assistant TCF C1-C2"},
 "🤖 TEF · Tâche 1":{es:"🤖 TEF · Tarea 1",en:"🤖 TEF · Task 1"},
 "🤖 TEF · Tâche 2":{es:"🤖 TEF · Tarea 2",en:"🤖 TEF · Task 2"},

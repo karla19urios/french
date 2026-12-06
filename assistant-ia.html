@@ -520,8 +520,21 @@
       pistes:"un plan recommandé et 6 arguments nuancés (pour et contre) avec un exemple concret chacun",
       modele:"une réponse modèle de niveau C1 en 5 à 7 paragraphes courts, comme à l'oral" }
   };
-  var GROUPS = { b1b2:["tef1","tef2","tcf1","tcf2","tcfe1","tcfe2"], c1c2:["tcf3","tcfe3"] };
-  var GROUP_NAMES = { b1b2:"Assistant IA B1-B2", c1c2:"Assistant IA TCF C1-C2" };
+  /* Un plan n'achète pas forcément les deux examens : on peut donc n'ouvrir
+     que la moitié TEF (tef) ou que la moitié TCF (tcf12) du même niveau.
+     b1b2 reste l'entrée complète, pour la professeure et les anciens liens. */
+  var GROUPS = {
+    b1b2:  ["tef1","tef2","tcf1","tcf2","tcfe1","tcfe2"],
+    tef:   ["tef1","tef2"],
+    tcf12: ["tcf1","tcf2","tcfe1","tcfe2"],
+    c1c2:  ["tcf3","tcfe3"]
+  };
+  var GROUP_NAMES = {
+    b1b2:  "Assistant IA B1-B2",
+    tef:   "Assistant IA TEF \u00b7 T\u00e2ches 1 et 2",
+    tcf12: "Assistant IA TCF \u00b7 T\u00e2ches 1 et 2",
+    c1c2:  "Assistant IA TCF C1-C2"
+  };
   var params = new URLSearchParams(location.search);
   var g = (params.get("g") || "").toLowerCase();
   if(!params.get("t") && GROUPS[g]){
