@@ -25,6 +25,7 @@ normales, pas des secrets.
 |---|---|
 | `GOOGLE_CLIENT_ID` | déjà posé, dans `wrangler.toml` |
 | `PROFESORA_EMAIL` | **ton adresse Google** |
+| `REGISTRO_ABIERTO` | `si` — le temps d'avant la vente |
 
 `PROFESORA_EMAIL` est ce qui te distingue d'une élève. Elle n'est pas écrite
 dans le dépôt — qui est public — ni dans une colonne de la base : elle vit
@@ -33,6 +34,45 @@ avant, mais tu ne vois que ton propre suivi.
 
 La première fois que tu entres avec cette adresse, ta ligne se crée toute
 seule. Il n'y a rien à préparer à la main.
+
+## `REGISTRO_ABIERTO` — la porte grande ouverte
+
+Tant que le cours n'est pas en vente, **n'importe quel compte Google entre
+sans code**. On n'interdit rien, mais on inscrit : le nom et l'adresse que
+Google donne entrent dans la base, et la personne apparaît sur ton tableau,
+marquée *visiteuse*, avec le jour où elle est passée.
+
+Ce que cela veut dire, en clair : qui a le lien a tout le cours. Les pages
+sont en `noindex`, donc Google ne les propose à personne, mais un lien
+transmis suffit.
+
+**Le jour de la vente, efface cette variable.** La porte se referme sur
+l'heure : seules les adresses que tu as inscrites passent. Il n'y a ni code à
+changer ni redéploiement — et rien ne se perd, les visiteuses déjà inscrites
+gardent leur place et leur avancement.
+
+Pour vérifier qu'elle est bien posée, sans rien installer :
+
+```
+curl -s -X POST https://french-ia.karlauriostegui-ua.workers.dev \
+  -H 'Origin: https://nordellefr.com' -H 'Content-Type: application/json' \
+  --data '{"mode":"auth_config"}'
+```
+
+`"abierto":true` — la porte est ouverte. `false` — elle est fermée.
+
+### Visiteuse, élève, pause, sortie
+
+Sur le tableau, clique un nom : quatre boutons.
+
+| | |
+|---|---|
+| **Élève** | elle a payé — c'est le passage que tu feras le jour de la vente |
+| **Visiteuse** | entrée toute seule, avant la vente |
+| **En pause** | elle s'arrête un temps ; elle entre toujours |
+| **Sortie** | la porte se ferme tout de suite, même si sa session était ouverte |
+
+Le compte en haut de la liste les sépare : « Mes élèves — 12 · 40 visiteuses ».
 
 ## Ce que tu vois sur `estudiantes.html`
 

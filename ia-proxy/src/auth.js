@@ -117,6 +117,30 @@ function esProfesora(env, correo) {
   return Boolean(suya) && normCorreo(correo) === suya;
 }
 
+/* ---------- la porte grande ouverte, le temps d'avant la vente ----------
+ *
+ * Tant que le cours n'est pas en vente, n'importe quel compte Google entre :
+ * on ne demande pas de code, on inscrit la personne au passage — son nom et
+ * son adresse, tels que Google les donne — et on la marque « visitante ».
+ *
+ * C'est un interrupteur, pas une décision gravée : REGISTRO_ABIERTO, du côté
+ * de Cloudflare. Absent, il est fermé. Le jour de la vente, on l'efface et
+ * seules les adresses inscrites par la professeure passent — sans toucher au
+ * code, sans redéploiement.
+ */
+export function registroAbierto(env) {
+  const v = normCorreo(env && env.REGISTRO_ABIERTO);
+  return v === "si" || v === "sí" || v === "yes" || v === "true" || v === "1";
+}
+
+/* Google ne promet pas toujours un nom. L'adresse en tient lieu, amputée de
+   ce qui suit l'arobase : « marie.dupont@gmail.com » donne « marie.dupont ». */
+function nombreDe(claims, correo) {
+  const n = typeof claims.name === "string" ? claims.name.trim() : "";
+  if (n) return n.slice(0, 120);
+  return (correo.split("@")[0] || "Sans nom").slice(0, 120);
+}
+
 /* Un code et un PIN pour une élève qui n'en aura jamais besoin : la table les
    exige, et ils restent le dépannage du jour où Google ne répond pas. */
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // sans I, O, 0 ni 1
@@ -202,6 +226,23 @@ export async function entraGoogle(env, body) {
       "INSERT INTO alumno (nombre, codigo, pin, google_sub, email) VALUES (?1, ?2, ?3, ?4, ?5)")
       .bind(claims.name || "Professeure", await codigoLibre(env.DB), pinNuevo(), claims.sub, correo)
       .run();
+    fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
+                       .bind(claims.sub).first();
+  }
+
+  /* Personne ne la connaît, mais la porte est ouverte : on l'inscrit et on
+     la laisse entrer. C'est le registre que la professeure a demandé — qui
+     est passé, et avec quelle adresse. */
+  if (!fila && fiable && registroAbierto(env)) {
+    try {
+      await env.DB.prepare(
+        `INSERT INTO alumno (nombre, codigo, pin, google_sub, email, estado)
+         VALUES (?1, ?2, ?3, ?4, ?5, 'visitante')`)
+        .bind(nombreDe(claims, correo), await codigoLibre(env.DB), pinNuevo(), claims.sub, correo)
+        .run();
+    } catch (e) {
+      /* deux onglets ouverts en même temps : la ligne existe déjà, tant mieux */
+    }
     fila = await env.DB.prepare("SELECT * FROM alumno WHERE google_sub = ?1")
                        .bind(claims.sub).first();
   }
@@ -489,7 +530,7 @@ export async function cambiaEstado(env, body) {
 
   const id = Number(body.id);
   const estado = String(body.estado || "");
-  if (!Number.isInteger(id) || !["activo", "pausa", "baja"].includes(estado)) {
+  if (!Number.isInteger(id) || !["activo", "visitante", "pausa", "baja"].includes(estado)) {
     return { code: "bad_request" };
   }
   if (id === prof.id) return { code: "no_a_ti_misma" };

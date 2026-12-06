@@ -448,6 +448,7 @@
     <div class="card result" id="profDetalle">
       <p class="greeting" id="detNombre"></p>
       <p class="obj-text" id="detResumen"></p>
+      <div id="detEstados" style="margin:0 0 1.2rem"></div>
       <div id="detLecciones"></div>
       <button class="logout-link" id="detVolver" type="button">← Toutes les élèves</button>
     </div>
@@ -577,7 +578,9 @@
     $("subtitulo").textContent = "Ce que la base garde de chacune : ce qui est ouvert, ce qui est fini, et qui n'est pas revenue depuis longtemps.";
 
     var activas = alumnas.filter(function (a) { return !a.profesora; });
-    $("profTitulo").textContent = "Mes élèves — " + activas.length;
+    var visitas = activas.filter(function (a) { return a.estado === "visitante"; }).length;
+    $("profTitulo").textContent = "Mes élèves — " + (activas.length - visitas)
+      + (visitas ? " · " + visitas + " visiteuse" + (visitas === 1 ? "" : "s") : "");
 
     var caja = $("profLista");
     caja.innerHTML = "";
@@ -586,7 +589,8 @@
       var it = document.createElement("div");
       it.className = "ex-item";
       it.style.cursor = "pointer";
-      var etiqueta = a.estado !== "activo" ? a.estado
+      var etiqueta = a.estado === "visitante" ? "visiteuse"
+                   : a.estado !== "activo" ? a.estado
                    : a.enlazada ? (a.completas + " terminée" + (a.completas === 1 ? "" : "s"))
                    : "jamais entrée";
       it.innerHTML = '<div class="ex-item-head">'
@@ -599,6 +603,7 @@
         + a.lecciones + " leçon" + (a.lecciones === 1 ? "" : "s") + " ouverte" + (a.lecciones === 1 ? "" : "s")
         + " · " + a.hechos + " exercice" + (a.hechos === 1 ? "" : "s")
         + (a.ultima ? " · vue le " + esc(fecha(a.ultima)) : "")
+        + (a.estado === "visitante" && a.alta ? " · entrée le " + esc(fecha(a.alta)) : "")
         + "</div>";
       it.addEventListener("click", function () { abreDetalle(a.id); });
       caja.appendChild(it);
@@ -636,8 +641,41 @@
         it.innerHTML = html;
         caja.appendChild(it);
       });
+      pintaEstados(a);
       $("profDetalle").classList.add("show");
       $("profDetalle").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  /* Une visiteuse qui paie devient une élève ; une élève qui s'arrête passe
+     en pause. « Sortie » ferme ses sessions ouvertes tout de suite. */
+  var ESTADOS = [
+    ["activo", "Élève"],
+    ["visitante", "Visiteuse"],
+    ["pausa", "En pause"],
+    ["baja", "Sortie"],
+  ];
+
+  function pintaEstados(a) {
+    var caja = $("detEstados");
+    caja.innerHTML = "";
+    ESTADOS.forEach(function (par) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = par[1];
+      var puesto = a.estado === par[0];
+      b.style.cssText = "margin:0 .4rem .5rem 0;padding:.5rem 1rem;border-radius:999px;" +
+        "cursor:pointer;font:600 .9rem/1 inherit;border:1.5px solid currentColor;" +
+        "background:" + (puesto ? "currentColor" : "transparent") + ";" +
+        "color:inherit;opacity:" + (puesto ? "1" : ".55");
+      if (puesto) { b.style.color = "var(--card)"; b.style.background = "var(--bleu)"; }
+      b.disabled = puesto;
+      b.addEventListener("click", function () {
+        api("auth_estado", { id: a.id, estado: par[0] }).then(function (r) {
+          if (r && r.data) { a.estado = par[0]; pintaEstados(a); carga(); }
+        });
+      });
+      caja.appendChild(b);
     });
   }
 

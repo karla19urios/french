@@ -509,7 +509,14 @@ export default {
 
     if (typeof body.mode === "string" && body.mode.startsWith("auth_")) {
       const rutas = {
-        auth_config: async () => ({ data: { client_id: env.GOOGLE_CLIENT_ID || "", listo: auth.configurado(env) } }),
+        /* « abierto » dit si n'importe quel compte Google entre sans code.
+           C'est aussi par là qu'on vérifie, de l'extérieur, que l'interrupteur
+           a bien été posé dans le tableau de bord. */
+        auth_config: async () => ({ data: {
+          client_id: env.GOOGLE_CLIENT_ID || "",
+          listo: auth.configurado(env),
+          abierto: auth.registroAbierto(env),
+        } }),
         auth_sesion: () => auth.sesion(env, body),
         auth_google: () => auth.entraGoogle(env, body),
         auth_vincular: () => auth.vincula(env, body),
