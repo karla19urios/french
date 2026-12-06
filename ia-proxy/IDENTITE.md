@@ -111,10 +111,11 @@ disparu : elle n'y est plus.
 ## Le tiroir du compte
 
 En haut à gauche de chaque page, trois traits. On clique, un tiroir glisse
-depuis le bord : son nom, son adresse Google, et trois gestes —
-**Mon apprentissage**, qui ramène à `plateforme.html`, **Mon progrès**, qui
-mène à sa page de suivi, et **Fermer la session**. Une ligne qui mènerait
-là où l'on se tient déjà ne s'affiche pas. Le voile derrière, la touche
+depuis le bord : son nom, son adresse Google, et quatre gestes —
+**Accueil** (`plateforme.html`, « Te damos la bienvenida »), **Mon
+apprentissage** (`niveaux.html`, « Elige tu nivel »), **Mon progrès**
+(`estudiantes.html`) et **Fermer la session**. Une ligne qui mènerait là où
+l'on se tient déjà ne s'affiche pas. Le voile derrière, la touche
 Échap ou les trois traits le referment.
 
 Soixante-trois pages n'avaient aucun lien de retour vers l'accueil des

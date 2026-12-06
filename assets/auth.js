@@ -236,12 +236,16 @@
    * voile, et ne dispute sa place à rien.
    */
 
-  var T_COIN = { aprende: "Mon apprentissage", progreso: "Mon progrès",
-                 salir: "Fermer la session", menu: "Menu" };
+  var T_COIN = { inicio: "Accueil", aprende: "Mon apprentissage",
+                 progreso: "Mon progrès", salir: "Fermer la session", menu: "Menu" };
 
   function traduceCoin() {
     if (!window.I18N || !window.I18N.add) return;
     window.I18N.add({
+      "Accueil": {
+        es: "Inicio", en: "Home", fr: "Accueil",
+        de: "Startseite", ko: "홈", zh: "首页"
+      },
       "Mon apprentissage": {
         es: "Mi aprendizaje", en: "My learning", fr: "Mon apprentissage",
         de: "Mein Lernen", ko: "학습 홈", zh: "我的学习"
@@ -265,7 +269,8 @@
   /* Des traits, pas des émojis : un émoji arrive en couleur, à une taille que
      le système choisit, et jure à côté du texte. */
   var DIBUJOS = {
-    aprende: "M3.5 10.5 12 4l8.5 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-6V20H4.5a1 1 0 0 1-1-1z",
+    inicio: "M3.5 10.5 12 4l8.5 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-6V20H4.5a1 1 0 0 1-1-1z",
+    aprende: "M12 6.5a2.5 2.5 0 0 0-2.5-2.5H4.5v13H10a2 2 0 0 1 2 2m0-12.5a2.5 2.5 0 0 1 2.5-2.5h5v13H14a2 2 0 0 0-2 2m0-12.5V19",
     progreso: "M4 19h16M7.5 16V9.5M12 16V5M16.5 16v-4.5",
     salir: "M9 4.5H5.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H9M15.5 15.5l3.5-3.5-3.5-3.5M19 12H9",
     menu: "M4 7h16M4 12h16M4 17h16",
@@ -382,9 +387,14 @@
     var raya = document.createElement("div");
     raya.style.cssText = "height:1px;background:#303030;margin:0 0 .6rem";
 
+    var inicio = filaCajon(T_COIN.inicio, DIBUJOS.inicio);
+    inicio.addEventListener("click", function () {
+      location.href = "/plateforme.html";       // « Te damos la bienvenida »
+    });
+
     var volver = filaCajon(T_COIN.aprende, DIBUJOS.aprende);
     volver.addEventListener("click", function () {
-      location.href = "/plateforme.html";
+      location.href = "/niveaux.html";          // « Elige tu nivel »
     });
 
     var verProgreso = filaCajon(T_COIN.progreso, DIBUJOS.progreso);
@@ -413,7 +423,8 @@
     /* Une porte qui mène là où l'on se tient déjà n'est pas une porte : sur la
        page d'accueil des cours, et sur la page de suivi, on ôte la ligne qui
        y renvoie. */
-    if (!/plateforme\.html$/.test(location.pathname)) cajon.appendChild(volver);
+    if (!/plateforme\.html$/.test(location.pathname)) cajon.appendChild(inicio);
+    if (!/niveaux\.html$/.test(location.pathname)) cajon.appendChild(volver);
     if (!/estudiantes\.html$/.test(location.pathname)) cajon.appendChild(verProgreso);
     cajon.appendChild(cerrar);
 
