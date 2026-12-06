@@ -11,18 +11,28 @@ name = "LIMITER"
 namespace_id = "1001"
 simple = { limit = 8, period = 60 }
 
-# The API key is NOT stored here. Set it once as a secret:
-#   npx wrangler secret put ANTHROPIC_API_KEY
+# La clé API n'est PAS ici. C'est un secret, posé une seule fois :
+#   tableau de bord → Workers → french-ia → Settings → Variables and Secrets
+#   → Add → type « Secret » → ANTHROPIC_API_KEY
+# (ou `npx wrangler secret put ANTHROPIC_API_KEY` sur une machine avec Node)
 
-# --- Identité des élèves (fase 1) -------------------------------------------
-# Tant que ces deux lignes sont commentées, le Worker répond « pas configuré »
-# aux routes auth_* et le site continue de marcher au code. Rien ne casse.
+# --- Identité des élèves (phase 1) ------------------------------------------
+# L'identifiant du client OAuth n'est pas un secret : il part dans la page,
+# chez chaque élève. Il vit donc ici, et non dans le tableau de bord, pour
+# qu'un redéploiement ne puisse pas le perdre.
+[vars]
+GOOGLE_CLIENT_ID = "543836135525-sscmbh9dfaiuh3n0qq6s2e9qgi8aep06.apps.googleusercontent.com"
+
+# La base, elle, se crée sans Node, depuis le tableau de bord :
+#   1. Cloudflare → D1 SQL database → Create Database → nom : french
+#   2. ouvrir la base → onglet Console → coller tout ia-proxy/schema.sql
+#      (5,4 ko, 10 instructions, la plus grosse 2 315 octets : ça passe)
+#   3. copier l'identifiant de la base dans database_id ci-dessous,
+#      et décommenter les quatre lignes.
 #
-#   1. npx wrangler d1 create french
-#   2. coller l'identifiant rendu dans database_id ci-dessous, et décommenter
-#   3. npx wrangler d1 execute french --remote --file=ia-proxy/schema.sql
-#   4. dans le tableau de bord Cloudflare, variable GOOGLE_CLIENT_ID
-#      (l'identifiant du client OAuth, voir ia-proxy/IDENTITE.md)
+# `keep_vars` ne protège que les variables, pas les liaisons : une liaison D1
+# posée à la main dans le tableau de bord n'est pas garantie de survivre au
+# prochain déploiement depuis GitHub. Elle doit donc être déclarée ici.
 #
 # [[d1_databases]]
 # binding = "DB"
